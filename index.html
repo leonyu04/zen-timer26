@@ -504,6 +504,32 @@
     .hid-card:not(.met) svg { filter: brightness(0) invert(1) opacity(0.17); }
     .hid-card b { font-weight: 400; font-family: 'Oswald', sans-serif; font-size: 13px; color: #d9c3a0; }
 
+    /* 織星座：只用淺白色；will-change 讓每個星座自成一小塊，不會把整片星空變成一張大圖 */
+    #weave-lite { position: absolute; inset: 0; opacity: 0; transition: opacity 2s ease; }
+    .weave-shape { position: absolute; will-change: transform, opacity; opacity: 0; transition: opacity 3s ease; }
+    .weave-shape svg { display: block; width: 100%; height: 100%; overflow: visible; }
+    .weave-shape line { stroke: #e6e6e6; stroke-width: 0.6; stroke-linecap: round; opacity: 0.6; }
+    .weave-shape circle { fill: #f2f2f2; opacity: 0.4; transition: opacity 3s ease; }
+    .weave-shape circle.lit { opacity: 1; }
+    .weave-shape .weave-tip { opacity: 0.9; animation: weaveTip 2.4s ease-in-out infinite alternate; }
+    @keyframes weaveTip { 0% { opacity: 0.25; } 100% { opacity: 1; } }
+    .weave-shape.done .weave-tip { display: none; }
+
+    .remind-row { align-items: center; }
+    .remind-row .ctl-switch { margin: 0; flex: 0 0 auto; }
+    #remind-time { flex: 1; min-width: 0; box-sizing: border-box; padding: 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.08); background: rgba(255,255,255,0.04); color: #ddd; color-scheme: dark; font-family: inherit; font-size: 14px; }
+
+    /* 節日彩蛋 */
+    .fest-fly { position: absolute; left: 0; top: 0; width: 3px; height: 3px; margin: -1.5px; border-radius: 50%; opacity: 0; will-change: transform, opacity; }
+    body.fest-show #universe-layer { opacity: 1 !important; }
+    #streak-fest { display: none; flex-direction: column; align-items: center; gap: 6px; margin-bottom: 14px; font-size: 13px; letter-spacing: 2px; color: #d9c3a0; }
+    #streak-fest.show { display: flex; }
+    #streak-fest svg { width: min(13vh, 84px); height: min(13vh, 84px); overflow: visible; }
+    .fest-fall { position: absolute; top: -10px; width: 4px; height: 4px; border-radius: 50%; opacity: 0; pointer-events: none; animation: festFall 7s linear infinite; }
+    @keyframes festFall { 0% { transform: translate(0, 0); opacity: 0; } 12% { opacity: 0.75; } 80% { opacity: 0.5; } 100% { transform: translate(24px, 96vh); opacity: 0; } }
+    .fest-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 4px; }
+    .fest-chip { -webkit-appearance: none; appearance: none; background: rgba(255,255,255,0.04); border: 1px solid rgba(217,195,160,0.35); border-radius: 14px; padding: 6px 10px; color: #ccc; font-family: inherit; font-size: 12px; cursor: pointer; }
+
     /* 連勝解鎖的星座 */
     #constellations, #hidden-layer { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
     #constellations { opacity: 0; transition: opacity 2s ease; }
@@ -779,7 +805,7 @@
     </div>
 
     <div id="universe-layer">
-        <div id="stars-container"><div id="stars-layer"></div></div><div id="stars-lite"></div><div id="constellations"></div><div id="hidden-layer"></div>
+        <div id="stars-container"><div id="stars-layer"></div></div><div id="stars-lite"></div><div id="weave-lite"></div><div id="constellations"></div><div id="hidden-layer"></div>
         <div id="fireflies-layer"></div><div id="north-star"></div><div id="whale-layer"></div><div id="shooting-stars-layer"></div>
     </div>
 
@@ -805,8 +831,8 @@
                     <div class="reward-track">
                         <div id="reward-fill"></div>
                         <div class="reward-stop" data-at="1800" title="30 分鐘：流螢"><span>✨</span></div>
-                        <div class="reward-stop" data-at="7200" title="120 分鐘：星空"><span>🌌</span></div>
-                        <div class="reward-stop" data-at="9000" title="150 分鐘：流星雨"><span>🌠</span></div>
+                        <div class="reward-stop" data-at="5400" title="90 分鐘：星空"><span>🌌</span></div>
+                        <div class="reward-stop" data-at="9300" title="155 分鐘：流星雨"><span>🌠</span></div>
                         <div class="reward-stop" data-at="14400" title="240 分鐘：星鯨"><span>🐋</span></div>
                     </div>
                     <div id="meteor-forecast-text"></div>
@@ -847,6 +873,14 @@
                     <label class="set-chip" title="手機會卡時打開：星星固定不動、一樣會閃爍"><input type="checkbox" id="chk-lite-sky" onchange="toggleLiteSky()"><span><b>✦</b>簡化星空</span></label>
                 </div>
 
+                <div class="set-label">每日連勝提醒</div>
+                <div class="set-row remind-row">
+                    <button class="ctl-switch" id="remind-switch">關</button>
+                    <input type="time" id="remind-time" aria-label="提醒時間">
+                    <button class="panel-btn" id="remind-calendar">＋ 手機日曆</button>
+                </div>
+                <p class="env-note" id="remind-note" style="margin-top:8px;"></p>
+
                 <div class="set-label">雲端資料</div>
                 <div class="set-row">
                     <button class="panel-btn" onclick="backupToGoogleDrive()">↑ 備份到雲端</button>
@@ -874,6 +908,7 @@
                         <li><strong>聲音：</strong>在右下角面板選音樂，正計時與倒數各記各的；音量與特效在右側控制台。成長曲依今天的總時長解鎖，讀書情境隨時可選。</li>
                         <li><strong>獎勵：</strong>左側「獎勵兌換」用專注時收集到的螢火蟲、流星與星鯨來換，分成現實生活與 App 內兩種。</li>
                         <li><strong>隱藏圖鑑：</strong>有 8 種隱藏款只在專注計時中出現，在獎勵頁的「隱藏」看線索。</li>
+                        <li><strong>節日：</strong>台灣的節日前兩天到當天，讀滿 1 小時會有螢火蟲排成節日圖案，連勝火焰也會應景。</li>
                         <li><strong>連勝：</strong>每天專注滿 1 小時就算 1 天，早上 6 點換日。點左側的天數可重看火焰動畫。</li>
                         <li><strong>任務管理：</strong>左側可新增專注科目，長按即可拖曳排序。</li>
                         <li><strong>系統防護：</strong>重整不漏秒，圖鑑與時數皆可備份至雲端。</li>
@@ -901,8 +936,14 @@
                         </div>
                         
                         <div style="position: relative;">
+                            <div style="position: absolute; left: -22px; top: 3px; width: 12px; height: 12px; background: #1a1a1a; border: 2px solid #e8e8e8; border-radius: 50%; box-sizing: border-box; box-shadow: 0 0 8px rgba(255, 255, 255, 0.35);"></div>
+                            <strong style="color:#fff; font-family:'Oswald', sans-serif; font-size:13px; letter-spacing: 0.5px;">90 <span style="font-size:10px; color:#888;">MIN</span></strong><br>
+                            <span style="color:#a0a0a0;">滿天星空，每 10 分鐘織成一個星座，織到 150 分</span>
+                        </div>
+                        
+                        <div style="position: relative;">
                             <div style="position: absolute; left: -22px; top: 3px; width: 12px; height: 12px; background: #1a1a1a; border: 2px solid #ff9800; border-radius: 50%; box-sizing: border-box; box-shadow: 0 0 8px rgba(255, 152, 0, 0.5);"></div>
-                            <strong style="color:#fff; font-family:'Oswald', sans-serif; font-size:13px; letter-spacing: 0.5px;">150 <span style="font-size:10px; color:#888;">MIN</span></strong><br>
+                            <strong style="color:#fff; font-family:'Oswald', sans-serif; font-size:13px; letter-spacing: 0.5px;">155 <span style="font-size:10px; color:#888;">MIN</span></strong><br>
                             <span style="color:#a0a0a0;">星空降下流星雨，特殊流星會有小音效 🌠</span>
                         </div>
                         
@@ -1015,6 +1056,7 @@
 
     <div id="streak-overlay" role="dialog" aria-modal="true" aria-label="連勝天數">
         <button id="streak-close" aria-label="關閉">×</button>
+        <div id="streak-fest"></div>
         <div class="streak-flame" id="streak-flame">
         </div>
         <div id="streak-number"></div>
@@ -1143,8 +1185,8 @@ if (savedTimerMode) {
 
         const SECONDS_PER_CYCLE = 1500;     
         const THRESHOLD_FIREFLIES = 1800;   
-        const THRESHOLD_STARS = 7200;       
-        const THRESHOLD_SHOOTING = 9000;   
+        const THRESHOLD_STARS = 5400;       
+        const THRESHOLD_SHOOTING = 9300;    // 比背光換色（每 25 分）晚 5 分，兩件事不會擠在一起
         const STREAK_GOAL = 3600; // 每天滿 1 小時就算連勝
         const THRESHOLD_WHALE = 14400;     
         const UNLOCK_CUSTOM_THRESHOLD = 14400;
@@ -1541,9 +1583,9 @@ if (data.zenIsTimerMode !== undefined) {
         }
         function toggleLiteSky() {
             isLiteSky = document.getElementById('chk-lite-sky').checked; localStorage.setItem('zenLiteSky', isLiteSky);
-            applyLiteSky(); updateUniverseBackground(); showTextToast(isLiteSky ? '已換成簡化星空，較省效能' : '已換回完整星空', 2500);
+            clearWeave(); applyLiteSky(); updateUniverseBackground(); showTextToast(isLiteSky ? '已換成簡化星空，較省效能' : '已換回完整星空', 2500);
         }
-        let liteResizeTimer; window.addEventListener('resize', () => { clearTimeout(liteResizeTimer); liteResizeTimer = setTimeout(drawLiteStars, 300); });
+        let liteResizeTimer; window.addEventListener('resize', () => { clearTimeout(liteResizeTimer); liteResizeTimer = setTimeout(() => { drawLiteStars(); clearWeave(); }, 300); });
 
         function initStars() {
             const container = document.getElementById('stars-layer');
@@ -1582,7 +1624,7 @@ if (data.zenIsTimerMode !== undefined) {
 
         function renderMeteorCollection() {
             const list = document.getElementById('meteor-collection-list');
-            const items = [['火流星', '🔥'], ['綠色', '🟢', '綠色流星'], ['超長', '☄️', '超長流星'], ['超亮', '💫', '超亮流星'], ['人造衛星', '🛰️'], ['星藍螢火蟲', '🔵'], ['晨金螢火蟲', '🟡'], ['星鯨', '🐋']];
+            const items = [['火流星', '🔥'], ['綠色', '🟢', '綠色流星'], ['超長', '☄️', '超長流星'], ['超亮', '💫', '超亮流星'], ['人造衛星', '🛰️'], ['星座', '✦', '收集星座'], ['星藍螢火蟲', '🔵'], ['晨金螢火蟲', '🟡'], ['星鯨', '🐋']];
             list.innerHTML = items.filter(([key]) => meteorCollection[key] > 0).map(([key, icon, name]) =>
                 `<div class="collect-item"><b>${icon}</b>${name || key}<span class="playfair-num">${meteorCollection[key]}</span></div>`
             ).join('') || '<div style="grid-column: 1 / -1; opacity:0.5; font-size:13px; text-align:center; padding:10px;">尚未遇見幸運事件</div>';
@@ -2048,6 +2090,8 @@ function isEffectActive(effectName) {
     document.getElementById('fireflies-layer').style.opacity = ff ? 1 : 0;
     showStars(st);
     document.getElementById('constellations').style.opacity = st ? 1 : 0;
+    document.getElementById('weave-lite').style.opacity = st && isLiteSky ? 1 : 0;
+    renderWeave();
     document.getElementById('north-star').style.opacity = st ? 1 : 0;
     document.getElementById('shooting-stars-layer').style.opacity = sh ? 1 : 0;
     document.getElementById('whale-layer').style.opacity = ga ? 1 : 0;
@@ -2099,7 +2143,7 @@ function isEffectActive(effectName) {
                     if (reached) streak++;
                     if (missed === 0 || (streak > 0 && useGuardStar(missed))) {
                         // 流星密度的加成沿用原本的公式：讀越久加越多，150 分以上和以前一樣
-                        const jump = reached ? 64.28 * yesterdayFocusValue / (THRESHOLD_SHOOTING / 60) : 0;
+                        const jump = reached ? 64.28 * yesterdayFocusValue / 150 : 0;
                         localStorage.setItem('zenMeteorRate', Math.min(1200, prevRate + jump));
                     } else { streak = 0; localStorage.setItem('zenMeteorRate', 750); }
                     localStorage.setItem('zenMeteorStreak', streak);
@@ -2428,13 +2472,14 @@ function isEffectActive(effectName) {
             const currentTotal = subjects.reduce((sum, s) => sum + s.totalSeconds, 0);
             const prevTotal = currentTotal - seconds;
             totalDailySecondsGlobal = currentTotal;
-            logFocus(seconds);
+            logFocus(seconds); growWeave(prevTotal, currentTotal); checkFestival(prevTotal, currentTotal);
+            if (!document.hidden && !(isTimerMode && isPaused)) renderWeave();
             const crossed = (threshold) => prevTotal < threshold && currentTotal >= threshold;
 
             const unlocked = crossed(UNLOCK_CUSTOM_THRESHOLD);
             if (unlocked) renderDrawer();
             // 跨過獎勵門檻：立刻更新背景，並用提示與一小段上行琴音慶祝
-            const reward = [[THRESHOLD_WHALE, '🐋 星鯨現身！右側的環境自訂也解鎖了'], [THRESHOLD_SHOOTING, '🌠 流星雨降臨'], [THRESHOLD_STARS, '🌌 星空亮起來了'], [THRESHOLD_FIREFLIES, '✨ 流螢點點，喚醒了夜晚']].find(([at]) => crossed(at));
+            const reward = [[THRESHOLD_WHALE, '🐋 星鯨現身！右側的環境自訂也解鎖了'], [THRESHOLD_SHOOTING, '🌠 流星雨降臨'], [THRESHOLD_STARS, '🌌 星空亮起來了，開始織第一個星座'], [THRESHOLD_FIREFLIES, '✨ 流螢點點，喚醒了夜晚']].find(([at]) => crossed(at));
             if (reward) { updateUniverseBackground(); showTextToast(reward[1], 5000); playRewardSfx(); if (unlocked) setTimeout(spawnWhale, 2500); }
             return unlocked;
         }
@@ -2579,9 +2624,9 @@ function isEffectActive(effectName) {
         const phoenixSvg = (id) => beastSvg(id, '0 0 300 260', PHOENIX_BODY, PHOENIX_TAIL, PHOENIX_STARS, ['#ffd970', '#ff5a3c', '#ffe2a6']);
         const HIDDEN = [
             { id: 'crimson', name: '緋紅螢火蟲', after: 3600, every: 3 * 3600, clue: '讀滿 1 小時以後的草叢裡，有不一樣的顏色', icon: () => flyIcon('#ffd0d5', '#ff3b55'), show: () => spawnHiddenFly('crimson') },
-            { id: 'moon', name: '月白螢火蟲', after: 7200, every: 10 * 3600, clue: '星空亮起之後，偶爾有一小塊月光掉下來', icon: () => flyIcon('#fff', '#cddcff', true), show: () => spawnHiddenFly('moon') },
-            { id: 'violet', name: '紫焰流星', after: 9000, every: 4 * 3600, clue: '流星雨裡，有一顆燒得特別不一樣', icon: () => meteorIcon('ic-violet', ['#e0b3ff', '#8a4dff'], 4), show: () => spawnHiddenMeteor('violet') },
-            { id: 'rainbow', name: '彩虹流星', after: 9000, every: 12 * 3600, clue: '流星雨下得夠久，天空會破例一次', icon: () => meteorIcon('ic-rainbow', ['#ff8a8a', '#ffd27a', '#a8ff9e', '#7fd6ff', '#b482ff'], 6), show: () => spawnHiddenMeteor('rainbow') },
+            { id: 'moon', name: '月白螢火蟲', after: THRESHOLD_STARS, every: 10 * 3600, clue: '星空亮起之後，偶爾有一小塊月光掉下來', icon: () => flyIcon('#fff', '#cddcff', true), show: () => spawnHiddenFly('moon') },
+            { id: 'violet', name: '紫焰流星', after: THRESHOLD_SHOOTING, every: 4 * 3600, clue: '流星雨裡，有一顆燒得特別不一樣', icon: () => meteorIcon('ic-violet', ['#e0b3ff', '#8a4dff'], 4), show: () => spawnHiddenMeteor('violet') },
+            { id: 'rainbow', name: '彩虹流星', after: THRESHOLD_SHOOTING, every: 12 * 3600, clue: '流星雨下得夠久，天空會破例一次', icon: () => meteorIcon('ic-rainbow', ['#ff8a8a', '#ffd27a', '#a8ff9e', '#7fd6ff', '#b482ff'], 6), show: () => spawnHiddenMeteor('rainbow') },
             { id: 'jelly', name: '星水母', chance: 0.2, pity: 7, clue: '讀到星鯨的那一晚，有時不只牠一個', icon: () => jellySvg('ic-jelly'), show: () => spawnHiddenBeast('jelly') },
             { id: 'phoenix', name: '星鳳凰', chance: 0.1, pity: 14, clue: '火焰連續燒滿 7 天，再讀到星鯨的那一晚', streak: 7, icon: () => phoenixSvg('ic-phoenix'), show: () => spawnHiddenBeast('phoenix') },
             { id: 'pair', name: '雙生螢火蟲', on: 'round', chance: 0.25, pity: 6, clue: '倒數 60 分鐘以上，中途一次都不暫停', icon: pairIcon, show: () => spawnHiddenPair() },
@@ -2777,7 +2822,7 @@ function isEffectActive(effectName) {
             const overlay = document.getElementById('streak-overlay'), number = document.getElementById('streak-number');
             const streak = getStreak(), done = totalDailySecondsGlobal >= STREAK_GOAL, state = rewardState(), today = rewardDay();
             const next = REWARDS.find(r => r.best && streakGoal(r) > Math.max(streak, state.bestStreak || 0)), gifts = REWARDS.filter(r => r.best && !rewardBlock(r)).length;
-            toggleModePanel(false); paintFlame(); overlay.classList.toggle('cold', streak === 0);
+            toggleModePanel(false); paintFlame(); paintFestival(); overlay.classList.toggle('cold', streak === 0);
             // 最近 7 天，今天在最右邊
             document.getElementById('streak-week').innerHTML = [6, 5, 4, 3, 2, 1, 0].map(ago => {
                 const on = ago === 0 ? done : ago < streak + (done ? 0 : 1) || (state.focus[today - ago] || 0) >= STREAK_GOAL;
@@ -2815,9 +2860,308 @@ function isEffectActive(effectName) {
                 `<div class="constellation" id="${id}"><svg viewBox="${box}"><path d="${line}" fill="none" stroke="#bfe0ff" stroke-width="0.7" opacity="0.45"/>${stars.map(([x, y], i) => `<circle class="whale-star" cx="${x}" cy="${y}" r="${i % 2 ? 1.7 : 2.3}" fill="#eaf5ff" style="animation-delay:${-i * 0.4}s"/>`).join('')}</svg></div>`).join('');
         }
 
+        // ===== 織星座：星空亮起後每 10 分鐘織成一個，織滿 6 個後留給流星雨 =====
+        const WEAVE_TIME = 600, WEAVE_PER_DAY = 6, WEAVE_KEEP = 3, WEAVE_BONUS = 0.1;
+        function weaveState() {
+            const state = rewardState();
+            if (!state.weave || state.weave.day !== rewardDay()) state.weave = { day: rewardDay(), sec: 0, n: 0, cur: null, done: [] };
+            return state.weave;
+        }
+        // 一個星座：5～7 顆星，座標在 0～1 之間；線照順序連，偶爾最後一顆從中間分岔出去
+        function newShape(small) {
+            const count = small ? 4 + Math.floor(Math.random() * 2) : 5 + Math.floor(Math.random() * 3);
+            const side = (a, b, c) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
+            const cross = (a, b, c, d) => side(a, b, c) * side(a, b, d) < 0 && side(c, d, a) * side(c, d, b) < 0;
+            for (;;) {
+                const p = [[0, 0]], e = []; let heading = Math.random() * 6.28, tries = 0;
+                while (p.length < count && tries++ < 60) {
+                    const from = p.length === count - 1 && count > 5 && Math.random() < 0.4 ? 1 + Math.floor(Math.random() * (count - 3)) : p.length - 1;
+                    const turn = heading + (Math.random() - 0.5) * 2.4, step = 0.7 + Math.random() * 0.8, next = [p[from][0] + Math.cos(turn) * step, p[from][1] + Math.sin(turn) * step];
+                    if (p.some(q => Math.hypot(q[0] - next[0], q[1] - next[1]) < 0.62) || e.some(([a, b]) => cross(p[a], p[b], p[from], next))) continue;
+                    e.push([from, p.length]); p.push(next); heading = turn;
+                }
+                if (p.length < count) continue;
+                const xs = p.map(q => q[0]), ys = p.map(q => q[1]), x = Math.min(...xs), y = Math.min(...ys), w = Math.max(...xs) - x, h = Math.max(...ys) - y, span = Math.max(w, h);
+                if (Math.min(w, h) < span * 0.35) continue; // 太像一條直線的重來
+                return { id: Math.random().toString(36).slice(2, 9), small, e, p: p.map(q => [+(0.5 + (q[0] - x - w / 2) / span * 0.9).toFixed(3), +(0.5 + (q[1] - y - h / 2) / span * 0.9).toFixed(3)]) };
+            }
+        }
+        // 約 10% 會同時織 2～3 個比較小的
+        function newWeave() { const n = Math.random() < WEAVE_BONUS ? 2 + Math.floor(Math.random() * 2) : 1; return Array.from({ length: n }, () => newShape(n > 1)); }
+        // 今日總時長從 from 秒走到 to 秒，把落在織星座時段裡的時間織進去
+        function growWeave(from, to) {
+            const end = THRESHOLD_STARS + WEAVE_TIME * WEAVE_PER_DAY, w = weaveState();
+            let add = Math.max(0, Math.min(to, end) - Math.max(from, THRESHOLD_STARS)), changed = false;
+            while (add > 0 && w.n < WEAVE_PER_DAY) {
+                if (!w.cur) { w.cur = newWeave(); changed = true; }
+                const step = Math.min(add, WEAVE_TIME - w.sec); w.sec += step; add -= step;
+                if (w.sec < WEAVE_TIME) continue;
+                const count = w.cur.length, first = !meteorCollection['星座'];
+                meteorCollection['星座'] = (meteorCollection['星座'] || 0) + count; localStorage.setItem('zenMeteorCollection', JSON.stringify(meteorCollection)); renderMeteorCollection();
+                earnItem('星座', count); w.done = [...w.done, ...w.cur].slice(-WEAVE_KEEP); w.sec = 0; w.n++; w.cur = w.n < WEAVE_PER_DAY ? newWeave() : null; changed = true;
+                if (count > 1) showTextToast(`✦ 一次織成 ${count} 個星座！`, 4000); else if (first) showTextToast('✦ 第一個星座織好了，收進「我的收藏」', 4000);
+            }
+            if (to >= end && w.cur) { w.cur = null; changed = true; }
+            if (changed || add || to < end) saveRewards();
+        }
+
+        let weaveNodes = [], weaveSecond = 0;
+        function clearWeave() { weaveNodes.forEach(n => n.el.remove()); weaveNodes = []; weaveSecond = 0; }
+        // 完整星空繞著畫面外左下角的軸心轉，每分鐘 1.5 度；簡化星空不動
+        const SKY_SPEED = -1.5 * Math.PI / 180;
+        function skyAngle() {
+            if (isLiteSky) return 0;
+            const spin = document.getElementById('stars-container').getAnimations().find(a => a.animationName === 'rotateSky');
+            return spin ? -(spin.currentTime || 0) / 14400000 * Math.PI * 2 : 0;
+        }
+        function turnSky([x, y], angle) { // 螢幕上的一點，跟著星空轉 angle 之後在哪
+            const cx = -0.4 * innerWidth, cy = 1.4 * innerHeight, dx = x - cx, dy = y - cy, c = Math.cos(angle), s = Math.sin(angle);
+            return [cx + dx * c - dy * s, cy + dx * s + dy * c];
+        }
+        function weaveSpot(size, minutes, rising) {
+            const card = document.querySelector('.main-cards').getBoundingClientRect(), half = size / 2, speed = isLiteSky ? 0 : SKY_SPEED;
+            const taken = [...weaveNodes.map(n => [...n.now, n.size]), ...[...document.querySelectorAll('.constellation')].map(el => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2, Math.max(r.width, r.height)]; })];
+            const over = (a, b, c, d) => Math.max(0, Math.min(b, d) - Math.max(a, c));
+            let best, bestCost = Infinity;
+            for (let i = 0; i < 70; i++) {
+                const spot = [Math.random() * innerWidth, Math.random() * innerHeight]; let cost = 0;
+                for (let k = 0; k <= 5; k++) { // 接下來這段時間裡，有多少被時鐘擋住或跑出畫面
+                    const [x, y] = turnSky(spot, speed * minutes * k / 5), box = [x - half, x + half, y - half, y + half];
+                    cost += 1 - over(box[0], box[1], 8, innerWidth - 8) * over(box[2], box[3], 8, innerHeight - 8) / size ** 2;
+                    cost += over(box[0], box[1], card.left, card.right) * over(box[2], box[3], card.top, card.bottom) / size ** 2;
+                }
+                taken.forEach(([x, y, s]) => { cost += 4 * Math.max(0, 1 - Math.hypot(x - spot[0], y - spot[1]) / ((s + size) * 0.62)); });
+                if (cost < bestCost) { bestCost = cost; best = spot; }
+            }
+            // 從畫面外重新升起：沿著軌跡往回退，直到剛好看不見
+            if (rising) for (let i = 0; i < 90 && best[0] > -half && best[0] < innerWidth + half && best[1] > -half && best[1] < innerHeight + half; i++) best = turnSky(best, 0.0175);
+            return best;
+        }
+        function placeWeave(node, minutes, rising) {
+            const angle = skyAngle(), [x, y] = weaveSpot(node.size, minutes, rising), speed = isLiteSky ? 0 : SKY_SPEED;
+            node.now = [x, y]; node.from = [x, y]; node.angle = angle;
+            const [lx, ly] = isLiteSky ? [x, y] : turnSky([x, y], -angle).map((v, i) => v + [innerWidth, innerHeight][i]);
+            node.el.style.left = `${lx - node.size / 2}px`; node.el.style.top = `${ly - node.size / 2}px`;
+            node.el.style.transform = isLiteSky ? '' : `rotate(${(-angle - speed * minutes / 2).toFixed(4)}rad)`;
+        }
+        function addWeaveNode(shape, minutes) {
+            const size = Math.round(Math.max(120, Math.min(200, Math.min(innerWidth, innerHeight) * 0.34)) * (shape.small ? 0.7 : 1)), el = document.createElement('div');
+            const at = (i) => shape.p[i].map(v => (v * size).toFixed(1));
+            el.className = 'weave-shape'; el.style.width = el.style.height = size + 'px';
+            el.innerHTML = `<svg viewBox="0 0 ${size} ${size}">${shape.e.map(([a]) => { const [x, y] = at(a); return `<line x1="${x}" y1="${y}" x2="${x}" y2="${y}"/>`; }).join('')}${shape.p.map((_, i) => { const [x, y] = at(i); return `<circle cx="${x}" cy="${y}" r="${[1.7, 1.2, 1.5, 1.1][(i + shape.p.length) % 4]}"/>`; }).join('')}<circle class="weave-tip" r="1"/></svg>`;
+            const node = { shape, el, size, now: [0, 0], drawn: -1 };
+            placeWeave(node, minutes, false); weaveNodes.push(node); document.getElementById(isLiteSky ? 'weave-lite' : 'stars-container').appendChild(el);
+            void el.offsetWidth; return node;
+        }
+        function drawWeave(node, progress) { // 只改正在織的那一條線，重畫的範圍很小
+            if (node.drawn === progress) return;
+            const { p, e } = node.shape, s = node.size, long = e.map(([a, b]) => Math.hypot(p[a][0] - p[b][0], p[a][1] - p[b][1])), lines = node.el.querySelectorAll('line'), stars = node.el.querySelectorAll('circle:not(.weave-tip)'), tip = node.el.querySelector('.weave-tip');
+            let left = long.reduce((sum, l) => sum + l, 0) * progress; stars[0].classList.add('lit');
+            e.forEach(([a, b], i) => {
+                const part = Math.max(0, Math.min(1, left / long[i])); left -= long[i];
+                const x = (p[a][0] + (p[b][0] - p[a][0]) * part) * s, y = (p[a][1] + (p[b][1] - p[a][1]) * part) * s;
+                lines[i].setAttribute('x2', x.toFixed(2)); lines[i].setAttribute('y2', y.toFixed(2)); lines[i].style.display = part ? '' : 'none';
+                if (part > 0) { tip.setAttribute('cx', x.toFixed(2)); tip.setAttribute('cy', y.toFixed(2)); }
+                if (part >= 0.999) stars[b].classList.add('lit');
+            });
+            node.drawn = progress;
+        }
+        function renderWeave() {
+            const second = Math.floor(Date.now() / 1000); if (second === weaveSecond || !isEffectActive('stars')) return;
+            weaveSecond = second;
+            const w = weaveState(), cur = w.cur || [], shapes = [...w.done, ...cur];
+            weaveNodes = weaveNodes.filter(n => { // 被新的蓋掉：慢慢淡出
+                if (shapes.some(s => s.id === n.shape.id)) return true;
+                n.el.style.opacity = 0; setTimeout(() => n.el.remove(), 3100); return false;
+            });
+            const angle = skyAngle();
+            shapes.forEach(shape => {
+                const weaving = cur.includes(shape), minutes = weaving ? Math.max(3, (WEAVE_TIME - w.sec) / 60) : 8;
+                const node = weaveNodes.find(n => n.shape.id === shape.id) || addWeaveNode(shape, minutes);
+                if (!isLiteSky) {
+                    node.now = turnSky(node.from, angle - node.angle);
+                    const out = node.size * 0.75, [x, y] = node.now;
+                    if (node.seen && (x < -out || x > innerWidth + out || y < -out || y > innerHeight + out)) { node.seen = false; placeWeave(node, minutes, !weaving); } // 轉出畫面了，從另一邊再升起
+                    else if (x > 0 && x < innerWidth && y > 0 && y < innerHeight) node.seen = true;
+                }
+                node.el.classList.toggle('done', !weaving); node.el.style.opacity = weaving ? 0.85 : 0.42;
+                drawWeave(node, weaving ? w.sec / WEAVE_TIME : 1);
+            });
+        }
+        // 兌換「星座之夜」：30 秒內滿天星座一起織好
+        function constellationNight() {
+            document.getElementById('drawer').classList.remove('open'); toggleRewardsView(false); document.body.classList.add('fest-show');
+            const layer = document.getElementById('hidden-layer'), size = Math.round(Math.max(90, Math.min(150, Math.min(innerWidth, innerHeight) * 0.26))), card = document.querySelector('.main-cards').getBoundingClientRect(), spots = [];
+            for (let i = 0; i < 400 && spots.length < 9; i++) {
+                const x = Math.random() * (innerWidth - size), y = Math.random() * (innerHeight - size);
+                if (x + size > card.left && x < card.right && y + size > card.top && y < card.bottom || spots.some(q => Math.hypot(q[0] - x, q[1] - y) < size * 1.05)) continue;
+                spots.push([x, y]);
+            }
+            spots.forEach(([x, y], i) => {
+                const shape = newShape(false), el = document.createElement('div'); el.className = 'weave-shape'; el.style.cssText = `left:${x}px; top:${y}px; width:${size}px; height:${size}px;`;
+                const at = (k) => shape.p[k].map(v => (v * size).toFixed(1));
+                el.innerHTML = `<svg viewBox="0 0 ${size} ${size}">${shape.e.map(([a, b]) => { const [x1, y1] = at(a), [x2, y2] = at(b); return `<line pathLength="1" stroke-dasharray="1 2" stroke-dashoffset="1" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`; }).join('')}${shape.p.map((_, k) => { const [cx, cy] = at(k); return `<circle class="lit" cx="${cx}" cy="${cy}" r="1.5"/>`; }).join('')}</svg>`;
+                layer.appendChild(el);
+                el.animate([{ opacity: 0 }, { opacity: 0.85, offset: 0.08 }, { opacity: 0.85, offset: 0.9 }, { opacity: 0 }], { duration: 29000 - i * 900, delay: i * 900, fill: 'both' }).onfinish = () => el.remove();
+                el.querySelectorAll('line').forEach((line, k) => line.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: 2400, delay: 1500 + i * 900 + k * 2300, fill: 'both', easing: 'ease-in-out' }));
+            });
+            setTimeout(() => document.body.classList.remove('fest-show'), 30500);
+            return '抬頭看看吧';
+        }
+
+        // ===== 節日彩蛋 =====
+        // 農曆與節氣的國曆日期（月日）：春節、清明、端午、七夕、中元、中秋、重陽、冬至。直接存表，離線也不會算錯
+        const LUNAR_DAYS = {
+            2026: [217,405,619,819,827,925,1018,1222], 2027: [206,405,609,808,816,915,1008,1222], 2028: [126,404,528,826,903,1003,1026,1221],
+            2029: [213,404,616,816,824,922,1016,1221], 2030: [203,405,605,805,813,912,1005,1222], 2031: [123,405,624,824,901,1001,1024,1222],
+            2032: [211,404,612,812,820,919,1012,1221], 2033: [131,404,601,801,809,908,1001,1221], 2034: [219,405,620,820,828,927,1020,1222],
+            2035: [208,405,610,810,818,916,1009,1222], 2036: [128,404,530,828,905,1004,1027,1221], 2037: [215,404,618,817,825,924,1017,1221],
+            2038: [204,405,607,807,815,913,1007,1222], 2039: [124,405,527,826,903,1002,1026,1222], 2040: [212,404,614,814,822,920,1014,1221],
+            2041: [201,404,603,803,811,910,1003,1221], 2042: [122,404,622,822,830,928,1022,1222], 2043: [210,405,611,811,819,917,1011,1222],
+            2044: [130,404,531,731,808,1005,1029,1221], 2045: [217,404,619,819,827,925,1018,1221]
+        };
+        const lunarDay = (i) => (year) => (LUNAR_DAYS[year] || [])[i];
+        const ring = (x, y, r) => `M${x - r} ${y} a${r} ${r} 0 1 0 ${2 * r} 0 a${r} ${r} 0 1 0 ${-2 * r} 0`;
+        const rays = (r1, r2, n, shift = 0) => Array.from({ length: n }, (_, i) => { const a = (i + shift) / n * Math.PI * 2, c = Math.cos(a), s = Math.sin(a); return `M${(50 + c * r1).toFixed(1)} ${(50 + s * r1).toFixed(1)} L${(50 + c * r2).toFixed(1)} ${(50 + s * r2).toFixed(1)}`; }).join(' ');
+        const petals = (n, r, size) => Array.from({ length: n }, (_, i) => { const a = i / n * Math.PI * 2 - Math.PI / 2; return ring(+(50 + Math.cos(a) * r).toFixed(1), +(50 + Math.sin(a) * r).toFixed(1), size); }).join(' ');
+        const GOLD = '#ffd98a', RED = '#ff8a7a', GREEN = '#b6f58a', WHITE = '#f3f1ea', PINK = '#ffb3c8', BLUE = '#a9d4ff';
+        // on：那一年的日期（月日）；before、after：前後幾天也算；draw：螢火蟲排成的圖，最多三種顏色；quiet：紀念性質，不慶祝
+        const FESTIVALS = [
+            { id: 'newyear', name: '元旦', icon: '🎆', greet: '新年快樂', on: () => 101, before: 1, draw: [[GOLD, rays(14, 26, 8)], [PINK, rays(32, 46, 8, 0.5)]] },
+            { id: 'eve', name: '除夕', icon: '🧧', greet: '除夕圍爐，平安團圓', on: lunarDay(0), shift: -1, before: 1, draw: [[GOLD, 'M10 42 C16 74 32 80 50 80 C68 80 84 74 90 42 C78 54 68 56 62 52 C62 34 38 34 38 52 C32 56 22 54 10 42 Z']] },
+            { id: 'spring', name: '春節', icon: '🌸', greet: '新年快樂，萬事如意', on: lunarDay(0), before: 0, after: 4, draw: [[PINK, petals(5, 25, 15)], [GOLD, ring(50, 50, 7)]] },
+            { id: 'lantern', name: '元宵節', icon: '🏮', greet: '元宵節快樂', on: lunarDay(0), shift: 14, draw: [[RED, 'M34 26 L66 26 M34 70 L66 70 M34 26 C10 34 10 62 34 70 M66 26 C90 34 90 62 66 70 M50 26 C42 40 42 56 50 70'], [GOLD, 'M50 10 L50 26 M42 72 L42 90 M50 72 L50 94 M58 72 L58 90']] },
+            { id: 'valentine', name: '西洋情人節', icon: '💗', greet: '情人節快樂', on: () => 214, draw: [[PINK, 'M50 84 C20 60 8 44 14 28 C20 12 42 14 50 32 C58 14 80 12 86 28 C92 44 80 60 50 84 Z']] },
+            { id: 'peace', name: '和平紀念日', icon: '🕯️', greet: '和平紀念日', on: () => 228, before: 0, quiet: true, draw: [[WHITE, 'M40 48 L60 48 L60 90 L40 90 Z'], [GOLD, 'M50 42 C38 30 48 22 50 10 C54 22 62 30 50 42']] },
+            { id: 'women', name: '婦女節', icon: '🌷', greet: '婦女節快樂', on: () => 308, draw: [[PINK, 'M30 20 L40 32 L50 16 L60 32 L70 20 C74 44 66 54 50 54 C34 54 26 44 30 20 Z'], [GREEN, 'M50 54 L50 92 M50 82 C34 80 28 70 28 62 M50 82 C66 80 72 70 72 62']] },
+            { id: 'children', name: '兒童節', icon: '🎈', greet: '兒童節快樂，偶爾也當個小孩', on: () => 404, draw: [[RED, 'M50 60 C28 52 26 12 50 12 C74 12 72 52 50 60 Z'], [WHITE, 'M50 60 C44 70 58 78 50 92']] },
+            { id: 'tomb', name: '清明節', icon: '🌿', greet: '清明時節，慎終追遠', on: lunarDay(1), quiet: true, draw: [[GREEN, 'M50 92 C48 66 52 40 50 12 M50 74 C32 72 24 62 22 50 C38 50 48 60 50 74 M50 58 C68 56 76 46 78 34 C62 34 52 44 50 58 M50 40 C38 38 32 30 30 20 C42 22 48 30 50 40']] },
+            { id: 'labor', name: '勞動節', icon: '⚙️', greet: '勞動節快樂，辛苦了', on: () => 501, draw: [[GOLD, ring(50, 50, 27) + ' ' + rays(30, 42, 8)], [WHITE, ring(50, 50, 9)]] },
+            { id: 'mother', name: '母親節', icon: '💐', greet: '母親節快樂，記得打通電話', on: (year) => 500 + 14 - (new Date(year, 4, 1).getDay() + 6) % 7, draw: [[PINK, petals(6, 14, 10).replace(/M([\d.]+) ([\d.]+)/g, (m, x, y) => `M${x} ${(y - 16).toFixed(1)}`)], [GREEN, 'M50 58 L50 94 M50 80 C38 78 32 72 30 64 M50 84 C62 82 68 76 70 68']] },
+            { id: 'dragon', name: '端午節', icon: '🎋', greet: '端午安康', on: lunarDay(2), draw: [[GREEN, 'M50 16 C56 16 88 72 86 78 C84 84 16 84 14 78 C12 72 44 16 50 16 Z M50 16 L42 82'], [GOLD, 'M28 52 L74 56 M50 16 C44 6 58 2 62 8']] },
+            { id: 'father', name: '父親節', icon: '👔', greet: '父親節快樂，記得打通電話', on: () => 808, draw: [[BLUE, 'M40 10 L60 10 L55 26 L45 26 Z M45 26 L34 74 L50 92 L66 74 L55 26 M41 48 L62 58']] },
+            { id: 'qixi', name: '七夕', icon: '🌉', greet: '七夕快樂', on: lunarDay(3), draw: [[WHITE, 'M14 66 C30 34 70 34 86 66'], [GOLD, 'M14 66 L14 82 M6 74 L22 74 M86 66 L86 82 M78 74 L94 74'], [BLUE, 'M24 24 L30 24 M46 14 L52 14 M70 22 L76 22']] },
+            { id: 'ghost', name: '中元節', icon: '🪷', greet: '中元普渡，平安順心', on: lunarDay(4), quiet: true, draw: [[PINK, 'M50 34 C36 48 38 66 50 74 C62 66 64 48 50 34 M34 46 C22 56 28 72 50 74 C72 72 78 56 66 46 M18 60 C18 76 34 80 50 78 C66 80 82 76 82 60'], [GOLD, 'M50 28 C44 20 50 16 50 8 C52 16 56 20 50 28']] },
+            { id: 'moon', name: '中秋節', icon: '🥮', greet: '中秋節快樂，月圓人團圓', on: lunarDay(5), draw: [[GOLD, ring(50, 50, 42)], [WHITE, 'M42 46 C32 24 38 16 44 22 C48 28 48 38 49 44 C50 38 54 26 60 22 C66 18 66 32 57 46 C70 54 66 74 50 74 C34 74 30 54 42 46 Z']] },
+            { id: 'teacher', name: '教師節', icon: '📖', greet: '教師節快樂', on: () => 928, draw: [[WHITE, 'M50 34 C38 24 22 24 10 28 L10 74 C22 70 38 70 50 80 C62 70 78 70 90 74 L90 28 C78 24 62 24 50 34 Z M50 34 L50 80'], [GOLD, 'M20 42 L40 46 M20 54 L40 58 M60 46 L80 42 M60 58 L80 54']] },
+            { id: 'national', name: '國慶日', icon: '🎇', greet: '國慶日快樂', on: () => 1010, draw: [[RED, 'M28 22 L28 78 M10 50 L46 50'], [GOLD, 'M72 22 L72 78 M54 50 L90 50']] },
+            { id: 'retro', name: '臺灣光復節', icon: '🏝️', greet: '光復節快樂', on: () => 1025, draw: [[GREEN, 'M64 8 C72 10 74 14 70 20 C66 34 66 48 60 60 C56 72 52 80 50 94 C44 88 42 82 38 76 C32 66 32 56 36 46 C42 32 50 16 64 8 Z']] },
+            { id: 'double9', name: '重陽節', icon: '🌼', greet: '重陽節快樂，問候家中長輩', on: lunarDay(6), draw: [[GOLD, rays(16, 44, 12)], [WHITE, ring(50, 50, 11)]] },
+            { id: 'halloween', name: '萬聖節', icon: '🎃', greet: '萬聖節快樂', on: () => 1031, draw: [['#ffb066', 'M50 28 C34 18 10 28 12 54 C14 80 34 88 50 82 C66 88 86 80 88 54 C90 28 66 18 50 28 Z'], [GOLD, 'M30 46 L38 56 L24 56 Z M70 46 L76 56 L62 56 Z M30 68 L40 74 L50 68 L60 74 L70 68'], [GREEN, 'M50 28 C50 18 56 14 60 12']] },
+            { id: 'solstice', name: '冬至', icon: '🍡', greet: '冬至快樂，記得吃湯圓', on: lunarDay(7), before: 1, draw: [[WHITE, 'M10 50 L90 50 C88 74 72 86 50 86 C28 86 12 74 10 50'], [PINK, ring(34, 38, 9) + ' ' + ring(66, 38, 9)], [GOLD, ring(50, 32, 9)]] },
+            { id: 'xmas', name: '聖誕節', icon: '🎄', greet: '聖誕快樂', eve: '平安夜快樂', on: () => 1225, draw: [[GREEN, 'M50 20 L32 42 L40 42 L22 62 L32 62 L12 82 L88 82 L68 62 L78 62 L60 42 L68 42 Z'], [GOLD, 'M50 4 L53 12 L61 12 L55 17 L57 25 L50 20 L43 25 L45 17 L39 12 L47 12 Z'], [RED, 'M44 82 L44 94 L56 94 L56 82']] }
+        ];
+        function festDate(f, year) { const md = f.on(year); return md ? Math.round(Date.UTC(year, Math.floor(md / 100) - 1, md % 100) / 86400000) + (f.shift || 0) : null; }
+        // 今天碰到的節日：當天優先，否則取最近的下一個。left 是還有幾天，0 是正日子
+        function festivalsNow(day = rewardDay()) {
+            const year = new Date(day * 86400000).getUTCFullYear(), hits = [];
+            FESTIVALS.forEach(f => [year, year + 1].forEach(y => { const date = festDate(f, y); if (date === null) return; const left = date - day; if (left <= (f.before ?? 2) && left >= -(f.after || 0)) hits.push({ f, left: Math.max(0, left) }); }));
+            const today = hits.filter(h => h.left === 0); return today.length ? today : hits.sort((a, b) => a.left - b.left).slice(0, 1);
+        }
+        function festText({ f, left }) { return left === 0 ? f.greet : left === 1 && f.eve ? f.eve : left === 1 ? `明天是${f.name}` : `再 ${left} 天就是${f.name}`; }
+        let festWaiting = null;
+        // 讀滿 1 小時出現一次；正日子當天之後每 30 分鐘再出現一次
+        function checkFestival(from, to) {
+            const now = festivalsNow(), turn = Math.floor((to - 3600) / 1800);
+            if (now.length && to >= 3600 && turn > Math.floor((from - 3600) / 1800) && (now[0].left === 0 || from < 3600)) festWaiting = now[Math.max(0, turn) % now.length];
+            if (!festWaiting || document.hidden || isPaused) return; // 看不到的時候先等著，回來再演
+            const hit = festWaiting, state = rewardState(); festWaiting = null;
+            state.fest = state.fest || {}; state.fest[hit.f.id] = (state.fest[hit.f.id] || 0) + 1; saveRewards();
+            setTimeout(() => { playFestival(hit.f); showTextToast(`${hit.f.icon} ${festText(hit)}`, 6000); }, 1500);
+        }
+        // 螢火蟲從四周飛來，排成節日的圖案，停一會兒再散開
+        function playFestival(f) {
+            const layer = document.getElementById('hidden-layer'), card = document.querySelector('.main-cards').getBoundingClientRect();
+            const gaps = [[0, 0, card.left, innerHeight], [card.right, 0, innerWidth - card.right, innerHeight], [0, 0, innerWidth, card.top], [0, card.bottom, innerWidth, innerHeight - card.bottom]];
+            const [gx, gy, gw, gh] = gaps.reduce((a, b) => Math.min(b[2], b[3]) > Math.min(a[2], a[3]) + 4 ? b : a), size = Math.max(96, Math.min(230, Math.min(gw, gh) * 0.72));
+            const left = Math.max(12, Math.min(innerWidth - size - 12, gx + gw / 2 - size / 2)), top = Math.max(12, Math.min(innerHeight - size - 12, gy + gh * 0.5 - size / 2));
+            const total = isLiteSky ? 36 : 60, paths = f.draw.map(([color, d]) => { const path = document.createElementNS('http://www.w3.org/2000/svg', 'path'); path.setAttribute('d', d); return { color, path, long: path.getTotalLength() }; }), sum = paths.reduce((n, p) => n + p.long, 0);
+            paths.forEach(({ color, path, long }) => {
+                const count = Math.max(4, Math.round(total * long / sum));
+                for (let i = 0; i < count; i++) {
+                    const at = path.getPointAtLength(long * (i + 0.5) / count), x = left + at.x / 100 * size, y = top + at.y / 100 * size, fly = document.createElement('div');
+                    const away = () => { const a = Math.random() * 6.28, r = size * (0.7 + Math.random() * 0.9); return [x + Math.cos(a) * r, y + Math.sin(a) * r * 0.8]; }, [sx, sy] = away(), [ex, ey] = away(), t = (px, py) => `translate(${px.toFixed(1)}px, ${py.toFixed(1)}px)`, dim = 0.45 + Math.random() * 0.25;
+                    fly.className = 'fest-fly'; fly.style.background = color; fly.style.boxShadow = isLiteSky ? `0 0 5px ${color}` : `0 0 5px ${color}, 0 0 12px ${color}`; layer.appendChild(fly);
+                    fly.animate([{ transform: t(sx, sy), opacity: 0, easing: 'ease-out' }, { transform: t((sx + x) / 2 + spread(50), (sy + y) / 2 + spread(50)), opacity: 0.8, offset: 0.1, easing: 'ease-in-out' }, { transform: t(x, y), opacity: 1, offset: 0.24 }, { transform: t(x + spread(3), y + spread(3)), opacity: dim, offset: 0.38 }, { transform: t(x, y), opacity: 1, offset: 0.52 }, { transform: t(x + spread(3), y + spread(3)), opacity: dim, offset: 0.66 }, { transform: t(x, y), opacity: 1, offset: 0.8, easing: 'ease-in' }, { transform: t(ex, ey), opacity: 0 }], { duration: 15000, delay: Math.random() * 900, fill: 'both' }).onfinish = () => fly.remove();
+                }
+            });
+        }
+        // 連勝畫面：火焰上方放節日圖案與祝福，飄一點同色的光點；火焰本身的顏色不變
+        function paintFestival() {
+            const box = document.getElementById('streak-fest'), hit = festivalsNow()[0], overlay = document.getElementById('streak-overlay'); overlay.querySelectorAll('.fest-fall').forEach(i => i.remove());
+            box.classList.toggle('show', !!hit); if (!hit) return;
+            box.innerHTML = `<svg viewBox="0 0 100 100">${hit.f.draw.map(([color, d]) => `<path d="${d}" fill="none" stroke="${color}" stroke-width="3" stroke-linecap="round" stroke-dasharray="0.1 6.5"/>`).join('')}</svg><span>${festText(hit)}</span>`;
+            if (!hit.f.quiet) for (let i = 0; i < 12; i++) { const dot = document.createElement('i'); dot.className = 'fest-fall'; dot.style.cssText = `left:${(i + Math.random()) / 12 * 100}%; background:${hit.f.draw[i % hit.f.draw.length][0]}; animation-duration:${(6 + Math.random() * 5).toFixed(1)}s; animation-delay:${(-Math.random() * 9).toFixed(1)}s`; overlay.appendChild(dot); }
+        }
+        function festivalCard() {
+            const met = rewardState().fest || {}, day = rewardDay(), year = new Date(day * 86400000).getUTCFullYear();
+            const next = FESTIVALS.flatMap(f => [year, year + 1].map(y => ({ f, date: festDate(f, y) }))).filter(n => n.date !== null && n.date >= day).sort((a, b) => a.date - b.date)[0], when = new Date(next.date * 86400000);
+            return `<div class="set-label">節日螢火蟲<span style="font-weight:400; color:#777; letter-spacing:0;">　${FESTIVALS.filter(f => met[f.id]).length} / ${FESTIVALS.length}</span></div><p class="rw-intro">節日前兩天到當天，讀滿 1 小時就會來。下一個：${next.f.name}（${when.getUTCMonth() + 1}/${when.getUTCDate()}）</p><div class="fest-row">${FESTIVALS.filter(f => met[f.id]).map(f => `<button class="fest-chip" data-rw="fest" data-id="${f.id}" title="重播">${f.icon} ${f.name}</button>`).join('')}</div>`;
+        }
+        function replayFestival(id) {
+            document.getElementById('drawer').classList.remove('open'); toggleRewardsView(false); document.body.classList.add('fest-show');
+            playFestival(FESTIVALS.find(f => f.id === id)); setTimeout(() => document.body.classList.remove('fest-show'), 16500);
+        }
+
+        // ===== 每日連勝提醒 =====
+        // 網頁開著（或還留在背景）時準時跳通知；完全關掉後網頁無法自己定時，所以另外提供加到手機日曆
+        const reminder = { on: false, time: '20:00', remindedDay: 0, ...JSON.parse(localStorage.getItem('zenReminder') || '{}') };
+        let reminderWorker = null;
+        const doneToday = () => (rewardState().focus[rewardDay()] || 0) >= STREAK_GOAL;
+        const sinceSix = (h, m) => (h * 60 + m - 360 + 1440) % 1440; // 一天從早上 6 點開始算，半夜的時間排在最後
+        function saveReminder() {
+            localStorage.setItem('zenReminder', JSON.stringify(reminder)); if (!window.caches) return;
+            caches.open('zen-reminder').then(c => c.put('./reminder-state', new Response(JSON.stringify({ ...reminder, doneDay: doneToday() ? rewardDay() : 0 })))).catch(() => {}); // 給背景程式看的副本
+        }
+        async function startReminderWorker() {
+            if (!navigator.serviceWorker) return;
+            try {
+                await navigator.serviceWorker.register('reminder-sw.js'); reminderWorker = await navigator.serviceWorker.ready;
+                if (reminderWorker.periodicSync) await reminderWorker.periodicSync.register('streak-reminder', { minInterval: 12 * 3600 * 1000 });
+            } catch (e) {} // 背景補救只有安裝到桌面的 Chrome 才有，沒有也不影響
+        }
+        function notifyReminder() {
+            const title = '🔥 今天還沒打卡', left = Math.ceil((STREAK_GOAL - (rewardState().focus[rewardDay()] || 0)) / 60), options = { body: `再專注 ${left} 分鐘，就是連勝第 ${getStreak() + 1} 天。`, tag: 'streak-reminder' };
+            if (!document.hidden) showTextToast(`${title}，再 ${left} 分鐘就好`, 6000);
+            if (reminderWorker) reminderWorker.showNotification(title, options).catch(() => {});
+            else try { new Notification(title, options).onclick = () => window.focus(); } catch (e) {} // 手機一定要靠 reminder-sw.js
+        }
+        function checkReminder() {
+            if (!reminder.on || reminder.remindedDay === rewardDay()) return;
+            const now = new Date(), [h, m] = reminder.time.split(':').map(Number);
+            if (sinceSix(now.getHours(), now.getMinutes()) < sinceSix(h, m)) return;
+            reminder.remindedDay = rewardDay(); saveReminder();
+            if (!doneToday() && isPaused) notifyReminder(); // 已達標，或正在專注，就不打擾
+        }
+        function syncReminderUI() {
+            const btn = document.getElementById('remind-switch'); btn.innerText = reminder.on ? '開' : '關'; btn.classList.toggle('active', reminder.on);
+            document.getElementById('remind-time').value = reminder.time;
+            document.getElementById('remind-note').innerText = reminder.on ? '當天已滿 1 小時就不會提醒。網頁完全關掉時可能不會跳，想保險請再按「手機日曆」。' : '每天到這個時間，還沒滿 1 小時就提醒你。';
+        }
+        document.getElementById('remind-switch').addEventListener('click', async (e) => {
+            e.currentTarget.blur();
+            if (!reminder.on) {
+                if (!window.Notification) { showTextToast('這個瀏覽器不支援通知，請改用「手機日曆」', 4000); return; }
+                if (await Notification.requestPermission() !== 'granted') { showTextToast('通知被擋住了，請到瀏覽器的網站設定允許通知', 5000); return; }
+                startReminderWorker();
+            }
+            reminder.on = !reminder.on; skipIfPast(); saveReminder(); syncReminderUI(); if (reminder.on) showTextToast(`每天 ${reminder.time} 提醒你`, 3000);
+        });
+        // 設定當下時間已經過了，就從明天開始，不要馬上跳
+        function skipIfPast() { const now = new Date(), [h, m] = reminder.time.split(':').map(Number); reminder.remindedDay = sinceSix(now.getHours(), now.getMinutes()) >= sinceSix(h, m) ? rewardDay() : 0; }
+        document.getElementById('remind-time').addEventListener('change', (e) => { if (!e.target.value) { syncReminderUI(); return; } reminder.time = e.target.value; skipIfPast(); saveReminder(); syncReminderUI(); });
+        document.getElementById('remind-calendar').addEventListener('click', () => {
+            const now = new Date(), [h, m] = reminder.time.split(':').map(Number), start = new Date(now.getFullYear(), now.getMonth(), now.getDate(), h, m);
+            const stamp = (d) => `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}T${String(d.getHours()).padStart(2, '0')}${String(d.getMinutes()).padStart(2, '0')}00`;
+            const query = new URLSearchParams({ action: 'TEMPLATE', text: '🔥 專注打卡：今天滿 1 小時了嗎？', dates: `${stamp(start)}/${stamp(new Date(+start + 600000))}`, recur: 'RRULE:FREQ=DAILY', details: location.href });
+            window.open(`https://calendar.google.com/calendar/render?${query}`, '_blank', 'noopener');
+        });
+        syncReminderUI(); if (reminder.on) startReminderWorker();
+        setInterval(checkReminder, 20000); document.addEventListener('visibilitychange', () => { if (!document.hidden) checkReminder(); });
+
         // ===== 獎勵兌換 =====
         // 兌換用的數量另外記，收藏紀錄永遠不會被扣。只在專注計時中累積，而且每天每種有上限，掛著網頁不會變多。
-        const REWARD_ITEMS = { '螢火蟲': '✨', '星藍螢火蟲': '🔵', '晨金螢火蟲': '🟡', '人造衛星': '🛰️', '超亮': '💫', '超長': '☄️', '火流星': '🔥', '綠色': '🟢', '星鯨': '🐋' };
+        const REWARD_ITEMS = { '螢火蟲': '✨', '星藍螢火蟲': '🔵', '晨金螢火蟲': '🟡', '人造衛星': '🛰️', '星座': '✦', '超亮': '💫', '超長': '☄️', '火流星': '🔥', '綠色': '🟢', '星鯨': '🐋' };
         const REWARD_NAMES = { '超亮': '超亮流星', '超長': '超長流星', '綠色': '綠色流星' };
         const REWARD_TABS = {
             real: ['現實生活', '換到的是一張「券」，獎勵要你自己在生活中兌現。先收著，真的去做的那天再按「使用」。名稱可以按 ✎ 改。', [['easy', '輕鬆換', '一天 1～2 小時'], ['three', '三天挑戰', '不扣收集品'], ['mid', '認真換', '約 2～3 小時的一天'], ['high', '星鯨級', '要好幾個讀到星鯨的日子']]],
@@ -2834,12 +3178,14 @@ function isEffectActive(effectName) {
             { id: 'movie', kind: 'real', group: 'three', icon: '🎞️', name: '看一部電影', desc: '一週最多 1 次', streak: 3, per: [7, 1] },
             { id: 'episode', kind: 'real', group: 'mid', icon: '🎬', name: '看一集影集或玩一局遊戲', desc: '一週最多 2 次', cost: { '星藍螢火蟲': 250 }, per: [7, 2] },
             { id: 'dessert', kind: 'real', group: 'mid', icon: '🍰', name: '吃一份甜點', desc: '一週最多 1 次', cost: { '晨金螢火蟲': 60 }, per: [7, 1] },
+            { id: 'stars', kind: 'real', group: 'mid', icon: '🌃', name: '去看一次夜景或散步看星星', desc: '兩週最多 1 次', cost: { '星座': 20 }, per: [14, 1] },
             { id: 'meal', kind: 'real', group: 'high', icon: '🍜', name: '好好吃一頓', desc: '一週最多 1 次', cost: { '星鯨': 2, '火流星': 28 }, per: [7, 1] },
             { id: 'buy', kind: 'real', group: 'high', icon: '🛍️', name: '買一樣想要的小東西', desc: '兩週最多 1 次', cost: { '星鯨': 3, '超亮': 50 }, per: [14, 1] },
             { id: 'half', kind: 'real', group: 'high', icon: '🌤️', name: '放半天假', desc: '兩週最多 1 次', cost: { '星鯨': 4, '綠色': 20 }, per: [14, 1] },
 
             { id: 'wish', kind: 'app', group: 'show', icon: '🌠', name: '流星雨 30 秒', desc: '夜空立刻下起滿天流星，不計入收藏', cost: { '螢火蟲': 140 }, per: [1, 1], run: () => startShow('meteor-show', plainMeteor, 150) },
             { id: 'glow', kind: 'app', group: 'show', icon: '✨', name: '螢火蟲之夜 30 秒', desc: '滿畫面的螢火蟲，不計入收藏', cost: { '星藍螢火蟲': 60 }, per: [1, 1], run: () => startShow('firefly-show', plainFirefly, 130) },
+            { id: 'night', kind: 'app', group: 'show', icon: '✦', name: '星座之夜 30 秒', desc: '滿天星座一起慢慢織好，不計入收藏', cost: { '星座': 10 }, per: [1, 1], run: constellationNight },
             { id: 'luck', kind: 'app', group: 'help', icon: '🌱', name: '幸運值 +5', desc: '加在今天，明天遇見特殊流星的機率會高一點', streak: 1, per: [3, 1], run: () => { luckValue += 5; localStorage.setItem('zenLuckValue', luckValue); return '幸運值 +5'; } },
             { id: 'guard', kind: 'app', group: 'help', icon: '🛡️', name: '守護星', desc: '某天沒讀滿 1 小時會自動用掉，連勝不中斷', cost: { '晨金螢火蟲': 70 }, blocked: () => rewardState().guard >= guardMax() && `已有 ${guardMax()} 顆`, run: () => { giveGuard(); return '守護星已就位'; } },
             { id: 'name', kind: 'app', group: 'keep', icon: '🐋', name: '替星鯨取名字', desc: '牠游過夜空時會帶著名字，之後可再改', cost: { '星鯨': 1 }, once: true, run: renameWhale },
@@ -2889,7 +3235,7 @@ function isEffectActive(effectName) {
                 '人造衛星': span(THRESHOLD_STARS) / 600, '超亮': special * 20 / 60, '超長': special * 20 / 60, '火流星': special * 15 / 60, '綠色': special * 5 / 60
             };
         }
-        const REWARD_CAPS = expectedItems(0, REWARD_DAY); Object.keys(REWARD_CAPS).forEach(k => { REWARD_CAPS[k] = Math.ceil(REWARD_CAPS[k] * 1.1); }); REWARD_CAPS['星鯨'] = 1;
+        const REWARD_CAPS = expectedItems(0, REWARD_DAY); Object.keys(REWARD_CAPS).forEach(k => { REWARD_CAPS[k] = Math.ceil(REWARD_CAPS[k] * 1.1); }); REWARD_CAPS['星鯨'] = 1; REWARD_CAPS['星座'] = WEAVE_PER_DAY * 3;
 
         function earnItem(type, count) {
             const state = rewardState(), day = rewardDay();
@@ -2922,7 +3268,7 @@ function isEffectActive(effectName) {
             state.focus[day] = before + seconds;
             if (before < REWARD_DAY && state.focus[day] >= REWARD_DAY) { earnItem('星鯨', 1); rollEvent('whale', 25000); } // 每天第一次讀滿 240 分
             const wasAway = (state.focus[day - 1] || 0) < STREAK_GOAL && Object.keys(state.focus).some(d => d < day - 1 && state.focus[d] >= STREAK_GOAL);
-            if (before < STREAK_GOAL && state.focus[day] >= STREAK_GOAL && wasAway) rollEvent('comeback');
+            if (before < STREAK_GOAL && state.focus[day] >= STREAK_GOAL) { if (wasAway) rollEvent('comeback'); saveReminder(); }
             for (const d in state.focus) if (day - d > 14) delete state.focus[d];
             saveRewards();
         }
@@ -2979,6 +3325,7 @@ function isEffectActive(effectName) {
             if (action === 'tab') { rewardTab = id; renderRewards(); document.getElementById('view-rewards').scrollTop = 0; }
             else if (action === 'flame') { state.flame = +id; saveRewards(); renderRewards(); showStreak(); }
             else if (action === 'clue') { const h = HIDDEN.find(x => x.id === id); if (hiddenState().count[id]) h.show(); showTextToast(hiddenState().count[id] ? `${h.name}：${h.clue}` : `線索：${h.clue}`, 5000); }
+            else if (action === 'fest') replayFestival(id);
             else if (action === 'redeem') redeemReward(id);
             else if (action === 'use' && state.vouchers[id] > 0) { state.vouchers[id]--; saveRewards(); renderRewards(); showTextToast(r ? `${r.icon} 去享受吧：${rewardName(r)}` : '🎁 去享受吧', 4000); }
             else if (action === 'rename' && id === 'name') { if (renameWhale() !== false) { saveRewards(); renderRewards(); } }
@@ -3002,13 +3349,13 @@ function isEffectActive(effectName) {
                 return `<div class="rw-item ${block ? '' : 'ready'}"><span class="rw-icon">${r.icon}</span><div><div class="rw-name">${r.best || r.found ? `<span class="rw-tag ${r.kind}">${r.kind === 'real' ? '現實' : 'App'}</span>` : ''}${esc(title)}${edit}</div><div class="rw-desc">${r.desc}</div></div><button class="rw-btn" data-rw="redeem" data-id="${r.id}" ${block ? 'disabled' : ''}>${block || (rewardConfirm === r.id ? '確定？' : r.best || r.found ? '領取' : '兌換')}</button>${needs}</div>`;
             };
             const hours = [1, 2, 3, 4], expected = hours.map(h => expectedItems(0, h * 3600, getMeteorRate(), 0, yesterdayLuck));
-            const rows = Object.keys(REWARD_ITEMS).map(type => `<tr><td>${REWARD_ITEMS[type]} ${REWARD_NAMES[type] || type}</td>${hours.map((h, i) => `<td>${type === '星鯨' ? (h === 4 ? 1 : 0) : Math.round(expected[i][type])}</td>`).join('')}<td>${state.items[type] || 0}</td></tr>`).join('');
+            const rows = Object.keys(REWARD_ITEMS).map(type => `<tr><td>${REWARD_ITEMS[type]} ${REWARD_NAMES[type] || type}</td>${hours.map((h, i) => `<td>${type === '星鯨' ? (h === 4 ? 1 : 0) : type === '星座' ? Math.floor(Math.max(0, Math.min(WEAVE_PER_DAY, (h * 3600 - THRESHOLD_STARS) / WEAVE_TIME))) : Math.round(expected[i][type])}</td>`).join('')}<td>${state.items[type] || 0}</td></tr>`).join('');
             const [, intro, groups] = REWARD_TABS[rewardTab], shown = REWARDS.filter(r => rewardTab === 'streak' ? r.best : rewardTab === 'hidden' ? r.found : !r.best && !r.found && r.kind === rewardTab);
             const body = document.getElementById('rewards-body'), wasOpen = body.querySelector('details')?.open;
             body.innerHTML = `<div class="rw-tabs">${Object.entries(REWARD_TABS).map(([key, [label]]) => `<button class="panel-btn ${key === rewardTab ? 'active' : ''}" data-rw="tab" data-id="${key}">${label}</button>`).join('')}</div>`
                 + `<p class="rw-intro">${rewardTab === 'streak' ? `每天專注滿 1 小時就算 1 天。目前 ${getStreak()} 天，最長 ${state.bestStreak || 0} 天。獎勵看最長紀錄，斷掉也不會收回。` : intro}${rewardTab === 'real' ? `<br>飲料、甜點、影集、電影、多睡這幾樣，7 天內合計最多換 ${WEEKLY_MAX} 張，目前 ${weeklyUsed()} 張。` : ''}</p>`
                 + (rewardTab === 'real' && vouchers ? `<div class="set-label">我的券</div>${vouchers}` : '')
-                + (rewardTab === 'hidden' ? `<div class="hid-grid">${HIDDEN.map(hiddenCard).join('')}</div>` : '')
+                + (rewardTab === 'hidden' ? `<div class="hid-grid">${HIDDEN.map(hiddenCard).join('')}</div>${festivalCard()}` : '')
                 + (rewardTab === 'streak' ? `<div class="flame-row">${FLAMES.map((f, i) => { const has = ownedFlames().includes(i); return `<button class="${has ? '' : 'no'} ${has && i === (state.flame || 0) ? 'on' : ''}" ${has ? `data-rw="flame" data-id="${i}"` : 'disabled'}>${flameSvg(f, 'mini-flame-' + i)}${has ? f.name : (i * 10) + ' 天'}</button>`; }).join('')}</div>` : '')
                 + groups.map(([key, title, note]) => `<div class="set-label">${title}<span style="font-weight:400; color:#777; letter-spacing:0;">　${note}</span></div>${shown.filter(r => r.group === key).map(card).join('')}`).join('')
                 + (rewardTab === 'streak' || rewardTab === 'hidden' ? '' : `<details ${wasOpen ? 'open' : ''}><summary>一天大約能收集多少</summary><table class="rw-table"><tr><th>專注時數</th>${hours.map(h => `<th>${h}h</th>`).join('')}<th>現有</th></tr>${rows}</table>
