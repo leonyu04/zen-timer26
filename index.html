@@ -18,7 +18,7 @@
         --current-stage-color: #ffffff; 
     }
 
-    html { overflow: hidden; }
+    html { overflow: hidden; overscroll-behavior: none; } body { overscroll-behavior: none; touch-action: none; }
     body {
         margin: 0; padding: 0; position: relative; /* 兩者一起避免超出畫面的元素把手機版面撐寬 */
         background-color: #000000;
@@ -604,8 +604,18 @@
     .rw-tag.real { background: rgba(120,190,130,0.18); color: #9fd3a8; }
     .rw-tag.app { background: rgba(120,170,240,0.18); color: #a6c8f5; }
     #rewards-body details { margin-top: 18px; } #rewards-body summary { font-size: 12.5px; color: #8B7355; font-weight: 700; cursor: pointer; padding: 6px 2px; }
-    #view-rewards { transform: translateX(120%); opacity: 0; visibility: hidden; }
-    #view-rewards.active { transform: translateX(0); opacity: 1; visibility: visible; }
+    #view-rewards, #view-board { transform: translateX(120%); opacity: 0; visibility: hidden; }
+    #view-rewards.active, #view-board.active { transform: translateX(0); opacity: 1; visibility: visible; }
+    /* 排行榜 */
+    .bd-row { display: flex; align-items: center; gap: 10px; padding: 11px 10px; margin-bottom: 8px; border: 1px solid transparent; border-radius: 10px; background: rgba(255,255,255,0.03); } .bd-row.me { background: rgba(139,115,85,0.15); border-color: rgba(139,115,85,0.45); } .bd-row.off { opacity: 0.55; }
+    .bd-rank { flex: 0 0 14px; text-align: center; font: 700 15px 'Oswald', sans-serif; color: #8B7355; }
+    .bd-face { position: relative; flex: 0 0 38px; width: 38px; height: 38px; border-radius: 50%; background: #2b2724; color: #d9c3a0; font-size: 16px; line-height: 38px; text-align: center; } .bd-face img { display: block; width: 100%; height: 100%; border-radius: 50%; } .bd-face i { position: absolute; right: -1px; bottom: -1px; width: 9px; height: 9px; border-radius: 50%; border: 2px solid #161412; background: #555; } .bd-row.focus .bd-face i { background: #b9975f; } .bd-row.rest .bd-face i { background: #6f8a78; }
+    .bd-main { flex: 1; min-width: 0; } .bd-top { display: flex; align-items: baseline; gap: 8px; } .bd-name { flex: 1; min-width: 0; display: flex; align-items: baseline; font-size: 15.5px; font-weight: 700; color: #ddd6ca; } .bd-name span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } #bd-edit { flex: none; padding: 2px 6px; background: none; border: none; color: #8B7355; font-size: 14px; cursor: pointer; }
+    .bd-time { flex: none; font: 700 18px 'Oswald', sans-serif; color: #fff; white-space: nowrap; } .bd-time small { margin-left: 1px; font: 400 11px 'Noto Serif JP', serif; color: #8f897f; } .bd-state { flex: 0 0 34px; text-align: right; font-size: 11px; color: #777; white-space: nowrap; } .bd-row.focus .bd-state { color: #cfae78; } .bd-row.rest .bd-state { color: #8aa593; }
+    .bd-sub { margin-top: 3px; font-size: 11.5px; line-height: 1.5; color: #7d776e; } .bd-sub em { font-style: normal; color: #a89878; }
+    .bd-card { padding: 14px; margin-bottom: 10px; border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; background: rgba(255,255,255,0.03); font-size: 14px; color: #c9c4bb; } .bd-card p:first-child { margin: 0 0 8px; } .bd-card.bd-edit { margin-top: -2px; }
+    .bd-line { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; font-size: 13px; color: #b5b5b5; } .bd-line small { display: block; font-size: 11px; color: #777; } .bd-line .ctl-switch { flex: none; margin: 0; } #bd-nick { flex: 1; min-width: 0; max-width: 170px; box-sizing: border-box; height: 36px; padding: 0 10px; border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; background: rgba(255,255,255,0.04); color: #fff; font: 14px 'Noto Serif JP', serif; outline: none; } #bd-nick:focus { border-color: #8B7355; }
+    .bd-join { width: 100%; min-height: 42px; background: rgba(139,115,85,0.6); border-color: #8B7355; color: #fff; } #bd-leave { width: 100%; padding: 6px; background: none; border: none; color: #8a6a62; font: 12px 'Noto Serif JP', serif; cursor: pointer; } .bd-foot { margin-top: 14px; text-align: center; }
     .reward-entry { -webkit-appearance: none; appearance: none; display: flex; justify-content: space-between; width: 100%; margin-top: 12px; padding: 10px 12px; background: rgba(139,115,85,0.2); border: 1px solid rgba(139,115,85,0.4); border-radius: 8px; color: #d9c3a0; font-family: inherit; font-size: 13px; cursor: pointer; }
     .reward-entry:hover { background: rgba(139,115,85,0.4); }
     .rw-item { flex: none; display: grid; grid-template-columns: 30px 1fr auto; gap: 2px 8px; align-items: center; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 11px 11px; margin-bottom: 8px; }
@@ -691,7 +701,7 @@
         position: fixed; top: 33px; left: 50%; transform: translateX(-50%); z-index: 20; pointer-events: none;
         font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 17px; letter-spacing: 2px; color: #fff; opacity: 0; transition: opacity 0.6s ease;
     }
-    #mini-clock.show { opacity: 0.22; }
+    #mini-clock.show { opacity: 0.22; } #mini-clock { text-align: center; white-space: nowrap; } #mini-clock i { display: block; margin-top: 3px; font: 700 13px 'Noto Serif JP', serif; letter-spacing: 3px; text-indent: 3px; } #mini-clock span:empty + i { margin-top: 0; } @media (max-height: 430px) { #mini-clock { top: 14px; } }
 
     /* ===== 左側欄：今日時數與獎勵 ===== */
     .today-hero { text-align: center; padding: 6px 0 18px; }
@@ -990,6 +1000,13 @@
                 <div id="rewards-body"></div>
             </div>
 
+            <div class="drawer-view" id="view-board">
+                <div class="header-row">
+                    <h3>排行榜</h3>
+                </div>
+                <div id="board-body"></div>
+            </div>
+
             <div class="drawer-view" id="view-settings">
                 <div class="header-row">
                     <h3>設定</h3>
@@ -1034,14 +1051,16 @@
                     <!-- 基礎操作與系統說明 (使用短句條列，避免換行尷尬) -->
                     <ul style="padding-left: 18px; margin: 0 0 18px 0; display: flex; flex-direction: column; gap: 6px; color: #a0a0a0;">
                         <li><strong>計時操作：</strong>空白鍵暫停 / 繼續，暫停後可按右下角「重置」，已專注的時數會保留。</li>
-                        <li><strong>模式切換：</strong>右下角圖示可選時鐘、正計時、倒數。</li>
+                        <li><strong>不小心按到：</strong>開始後 15 秒內按一下右鍵，或按下方的「取消」，就直接回到還沒開始，不會計入時數。</li>
+                        <li><strong>模式切換：</strong>在畫面上左右滑（滑鼠按住拖），或按右下角圖示，切換時鐘、正計時、倒數、截止線。</li>
                         <li><strong>切換不中斷：</strong>切到別頁時計時照跑；正計時與倒數一次只能跑一個，要先暫停才能開始另一個。</li>
-                        <li><strong>倒數選時間：</strong>電腦用滾輪或上下鍵切換四個預設時間，也可以點分鐘數直接輸入，點畫面開始。</li>
+                        <li><strong>倒數選時間：</strong>上下滑、滾輪或上下鍵切換四個預設時間，也可以點分鐘數直接輸入，點畫面開始。</li>
                         <li><strong>手機會卡：</strong>在上方「畫面」打開簡化星空，星星不再旋轉，但仍會閃爍。</li>
                         <li><strong>全螢幕：</strong>按右下角按鈕旁的方框，或鍵盤 F。</li>
                         <li><strong>超時：</strong>倒數結束後會有小小的指針聲，按重置可把超出的時間加入總時數。</li>
                         <li><strong>聲音：</strong>在右下角面板選音樂，正計時與倒數各記各的；音量與特效在右側控制台。成長曲依今天的總時長解鎖，讀書情境隨時可選。</li>
                         <li><strong>獎勵：</strong>左側欄的「獎勵」用專注時收集到的螢火蟲、流星與星鯨來換，分成現實生活與 App 內兩種。</li>
+                        <li><strong>排行榜：</strong>左側欄的「排行榜」要自己按加入才會出現在上面，暱稱、是否顯示正在做的事、退出都在自己那一列調整。</li>
                         <li><strong>隱藏圖鑑：</strong>有 8 種隱藏款只在專注計時中出現，在獎勵頁的「隱藏」看線索。</li>
                         <li><strong>節日：</strong>台灣的節日前兩天到當天，讀滿 1 小時會有螢火蟲排成節日圖案，連勝火焰也會應景。</li>
                         <li><strong>連勝：</strong>每天專注滿 1 小時就算 1 天，早上 6 點換日。點左側的天數可重看火焰動畫。</li>
@@ -1102,6 +1121,7 @@
         <div class="drawer-nav" id="drawer-nav">
             <button data-view="records"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg>任務</button>
             <button data-view="rewards"><svg viewBox="0 0 24 24"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7C9 7 7 6 7 4.5S9.5 2.5 12 7M12 7c3 0 5-1 5-2.5S14.5 2.5 12 7"/></svg>獎勵<b id="reward-entry-note"></b></button>
+            <button data-view="board"><svg viewBox="0 0 24 24"><path d="M4 20v-7h5v7M9 20V6h6v14M15 20v-10h5v10M3 20h18"/></svg>排行榜</button>
             <button data-view="settings"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/></svg>設定</button>
         </div>
     </div>
@@ -1170,7 +1190,7 @@
         <span id="toast-text"></span>
     </div>
 
-    <div class="clock-container" id="clock-area" title="左鍵/空白鍵：暫停或繼續&#10;右鍵雙擊，或暫停後按「重置」：重置計時">
+    <div class="clock-container" id="clock-area" title="左鍵/空白鍵：暫停或繼續&#10;開始 15 秒內按一下右鍵：取消，不計入&#10;之後右鍵雙擊，或暫停後按「重置」：重置計時">
         
         <div class="main-cards">
             <!-- 包裹小時卡片與 AM/PM 的容器 -->
@@ -1200,7 +1220,7 @@
         </div>
     </div>
 
-    <div id="mini-clock" aria-hidden="true"></div>
+    <div id="mini-clock" aria-hidden="true"><span></span><i></i></div>
     <button class="fs-btn" id="btn-fullscreen" title="全螢幕（F）" aria-label="全螢幕"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path id="fs-path" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
     <div class="mode-toggle" id="toggle-btn" title="模式與聲音">⚪</div>
     <button class="reset-btn" id="reset-btn">↺ 重置</button>
@@ -1296,7 +1316,7 @@
         const restoredFromCloud = (() => {
             let data; try { data = JSON.parse(localStorage.getItem('zenRestore')); } catch (e) {}
             localStorage.removeItem('zenRestore'); if (!data) return false;
-            const keepLocal = ['zenLiteSky', 'zenReminder', 'zenNotif', 'zenTour'].filter(key => localStorage.getItem(key) !== null); // 和裝置有關的設定，這台設過就保留
+            const keepLocal = ['zenLiteSky', 'zenReminder', 'zenNotif', 'zenTour', 'zenBoardAuth', ...(localStorage.getItem('zenBoardAuth') ? ['zenBoard'] : [])].filter(key => localStorage.getItem(key) !== null); // 和裝置有關的設定，這台設過就保留
             let next = data.storage;
             if (next) Object.keys(localStorage).filter(key => key.startsWith('zen') && !keepLocal.includes(key)).forEach(key => localStorage.removeItem(key));
             else { // 舊版備份只有部分欄位：有的換上，沒有的保留這台原本的
@@ -1449,8 +1469,10 @@ if (savedTimerMode) {
         // 🔑 你的 Google API Client ID
         const CLIENT_ID = '410377047861-quaoeeams1i8oqr1dfsikn8u0hb8tvvp.apps.googleusercontent.com';
         const SCOPES = 'https://www.googleapis.com/auth/drive.file';
+        // 排行榜的共用資料庫（Firebase）。把設定步驟裡拿到的兩個值貼在引號中間；空著的時候排行榜只顯示自己
+        const BOARD = { key: '', db: '' };
 
-        const BACKUP_SKIP = ['zenRestore', 'zenSync']; // 只跟這台裝置有關，不進備份
+        const BACKUP_SKIP = ['zenRestore', 'zenSync', 'zenBoardAuth']; // 只跟這台裝置有關，不進備份
         function backupSummary() { return `連勝 ${getStreak()} 天、今天 ${Math.floor(totalDailySecondsGlobal / 60)} 分鐘、收藏 ${Object.values(meteorCollection).reduce((sum, n) => sum + n, 0)} 個`; }
         function shortTime(stamp) { const d = new Date(stamp); return `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; }
         // 記住這台裝置最後一次和雲端一致是哪一份，才看得出另一台是不是更新過
@@ -1709,7 +1731,7 @@ if (savedTimerMode) {
         }
 
         document.addEventListener('click', (e) => {
-            if (!e.target.closest('.drawer') && !e.target.closest('.menu-btn') && !e.target.closest('.toast')) {
+            if (e.target.isConnected && !e.target.closest('.drawer') && !e.target.closest('.menu-btn') && !e.target.closest('.toast')) {
                 document.getElementById('drawer').classList.remove('open');
                 document.getElementById('theme-drawer').classList.remove('open');
             }
@@ -2117,12 +2139,12 @@ let steps = 0;
             }
         }
 
-        // 左側欄的三個分頁：records 任務、rewards 獎勵、settings 設定
+        // 左側欄的四個分頁：records 任務、rewards 獎勵、board 排行榜、settings 設定
         function showDrawerView(name) {
             document.getElementById('view-records').classList.toggle('hidden', name !== 'records');
-            for (const view of ['rewards', 'settings']) document.getElementById('view-' + view).classList.toggle('active', name === view);
+            for (const view of ['rewards', 'board', 'settings']) document.getElementById('view-' + view).classList.toggle('active', name === view);
             document.querySelectorAll('#drawer-nav button').forEach(b => b.classList.toggle('active', b.dataset.view === name));
-            document.getElementById('view-' + name).scrollTop = 0; if (name === 'rewards') renderRewards();
+            document.getElementById('view-' + name).scrollTop = 0; if (name === 'rewards') renderRewards(); if (name === 'board') openBoard();
         }
         function toggleSettingsView(show) { showDrawerView(show ? 'settings' : 'records'); }
         // 每次打開都從任務開始，不停在上次離開的地方
@@ -2629,18 +2651,17 @@ function isEffectActive(effectName) {
             if (isCountdown) { const room = countdownTotal - timerSeconds; extra = Math.max(0, delta - room); delta = Math.min(delta, room); }
             if (delta === 0) { addOvertime(extra); return; }
 
-            if (currentSessionSubjectId !== activeSubjectId) {
+            const prevSeconds = timerSeconds; timerSeconds += delta; const credit = creditDue(delta);
+            if (credit && currentSessionSubjectId !== activeSubjectId) {
                 const activeSub = subjects.find(s => s.id == activeSubjectId);
                 if (activeSub) activeSub.sessions = (activeSub.sessions || 0) + 1;
                 currentSessionSubjectId = activeSubjectId; saveSubjects(); renderDrawer();
             }
 
-            const prevSeconds = timerSeconds;
-            timerSeconds += delta;
             saveTimerSeconds(); localStorage.setItem('zenIsTimerMode', isTimerMode);
-            const unlocked = addFocusSeconds(delta);
-            rollHidden(totalDailySecondsGlobal - delta, totalDailySecondsGlobal);
-            if (document.hidden || delta > 3) earnUnseen(totalDailySecondsGlobal - delta, totalDailySecondsGlobal); // 螢幕關著、看不到動畫的時間
+            const unlocked = credit && addFocusSeconds(credit); if (credit > delta) syncModeUI(); // 過了緩衝，重置按鈕收起來
+            rollHidden(totalDailySecondsGlobal - credit, totalDailySecondsGlobal);
+            if (document.hidden || delta > 3) earnUnseen(totalDailySecondsGlobal - credit, totalDailySecondsGlobal); // 螢幕關著、看不到動畫的時間
             const minuteChanged = Math.floor(prevSeconds / 60) !== Math.floor(timerSeconds / 60);
             if (!unlocked && minuteChanged) renderDrawer();
 
@@ -2655,6 +2676,20 @@ function isEffectActive(effectName) {
             else { followSoundStage(); if (minuteChanged) updateMediaNotification(); }
         }
 
+        // 開始後的 15 秒是緩衝：先不計入，滿 15 秒再一次補上。這時按重置就當作誤觸，什麼都不留
+        const GRACE = 15;
+        function focusedSeconds() { return timerSeconds + (until ? until.over : 0); }
+        function creditDue(delta) { const all = focusedSeconds(); return all < GRACE ? 0 : all - delta < GRACE ? all : delta; }
+        function inGrace() { return (!isPaused || focusedSeconds() > 0) && focusedSeconds() < GRACE; }
+        function dropGrace() {
+            cancelReset();
+            if (until) endUntil(true); else {
+                isPaused = true; shouldRun.timer = shouldRun.countdown = false; stopNoise(); timerSeconds = 0; saveTimerSeconds(); currentSessionSubjectId = null; lastCycle = null;
+                const cycle = getCurrentCycle(); renderTime(); updateEmojiBtn(cycle); updateBacklightAndNorthStar(cycle, isTimerMode, true); updateUniverseBackground(); clearBubbles(); hideQuote(); renderDrawer(); syncModeUI();
+            }
+            showTextToast('已取消，這幾秒沒有計入', 2500);
+        }
+
         // 把專注秒數加進目前科目與今日總時數，並觸發跨過的門檻；回傳是否剛好解鎖控制台
         function addFocusSeconds(seconds, quiet) {
             const activeSub = subjects.find(s => s.id == activeSubjectId);
@@ -2664,6 +2699,7 @@ function isEffectActive(effectName) {
             const currentTotal = subjects.reduce((sum, s) => sum + s.totalSeconds, 0);
             const prevTotal = currentTotal - seconds;
             totalDailySecondsGlobal = currentTotal;
+            const use = JSON.parse(localStorage.getItem('zenModeUse') || '{}'); use[engineMode()] = (use[engineMode()] || 0) + seconds; localStorage.setItem('zenModeUse', JSON.stringify(use)); // 最愛用的模式
             logFocus(seconds); growWeave(prevTotal, currentTotal); checkFestival(prevTotal, currentTotal);
             if (!document.hidden && !(isTimerMode && isPaused)) renderWeave();
             const unlocked = prevTotal < UNLOCK_CUSTOM_THRESHOLD && currentTotal >= UNLOCK_CUSTOM_THRESHOLD;
@@ -2939,13 +2975,14 @@ function isEffectActive(effectName) {
                 const delta = Math.floor((now - lastTickTime) / 1000);
                 if (delta >= 1) {
                     const before = Math.max(0, Math.min(delta, Math.round((until.end - lastTickTime) / 1000))), extra = delta - before, oldMinute = Math.floor((timerSeconds + until.over) / 60); lastTickTime += delta * 1000;
-                    if (until.sub !== activeSubjectId) { const sub = subjects.find(s => s.id == activeSubjectId); if (sub) sub.sessions = (sub.sessions || 0) + 1; until.sub = activeSubjectId; }
-                    timerSeconds += before; until.over += extra; until.seen = now; saveUntil();
-                    const unlocked = addFocusSeconds(delta), to = totalDailySecondsGlobal, from = to - delta, cycle = getCurrentCycle(), minuteChanged = oldMinute !== Math.floor((timerSeconds + until.over) / 60); // 專注和超時都即時計入今天
+                    timerSeconds += before; until.over += extra; until.seen = now; const credit = creditDue(delta);
+                    if (credit && until.sub !== activeSubjectId) { const sub = subjects.find(s => s.id == activeSubjectId); if (sub) sub.sessions = (sub.sessions || 0) + 1; until.sub = activeSubjectId; }
+                    saveUntil();
+                    const unlocked = credit && addFocusSeconds(credit), to = totalDailySecondsGlobal, from = to - credit, cycle = getCurrentCycle(), minuteChanged = oldMinute !== Math.floor((timerSeconds + until.over) / 60); // 專注和超時都即時計入今天
                     rollHidden(from, to); if (document.hidden || delta > 3) earnUnseen(from, to); if (!unlocked && minuteChanged) renderDrawer();
                     if (lastCycle !== null && cycle === lastCycle + 1) playStageSfx(); lastCycle = cycle; updateEmojiBtn(cycle); if (isTimerMode) updateBacklightAndNorthStar(cycle, true, false); if (!until.done) followSoundStage();
                     if (extra) playTick(until.over);
-                    if (minuteChanged) updateMediaNotification();
+                    if (credit > delta) syncModeUI(); if (minuteChanged) updateMediaNotification();
                 }
             }
             if (!until.done && now >= until.end) finishUntil(); else if (!until.done) leak(now);
@@ -2968,14 +3005,14 @@ function isEffectActive(effectName) {
         function finishUntil() {
             until.done = true; saveUntil(); if (viewMode !== 'until') setMode('until');
             playChime(); if (navigator.vibrate) navigator.vibrate(200); updateMediaNotification();
-            if (!timerSeconds && !until.over && isPaused) { endUntil(); showTextToast('⏳ 時間到，這段時間都在休息', 4500); return; }
+            if (focusedSeconds() < GRACE && isPaused) { endUntil(); showTextToast('⏳ 時間到，這段時間都在休息', 4500); return; }
             openUntilClaim(true);
         }
 
         // 結束的小卡片：這次的專注比例。時間早就即時計入了，這裡只是回顧。到點自己跳出來時，專注中的超時會繼續往上記；自己按出來的就先停住
         let untilWasRunning = false, untilStop = 0;
         function openUntilClaim(auto) {
-            if (!until || isClaimOpen()) return; untilWasRunning = !isPaused; if (!auto && !isPaused) { isPaused = true; until.rest = Date.now(); saveUntil(); stopNoise(); updateBacklightAndNorthStar(getCurrentCycle(), isTimerMode, true); }
+            if (!until || isClaimOpen()) return; if (!auto && focusedSeconds() < GRACE) { dropGrace(); return; } untilWasRunning = !isPaused; if (!auto && !isPaused) { isPaused = true; until.rest = Date.now(); saveUntil(); stopNoise(); updateBacklightAndNorthStar(getCurrentCycle(), isTimerMode, true); }
             untilStop = until.done ? until.end : Math.min(Date.now(), until.end); document.getElementById('claim-title').innerText = '這次的專注';
             const later = document.getElementById('claim-cancel'); later.style.display = until.done && !untilWasRunning && !until.over ? 'none' : ''; later.innerText = until.done ? '繼續專注' : '還沒結束，回去';
             document.getElementById('uc-body').dataset.rate = ''; fillUntilClaim(); toggleModePanel(false); const box = document.getElementById('claim-overlay'); box.classList.add('review', 'show'); if (document.activeElement) document.activeElement.blur(); syncModeUI();
@@ -2990,9 +3027,9 @@ function isEffectActive(effectName) {
             closeClaim(); if (untilWasRunning && isPaused) { isPaused = false; until.rest = 0; lastTickTime = Date.now(); applySoundPrefs(); ensureAudio(); startNoise(); updateBacklightAndNorthStar(getCurrentCycle(), isTimerMode, false); } syncModeUI();
         }
         function settleUntil() { if (!until) return; if (!isPaused) runUntil(); closeClaim(); endUntil(); }
-        function endUntil() { // 收掉這一段，回到可以重新設定的樣子
+        function endUntil(quiet) { // 收掉這一段，回到可以重新設定的樣子
             until = null; untilGoal = 0; isPaused = true; stopNoise(); timerSeconds = 0; saveUntil(); lastCycle = null; clearBubbles(); hideQuote();
-            if (isPeeking()) loadEngine(viewMode, false); const cycle = getCurrentCycle(); if (isTimerMode) renderTime(); updateEmojiBtn(cycle); updateBacklightAndNorthStar(cycle, isTimerMode, true); updateUniverseBackground(); renderDrawer(); syncModeUI(); celebrateStreak();
+            if (isPeeking()) loadEngine(viewMode, false); const cycle = getCurrentCycle(); if (isTimerMode) renderTime(); updateEmojiBtn(cycle); updateBacklightAndNorthStar(cycle, isTimerMode, true); updateUniverseBackground(); renderDrawer(); syncModeUI(); if (!quiet) celebrateStreak();
         }
 
         function syncUntilUI() { // 右下角面板裡的設定
@@ -3955,13 +3992,14 @@ function isEffectActive(effectName) {
         // 直接把對應的面板打開，用亮框指給人看。at：要框起來的元素；open：要先打開什麼
         const TOUR = [
             { title: '歡迎來到你的專注夜空', text: '讀得越久，夜空越熱鬧。花一分鐘認識一下？' },
-            { title: '從右下角選模式', open: 'panel', at: ['#mode-panel'], text: '<div class="tour-modes"><b>時鐘</b><span>只看現在幾點</span><b>正計時</b><span>選了就開始，讀多久算多久</span><b>倒數</b><span>先挑幾分鐘，時間到會提醒</span><b>截止線</b><span>設一個時刻，看還剩多少時間</span></div>音樂也在這裡選，不開就不影響其他 App。' },
+            { title: '從右下角選模式', open: 'panel', at: ['#mode-panel'], text: '<div class="tour-modes"><b>時鐘</b><span>只看現在幾點</span><b>正計時</b><span>選了就開始，讀多久算多久</span><b>倒數</b><span>先挑幾分鐘，時間到會提醒</span><b>截止線</b><span>設一個時刻，看還剩多少時間</span></div>在畫面上左右滑也能換模式。音樂也在這裡選，不開就不影響其他 App。' },
             { title: '截止線：看見剩下的時間', open: 'panel', at: ['[data-mode=until]'], text: '<div class="tour-bottle"><div><div class="tour-flask"><i></i><svg viewBox="0 0 708 1000"><path d="' + carvePath('1:20').parts.join('') + '"/></svg></div><u></u></div><span>瓶身刻的是剩餘時間，每分鐘像石門一樣落下一格。<br>時間不會停，點一下畫面是切換專注和休息。</span></div>專注會即時計入今天，結束時看看這次的專注比例。' },
-            { title: '點一下時鐘就暫停', at: ['.main-cards'], text: '再點一下繼續，電腦可以按空白鍵。暫停後右下角會出現「重置」，讀過的時間都會留著。' },
+            { title: '點一下時鐘就暫停', at: ['.main-cards'], text: '再點一下繼續，電腦可以按空白鍵。暫停後右下角會出現「重置」，讀過的時間都會留著。<br>不小心按到的話，15 秒內按「取消」就不會計入。' },
             { title: '夜空會跟著你長大', text: '<div class="tour-sky"><div><i>✨</i><b>30</b>流螢</div><div><i>🔵</i><b>60</b>稀有<br>螢火蟲</div><div><i>🌌</i><b>90</b>星空與<br>織星座</div><div><i>🌠</i><b>155</b>流星雨</div><div><i>🐋</i><b>240</b>星鯨</div></div>數字是今天累積的分鐘，早上 6 點歸零。' },
             { title: '左上角：任務', open: 'records', at: ['#subject-list > *'], text: '把時間記在不同科目上。點科目就能切換，長按可以拖曳排序，最下面可以新增。' },
             { title: '每天 1 小時，火焰不熄', open: 'records', at: ['.reward-head'], text: '當天滿 1 小時，連勝就多 1 天。點這個火焰可以重看動畫，每 10 天還有一份獎勵。' },
             { title: '讀書換獎勵', open: 'rewards', at: ['#rewards-body .rw-tabs'], text: '專注時遇見的螢火蟲和流星，可以換飲料、電影，或 App 裡的小東西。' },
+            { title: '和朋友一起讀', open: 'board', at: ['#drawer-nav [data-view=board]'], text: '排行榜看得到彼此今天專注多久、現在是專注還是休息。想加入再加入，正在做的事也可以隱藏。' },
             { title: '依習慣調整', open: 'settings', at: ['.set-chips', '.remind-row'], text: '手機會卡就打開「簡化星空」。怕忘記的話，可以設定每天幾點提醒你。' },
             ...(window.documentPictureInPicture ? [{ title: '放一個小時鐘在桌面', open: 'settings', at: ['#widget-entry'], text: '打開後會浮在其他視窗上面，看得到時間、今日時數和連勝。拉扁變細條，拉窄變水瓶。這個網頁可以縮小，但不要關掉。' }] : []),
             { title: '備份到自己的帳號', open: 'settings', at: ['#cloud-row', '#sync-note'], text: '時數、收藏、獎勵和設定，全部存進你自己的 Google 雲端硬碟。換裝置時先備份，再到另一台還原。' },
@@ -3977,7 +4015,7 @@ function isEffectActive(effectName) {
         }
         function showTourStep(index) {
             if (index >= TOUR.length) { endTour(); return; }
-            tourStep = Math.max(0, index); const step = TOUR[tourStep], last = tourStep === TOUR.length - 1, left = document.getElementById('drawer'), onLeft = ['records', 'rewards', 'settings'].includes(step.open);
+            tourStep = Math.max(0, index); const step = TOUR[tourStep], last = tourStep === TOUR.length - 1, left = document.getElementById('drawer'), onLeft = ['records', 'rewards', 'board', 'settings'].includes(step.open);
             toggleModePanel(step.open === 'panel'); document.getElementById('theme-drawer').classList.toggle('open', step.open === 'right');
             if (onLeft) { if (!left.classList.contains('open')) resetDrawer(); left.classList.add('no-slide'); showDrawerView(step.open); void left.offsetWidth; left.classList.remove('no-slide'); } left.classList.toggle('open', onLeft);
             document.getElementById('tour-card').innerHTML = `<div class="tour-bar"><i style="width:${(tourStep + 1) / TOUR.length * 100}%"></i></div>${last ? '' : '<button class="tour-skip" data-tour="end">跳過</button>'}<h4>${step.title}</h4><div>${step.text}</div><div class="tour-foot"><span>${tourStep + 1} / ${TOUR.length}</span>${tourStep ? '<button data-tour="back">上一步</button>' : ''}<button class="main" data-tour="next">${last ? '開始專注' : tourStep ? '下一步' : '開始導覽'}</button></div>`;
@@ -4311,10 +4349,15 @@ function isEffectActive(effectName) {
         // 計時頁上方的迷你時刻：同款字體、半透明，只到分鐘
         function updateMiniClock() {
             const el = document.getElementById('mini-clock');
-            el.classList.toggle('show', isTimerMode && viewMode !== 'until' && !isViewingMode && !isClockHidden);
+            el.classList.toggle('show', (isTimerMode || !isPaused || !!until) && !isViewingMode && !isClockHidden);
             const now = new Date(), h = now.getHours();
             const text = `${is24HourMode ? String(h).padStart(2, '0') : (h % 12 || 12)}:${String(now.getMinutes()).padStart(2, '0')}${is24HourMode ? '' : (h >= 12 ? ' PM' : ' AM')}`;
-            if (el.innerText !== text) el.innerText = text;
+            const set = (q, value) => { const part = el.querySelector(q); if (part.textContent !== value) part.textContent = value; };
+            set('span', isTimerMode && viewMode !== 'until' ? text : ''); set('i', modeNote()); // 時鐘頁和截止線不重複寫現在時刻，只寫模式
+        }
+        function modeNote() { // 目前在進行的模式
+            if (until) return until.done || until.over ? '截止線超時中' : isPaused ? '截止線休息中' : '截止線進行中';
+            const name = runningName(), over = isCountdownDone(); return !isPaused ? `${name}${over ? '超時中' : '進行中'}` : timerSeconds ? `${name}暫停中` : MODE_NAMES[viewMode] || '';
         }
 
         // ===== 面板與重置按鈕的狀態 =====
@@ -4327,7 +4370,7 @@ function isEffectActive(effectName) {
             const input = document.getElementById('cd-minutes');
             input.value = Math.round(countdownTotal / 60); input.disabled = inProgress;
             document.getElementById('cd-start').innerText = peeking ? `先暫停${runningName()}` : (!isPaused ? '暫停' : (inProgress ? '繼續' : '開始'));
-            document.getElementById('reset-btn').classList.toggle('show', isTimerMode && !peeking && (isUntil ? !!until && isPaused : inProgress && (isPaused || isCountdownDone())) && !isViewingMode); if (!resetPending) document.getElementById('reset-btn').innerText = isUntil ? '結束' : '↺ 重置';
+            document.getElementById('reset-btn').classList.toggle('show', isTimerMode && !peeking && (inGrace() || (isUntil ? !!until && isPaused : inProgress && (isPaused || isCountdownDone()))) && !isViewingMode); if (!resetPending) document.getElementById('reset-btn').innerText = inGrace() ? '↺ 取消' : isUntil ? '結束' : '↺ 重置';
             // 倒數時秒數一定要看得到，否則最後一分鐘畫面會停在 00:00
             document.getElementById('sec-text').style.opacity = (isShowSecondsMode || mode === 'countdown') ? 1 : 0;
             document.querySelectorAll('[data-check]').forEach(b => b.classList.toggle('active', document.getElementById(b.dataset.check).checked));
@@ -5008,7 +5051,9 @@ function isEffectActive(effectName) {
             e.preventDefault(); if (!isTimerMode) return;
             if (isClaimOpen()) return;
             if (isPeeking()) { peekToast(); return; }
-            if (isUntil) { runTimer(); openUntilClaim(); return; }
+            if (!isPaused) runTimer();
+            if (inGrace()) { dropGrace(); return; } // 剛開始 15 秒內：按一下就取消
+            if (isUntil) { openUntilClaim(); return; }
             // 超時中：先結算超出的時間（不用先暫停）
             if (isCountdownDone()) {
                 runTimer(); cancelReset();
@@ -5122,6 +5167,43 @@ document.addEventListener('keydown', (e) => {
     if ((e.code !== 'ArrowUp' && e.code !== 'ArrowDown') || !isArmed() || document.activeElement?.tagName === 'INPUT') return;
     e.preventDefault(); stepPreset(e.code === 'ArrowUp');
 });
+// ===== 滑動：左右換模式（往左滑＝下一個），上下滑等於滾輪。手指直接滑，滑鼠按住拖 =====
+const SWIPE_MODES = ['clock', 'timer', 'countdown', 'until'], SWIPE_STEP = 70; // 上下滑每 70px 換一格
+let swipe = null, swipeEnd = 0;
+function swipeSeason(a, b) { // 撥葉子、雪的時候不換模式
+    return viewMode !== 'until' && seasonWorlds.some(w => { const r = w.canvas.getBoundingClientRect(); return r.width && Math.max(a.x, b.x) > r.left - 10 && Math.min(a.x, b.x) < r.right + 10 && Math.max(a.y, b.y) > r.top - 10 && Math.min(a.y, b.y) < r.bottom + 10; });
+}
+function swipeStart(x, y, target, edge) {
+    swipe = null; if (isClaimOpen() || isStreakOpen() || isTourOpen() || isViewingMode || document.querySelector('.drawer.open') || document.body.classList.contains('fest-show')) return;
+    if (!(target === document.body || target === document.documentElement || target.closest && target.closest('#clock-area')) || target.closest('button, input') || x < edge || x > innerWidth - edge) return; // 最邊邊留給系統的返回手勢
+    swipe = { x, y, last: { x, y }, stepY: y, axis: '', at: performance.now() };
+}
+function swipeMove(x, y) {
+    if (!swipe) return; const dx = x - swipe.x, dy = y - swipe.y, far = Math.max(Math.abs(dx), Math.abs(dy)), last = swipe.last; swipe.last = { x, y };
+    if (far > 14) swipe.moved = true; if (!swipe.off && far > 4 && swipeSeason(last, swipe.last)) swipe.off = true;
+    if (!swipe.axis && far > 24) swipe.axis = Math.abs(dx) > Math.abs(dy) * 1.5 ? 'x' : Math.abs(dy) > Math.abs(dx) * 1.5 ? 'y' : '';
+    if (swipe.axis !== 'y' || swipe.off || !isArmed()) return;
+    if (Math.abs(y - swipe.stepY) >= SWIPE_STEP) { const up = y < swipe.stepY; swipe.stepY += up ? -SWIPE_STEP : SWIPE_STEP; stepPreset(up); }
+}
+function swipeStop() {
+    const s = swipe; swipe = null; if (!s || !s.moved) return; swipeEnd = performance.now(); const dx = s.last.x - s.x, dy = s.last.y - s.y;
+    if (s.off || s.axis !== 'x' || Math.abs(dx) < Math.min(120, Math.max(70, innerWidth * 0.16)) || Math.abs(dx) < Math.abs(dy) * 2 || performance.now() - s.at > 1200) return; // 滑太短、太斜、太慢都不算
+    const n = SWIPE_MODES.length, next = SWIPE_MODES[(SWIPE_MODES.indexOf(viewMode) + (dx < 0 ? 1 : n - 1)) % n], auto = shouldRun.timer; shouldRun.timer = false; setMode(next); shouldRun.timer = auto; swipeEnd = performance.now(); // 滑過正計時不會自己開始，點一下才開始
+    document.getElementById('clock-area').animate([{ translate: `${dx < 0 ? 36 : -36}px 0`, opacity: 0.25 }, { translate: '0 0', opacity: 1 }], { duration: 260, easing: 'cubic-bezier(0.2, 0.7, 0.3, 1)' });
+}
+let dropTouch = null; // 直接聽被按到的那個元素：數字翻頁會換掉元素，掛在整頁上會收不到後面的滑動
+document.addEventListener('touchstart', (e) => {
+    if (dropTouch) dropTouch(); if (e.touches.length > 1) { swipe = null; return; } const t = e.touches[0], el = e.target; swipeStart(t.clientX, t.clientY, el, 24); if (!swipe) return;
+    const move = (m) => { const f = m.touches[0]; if (f) swipeMove(f.clientX, f.clientY); }, end = () => { dropTouch(); swipeStop(); }, cancel = () => { dropTouch(); swipe = null; };
+    el.addEventListener('touchmove', move, { passive: true }); el.addEventListener('touchend', end); el.addEventListener('touchcancel', cancel);
+    dropTouch = () => { el.removeEventListener('touchmove', move); el.removeEventListener('touchend', end); el.removeEventListener('touchcancel', cancel); dropTouch = null; };
+}, { passive: true });
+document.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse' && e.button === 0) swipeStart(e.clientX, e.clientY, e.target, 0); });
+document.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse' || !swipe) return; if (!(e.buttons & 1)) { swipe = null; return; } swipeMove(e.clientX, e.clientY); }, { passive: true });
+document.addEventListener('pointerup', (e) => { if (e.pointerType === 'mouse') swipeStop(); });
+document.addEventListener('selectstart', (e) => { if (swipe) e.preventDefault(); });
+window.addEventListener('click', (e) => { if (swipeEnd && performance.now() - swipeEnd < 350 && e.isTrusted) { swipeEnd = 0; e.stopPropagation(); e.preventDefault(); } }, true); // 拖完放開的那一下不算點擊
+
 // 點時鐘以外的空白處也能開始（這一下若是用來關閉側欄就不算）
 let wasOverlayOpen = false;
 document.addEventListener('click', () => { wasOverlayOpen = !!document.querySelector('.drawer.open'); }, true);
@@ -5233,6 +5315,94 @@ if (isTimerMode) {
     clockInterval = setInterval(runClock, 1000);
 }
 timerInterval = setInterval(runTimer, 250);
+// ===== 排行榜 =====
+// 自己按「加入」才會上傳；上傳的只有下面 boardMine() 裡那幾項。資料庫沒填好之前，只顯示自己這一列
+const BOARD_EVERY = 10 * 60000, BOARD_STALE = 25 * 60000; // 每 10 分鐘更新；25 分鐘沒消息就算離線
+let board = { on: false, name: '', photo: '', nick: '', task: false, ...JSON.parse(localStorage.getItem('zenBoard') || '{}') };
+let boardAuth = JSON.parse(localStorage.getItem('zenBoardAuth') || 'null'), boardToken = null, boardRows = {}, boardEditing = false, boardNote = '', boardSent = null, boardLast = 0, boardBusy = false;
+const boardReady = () => !!(BOARD.key && BOARD.db), boardLinked = () => boardReady() && !!boardAuth;
+const boardSafe = (text) => String(text ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const boardPhoto = (url) => /^https:\/\/lh\d\.googleusercontent\.com\/[\w\-./=]+$/.test(url || '') ? url : '';
+function saveBoard() { localStorage.setItem('zenBoard', JSON.stringify(board)); }
+function boardMine() {
+    const use = JSON.parse(localStorage.getItem('zenModeUse') || '{}'), top = Object.keys(MODE_NAMES).sort((a, b) => (use[b] || 0) - (use[a] || 0))[0], sub = subjects.find(s => s.id == activeSubjectId), mine = { n: (board.nick || board.name || '我').slice(0, 20), d: rewardDay(), t: Math.min(86400, Math.floor(totalDailySecondsGlobal)), s: isPaused ? 'rest' : 'focus' };
+    if (use[top]) mine.m = top; if (boardPhoto(board.photo)) mine.p = board.photo; if (board.task && sub) mine.w = sub.name.slice(0, 30); return mine;
+}
+async function boardJson(url, options) { const res = await fetch(url, options), data = await res.json().catch(() => null); if (!res.ok) throw Object.assign(new Error('board ' + res.status), { status: res.status }); return data; }
+async function boardLogin() { // 一小時換一次通行證；登入過期就請他重新按一次
+    if (boardToken && boardToken.until > Date.now()) return boardToken.id;
+    try {
+        const d = await boardJson(`https://securetoken.googleapis.com/v1/token?key=${BOARD.key}`, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: `grant_type=refresh_token&refresh_token=${encodeURIComponent(boardAuth.refresh)}` });
+        keepBoardLogin(d.user_id, d.refresh_token, d.id_token, d.expires_in);
+    } catch (err) { if (err.status === 400 || err.status === 403) { boardAuth = null; localStorage.removeItem('zenBoardAuth'); } throw err; }
+    return boardToken.id;
+}
+function keepBoardLogin(uid, refresh, id, seconds) { boardAuth = { uid, refresh, dev: boardAuth && boardAuth.dev || Math.random().toString(36).slice(2, 10) }; localStorage.setItem('zenBoardAuth', JSON.stringify(boardAuth)); boardToken = { id, until: Date.now() + (parseInt(seconds) - 300) * 1000 }; }
+const boardUrl = (path, id) => `${BOARD.db.replace(/\/+$/, '')}/board${path}.json?auth=${id}`;
+async function syncBoard() {
+    if (!board.on || !boardLinked() || boardBusy) return; boardBusy = true; boardLast = Date.now();
+    try {
+        const id = await boardLogin(), uid = boardAuth.uid, mine = boardMine(), old = await boardJson(boardUrl('/' + uid, id)), fresh = old && Date.now() - old.u < BOARD_STALE;
+        if (old && old.d === mine.d) mine.t = Math.max(mine.t, old.t); // 手機和電腦各記各的，取比較多的那台
+        const other = old && old.s === 'focus' && fresh && mine.s === 'rest' && old.v !== boardAuth.dev; // 另一台正在專注，這台只是開著：只更新暱稱和隱藏設定，其他留給那一台
+        await boardJson(boardUrl('/' + uid, id), other ? { method: 'PATCH', body: JSON.stringify({ n: mine.n, ...(board.task ? {} : { w: null }) }) } : { method: 'PUT', body: JSON.stringify({ ...mine, v: boardAuth.dev, u: { '.sv': 'timestamp' } }) }); boardSent = { ...mine, s: other ? 'other' : mine.s };
+        boardRows = await boardJson(boardUrl('', id)) || {}; boardNote = '';
+    } catch (err) { console.error(err); boardNote = boardAuth ? '現在連不上，10 分鐘內會自動再試' : '登入過期了，請重新登入'; }
+    boardBusy = false; renderBoard();
+}
+function joinBoard() {
+    if (!window.google) { showTextToast('Google 登入還沒載入，請確認網路後再試', 3000); return; }
+    google.accounts.oauth2.initTokenClient({ client_id: CLIENT_ID, scope: 'openid profile', callback: async (response) => {
+        if (response.error) { showTextToast('沒有加入排行榜', 2500); return; }
+        try {
+            const me = await boardJson('https://www.googleapis.com/oauth2/v3/userinfo', { headers: { Authorization: `Bearer ${response.access_token}` } });
+            if (boardReady()) { const d = await boardJson(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithIdp?key=${BOARD.key}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ postBody: `access_token=${encodeURIComponent(response.access_token)}&providerId=google.com`, requestUri: location.origin, returnSecureToken: true }) }); keepBoardLogin(d.localId, d.refreshToken, d.idToken, d.expiresIn); }
+            board = { ...board, on: true, name: me.name || '', photo: boardPhoto(me.picture), nick: board.nick || (me.name || '').slice(0, 20) }; saveBoard(); boardNote = ''; renderBoard(); syncBoard();
+        } catch (err) { console.error(err); showTextToast('登入沒有成功，請再試一次', 3000); }
+    } }).requestAccessToken({ prompt: '' });
+}
+async function leaveBoard() {
+    if (!confirm('要退出排行榜嗎？\n\n你在排行榜上的資料會刪除，這台的時數和收藏不受影響。')) return;
+    if (boardLinked()) {
+        try { const id = await boardLogin(); await boardJson(boardUrl('/' + boardAuth.uid, id), { method: 'DELETE' }); await boardJson(`https://identitytoolkit.googleapis.com/v1/accounts:delete?key=${BOARD.key}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ idToken: id }) }).catch(() => {}); }
+        catch (err) { console.error(err); showTextToast('現在連不上，資料還沒刪除，請稍後再試', 3500); return; }
+    }
+    board = { on: false, name: '', photo: '', nick: '', task: false }; boardAuth = boardToken = boardSent = null; boardRows = {}; boardEditing = false; localStorage.removeItem('zenBoardAuth'); localStorage.removeItem('zenBoard'); renderBoard(); showTextToast('已退出，排行榜上的資料刪除了', 3000);
+}
+function boardTime(sec) { const m = Math.floor(sec / 60), h = Math.floor(m / 60); return h ? `${h}<small>小時</small>${m % 60 ? ` ${m % 60}<small>分</small>` : ''}` : `${m}<small>分鐘</small>`; }
+function boardRow(row, rank, me) {
+    const today = row.d === rewardDay(), sec = today ? Math.max(0, Math.min(86400, +row.t || 0)) : 0, stage = SOUND_STAGES[Math.min(Math.floor(sec / SECONDS_PER_CYCLE), SOUND_STAGES.length - 1)], state = !me && (row.s === 'off' || !(Date.now() - row.u < BOARD_STALE)) ? 'off' : row.s === 'focus' ? 'focus' : 'rest', photo = boardPhoto(row.p), name = boardSafe(String(row.n || '？').slice(0, 20));
+    return `<div class="bd-row${me ? ' me' : ''} ${state}"><b class="bd-rank">${rank}</b><span class="bd-face">${photo ? `<img src="${photo}" alt="" referrerpolicy="no-referrer">` : [...String(row.n || '？')].slice(0, 1).map(boardSafe).join('')}<i></i></span>
+        <div class="bd-main"><div class="bd-top"><div class="bd-name"><span>${name}</span>${me ? `<button id="bd-edit" aria-label="調整我的排行榜">✎</button>` : ''}</div><div class="bd-time">${boardTime(sec)}</div><div class="bd-state">${{ focus: '專注中', rest: '休息中', off: '離線' }[state]}</div></div><div class="bd-sub">${stage.icon} ${stage.name}${MODE_NAMES[row.m] ? `・最愛${MODE_NAMES[row.m]}` : ''}${row.w ? `・<em>${boardSafe(String(row.w).slice(0, 30))}</em>` : ''}</div></div></div>`;
+}
+function putBoard(html) { const body = document.getElementById('board-body'); if (body._html !== html) { body._html = html; body.innerHTML = html; } }
+function renderBoard() {
+    const body = document.getElementById('board-body'); if (!document.getElementById('view-board').classList.contains('active') || body.contains(document.activeElement) && document.activeElement.id === 'bd-nick') return;
+    const taskSwitch = `<div class="bd-line"><span>顯示正在做的事<small>${board.task ? '別人看得到你目前的科目名稱' : '只看得到你在專注，看不到科目'}</small></span><button class="ctl-switch${board.task ? ' active' : ''}" id="bd-task">${board.task ? '顯示' : '隱藏'}</button></div>`;
+    if (!board.on || boardReady() && !boardAuth) {
+        putBoard(`<div class="bd-card"><p>和朋友看看彼此今天專注了多久。</p><p class="env-note">加入後，其他也加入的人會看到你的 Google 頭像、暱稱、今天的專注時間、常用模式，以及你是專注中、休息中還是離線。不會有你的信箱，也隨時可以退出並刪除。</p>${taskSwitch}<button class="panel-btn bd-join" id="bd-join">${board.on ? '重新登入 Google' : '用 Google 加入'}</button></div>${boardNote ? `<p class="env-note">${boardNote}</p>` : ''}`); return;
+    }
+    const uid = boardAuth && boardAuth.uid, own = boardMine(), cloud = boardRows[uid]; if (cloud && cloud.d === own.d) own.t = Math.max(own.t, +cloud.t || 0);
+    const rows = [...Object.entries(boardRows).filter(([id, row]) => id !== uid && row && typeof row === 'object').map(([, row]) => ({ row })), { row: own, me: true }], sec = ({ row }) => row.d === rewardDay() ? +row.t || 0 : 0; rows.sort((a, b) => sec(b) - sec(a) || (b.me ? 1 : 0) - (a.me ? 1 : 0));
+    const settings = boardEditing ? `<div class="bd-card bd-edit"><div class="bd-line"><label for="bd-nick">暱稱</label><input id="bd-nick" maxlength="20" value="${boardSafe(board.nick)}" placeholder="${boardSafe(board.name)}"></div>${taskSwitch}<button id="bd-leave">退出排行榜並刪除我的資料</button></div>` : '';
+    putBoard(rows.map(({ row, me }, i) => boardRow(row, i + 1, me) + (me ? settings : '')).join('') + `<p class="env-note bd-foot">${boardNote || (boardLinked() ? `大約每 10 分鐘更新一次${boardLast ? `・上次 ${clockText(boardLast)}` : ''}<br>每天早上 6 點重新開始` : '共用資料庫還沒接上，目前只有你自己看得到')}</p>`);
+}
+document.getElementById('board-body').addEventListener('click', (e) => {
+    const id = (e.target.closest('button') || {}).id;
+    if (id === 'bd-join') joinBoard(); else if (id === 'bd-leave') leaveBoard(); else if (id === 'bd-edit') { boardEditing = !boardEditing; renderBoard(); }
+    else if (id === 'bd-task') { board.task = !board.task; saveBoard(); renderBoard(); syncBoard(); }
+});
+document.getElementById('board-body').addEventListener('keydown', (e) => { if (e.target.id === 'bd-nick' && e.key === 'Enter' && !e.isComposing) e.target.blur(); });
+document.getElementById('board-body').addEventListener('change', (e) => { if (e.target.id !== 'bd-nick') return; board.nick = e.target.value.trim().slice(0, 20) || board.name.slice(0, 20); saveBoard(); e.target.blur(); renderBoard(); syncBoard(); });
+function openBoard() { renderBoard(); if (Date.now() - boardLast > 60000) syncBoard(); }
+// 每 10 分鐘一次；開始或停下來時，狀態也會在半分鐘內跟上
+setInterval(() => { const wait = Date.now() - boardLast; if (wait >= BOARD_EVERY || boardSent && wait > 30000 && boardSent.s !== 'other' && boardSent.s !== (isPaused ? 'rest' : 'focus') || boardSent && boardSent.s === 'other' && !isPaused && wait > 30000) syncBoard(); renderBoard(); }, 20000);
+window.addEventListener('pagehide', () => { // 關掉網頁就顯示離線
+    if (!boardLinked() || !boardToken || !boardSent || boardSent.s === 'other') return;
+    fetch(boardUrl('/' + boardAuth.uid, boardToken.id), { method: 'PATCH', keepalive: true, body: JSON.stringify({ s: 'off', u: { '.sv': 'timestamp' } }) }).catch(() => {});
+});
+window.addEventListener('pageshow', (e) => { if (e.persisted) syncBoard(); });
+if (board.on) setTimeout(syncBoard, 3000);
 // 上一版截止線還沒結算的專注：補進今日總時數一次，之後都是即時計入
 if (until && !until.live) {
     const owed = timerSeconds + (until.over || 0), sub = subjects.find(s => s.id == activeSubjectId); until.live = true; if (owed && sub) { sub.sessions = (sub.sessions || 0) + 1; until.sub = activeSubjectId; } saveUntil();
