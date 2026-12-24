@@ -527,18 +527,18 @@
     #streak-fest svg { width: min(13vh, 84px); height: min(13vh, 84px); overflow: visible; }
     .fest-fall { position: absolute; top: -10px; width: 4px; height: 4px; border-radius: 50%; opacity: 0; pointer-events: none; animation: festFall 7s linear infinite; }
     @keyframes festFall { 0% { transform: translate(0, 0); opacity: 0; } 12% { opacity: 0.75; } 80% { opacity: 0.5; } 100% { transform: translate(24px, 96vh); opacity: 0; } }
-    /* 換季彩蛋：飄落物都在卡片後面，卡片頂端的草、藤、葉、雪畫在 canvas 上 */
-    .season-air { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 5; opacity: 0; transition: opacity 2.5s ease; }
-    .season-air.show { opacity: 1; }
-    .season-air > i { position: absolute; left: 0; top: 0; display: block; will-change: transform; }
-    .season-air > i > * { display: block; }
-    .season-air .flake { border-radius: 50%; background: radial-gradient(circle, rgba(236,242,250,0.95), rgba(214,226,242,0.5) 45%, rgba(214,226,242,0) 72%); }
-    .season-air .beam { position: absolute; top: -25%; height: 150%; transform: rotate(24deg); background: linear-gradient(90deg, rgba(255,226,150,0), rgba(255,226,150,0.16) 45%, rgba(255,236,185,0.2) 55%, rgba(255,226,150,0)); -webkit-mask-image: linear-gradient(#000 10%, transparent 82%); mask-image: linear-gradient(#000 10%, transparent 82%); }
-    .season-ledge { opacity: 0.8; position: absolute; top: 0; width: min(48vw, 45vh); height: 0; z-index: 15; pointer-events: none; }
-    .season-ledge canvas { position: absolute; transform-origin: 50% var(--root); }
-    .season-ledge.sway canvas { animation: ledgeSway 8s ease-in-out infinite alternate; }
-    .season-ledge.sway canvas + canvas { animation-duration: 6.5s; animation-delay: -2s; }
-    @keyframes ledgeSway { from { transform: skewX(-1.2deg); } to { transform: skewX(1.2deg); } }
+    /* 換季彩蛋：只畫在時鐘卡片上緣和小水瓶瓶口 */
+    .season-canvas, .season-snow { position: absolute; z-index: 15; pointer-events: none; }
+    .season-canvas { opacity: 0.9; }
+    .season-snow { z-index: -1; }
+    #season-test:not(:empty) { margin-bottom: 14px; padding: 12px 14px 4px; border-radius: 8px; background: rgba(139,115,85,0.12); border: 1px solid rgba(139,115,85,0.45); }
+    .season-test-head { display: flex; justify-content: space-between; font-size: 14px; color: #d9c3a0; margin-bottom: 10px; }
+    .season-test-row { display: flex; gap: 6px; margin-bottom: 10px; }
+    .season-test-row .panel-btn { flex: 1; min-width: 0; padding: 8px 0; }
+    #season-fall { position: fixed; left: 0; top: 0; width: 100vw; height: 100dvh; z-index: 12; pointer-events: none; opacity: 0.92; }
+    .season-canvas.flask { z-index: 21; }
+    .season-snow { left: 0; right: 0; }
+    .season-snow i { position: absolute; left: 0; top: 0; border-radius: 50%; opacity: 0; will-change: transform, opacity; background: radial-gradient(circle, rgba(236,242,250,0.95), rgba(214,226,242,0.5) 45%, rgba(214,226,242,0) 72%); }
     .fest-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 4px; }
     .fest-chip { -webkit-appearance: none; appearance: none; background: rgba(255,255,255,0.04); border: 1px solid rgba(217,195,160,0.35); border-radius: 14px; padding: 6px 10px; color: #ccc; font-family: inherit; font-size: 12px; cursor: pointer; }
 
@@ -821,6 +821,45 @@
     .action-btn.active { background: rgba(139, 115, 85, 0.7); color: #fff; border-color: #8B7355; }
 
 </style>
+<!-- 桌面小工具的樣式，打開時複製到小視窗裡 -->
+<style id="widget-css">
+.zw { position: absolute; inset: 0; background: #000; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; user-select: none; font-family: 'Oswald', sans-serif; font-weight: 700; color: #666; }
+.zw-main { display: flex; align-items: flex-end; gap: calc(var(--c) * .045); }
+.zw-unit { position: relative; width: var(--c); height: calc(var(--c) * 1.244); border-radius: calc(var(--c) * .067); background: #111; perspective: 1000px; }
+.zw-card { position: absolute; left: 0; width: 100%; height: 50%; background: inherit; font-size: calc(var(--c) * .933); line-height: normal; display: flex; justify-content: center; overflow: hidden; backface-visibility: hidden; }
+.zw-card.t { top: 0; align-items: flex-end; transform-origin: bottom; border-radius: calc(var(--c) * .067) calc(var(--c) * .067) 0 0; }
+.zw-card.b { bottom: 0; align-items: flex-start; transform-origin: top; border-radius: 0 0 calc(var(--c) * .067) calc(var(--c) * .067); }
+.zw-card.t span { transform: translateY(46.5%); } .zw-card.b span { transform: translateY(-53.5%); }
+.zw-unit::after { content: ''; position: absolute; top: 50%; left: 0; width: 100%; height: 1.5px; background: #000; transform: translateY(-50%); z-index: 5; }
+.zw-card.ft, .zw-card.fb { z-index: 4; }
+.zw-card.ft { animation: zwTop .4s ease-in forwards; } .zw-card.fb { transform: rotateX(90deg); animation: zwBottom .4s ease-out .4s forwards; }
+@keyframes zwTop { to { transform: rotateX(-90deg); } } @keyframes zwBottom { to { transform: rotateX(0); } }
+.zw-flask { position: relative; width: var(--f); height: calc(var(--f) * 1.41); clip-path: url(#zw-mask); background: #1a1a1a; overflow: hidden; flex: none; }
+.zw-flask i { position: absolute; left: -150%; width: 400%; aspect-ratio: 1; border-radius: 46%; background: rgba(220,220,220,.35); animation: zwSpin 5s linear infinite; transition: top 1s linear; }
+.zw-flask i + i { border-radius: 47%; background: rgba(60,60,60,.9); animation-duration: 7s; }
+@keyframes zwSpin { to { transform: rotate(360deg); } }
+.zw-sec { position: absolute; inset: 15% 0 0; display: flex; align-items: center; justify-content: center; font-size: calc(var(--f) * .41); color: #8a8a8a; text-shadow: 0 2px 5px #000; }
+.zw-foot { display: flex; align-items: center; gap: 12px; font: 400 12px 'Noto Serif JP', serif; color: #777; white-space: nowrap; }
+.zw-foot b { font: 700 13px 'Oswald', sans-serif; letter-spacing: .5px; color: #a58a66; margin-left: 4px; }
+.zw-foot svg { width: 10px; height: 13px; vertical-align: -1px; fill: #a58a66; }
+.zw-text { display: none; font-size: 30px; letter-spacing: 1px; color: #8a8a8a; }
+.zw.paused .zw-flask i { animation-play-state: paused; } .zw.paused .zw-main, .zw.paused .zw-text { opacity: .55; }
+.zw.clock .zw-now, .zw.clock .zw-flask { display: none; }
+.zw-state:empty { display: none; }
+/* 翻牌：預設 */
+.zw.flip .zw-foot { margin-top: calc(var(--c) * .13); }
+/* 細條：拉扁 */
+.zw.bar { flex-direction: row; justify-content: flex-start; padding: 0 16px; gap: 12px; box-sizing: border-box; }
+.zw.bar .zw-unit, .zw.bar .zw-sec, .zw.bottle .zw-unit { display: none; }
+.zw.bar .zw-text { display: block; } .zw.bar .zw-foot { margin-left: auto; }
+@media (max-width: 335px) { .zw.bar { padding: 0 12px; gap: 8px; } .zw.bar .zw-foot { gap: 8px; } .zw.bar .zw-now, .zw.bar .zw-state { display: none; } .zw.bar .zw-text { font-size: 24px; } }
+/* 水瓶：拉窄 */
+.zw.bottle { gap: 8px; } .zw.bottle .zw-text { display: block; font-size: 24px; } .zw.bottle .zw-sec, .zw.bottle .zw-state { display: none; }
+.zw.bottle.clock .zw-text { font-size: 44px; } .zw.bottle .zw-now { display: none; }
+.zw.clock { cursor: default; }
+.zw-ampm { position: absolute; left: 6%; bottom: 4%; font-size: calc(var(--c) * .08); color: #555; z-index: 6; }
+.zw:not(.clock) .zw-ampm { display: none; }
+</style>
 </head>
 <body>
     <svg width="0" height="0" style="position: absolute;">
@@ -877,6 +916,7 @@
                     </div>
                 </div>
 
+                <div id="season-test"></div>
                 <div class="subject-list" id="subject-list"></div>
                 <div class="add-subject">
                     <input type="text" id="new-sub-input" placeholder="新增科目 (例如: IC 設計)">
@@ -905,6 +945,8 @@
                     <label class="set-chip"><input type="checkbox" id="chk-show-seconds" onchange="toggleShowSeconds()"><span><b>:00</b>顯示秒數</span></label>
                     <label class="set-chip" title="手機會卡時打開：星星固定不動、一樣會閃爍"><input type="checkbox" id="chk-lite-sky" onchange="toggleLiteSky()"><span><b>✦</b>簡化星空</span></label>
                 </div>
+
+                <button class="reward-entry" id="widget-entry" onclick="toggleWidget()" title="快捷鍵 W"><span>🗔 桌面小工具</span><span id="widget-state">打開 ›</span></button>
 
                 <div class="set-label">每日連勝提醒</div>
                 <div class="set-row remind-row">
@@ -1036,6 +1078,7 @@
                         <label class="set-chip"><input type="checkbox" id="chk-shooting"><span><b>🌠</b>流星雨</span></label>
                         <label class="set-chip"><input type="checkbox" id="chk-whale"><span><b>🐋</b>星鯨</span></label>
                     </div>
+                    <div class="env-grid env-lock" id="season-pick"></div>
                     <div class="glow-row env-lock" id="emoji-selector">
                         <button class="stage-emoji-btn auto" onclick="selectGlowStage(-1)" title="隨專注階段變化">自動</button>
                         <button class="stage-emoji-btn" onclick="selectGlowStage(0)" title="純淨白光">⚪</button>
@@ -1460,6 +1503,9 @@ if (savedTimerMode) {
                 return;
             }
 
+            const season = SEASONS.find(x => x.name === code); // 輸入節氣名稱：先看一次，不算遇見
+            if (season) { input.value = ''; replaySeason(season.id); return; }
+
             let message = "";
 
             if (code === 'ZEN666') {
@@ -1529,6 +1575,9 @@ if (savedTimerMode) {
                     renderDrawer();
                     showTextToast("⏳ 體驗卡任務已到期消失，控制台重新鎖定", 4500);
                 }, 5 * 60 * 1000);
+            }
+            else if (code === 'TEST4') {
+                startSeasonTest(); message = "🌸 四季體驗開始，5 分鐘內隨你切換";
             }
             else if (code === 'TEST300') {
                 subjects.push({ id: Date.now(), name: '兌換碼增加 300 分鐘', totalSeconds: 18000, sessions: 1 });
@@ -3159,164 +3208,402 @@ function isEffectActive(effectName) {
             playFestival(FESTIVALS.find(f => f.id === id)); setTimeout(() => document.body.classList.remove('fest-show'), 16500);
         }
 
-        // ===== 換季彩蛋：春分、夏至、秋分、冬至，只在當天出現 =====
+        // ===== 換季彩蛋：春分、夏至、秋分、冬至，只在當天出現，可以用滑鼠或手指撥 =====
         // 日期用台灣時間的節氣，2026～2045 逐年核對過；一天從早上 6 點算起
         const SEASONS = [
-            { id: 'spring', name: '春分', icon: '🌱', note: '春分，草悄悄長出來了', on: (y) => y % 4 === 3 ? 321 : 320 },
+            { id: 'spring', name: '春分', icon: '🌸', note: '春分，枝頭要開花了', on: (y) => y % 4 === 3 ? 321 : 320 },
             { id: 'summer', name: '夏至', icon: '🌿', note: '夏至，一年裡白天最長的一天', on: () => 621 },
             { id: 'autumn', name: '秋分', icon: '🍁', note: '秋分，葉子開始紅了', on: (y) => y % 4 === 0 || (y > 2040 && y % 4 === 1) ? 922 : 923 },
             { id: 'winter', name: '冬至', icon: '❄️', note: '冬至，下雪了', on: lunarDay(5) }
         ];
-        const SEASON_FULL = 90 * 60; // 今天讀滿 90 分鐘，卡片上就積滿
-        let seasonOn = null, seasonDrawn = '', seasonPreview = null;
+        const SEASON_FROM = 60 * 60, SEASON_STEP = 5 * 60, SEASON_STEPS = 5; // 今天讀滿 1 小時才冒出來，之後每 5 分鐘多一點，25 分鐘長滿
+        let seasonOn = null, seasonPreview = null, seasonWorlds = [], seasonFrame = 0, seasonLast = 0, seasonSize = '', seasonArt = null, seasonRise = false;
         function seasonOf(day = rewardDay()) { const year = new Date(day * 86400000).getUTCFullYear(); return SEASONS.find(x => festDate(x, year) === day) || null; }
-        // 固定種子的亂數：每次重畫，草和葉子都長在同一個位置
+        // 固定種子的亂數：重新整理後，枝條和葉子還在同樣的位置
         function seeded(n) { return () => { n = (n + 0x6D2B79F5) | 0; let t = Math.imul(n ^ (n >>> 15), 1 | n); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
-        const ease01 = (v) => { v = Math.max(0, Math.min(1, v)); return v * v * (3 - 2 * v); };
+        const clamp01 = (v) => Math.max(0, Math.min(1, v)), ease01 = (v) => { v = clamp01(v); return v * v * (3 - 2 * v); };
+        function sprite(size, draw) { const c = document.createElement('canvas'); c.width = c.height = size; const pen = c.getContext('2d'); pen.translate(size / 2, size / 2); draw(pen, size / 2); return c; }
 
-        // 楓葉：七個尖角，中心在 (0,0)，葉尖朝上，半徑 1
-        const MAPLE = (() => {
-            const tips = [[-128, 0.5], [-84, 0.8], [-41, 0.95], [0, 1.08], [41, 0.95], [84, 0.8], [128, 0.5]], at = (deg, r) => [Math.sin(deg * Math.PI / 180) * r, -Math.cos(deg * Math.PI / 180) * r], path = new Path2D();
-            path.moveTo(0, 0.16);
-            tips.forEach(([deg, r], i) => {
-                const wide = 15, [x, y] = at(deg, r), [ax, ay] = at(deg - wide, r * 0.62), [bx, by] = at(deg + wide, r * 0.62), next = tips[i + 1], [nx, ny] = next ? at((deg + next[0]) / 2, 0.3) : [0, 0.16];
-                path.quadraticCurveTo(ax, ay, x, y); path.quadraticCurveTo(bx, by, nx, ny);
+        // ---- 圖樣：先畫成小圖，之後只搬動，不重畫 ----
+        // 楓葉用立體網格算：每一瓣有主脈、鋸齒邊、捲曲和明暗，所以每片的形狀、角度、顏色都不同
+        function mapleSprite(rnd) {
+            const broad = rnd() < 0.3, spots = broad ? [[0, 1], [50, 0.88], [-50, 0.88], [108, 0.5], [-108, 0.5]] : [[0, 1], [38, 0.94], [-38, 0.94], [77, 0.76], [-77, 0.76], [120, 0.44], [-120, 0.44]];
+            const lobes = spots.map(([a, l]) => ({ a: (a + (rnd() - 0.5) * 9) * Math.PI / 180, l: l * (0.88 + rnd() * 0.2), curl: (rnd() - 0.35) * 0.6 })).sort((p, q) => p.a - q.a), notch = broad ? 0.4 : 0.3;
+            const tones = [[[196, 72, 38], [128, 34, 26]], [[214, 122, 48], [170, 58, 32]], [[208, 160, 74], [184, 98, 44]], [[158, 44, 36], [98, 26, 26]], [[186, 92, 52], [120, 60, 38]], [[168, 142, 70], [192, 86, 40]]], [inner, outer] = tones[Math.floor(rnd() * tones.length)];
+            const bend = (rnd() - 0.5) * 0.5, fold = 0.25 + rnd() * 0.5, pitch = 0.55 + rnd() * 0.6, roll = (rnd() - 0.5) * 1, yaw = rnd() * 6.28, seed = rnd() * 9;
+            const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch), cr = Math.cos(roll), sr = Math.sin(roll);
+            const turn = (x, y, z) => { [x, y] = [x * cy - y * sy, x * sy + y * cy]; [y, z] = [y * cp - z * sp, y * sp + z * cp]; [x, z] = [x * cr + z * sr, -x * sr + z * cr]; return [x, y, z]; };
+            const N = 12, faces = [], ribs = [];
+            lobes.forEach((lobe, i) => {
+                const dx = Math.sin(lobe.a), dy = -Math.cos(lobe.a), rib = []; let sides = [];
+                [-1, 1].forEach(side => {
+                    const next = lobes[i + side], half = next ? Math.abs(next.a - lobe.a) / 2 : 0.5, cut = next ? notch : 0.16, along = cut * Math.cos(half), wide = cut * Math.sin(half), rows = [];
+                    for (let k = 0; k <= N; k++) {
+                        const t = k / N, s = clamp01((t * lobe.l - along) / (lobe.l - along)), tooth = s > 0 && s < 0.93 ? 1 + (broad ? 0.3 : 0.16) * (((s * (broad ? 3.2 : 6)) % 1) - 0.45) : 1;
+                        const w = t * lobe.l < along ? wide * (t * lobe.l / along) : wide * (1 + (broad ? 0.55 : 0.75) * Math.sin(Math.PI * Math.min(1, s * 1.1))) * Math.pow(1 - s, 0.85) * tooth, row = [];
+                        for (let j = 0; j <= 3; j++) {
+                            const off = w * j / 3 * side, r = t * lobe.l, x = dx * r - dy * off, y = dy * r + dx * off;
+                            row.push({ p: turn(x, y, bend * (x * x - y * y) + lobe.curl * t * t * 0.7 - fold * Math.abs(off) + Math.sin(r * 9 + seed + j) * 0.012), t, j });
+                        }
+                        rows.push(row); if (side === 1) rib.push(row[0].p);
+                    }
+                    sides.push(rows);
+                    for (let k = 0; k < N; k++) for (let j = 0; j < 3; j++) faces.push({ q: [rows[k][j], rows[k + 1][j], rows[k + 1][j + 1], rows[k][j + 1]], side });
+                });
+                ribs.push({ rib, sides });
             });
-            path.closePath(); return { path, tips, at };
-        })();
-        function drawMaple(ctx, size, [light, dark]) {
-            const fill = ctx.createRadialGradient(0, 0, 0.05, 0, 0, 1.05); fill.addColorStop(0, light); fill.addColorStop(1, dark);
-            ctx.save(); ctx.scale(size, size); ctx.fillStyle = fill; ctx.fill(MAPLE.path); ctx.lineCap = 'round';
-            ctx.strokeStyle = 'rgba(255,214,160,0.28)'; ctx.lineWidth = 0.028; ctx.beginPath(); MAPLE.tips.forEach(([deg, r]) => { ctx.moveTo(0, 0); ctx.lineTo(...MAPLE.at(deg, r * 0.78)); }); ctx.stroke();
-            ctx.strokeStyle = dark; ctx.lineWidth = 0.055; ctx.beginPath(); ctx.moveTo(0, 0.1); ctx.quadraticCurveTo(0.04, 0.4, 0.16, 0.62); ctx.stroke(); ctx.restore();
-        }
-        const MAPLE_COLORS = [['#c8592f', '#8c2f20'], ['#d17a35', '#a3441f'], ['#d6a04a', '#a9662a'], ['#a93b2a', '#6e211c'], ['#c96a33', '#7f2c1d']];
-        // 一般葉子：葉柄在 (0,0)，往上長，長度 1
-        function drawLeaf(ctx, size, [light, dark], wide = 0.36) {
-            const fill = ctx.createLinearGradient(-wide, 0, wide, 0); fill.addColorStop(0, light); fill.addColorStop(0.5, light); fill.addColorStop(0.52, dark); fill.addColorStop(1, dark);
-            ctx.save(); ctx.scale(size, size); ctx.fillStyle = fill; ctx.beginPath(); ctx.moveTo(0, 0); ctx.bezierCurveTo(-wide * 1.5, -0.12, -wide * 1.05, -0.68, 0, -1); ctx.bezierCurveTo(wide * 1.05, -0.68, wide * 1.5, -0.12, 0, 0); ctx.fill(); ctx.restore();
-        }
-        const VINE_COLORS = [['#7d9c5a', '#5c7d45'], ['#69884c', '#4a6a3a'], ['#8fab67', '#6b8a4e']];
-        function drawPetal(ctx, size, color) { ctx.save(); ctx.scale(size, size); ctx.fillStyle = color; ctx.beginPath(); ctx.moveTo(0, 0); ctx.bezierCurveTo(-0.62, -0.3, -0.42, -0.95, -0.1, -1); ctx.lineTo(0, -0.88); ctx.lineTo(0.1, -1); ctx.bezierCurveTo(0.42, -0.95, 0.62, -0.3, 0, 0); ctx.fill(); ctx.restore(); }
-
-        // 卡片頂端：u 是卡片寬的 1%，edge(x) 是圓角卡片上緣的高度，g 是 0～1 的累積程度
-        const LEDGE = {
-            spring([back, front], u, edge, g, rnd) {
-                for (let i = 0; i < 110; i++) {
-                    const near = i % 5 > 1, ctx = near ? front : back, x = 3 + rnd() * 94, clump = 0.55 + 0.45 * Math.sin(x * 0.17 + rnd() * 0.7) * Math.sin(x * 0.06 + 1), tall = (near ? 2.4 + rnd() * 3.4 : 3.2 + rnd() * 4.2) * (0.6 + clump * 0.6), lean = (rnd() - 0.5) * 5.5, tone = rnd(), start = rnd() * 0.55, k = ease01((g - start) / 0.45), w = (0.42 + rnd() * 0.4) * (0.6 + k * 0.4);
-                    if (k <= 0) continue;
-                    const y = edge(x) + 0.5, h = tall * k, tipX = x + lean * k, tipY = y - h, fill = ctx.createLinearGradient(0, y * u, 0, tipY * u);
-                    fill.addColorStop(0, near ? '#35502f' : '#24381f'); fill.addColorStop(1, near ? (tone > 0.6 ? '#a3bd72' : '#83a75c') : '#56773f');
-                    ctx.fillStyle = fill; ctx.beginPath(); ctx.moveTo((x - w) * u, y * u); ctx.quadraticCurveTo((x - w * 0.7 + lean * 0.12) * u, (y - h * 0.6) * u, tipX * u, tipY * u); ctx.quadraticCurveTo((x + w * 0.8 + lean * 0.22) * u, (y - h * 0.5) * u, (x + w) * u, y * u); ctx.fill();
-                }
-                for (let i = 0; i < 4; i++) { // 小花最後才開
-                    const x = 8 + (i + 0.15 + rnd() * 0.7) * 21, tall = 4.5 + rnd() * 3, lean = (rnd() - 0.5) * 3, size = 1.25 + rnd() * 0.65, pink = rnd() > 0.55, turn = rnd() * 6, start = 0.45 + rnd() * 0.35, k = ease01((g - start) / 0.2), y = edge(x), fx = x + lean, fy = y - tall * k;
-                    if (k <= 0) continue;
-                    front.strokeStyle = '#6d8f4e'; front.lineWidth = 0.38 * u; front.beginPath(); front.moveTo(x * u, y * u); front.quadraticCurveTo(x * u, (y - tall * k * 0.6) * u, fx * u, fy * u); front.stroke();
-                    front.save(); front.translate(fx * u, fy * u); front.scale(1, 0.82); front.rotate(turn); for (let p = 0; p < 5; p++) { front.rotate(Math.PI * 0.4); drawPetal(front, size * k * u, pink ? '#dcb0b6' : '#dfdccf'); } front.fillStyle = '#cfa651'; front.beginPath(); front.arc(0, 0, size * 0.27 * k * u, 0, 7); front.fill(); front.restore();
-                }
-            },
-            summer([back, front], u, edge, g, rnd, flip) {
-                const X = (x) => (flip ? 100 - x : x) * u, sag = (x) => edge(x) - 0.4 + Math.sin(x * 0.19 + (flip ? 2 : 0)) * 0.9, reach = 2 + 96 * ease01(g / 0.7), leaves = [];
-                const line = (ctx, pts, w) => { ctx.strokeStyle = '#4f6b3a'; ctx.lineWidth = w * u; ctx.lineCap = ctx.lineJoin = 'round'; ctx.beginPath(); pts.forEach(([x, y], i) => i ? ctx.lineTo(X(x), y * u) : ctx.moveTo(X(x), y * u)); ctx.stroke(); };
-                const main = []; for (let x = 2; x <= reach; x += 1.5) main.push([x, sag(x)]);
-                if (g > 0.01) line(front, main, 0.62);
-                for (let x = 3; x < 98; x += 2.5 + rnd() * 1.8) leaves.push({ ctx: rnd() > 0.35 ? front : back, x, y: sag(x), a: (rnd() - 0.5) * 2.6, size: 3 + rnd() * 2.2, c: VINE_COLORS[Math.floor(rnd() * 3)], at: x / 98 * 0.7 });
-                [[4, 16], [16, 8], [30, 11], [66, 7], [86, 11]].forEach(([x, long], n) => { // 垂下來的細藤，兩側長、中間短，不會壓到數字
-                    const born = x / 98 * 0.7, k = ease01((g - born) / 0.4), bend = (rnd() - 0.5) * 3, pts = [], swing = (t) => x + Math.sin(t * 3.4 + n) * 1.2 * t + bend * t;
-                    for (let t = 0; t <= 1.001; t += 0.05) if (t <= k) pts.push([swing(t), sag(x) + long * t]);
-                    if (pts.length > 1) line(front, pts, 0.36);
-                    for (let t = 0.14, side = 1; t <= 1; t += 2.5 / long, side = -side) leaves.push({ ctx: front, x: swing(t), y: sag(x) + long * t, a: Math.PI - side * (0.75 + rnd() * 0.35), size: (3.9 + rnd() * 0.8) * (1.1 - t * 0.5), c: VINE_COLORS[Math.floor(rnd() * 3)], at: born + 0.4 * t });
+            faces.forEach(f => f.z = f.q.reduce((n, v) => n + v.p[2], 0)); faces.sort((a, b) => a.z - b.z);
+            return sprite(128, (pen, half) => {
+                const R = half * 0.8, X = (p) => p[0] * R, Y = (p) => p[1] * R, layer = document.createElement('canvas'); layer.width = layer.height = half * 2; const c = layer.getContext('2d'); c.translate(half, half); c.lineJoin = c.lineCap = 'round';
+                const stem = []; for (let k = 0; k <= 8; k++) stem.push(turn(Math.sin(seed) * 0.16 * (k / 8) ** 2, k / 8 * 0.62, -0.1 * (k / 8) ** 2));
+                c.strokeStyle = `rgb(${outer.map(v => Math.round(v * 0.72)).join()})`; c.lineWidth = R * 0.045; c.beginPath(); stem.forEach(p => c.lineTo(X(p), Y(p))); c.stroke();
+                faces.forEach(({ q, side }) => {
+                    const [a, b, d] = [q[0].p, q[1].p, q[3].p], u = b.map((v, i) => v - a[i]), v = d.map((n, i) => n - a[i]); let n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]]; const len = Math.hypot(...n) || 1; n = n.map(k => k / len * (n[2] < 0 ? -1 : 1));
+                    const light = 0.62 + 0.5 * Math.max(0, -0.35 * n[0] - 0.62 * n[1] + 0.7 * n[2]) + side * 0.03, t = q[0].t, mix = clamp01(t * 0.8 + q[0].j * 0.1 + Math.sin(t * 7 + seed + q[0].j) * 0.16), dry = clamp01((t - 0.78) * 2.2 + (q[0].j - 2) * 0.12) * 0.35;
+                    c.fillStyle = c.strokeStyle = `rgb(${inner.map((v, i) => Math.round(Math.min(255, ((v + (outer[i] - v) * mix) * (1 - dry) + [88, 52, 34][i] * dry) * light))).join()})`; c.lineWidth = 0.7;
+                    c.beginPath(); q.forEach(v => c.lineTo(X(v.p), Y(v.p))); c.closePath(); c.fill(); c.stroke();
                 });
-                leaves.forEach(l => { const k = ease01((g - l.at) / 0.12); if (k <= 0) return; l.ctx.save(); l.ctx.translate(X(l.x), l.y * u); l.ctx.rotate(flip ? -l.a : l.a); drawLeaf(l.ctx, l.size * k * u, l.c); l.ctx.restore(); });
-                [[10, 0.5], [37, 0.4], [80, -0.4]].forEach(([x, dy], i) => { // 牽牛花
-                    const size = 2.6 + rnd() * 0.8, k = ease01((g - 0.62 - i * 0.1) / 0.14); if (k <= 0) return;
-                    front.save(); front.translate(X(x), (sag(x) + dy) * u); front.scale(size * k * u, size * k * u * 0.9); front.rotate(rnd() * 6);
-                    const fill = front.createRadialGradient(0, 0, 0.08, 0, 0, 1); fill.addColorStop(0, '#f1ecd9'); fill.addColorStop(0.3, '#b9b6dc'); fill.addColorStop(0.75, '#7477b8'); fill.addColorStop(1, '#5d60a3');
-                    front.fillStyle = fill; front.beginPath(); for (let a = 0; a <= 60; a++) { const t = a / 60 * Math.PI * 2, r = 0.95 + 0.05 * Math.cos(t * 5); front.lineTo(Math.cos(t) * r, Math.sin(t) * r); } front.fill();
-                    front.strokeStyle = 'rgba(232,230,248,0.5)'; front.lineWidth = 0.09; front.lineCap = 'round'; front.beginPath(); for (let p = 0; p < 5; p++) { const t = p * Math.PI * 0.4; front.moveTo(Math.cos(t) * 0.25, Math.sin(t) * 0.25); front.lineTo(Math.cos(t) * 0.86, Math.sin(t) * 0.86); } front.stroke(); front.restore();
+                ribs.forEach(({ rib, sides }) => {
+                    c.strokeStyle = 'rgba(240,196,132,0.42)'; c.lineWidth = R * 0.022; c.beginPath(); rib.slice(0, N).forEach(p => c.lineTo(X(p), Y(p))); c.stroke();
+                    c.strokeStyle = 'rgba(236,186,122,0.24)'; c.lineWidth = R * 0.011; c.beginPath(); sides.forEach(rows => { for (let k = 2; k < N - 2; k += 2) { c.moveTo(X(rows[k][0].p), Y(rows[k][0].p)); c.lineTo(X(rows[k + 1][2].p), Y(rows[k + 1][2].p)); } }); c.stroke();
                 });
-            },
-            autumn([back, front], u, edge, g, rnd) {
-                const total = 18;
-                for (let i = 0; i < total; i++) { // 先鋪一層，再疊第二層
-                    const upper = i >= 13, x = upper ? 12 + rnd() * 76 : 5 + ((i * 5) % 13 + rnd()) * 6.9, size = 3.9 + rnd() * 2.3, turn = rnd() * 6.28, flat = 0.5 + rnd() * 0.3, tilt = (rnd() - 0.5) * 0.7, color = MAPLE_COLORS[Math.floor(rnd() * 5)], k = ease01((g - i / total * 0.94) / 0.05);
-                    if (k <= 0) continue;
-                    const ctx = upper || i % 3 ? front : back, y = edge(x) - size * flat * 0.5 - (upper ? 2 + rnd() * 1.6 : 0) - (1 - k) * 9;
-                    ctx.save(); ctx.globalAlpha = k; ctx.translate(x * u, y * u); ctx.rotate(tilt); ctx.scale(1, flat); ctx.rotate(turn); ctx.shadowColor = 'rgba(0,0,0,0.55)'; ctx.shadowBlur = 1.2 * u; ctx.shadowOffsetY = 0.5 * u; drawMaple(ctx, size * u, color); ctx.restore();
-                }
-            },
-            winter([, ctx], u, edge, g, rnd) {
-                const p = [rnd() * 6, rnd() * 6, rnd() * 6, rnd() * 6], wave = (x) => 0.74 + 0.12 * Math.sin(x * 0.07 + p[0]) + 0.07 * Math.sin(x * 0.15 + p[1]) + 0.03 * Math.sin(x * 0.37 + p[2]), side = (x) => ease01(Math.min(x, 100 - x) / 13), thick = Math.min(1, g * 2.2);
-                const deep = ease01(g * 1.05) * 4, top = (x) => edge(x) - deep * wave(x) * (0.12 + 0.88 * side(x)), low = (x) => edge(x) + thick * (0.3 + side(x) * (0.45 + 0.3 * Math.sin(x * 0.33 + p[3]) + 0.22 * Math.sin(x * 0.71 + p[1]) + 0.1 * Math.sin(x * 1.7 + p[2])));
-                if (g > 0.03) {
-                    const body = new Path2D(); for (let x = 0.8; x <= 99.2; x += 0.3) body.lineTo(x * u, top(x) * u); for (let x = 99.2; x >= 0.8; x -= 0.3) body.lineTo(x * u, low(x) * u); body.closePath();
-                    const fill = ctx.createLinearGradient(0, -deep * 0.9 * u, 0, 1.6 * u); fill.addColorStop(0, '#d9e1ec'); fill.addColorStop(0.4, '#b4c1d3'); fill.addColorStop(0.8, '#8595ad'); fill.addColorStop(1, '#5f6e86');
-                    ctx.save(); ctx.globalAlpha = Math.min(1, g * 6); ctx.fillStyle = fill; ctx.shadowColor = 'rgba(0,0,0,0.7)'; ctx.shadowBlur = 1.4 * u; ctx.shadowOffsetY = 0.7 * u; ctx.fill(body); ctx.shadowColor = 'rgba(205,220,240,0.55)'; ctx.shadowBlur = 0.9 * u; ctx.shadowOffsetY = 0; ctx.fill(body);
-                    ctx.clip(body); // 雪的顆粒：越靠上越亮，讓表面鬆鬆的
-                    for (let i = 0; i < 900; i++) { const x = 1 + rnd() * 98, d = rnd() ** 1.6, t = top(x), y = t + (low(x) - t) * d, r = 0.12 + rnd() * 0.3; ctx.fillStyle = rnd() > 0.34 ? `rgba(246,249,253,${(0.42 * (1 - d) + 0.06).toFixed(2)})` : `rgba(92,110,138,${(0.1 + d * 0.16).toFixed(2)})`; ctx.beginPath(); ctx.arc(x * u, y * u, r * u, 0, 7); ctx.fill(); }
-                    ctx.restore();
-                }
-                for (let i = 0; i < 260; i++) { // 表面的雪粒：一開始只有零星幾顆，之後讓邊緣不會太平滑
-                    const x = 1.5 + rnd() * 97, r = 0.09 + rnd() * 0.17, up = rnd() * 0.28, light = 0.35 + rnd() * 0.5; if (g < i / 260 * 0.3 + 0.004) continue;
-                    ctx.fillStyle = `rgba(228,236,247,${light.toFixed(2)})`; ctx.beginPath(); ctx.arc(x * u, (top(x) - up) * u, r * u, 0, 7); ctx.fill();
-                }
-            }
-        };
-        function paintLedges(season, g) {
-            const unit = document.getElementById('minutes'), wide = unit.offsetWidth; if (!wide) return;
-            const key = [season.id, Math.round(g * 240), wide, innerHeight].join(); if (key === seasonDrawn) return; seasonDrawn = key;
-            const u = wide / 100, scale = Math.min(2, window.devicePixelRatio || 1), radius = (parseFloat(getComputedStyle(unit).borderTopLeftRadius) || 0) / u, up = 17, down = 30, side = 8;
-            const edge = (x) => { const near = Math.min(x, 100 - x); return near >= radius ? 0 : radius - Math.sqrt(Math.max(0, radius * radius - (radius - Math.max(0, near)) ** 2)); };
-            [0, 1].forEach(n => {
-                let box = document.getElementById('season-ledge-' + n);
-                if (!box) { box = document.createElement('div'); box.id = 'season-ledge-' + n; box.className = 'season-ledge'; box.style[n ? 'right' : 'left'] = 0; box.innerHTML = '<canvas></canvas><canvas></canvas>'; document.querySelector('.main-cards').appendChild(box); }
-                box.classList.toggle('sway', season.id === 'spring');
-                const pens = [...box.children].map(c => { c.width = Math.round((100 + side * 2) * u * scale); c.height = Math.round((up + down) * u * scale); c.style.cssText = `left:${-side * u}px; top:${-up * u}px; width:${(100 + side * 2) * u}px; height:${(up + down) * u}px; --root:${up * u}px`; const pen = c.getContext('2d'); pen.setTransform(scale, 0, 0, scale, side * u * scale, up * u * scale); return pen; });
-                LEDGE[season.id](pens, u, edge, g, seeded(n * 977 + 31), n === 1);
+                pen.shadowColor = 'rgba(0,0,0,0.6)'; pen.shadowBlur = R * 0.09; pen.shadowOffsetY = R * 0.05; pen.drawImage(layer, -half, -half);
             });
         }
-        function clearSeason() { document.querySelectorAll('.season-ledge').forEach(i => i.remove()); document.querySelectorAll('.season-air').forEach(i => { i.classList.remove('show'); setTimeout(() => i.remove(), 2600); }); seasonOn = null; seasonDrawn = ''; }
-        // 只是提醒今天是什麼日子，不能搶走注意力：花瓣和葉子同時大約 2 片、雪約 10 點，busy 是每一輪裡真正在飄的時間比例
-        // 飄落物只動 transform，由顯示晶片合成，不會每格重畫
-        function startAir(season) {
-            const layer = document.createElement('div'); layer.className = 'season-air'; document.body.appendChild(layer); requestAnimationFrame(() => requestAnimationFrame(() => layer.classList.add('show')));
-            const kind = season.id, count = { spring: 4, summer: 3, autumn: 4, winter: 14 }[kind], busy = kind === 'winter' ? 0.7 : 0.45, rand = (a, b) => a + Math.random() * (b - a);
-            if (kind === 'summer') [[12, 15, 14], [58, 18, 17]].forEach(([left, width, sec]) => { const beam = document.createElement('div'); beam.className = 'beam'; beam.style.cssText = `left:${left}%; width:${width}vmax`; layer.appendChild(beam); beam.animate([{ opacity: 0.3 }, { opacity: 0.7 }], { duration: sec * 1000, direction: 'alternate', iterations: Infinity, easing: 'ease-in-out' }); });
-            for (let i = 0; i < count; i++) {
-                const outer = document.createElement('i'), x = ((i * 5) % count + Math.random()) / count * 104 - 2; let inner, size, sec, turn;
-                if (kind === 'winter') { size = i % 6 === 0 ? rand(9, 13) : rand(3.5, 7); inner = document.createElement('span'); inner.className = 'flake'; inner.style.cssText = `width:${size}px; height:${size}px; opacity:${i % 6 === 0 ? 0.25 : rand(0.35, 0.7)}`; sec = rand(13, 24); turn = ['', '']; }
-                else {
-                    size = { spring: rand(8, 12), summer: rand(11, 15), autumn: rand(17, 27) }[kind]; inner = document.createElement('canvas'); inner.width = inner.height = Math.round(size * 2.4); inner.style.cssText = `width:${size}px; height:${size}px; opacity:${rand(0.5, 0.75)}`;
-                    const pen = inner.getContext('2d'); pen.translate(inner.width / 2, inner.width * (kind === 'autumn' ? 0.54 : 0.98));
-                    if (kind === 'spring') drawPetal(pen, inner.width * 0.94, i % 3 ? '#d9adb4' : '#e4d3cf'); else if (kind === 'summer') drawLeaf(pen, inner.width * 0.94, VINE_COLORS[i % 3], 0.3); else drawMaple(pen, inner.width * 0.45, MAPLE_COLORS[i % 5]);
-                    const a = rand(0, 360), b = a + rand(90, 200) * (i % 2 ? 1 : -1), c = rand(20, 65); sec = kind === 'autumn' ? rand(13, 21) : rand(15, 25); turn = [` rotate(${a}deg) rotateX(${c}deg)`, ` rotate(${b}deg) rotateX(${-c * 0.6}deg)`];
+        function blossomSprite(rnd, open) { // open 1 是盛開，0.5 是半開
+            const squash = 0.62 + rnd() * 0.38, lean = rnd() * 6.28, warm = rnd();
+            return sprite(96, (pen, half) => {
+                const R = half * 0.86; pen.rotate(lean); pen.scale(1, squash); pen.rotate(rnd() * 6.28);
+                for (let k = 0; k < 5; k++) {
+                    pen.save(); pen.rotate(k * Math.PI * 0.4 + (rnd() - 0.5) * 0.12); const s = R * (0.93 + rnd() * 0.1), w = 0.42 * (0.7 + open * 0.3);
+                    const fill = pen.createRadialGradient(0, 0, s * 0.05, 0, 0, s); fill.addColorStop(0, '#b9566f'); fill.addColorStop(0.22, '#d98ea2'); fill.addColorStop(0.6, warm > 0.5 ? '#ecc3cc' : '#eccdd3'); fill.addColorStop(1, '#f6e6e8');
+                    pen.fillStyle = fill; pen.shadowColor = 'rgba(96,30,48,0.4)'; pen.shadowBlur = R * 0.08; pen.beginPath(); pen.moveTo(0, 0); pen.bezierCurveTo(-s * w * 0.9, -s * 0.28, -s * w * 1.25, -s * 0.86, -s * 0.13, -s * 0.99); pen.quadraticCurveTo(-s * 0.03, -s * 0.95, 0, -s * 0.87); pen.quadraticCurveTo(s * 0.03, -s * 0.95, s * 0.13, -s * 0.99); pen.bezierCurveTo(s * w * 1.25, -s * 0.86, s * w * 0.9, -s * 0.28, 0, 0); pen.fill();
+                    pen.shadowBlur = 0; pen.strokeStyle = 'rgba(190,104,128,0.2)'; pen.lineWidth = R * 0.016; pen.beginPath(); [-0.16, 0, 0.16].forEach(a => { pen.moveTo(0, -s * 0.2); pen.quadraticCurveTo(a * s * 0.8, -s * 0.5, a * s * 1.3, -s * 0.78); }); pen.stroke(); pen.restore();
                 }
-                outer.appendChild(inner); layer.appendChild(outer);
-                const drift = rand(-6, 10), sway = kind === 'winter' ? rand(8, 22) : rand(22, 48);
-                outer.animate([{ transform: `translate(${x}vw, -5vh)` }, { transform: `translate(${x + drift}vw, 105vh)`, offset: busy }, { transform: `translate(${x + drift}vw, 105vh)` }], { duration: sec * 1000 / busy, iterations: Infinity }).currentTime = (i + Math.random()) / count * sec * 1000 / busy; // 錯開，不會一次掉一堆
-                inner.animate([{ transform: `translateX(${-sway}px)${turn[0]}` }, { transform: `translateX(${sway}px)${turn[1]}` }], { duration: rand(3200, 5600), direction: 'alternate', iterations: Infinity, easing: 'ease-in-out' }).currentTime = Math.random() * 5000;
+                pen.fillStyle = '#a8435f'; pen.beginPath(); pen.arc(0, 0, R * 0.09, 0, 7); pen.fill();
+                for (let k = 0; k < 13; k++) { const a = k / 13 * 6.28 + rnd() * 0.3, r = R * (0.24 + rnd() * 0.2); pen.strokeStyle = 'rgba(250,232,232,0.75)'; pen.lineWidth = R * 0.018; pen.beginPath(); pen.moveTo(0, 0); pen.lineTo(Math.cos(a) * r, Math.sin(a) * r); pen.stroke(); pen.fillStyle = '#d2a04a'; pen.beginPath(); pen.arc(Math.cos(a) * r, Math.sin(a) * r, R * 0.032, 0, 7); pen.fill(); }
+            });
+        }
+        function budSprite() { // 花苞：花萼在下，往上長
+            return sprite(64, (pen, half) => {
+                const R = half * 0.8, fill = pen.createLinearGradient(-R * 0.4, 0, R * 0.4, 0); fill.addColorStop(0, '#e3a3b2'); fill.addColorStop(0.55, '#cf7f95'); fill.addColorStop(1, '#a9556d');
+                pen.fillStyle = fill; pen.beginPath(); pen.moveTo(0, R * 0.55); pen.bezierCurveTo(-R * 0.62, R * 0.3, -R * 0.5, -R * 0.6, 0, -R * 0.85); pen.bezierCurveTo(R * 0.5, -R * 0.6, R * 0.62, R * 0.3, 0, R * 0.55); pen.fill();
+                pen.strokeStyle = 'rgba(255,226,232,0.45)'; pen.lineWidth = R * 0.05; pen.beginPath(); pen.moveTo(-R * 0.06, -R * 0.78); pen.quadraticCurveTo(-R * 0.3, -R * 0.2, -R * 0.04, R * 0.35); pen.stroke();
+                pen.fillStyle = '#6d3a3c'; pen.beginPath(); pen.moveTo(0, R * 0.95); pen.quadraticCurveTo(-R * 0.45, R * 0.5, -R * 0.3, R * 0.02); pen.quadraticCurveTo(-R * 0.1, R * 0.34, 0, R * 0.05); pen.quadraticCurveTo(R * 0.1, R * 0.34, R * 0.3, R * 0.02); pen.quadraticCurveTo(R * 0.45, R * 0.5, 0, R * 0.95); pen.fill();
+            });
+        }
+        function petalSprite() { return sprite(40, (pen, half) => { const s = half * 1.7; pen.translate(0, s / 2); const fill = pen.createLinearGradient(0, 0, 0, -s); fill.addColorStop(0, '#d493a5'); fill.addColorStop(1, '#f3dfe2'); pen.fillStyle = fill; pen.beginPath(); pen.moveTo(0, 0); pen.bezierCurveTo(-s * 0.45, -s * 0.3, -s * 0.45, -s * 0.9, -s * 0.1, -s); pen.lineTo(0, -s * 0.88); pen.lineTo(s * 0.1, -s); pen.bezierCurveTo(s * 0.45, -s * 0.9, s * 0.45, -s * 0.3, 0, 0); pen.fill(); }); }
+        function leafSprite([light, dark], wide) { // 葉柄在正中央，往上長半張圖
+            return sprite(96, (pen, half) => { const s = half * 0.96; pen.scale(s, s); [[-1, light], [1, dark]].forEach(([d, c]) => { pen.fillStyle = c; pen.beginPath(); pen.moveTo(0, 0); pen.bezierCurveTo(d * wide * 1.5, -0.12, d * wide * 1.05, -0.68, 0, -1); pen.fill(); }); pen.strokeStyle = 'rgba(214,230,170,0.28)'; pen.lineWidth = 0.025; pen.beginPath(); pen.moveTo(0, 0); pen.lineTo(0, -0.92); pen.stroke(); });
+        }
+        function gloryArt(rnd) { return sprite(96, (pen, half) => {
+            const s = half * 0.9; pen.scale(s, s * 0.9); pen.rotate(rnd() * 6); const fill = pen.createRadialGradient(0, 0, 0.08, 0, 0, 1); fill.addColorStop(0, '#f1ecd9'); fill.addColorStop(0.3, '#b9b6dc'); fill.addColorStop(0.75, '#7477b8'); fill.addColorStop(1, '#5d60a3');
+            pen.fillStyle = fill; pen.beginPath(); for (let a = 0; a <= 60; a++) { const t = a / 60 * Math.PI * 2, r = 0.95 + 0.05 * Math.cos(t * 5); pen.lineTo(Math.cos(t) * r, Math.sin(t) * r); } pen.fill();
+            pen.strokeStyle = 'rgba(232,230,248,0.5)'; pen.lineWidth = 0.09; pen.lineCap = 'round'; pen.beginPath(); for (let p = 0; p < 5; p++) { const t = p * Math.PI * 0.4; pen.moveTo(Math.cos(t) * 0.25, Math.sin(t) * 0.25); pen.lineTo(Math.cos(t) * 0.86, Math.sin(t) * 0.86); } pen.stroke(); }); }
+        function makeArt(id) {
+            const rnd = seeded(71), many = (n, f) => Array.from({ length: n }, f);
+            if (id === 'autumn') return { maple: many(18, () => mapleSprite(rnd)) };
+            if (id === 'spring') return { flower: many(6, () => blossomSprite(rnd, 1)), half: many(3, () => blossomSprite(rnd, 0.5)), bud: budSprite(), petal: petalSprite(), leaf: leafSprite(['#8f9a5c', '#74643f'], 0.26) };
+            if (id === 'summer') return { leaf: [['#7d9c5a', '#5c7d45'], ['#69884c', '#4a6a3a'], ['#8fab67', '#6b8a4e']].map(c => leafSprite(c, 0.36)), glory: many(3, () => gloryArt(rnd)) };
+            const grain = document.createElement('canvas'); grain.width = 512; grain.height = 64; const pen = grain.getContext('2d');
+            for (let i = 0; i < 2600; i++) { const deep = rnd(); pen.fillStyle = rnd() > 0.36 ? `rgba(246,249,253,${(0.1 + 0.3 * rnd()).toFixed(2)})` : `rgba(92,110,138,${(0.08 + 0.16 * rnd()).toFixed(2)})`; pen.beginPath(); pen.arc(rnd() * 512, deep * 64, 0.5 + rnd() * 1.3, 0, 7); pen.fill(); }
+            return { grain };
+        }
+
+        // ---- 一塊可以撥動的畫布。單位 u 是時鐘卡片寬的 1%，y = 0 是卡片上緣，往下為正 ----
+        // pads 是能放東西的平面：兩張卡片的上緣，或小水瓶的瓶口
+        class SeasonWorld {
+            constructor(id, box, u, pads, radius, area, flask) {
+                Object.assign(this, { id, u, pads, radius, area, flask, items: [], bits: [], shown: 0, goal: 0, rnd: seeded(flask ? 5 : 31 + rewardDay() % 97), from: null, to: null });
+                const scale = Math.min(2, window.devicePixelRatio || 1), [l, t, r, b] = area, c = this.canvas = document.createElement('canvas');
+                c.className = 'season-canvas'; c.width = Math.round((r - l) * u * scale); c.height = Math.round((b - t) * u * scale); c.style.cssText = `left:${l * u}px; top:${t * u}px; width:${(r - l) * u}px; height:${(b - t) * u}px`;
+                this.pen = c.getContext('2d'); this.pen.setTransform(scale * u, 0, 0, scale * u, -l * u * scale, -t * u * scale); box.appendChild(c); this['build_' + id]();
+            }
+            edge(x) { const pad = this.pads.find(p => x >= p[0] && x <= p[1]); if (!pad) return null; const near = Math.min(x - pad[0], pad[1] - x), r = this.radius; return near >= r ? 0 : r - Math.sqrt(Math.max(0, r * r - (r - near) ** 2)); }
+            put(img, x, y, size, angle, alpha = 1, flat = 1) { const p = this.pen; p.save(); p.globalAlpha = alpha; p.translate(x, y); p.rotate(angle); p.scale(1, flat); p.drawImage(img, -size, -size, size * 2, size * 2); p.restore(); }
+            // 掉落中的東西畫在整個畫面的薄層上，一路飄到畫面外才移除
+            get bottom() { const r = this.canvas.getBoundingClientRect(); return (innerHeight - r.top) / this.u + this.area[1] + 8; }
+            falling() { return this.id === 'autumn' ? this.items.some(i => i.air) : this.bits.length > 0; }
+            drawFalling(pen, scale) { const r = this.canvas.getBoundingClientRect(), main = this.pen; pen.setTransform(scale * this.u, 0, 0, scale * this.u, (r.left - this.area[0] * this.u) * scale, (r.top - this.area[1] * this.u) * scale); this.pen = pen; this['fall_' + this.id](); this.pen = main; pen.globalAlpha = 1; }
+            // 花有一點重量：輕輕碰只會晃，掃快一點或多撥一次才會掉。回傳還有沒有在動
+            pluck(i, x, y, dt) {
+                let busy = false; if (i.grow < i.back) { i.grow = Math.min(i.back, i.grow + dt * 0.12); busy = true; } if (i.grow < 0.9 || this.shown < i.at + 0.12) return busy;
+                const speed = Math.abs(this.speed); i.loose = Math.max(0, (i.loose || 0) + this.touch(x, y, 5.5) * dt * speed * Math.max(0, speed - 40) / 80 * 5.5 / (5.5 + (this.fat || 0)) - dt * 0.6);
+                if (i.loose > 8) { i.grow = i.back = 0; i.loose = 0; this.bits.push({ x, y, vx: this.speed * 0.1, vy: -8, a: Math.random() * 6, va: Math.sign(this.speed) * (1 + Math.random() * 1.6), life: 0, wave: Math.random() * 6, size: i.size, kind: i.kind, whole: true }); }
+                return busy || i.loose > 0;
+            }
+            drift(dt, fall, sway) { if (!this.bits.length) return false; const end = this.bottom; this.bits = this.bits.filter(b => { b.life += dt; b.vy += ((b.whole ? 46 : fall) - b.vy) * dt * 1.1; b.vx *= Math.exp(-0.8 * dt); b.x += (b.vx + Math.sin(b.life * 2.2 + b.wave) * sway) * dt; b.y += b.vy * dt; b.a += b.va * dt; return b.y < end; }); return true; }
+            // 撥動的力道：東西離這一小段滑鼠軌跡多近（0～1）
+            touch(x, y, reach) {
+                if (!this.from) return 0; const [ax, ay] = this.from, [bx, by] = this.to, dx = bx - ax, dy = by - ay, t = clamp01(((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy || 1));
+                return ease01(1 - Math.hypot(x - ax - dx * t, y - ay - dy * t) / (reach + this.fat));
+            }
+            set(goal, instant) { if (instant) { this.shown = goal; if (this['fill_' + this.id]) this['fill_' + this.id](); } this.goal = goal; }
+            step(dt, paint = true) {
+                let busy = false;
+                if (this.shown < this.goal) { const was = this.shown; this.shown = Math.min(this.goal, was + dt * (seasonPreview || seasonRise ? 0.1 : 0.012)); busy = true; if (this['grow_' + this.id]) this['grow_' + this.id](was); } // 每 5 分鐘的那一點，用十幾秒慢慢長出來
+                this.speed = this.from ? Math.max(-320, Math.min(320, (this.to[0] - this.from[0]) / dt)) : 0;
+                busy = this['move_' + this.id](dt) || busy || !!this.from; this.from = null; if (!paint) return busy; const [l, t, r, b] = this.area; this.pen.clearRect(l, t, r - l, b - t); this['draw_' + this.id](); return busy;
+            }
+
+            // ---- 春分：櫻花枝貼著卡片上緣攀過去，先是枯枝和花苞，再一朵朵開 ----
+            build_spring() {
+                const rnd = this.rnd, sticks = this.sticks = [];
+                const add = (pts, w0, w1, at, till, parent, t) => { const s = { pts, w0, w1, at, till, parent, t, bend: 0, spin: 0 }; sticks.push(s); return s; };
+                const along = (x0, y0, x1, y1, lift, wob) => { const pts = []; for (let k = 0; k <= 26; k++) { const t = k / 26; pts.push([x0 + (x1 - x0) * t, y0 + (y1 - y0) * t - Math.sin(t * Math.PI) * lift + (Math.sin(t * 11 + x0) * 0.6 + Math.sin(t * 23 + y0) * 0.35) * wob]); } return pts; };
+                const bloom = (stick, t, side, size, at) => this.items.push({ stick, t, side, size, at, turn: rnd() * 6.28, kind: Math.floor(rnd() * 6), hang: 0.6 + rnd() * 0.9, push: 0, vel: 0, leaf: rnd() < 0.16, grow: 1, back: 1 });
+                if (this.flask) { const m = this.pads[0][1] / 2, s = add(along(m, 3, m - 1.6, -3.6, 0.4, 0.25), 0.4, 0.2, 0, 0.1); bloom(s, 0.72, 1, 1.15, 0.35); bloom(s, 1, -1, 1.3, 0.6); this.items.forEach(i => i.loosely = true); return; } // 瓶口只插一小枝、兩朵
+                this.pads.forEach(([x0], n) => { // 從外側的角落往中間攀，上面的小枝貼著、下面的小枝垂到卡片上
+                    const X = (x) => x0 + (n ? 100 - x : x), dir = n ? -1 : 1, far = n ? 92 : 84, pts = []; for (let x = 1.6; x <= far; x += 1.6) pts.push([X(x), (this.edge(X(x)) ?? 0) - 0.5 + Math.sin(x * 0.15 + n * 2) * 0.75 + Math.sin(x * 0.43 + n) * 0.25]);
+                    const main = add(pts, 1.35, 0.35, 0, 0.5), born = (t) => 0.5 * t;
+                    for (let k = 0; k < 7; k++) {
+                        const t = 0.06 + (k + rnd() * 0.55) / 7 * 0.9, [x, y] = this.at(main, t), up = k % 2 === 1, long = up ? 4.5 + rnd() * 2.5 : 5 + rnd() * (t < 0.3 ? 8 : 4), a = up ? -0.2 - rnd() * 0.25 : 0.6 + rnd() * 0.6, twig = add(along(x, y, x + dir * Math.cos(a) * long, y + Math.sin(a) * long, up ? 0.3 : -0.5, 0.35), 0.7 - t * 0.2, 0.26, born(t), born(t) + 0.14, main, t), count = up ? 1 : 2;
+                        for (let j = 0; j < count; j++) bloom(twig, Math.min(1, 0.5 + j / count * 0.7), j % 2 ? 1 : -1, 1.4 + rnd() * 0.6, born(t) + 0.16 + rnd() * 0.3);
+                    }
+                    for (let k = 0; k < 8; k++) { const t = 0.02 + (k + rnd() * 0.8) / 8 * 0.95; bloom(main, t, k % 3 ? 1 : -1, 1.5 + rnd() * 0.6, born(t) + 0.16 + rnd() * 0.3); }
+                });
+                this.items.forEach((i, n) => i.loosely = n % 6 === 2); // 只有幾朵撥得掉，其餘抓得牢
+            }
+            at(stick, t) { const n = (stick.pts.length - 1) * clamp01(t), i = Math.min(stick.pts.length - 2, Math.floor(n)), f = n - i, a = stick.pts[i], b = stick.pts[i + 1]; return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, Math.atan2(b[1] - a[1], b[0] - a[0])]; }
+            swung(stick, t) { // 加上搖晃後的位置：小枝繞著長出來的地方彎
+                const [x, y, a] = this.at(stick, t); if (!stick.bend) return [x, y, a]; const [ox, oy] = stick.pts[0], b = stick.bend * t, c = Math.cos(b), s = Math.sin(b); return [ox + (x - ox) * c - (y - oy) * s, oy + (x - ox) * s + (y - oy) * c, a + b];
+            }
+            move_spring(dt) {
+                let busy = false;
+                this.sticks.forEach(s => { if (!s.parent && !this.flask) return; const [x, y] = this.swung(s, 0.8), k = this.touch(x, y, 6); s.spin += this.speed * k * dt * (y < s.pts[0][1] ? 0.16 : -0.16) - s.bend * 60 * dt; s.spin *= Math.exp(-2.6 * dt); s.bend = Math.max(-0.3, Math.min(0.3, s.bend + s.spin * dt)); if (Math.abs(s.spin) + Math.abs(s.bend) * 5 > 0.012) busy = true; else s.bend = s.spin = 0; });
+                this.items.forEach(i => {
+                    const [x, y] = this.swung(i.stick, i.t), k = this.touch(x, y, 5); if (i.loosely && this.pluck(i, x, y, dt)) busy = true; i.vel += this.speed * k * dt * 0.28 - i.push * 90 * dt; i.vel *= Math.exp(-3.4 * dt); i.push += i.vel * dt; if (Math.abs(i.vel) + Math.abs(i.push) > 0.02) busy = true; else i.vel = i.push = 0;
+                    if (k > 0.35 && Math.abs(this.speed) > 45 && this.shown > i.at + 0.12 && this.bits.length < 9 && Math.random() < dt * 5) this.bits.push({ x, y, vx: this.speed * 0.06, vy: -3, a: Math.random() * 6, va: 1 + Math.random() * 2, life: 0, wave: Math.random() * 6, size: i.size * 0.42 }); // 用力掃過，會抖落幾片花瓣
+                });
+                if (this.drift(dt, 24, 10)) busy = true;
+                return busy || this.bits.length > 0;
+            }
+            draw_spring() {
+                const p = this.pen, g = this.shown;
+                this.sticks.forEach(s => { // 枝條：由粗到細，上緣受光
+                    const grown = clamp01(((0.1 + g * 0.9) - s.at) / (s.till - s.at)); if (grown <= 0) return; const left = [], right = [], n = Math.max(2, Math.round((s.pts.length - 1) * grown));
+                    for (let k = 0; k <= n; k++) { const t = grown * k / n, [x, y, a] = this.swung(s, t), w = (s.w0 + (s.w1 - s.w0) * t) * (0.5 + 0.5 * Math.min(1, grown * 1.4)) * 0.5 * (1 + Math.sin(t * 34 + s.w0 * 9) * 0.1) * (k === n ? 0.5 : 1); left.push([x + Math.sin(a) * w, y - Math.cos(a) * w]); right.push([x - Math.sin(a) * w, y + Math.cos(a) * w]); }
+                    const up = left[n][0] > left[0][0] ? left : right; p.fillStyle = '#4a382f'; p.beginPath(); left.forEach(q => p.lineTo(...q)); right.reverse().forEach(q => p.lineTo(...q)); p.fill(); p.strokeStyle = 'rgba(158,128,106,0.6)'; p.lineWidth = Math.max(0.16, s.w0 * 0.13); p.lineCap = p.lineJoin = 'round'; p.beginPath(); (up === right ? right.slice().reverse() : left).forEach(q => p.lineTo(...q)); p.stroke();
+                });
+                this.items.forEach(i => {
+                    if (0.1 + g * 0.9 < i.stick.at + (i.stick.till - i.stick.at) * i.t + 0.02) return; const bud = ease01((g - i.at + 0.34) / 0.2) * ease01(i.grow * 2), open = ease01((g - i.at) / 0.14) * ease01(i.grow * 2 - 1); if (bud <= 0) return;
+                    const [x, y, a] = this.swung(i.stick, i.t), out = a + i.side * 1.25 + i.push * 0.5, reach = i.hang * (0.4 + bud * 0.6), hx = x + Math.cos(out) * reach, hy = y + Math.sin(out) * reach + open * 0.3;
+                    if (i.leaf) this.put(seasonArt.leaf, x, y, 3.4 * bud, out + 2.1 + i.push * 0.3, 0.9);
+                    p.strokeStyle = '#6f4a3e'; p.lineWidth = 0.2; p.beginPath(); p.moveTo(x, y); p.lineTo(hx, hy); p.stroke();
+                    if (open < 1) this.put(seasonArt.bud, hx + Math.cos(out) * 0.5, hy + Math.sin(out) * 0.5, i.size * 0.55 * (0.5 + bud * 0.5) * (1 + open * 0.3), out + Math.PI / 2, 1 - open * 0.9);
+                    if (open > 0) this.put(open < 0.6 ? seasonArt.half[i.kind % 3] : seasonArt.flower[i.kind], hx + i.push * 0.3, hy, i.size * (0.45 + open * 0.55), i.turn + i.push * 0.4, Math.min(1, open * 2));
+                });
+            }
+            fall_spring() { this.bits.forEach(b => this.put(b.whole ? seasonArt.flower[b.kind] : seasonArt.petal, b.x, b.y, b.size * (b.whole ? 1 : 1.5), b.a, 0.95, 0.6 + 0.4 * Math.abs(Math.sin(b.a * 1.3)))); }
+
+            // ---- 夏至：藤蔓。滑鼠掃過像一陣風，細藤和葉子會輕輕晃 ----
+            build_summer() {
+                const rnd = this.rnd, all = this.vines = [], leaf = (o) => this.items.push({ push: 0, vel: 0, kind: Math.floor(rnd() * 3), ...o });
+                if (this.flask) { const m = this.pads[0][1] / 2; [[-1, 10, 0.1], [1, 6, 0.4]].forEach(([d, long, born]) => { const v = { x: m + d * 3.4, y: 0, long, born, lean: d * 1.6, n: d, bend: 0, spin: 0 }; all.push(v); for (let t = 0.1, s = 1; t <= 1; t += 2.4 / long, s = -s) leaf({ vine: v, t, a: Math.PI - s * 0.95, size: 3 * (1.1 - t * 0.4), at: born + 0.4 * t }); }); leaf({ x: m - 1.6, y: 0.4, a: -0.7, size: 3.4, at: 0.05 }); leaf({ x: m + 1.4, y: 0.4, a: 0.6, size: 3, at: 0.25 }); leaf({ x: m + 0.4, y: -0.8, a: 0, size: 2.1, at: 0.7, bloom: 1, grow: 1, back: 1 }); return; }
+                this.pads.forEach(([x0], n) => {
+                    const X = (x) => x0 + (n ? 100 - x : x), sag = (x) => (this.edge(X(x)) ?? 0) - 0.4 + Math.sin(x * 0.19 + n * 2) * 0.9;
+                    all.push({ main: true, X, sag });
+                    for (let x = 3; x < 98; x += 2.5 + rnd() * 1.8) leaf({ x: X(x), y: sag(x), a: (rnd() - 0.5) * 2.6, size: 3 + rnd() * 2.2, at: x / 98 * 0.7 });
+                    [[4, 16], [16, 8], [30, 11], [66, 7], [86, 11]].forEach(([x, long], i) => { const v = { x: X(x), y: sag(x), long, born: x / 98 * 0.7, lean: (rnd() - 0.5) * 3, n: i, bend: 0, spin: 0 }; all.push(v); for (let t = 0.14, s = 1; t <= 1; t += 2.5 / long, s = -s) leaf({ vine: v, t, a: Math.PI - s * (0.75 + rnd() * 0.35), size: (3.9 + rnd() * 0.8) * (1.1 - t * 0.5), at: v.born + 0.4 * t }); });
+                    [[10, 0.5], [37, 0.4], [80, -0.4]].forEach(([x, dy], i) => leaf({ x: X(x), y: sag(x) + dy, a: 0, size: 2.6 + rnd() * 0.8, at: 0.62 + i * 0.1, bloom: 1, grow: 1, back: 1 }));
+                });
+            }
+            hang(v, t) { const x = Math.sin(t * 3.4 + v.n) * 1.2 * t + v.lean * t, y = v.long * t, b = v.bend * (0.35 + 0.65 * t); return [v.x + x * Math.cos(b) - y * Math.sin(b), v.y + x * Math.sin(b) + y * Math.cos(b)]; }
+            move_summer(dt) {
+                let busy = false;
+                this.vines.forEach(v => { if (v.main) return; const [x, y] = this.hang(v, 0.6), k = this.touch(x, y, 7); v.spin += -this.speed * k * dt * 0.36 - v.bend * (240 / v.long) * dt; v.spin *= Math.exp(-1.5 * dt); v.bend = Math.max(-0.7, Math.min(0.7, v.bend + v.spin * dt)); if (Math.abs(v.spin) + Math.abs(v.bend) * 4 > 0.012) busy = true; else v.bend = v.spin = 0; });
+                this.items.forEach(i => { if (i.bloom && this.pluck(i, i.x, i.y, dt)) busy = true; });
+                if (this.drift(dt, 46, 6)) busy = true;
+                this.items.forEach(i => { const [x, y] = i.vine ? this.hang(i.vine, i.t) : [i.x, i.y], k = this.touch(x, y - (i.vine ? 0 : 2), 7); i.vel += this.speed * k * dt * 0.3 - i.push * 70 * dt; i.vel *= Math.exp(-2.2 * dt); i.push = Math.max(-0.7, Math.min(0.7, i.push + i.vel * dt)); if (Math.abs(i.vel) + Math.abs(i.push) * 4 > 0.02) busy = true; else i.vel = i.push = 0; });
+                return busy;
+            }
+            draw_summer() {
+                const p = this.pen, g = this.shown; p.strokeStyle = '#4f6b3a'; p.lineCap = p.lineJoin = 'round';
+                this.vines.forEach(v => {
+                    p.beginPath();
+                    if (v.main) { const reach = 2 + 96 * ease01(g / 0.7); p.lineWidth = 0.62; for (let x = 2; x <= reach; x += 1.5) p.lineTo(v.X(x), v.sag(x)); }
+                    else { const k = ease01((g - v.born) / 0.4); p.lineWidth = 0.36; if (k > 0) for (let t = 0; t <= k + 0.001; t += 0.05) p.lineTo(...this.hang(v, t)); }
+                    p.stroke();
+                });
+                [0, 1].forEach(top => this.items.forEach(i => { if (!!i.bloom !== !!top) return; const k = ease01((g - i.at) / 0.12) * (i.bloom ? ease01(i.grow) : 1); if (k <= 0) return; const [x, y] = i.vine ? this.hang(i.vine, i.t) : [i.x, i.y]; this.put(i.bloom ? seasonArt.glory[i.kind] : seasonArt.leaf[i.kind], x, y, i.size * k, i.a + i.push + (i.vine ? i.vine.bend * i.t : 0)); }));
+            }
+
+            fall_summer() { this.bits.forEach(b => this.put(seasonArt.glory[b.kind], b.x, b.y, b.size, b.a, 1, 0.68 + 0.32 * Math.cos(b.life * 2.6))); }
+
+            // ---- 秋分：楓葉落在卡片上緣。大片的重，要多撥幾下；撥過邊緣就飄下去 ----
+            build_autumn() { this.most = this.flask ? 3 : 17; }
+            want() { return this.flask ? Math.round(this.shown * 3.4 - 0.4) : 1 + Math.round((this.most - 1) * this.shown); }
+            count(n) { return this.items.filter(i => i.pad === n && !i.gone).length; }
+            newLeaf(pad, settled) {
+                const rnd = this.rnd, [x0, x1] = this.pads[pad], n = this.serial = (this.serial || 0) + 1, wide = x1 - x0, x = this.flask ? x0 + wide * [0.3, 0.72, 0.5][n % 3] : x0 + 5 + ((n * 0.618034 + pad * 0.3) % 1) * (wide - 10) + (rnd() - 0.5) * 4;
+                const size = this.flask ? 3.2 + rnd() * 1.9 : 3 + Math.pow(rnd(), 1.7) * 6.2, leaf = { pad, x, y: 0, vx: 0, vy: 0, size, mass: 0.8 + (size / 5.5) ** 2, a: this.flask ? [-0.7, 0.8, 0.1][n % 3] : (rnd() - 0.5) * 0.9, va: 0, tilt: 0, vt: 0, kind: Math.floor(rnd() * 18), air: !settled, wave: rnd() * 6.28, fade: settled ? 1 : 0, layer: 0 };
+                const under = this.items.filter(i => !i.gone && !i.air && Math.abs(i.x - x) < (i.size + size) * 0.42); leaf.layer = this.flask ? 0 : Math.min(2, under.length); leaf.y = settled ? this.rest(leaf) : (this.flask ? -9 : -25); this.items.push(leaf);
+            }
+            rest(i) { const floor = this.edge(i.x); return floor === null ? null : floor - i.size * (this.flask ? 0.35 : 0.36) - i.layer * 1.5; }
+            fill_autumn() { this.items = []; this.pads.forEach((_, n) => { for (let k = this.want(); k > 0; k--) this.newLeaf(n, true); }); }
+            grow_autumn() { this.pads.forEach((_, n) => { if (this.count(n) < this.want() && this.shown >= (this.dropAt || 0)) { this.newLeaf(n, false); this.dropAt = this.shown + 0.004; } }); }
+            top_up() { // 撥掉以後，每 5 分鐘補五分之一，25 分鐘又長滿
+                if (this.id === 'autumn') this.pads.forEach((_, n) => { for (let k = Math.min(this.flask ? this.step5 % 2 : 4, this.want() - this.count(n)); k > 0; k--) this.newLeaf(n, false); });
+                if (this.id === 'winter') this.refill = 0.21;
+                this.items.forEach(i => { if (i.back < 1) i.back = Math.min(1, i.back + 0.2); }); // 花在原來的位置從花苞慢慢再開，跟第一次長的速度一樣
+            }
+            move_autumn(dt) {
+                let busy = false;
+                this.items.forEach(i => {
+                    const k = i.gone ? 0 : this.touch(i.x, i.y, i.size * 0.7 + 2.5), hold = (this.flask ? 42 : 16) * i.mass; // 沒撥得夠用力，只會晃一下
+                    if (k > 0) { i.vt += this.speed * k * dt * 0.22 / i.mass; if (Math.abs(this.speed) * k > hold) { i.vx += (this.speed * 0.62 - i.vx) * Math.min(1, k * dt * 19 / i.mass); if (!i.air && Math.abs(i.vx) > 22 && Math.random() < dt * 8 / i.mass) { i.vy = -7 - Math.random() * 9 / i.mass; i.air = true; i.gone = Math.random() < 0.5; } } }
+                    i.vt += -i.tilt * 80 * dt; i.vt *= Math.exp(-5 * dt); i.tilt += i.vt * dt; if (Math.abs(i.vt) + Math.abs(i.tilt) > 0.01) busy = true; else i.vt = i.tilt = 0;
+                    if (i.air) {
+                        busy = true; i.fade = Math.min(1, i.fade + dt * 1.6); i.wave += dt * 2.3; i.vy += ((i.gone ? 24 : 15) / Math.sqrt(i.mass) + (i.gone ? 16 : 4) - i.vy) * dt * (i.gone ? 1.2 : 1.9); i.vx *= Math.exp(-1.1 * dt); i.x += (i.vx + Math.sin(i.wave) * (i.gone ? 13 : this.flask ? 2 : 6)) * dt; i.y += i.vy * dt; i.a += (Math.cos(i.wave) * 0.9 + i.vx * 0.03) * dt;
+                        const floor = this.rest(i); if (!i.gone && floor !== null && i.y >= floor && i.y < floor + 4 && i.vy > 0) { i.y = floor; i.air = false; i.vy = 0; i.vt += i.vx * 0.04; i.pad = this.pads.findIndex(p => i.x >= p[0] && i.x <= p[1]); } else if (i.y > (floor ?? 0) + 4 || (floor === null && i.y > 2)) i.gone = true;
+                    } else if (i.vx) {
+                        busy = true; const slow = 30 * dt; i.vx *= Math.exp(-2.4 * dt); i.vx = Math.abs(i.vx) < slow ? 0 : i.vx - Math.sign(i.vx) * slow; i.x += i.vx * dt; i.a += i.vx * dt * 0.05; const floor = this.rest(i);
+                        if (floor === null) { i.air = i.gone = true; i.vy = 2; } else { i.y += (floor - i.y) * Math.min(1, dt * 14); if (this.edge(i.x) > this.radius * 0.35) i.vx += (this.pads.some(p => i.x - p[0] < this.radius) ? -1 : 1) * 60 * dt; }
+                    }
+                });
+                if (this.items.some(i => i.gone)) { const end = this.bottom; this.items = this.items.filter(i => !i.gone || i.y < end); } return busy;
+            }
+            leaf(i) { this.put(seasonArt.maple[i.kind], i.x, i.y, i.size * 1.18, i.a + i.tilt, i.fade, i.gone ? 0.7 + 0.3 * Math.cos(i.wave * 1.3) : i.air ? 0.72 + 0.28 * Math.cos(i.wave * 1.3) : 1); }
+            draw_autumn() { this.items.forEach(i => { if (!i.air) this.leaf(i); }); }
+            fall_autumn() { this.items.forEach(i => { if (i.air) this.leaf(i); }); }
+
+            // ---- 冬至：積雪是一排高度。撥的時候往前堆、一部分變成雪塊掉下去，太陡會自己滑下來 ----
+            build_winter() { const cell = this.cell = 0.6; this.snow = this.pads.map(([a, b]) => { const n = Math.floor((b - a) / cell), p = [0, 1, 2, 3].map(() => this.rnd() * 6), wide = b - a; return { a, n, p, wide, h: new Float32Array(n + 1), side: (x) => ease01(Math.min(x, wide - x) / (this.flask ? 3.4 : 13)), rough: Float32Array.from({ length: n + 1 }, () => this.rnd()) }; }); this.max = this.flask ? 2.3 : 4; }
+            deep(s, i, g) { const x = i * this.cell; return ease01(g * 1.05) * this.max * (0.74 + 0.12 * Math.sin(x * 0.07 + s.p[0]) + 0.07 * Math.sin(x * 0.15 + s.p[1]) + 0.03 * Math.sin(x * 0.37 + s.p[2])) * (0.12 + 0.88 * s.side(x)); }
+            fill_winter() { this.snow.forEach(s => { for (let i = 0; i <= s.n; i++) s.h[i] = this.deep(s, i, this.shown); }); }
+            grow_winter(was) { this.snow.forEach(s => { for (let i = 0; i <= s.n; i++) s.h[i] = Math.min(Math.max(s.h[i], this.deep(s, i, this.shown)), s.h[i] + this.deep(s, i, this.shown) - this.deep(s, i, was)); }); }
+            clump(x, y, size, push) { if (this.bits.length < 70) this.bits.push({ x, y, vx: push * (0.12 + Math.random() * 0.3) + (Math.random() - 0.5) * 6, vy: -3 - Math.random() * 11, size, over: Math.random() < 0.6 }); }
+            move_winter(dt) {
+                let busy = false; const dir = Math.sign(this.speed), force = clamp01(Math.abs(this.speed) / 170);
+                if (this.refill > 0) { const add = Math.min(this.refill, dt * 0.02); this.refill -= add; busy = true; this.snow.forEach(s => { for (let i = 0; i <= s.n; i++) { const full = this.deep(s, i, this.shown); if (s.h[i] < full) s.h[i] = Math.min(full, s.h[i] + full * add); } }); }
+                this.snow.forEach(s => {
+                    if (this.from && force > 0.04) for (let i = 0; i <= s.n; i++) {
+                        const x = s.a + i * this.cell, h = s.h[i]; if (h < 0.05) continue; const k = this.touch(x, (this.edge(x) ?? 0) - h * 0.5, 3.2); if (k <= 0) continue;
+                        const take = h * Math.min(0.55, k * force * dt * 44 / (0.6 + h * 0.22)), to = i + dir * Math.round((2.4 + Math.random() * 3) / this.cell); s.h[i] -= take; busy = true; // 雪越厚越重，一次推不完
+                        if (to >= 2 && to <= s.n - 2) [-2, -1, 0, 1, 2].forEach(d => s.h[to + d] += take * 0.11); else if (Math.random() < take * 2.4) this.clump(x + dir * 2, (this.edge(x) ?? 0) - h, 0.5 + Math.random() * 0.9, this.speed);
+                        if (Math.random() < take * 0.8) this.clump(x, (this.edge(x) ?? 0) - h, 0.34 + Math.random() * 0.66, this.speed);
+                    }
+                    if (this.from && force > 0.04) s.warm = 0.35; if (s.warm > 0) { s.warm -= dt; busy = true; for (let i = 1, was = s.h[0]; i < s.n; i++) { const now = s.h[i]; s.h[i] += ((was + s.h[i + 1]) / 2 - now) * 0.3; was = now; } } // 剛撥過的表面會自己鬆開、變平滑
+                    for (let r = 0; r < 2; r++) for (let i = 0; i < s.n; i++) { const d = s.h[i] - s.h[i + 1], steep = 0.46; if (Math.abs(d) > steep) { const m = (d - Math.sign(d) * steep) * 0.3; s.h[i] -= m; s.h[i + 1] += m; if (Math.abs(m) > 0.004) busy = true; } }
+                    [0, s.n].forEach(i => { const most = 0.7; if (s.h[i] > most) { if (Math.random() < 0.4) this.clump(i ? s.a + s.wide + 1 : s.a - 1, this.radius - 1, 0.6 + Math.random() * 0.8, i ? 6 : -6); s.h[i] = most; } }); // 堆到邊緣就掉下去
+                });
+                const end = this.bits.length ? this.bottom : 0; this.bits = this.bits.filter(b => { b.vy += (95 - b.vy) * dt * 0.75; b.vx *= Math.exp(-1.3 * dt); b.x += b.vx * dt; b.y += b.vy * dt; const floor = this.edge(b.x); if (!b.over && floor !== null && b.vy > 0 && b.y > floor - 0.5 && b.y < floor + 4) { const s = this.snow.find(k => b.x >= k.a && b.x <= k.a + k.wide), i = Math.round((b.x - s.a) / this.cell); [-1, 0, 1].forEach(d => { if (s.h[i + d] !== undefined) s.h[i + d] += b.size * 0.1; }); return false; } return b.y < end; });
+                return busy || this.bits.length > 0;
+            }
+            draw_winter() {
+                const p = this.pen;
+                this.snow.forEach(s => {
+                    const X = (i) => s.a + i * this.cell, foot = (i) => { const x = i * this.cell; return Math.min(1, s.h[i] * 1.1) * (0.3 + s.side(x) * (0.42 + 0.28 * Math.sin(x * 0.33 + s.p[3]) + 0.2 * Math.sin(x * 0.71 + s.p[1]) + 0.1 * Math.sin(x * 1.7 + s.p[2]))); };
+                    let i = 0;
+                    while (i <= s.n) { // 被撥開的地方會斷成好幾段，各畫各的
+                        if (s.h[i] < 0.04) { i++; continue; } const from = i; let high = 0; while (i <= s.n && s.h[i] >= 0.04) high = Math.max(high, s.h[i++]); const to = i - 1; if (to - from < 1) continue;
+                        const body = new Path2D(), e = (k) => this.edge(Math.max(s.a, Math.min(s.a + s.wide, X(k)))) ?? 0; for (let k = from; k <= to; k++) body.lineTo(X(k), e(k) - s.h[k] - s.rough[k] * 0.16 * Math.min(1, s.h[k])); for (let k = to; k >= from; k--) body.lineTo(X(k), e(k) + foot(k)); body.closePath();
+                        const fill = p.createLinearGradient(0, -Math.max(high, 1) * 0.95, 0, 1.5); fill.addColorStop(0, '#d9e1ec'); fill.addColorStop(0.45, '#b1bed1'); fill.addColorStop(0.82, '#8595ad'); fill.addColorStop(1, '#5f6e86');
+                        p.save(); p.globalAlpha = Math.min(1, high * 2.4); p.fillStyle = fill; p.shadowColor = 'rgba(0,0,0,0.7)'; p.shadowBlur = 5; p.shadowOffsetY = 2; p.fill(body); p.shadowColor = 'transparent'; p.clip(body); for (let x = s.a; x < s.a + s.wide; x += 44) p.drawImage(seasonArt.grain, x, -high - 0.4, 44, 5.5); p.restore();
+                    }
+                });
+            }
+            fall_winter() {
+                const p = this.pen; this.bits.forEach(b => { p.globalAlpha = 0.9; p.fillStyle = b.size > 0.6 ? '#b9c5d6' : '#d5deea'; p.beginPath(); p.arc(b.x, b.y, b.size * 0.62, 0, 7); p.fill(); }); p.globalAlpha = 1;
             }
         }
+
+        // ---- 開場、每 5 分鐘長一點、撥動 ----
+        function seasonStepNow() { return seasonPreview ? Math.floor((Date.now() - seasonPreview.from) / seasonPreview.pace) : Math.floor((totalDailySecondsGlobal - SEASON_FROM) / SEASON_STEP); }
+        function clearSeason() { cancelAnimationFrame(seasonFrame); seasonFrame = 0; document.querySelectorAll('.season-canvas, .season-snow, #season-fall').forEach(i => i.remove()); seasonWorlds = []; seasonOn = null; seasonSize = ''; seasonArt = null; seasonRise = false; }
+        function buildSeason(season) {
+            const cards = document.querySelector('.main-cards'), unit = document.getElementById('minutes'), flask = document.getElementById('seconds'), wide = unit.offsetWidth; if (!wide) return false;
+            const u = wide / 100, all = cards.offsetWidth / u, radius = (parseFloat(getComputedStyle(unit).borderTopLeftRadius) || 0) / u; document.querySelectorAll('.season-canvas, .season-snow, #season-fall').forEach(i => i.remove());
+            seasonWorlds = [new SeasonWorld(season.id, cards, u, [[0, 100], [all - 100, all]], radius, [-14, -36, all + 14, 46], false)];
+            const mouth = flask.offsetWidth / u, spot = document.createElement('div'); spot.className = 'season-canvas flask'; spot.style.cssText = `left:${flask.offsetLeft + flask.offsetWidth * 0.3}px; top:${flask.offsetTop}px`; document.getElementById('clock-area').appendChild(spot);
+            seasonWorlds.push(new SeasonWorld(season.id, spot, u, [[0, mouth * 0.4]], 0.6, [-12, -16, mouth * 0.4 + 12, 30], true));
+            if (season.id === 'winter') { // 只在卡片正上方飄幾點雪，落到卡片就消失
+                const air = document.createElement('div'); air.className = 'season-snow'; air.style.cssText = `top:${-34 * u}px; height:${34 * u}px`; cards.appendChild(air);
+                for (let i = 0; i < 7; i++) { const dot = document.createElement('i'), size = 3 + Math.random() * 3, x = (i + Math.random()) / 7 * cards.offsetWidth, drift = (Math.random() - 0.4) * 9 * u, last = 11000 + Math.random() * 6000; dot.style.cssText = `width:${size}px; height:${size}px`; air.appendChild(dot); dot.animate([{ transform: `translate(${x}px, 0)`, opacity: 0 }, { opacity: 0.6, offset: 0.14 }, { opacity: 0.6, offset: 0.46 }, { transform: `translate(${x + drift}px, ${33 * u}px)`, opacity: 0, offset: 0.56 }, { transform: `translate(${x + drift}px, ${33 * u}px)`, opacity: 0 }], { duration: last, iterations: Infinity }).currentTime = Math.random() * last; }
+            }
+            return true;
+        }
+        function drawSeasonFall() { // 有東西在掉才放這一層，掉完就拿掉
+            const worlds = seasonWorlds.filter(w => w.falling()); let c = document.getElementById('season-fall'); if (!worlds.length) { if (c) c.remove(); return; }
+            const scale = Math.min(1.5, window.devicePixelRatio || 1), w = Math.round(innerWidth * scale), h = Math.round(innerHeight * scale);
+            if (!c) { c = document.createElement('canvas'); c.id = 'season-fall'; document.body.appendChild(c); } if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
+            const pen = c.getContext('2d'); pen.setTransform(1, 0, 0, 1, 0, 0); pen.clearRect(0, 0, w, h); worlds.forEach(k => k.drawFalling(pen, scale));
+        }
+        function seasonTick(now) {
+            const dt = Math.min(0.15, Math.max(0.004, (now - seasonLast) / 1000)), n = Math.ceil(dt / 0.022); seasonLast = now; // 手機掉格時分成幾小步算，手感才不會變重
+            const busy = seasonWorlds.map(w => { const a = w.from, b = w.to, at = (t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]; let on = false; for (let k = 0; k < n; k++) { if (a) { w.from = at(k / n); w.to = at((k + 1) / n); } on = w.step(dt / n, k === n - 1) || on; } return on; }).some(Boolean); drawSeasonFall();
+            seasonFrame = busy ? requestAnimationFrame(seasonTick) : 0; // 都停下來就不再重畫，不耗電
+        }
+        function wakeSeason() { if (!seasonFrame && seasonWorlds.length) { seasonLast = performance.now() - 16; seasonFrame = requestAnimationFrame(seasonTick); } }
         function syncSeason() {
-            const season = seasonPreview ? seasonPreview.season : seasonOf();
+            const step = seasonStepNow(), today = step < 0 ? null : seasonPreview ? seasonPreview.season : seasonOf(), season = today || (step < 0 ? null : pickedSeason()); renderSeasonPick(); // 還沒滿 1 小時，什麼都不出現
             if (seasonOn && (!season || season.id !== seasonOn)) clearSeason();
             if (!season || document.hidden) return;
-            if (!seasonOn) { seasonOn = season.id; startAir(season); }
-            paintLedges(season, seasonPreview ? Math.min(1, (Date.now() - seasonPreview.from) / 11000) : Math.min(1, totalDailySecondsGlobal / SEASON_FULL));
-            if (seasonPreview || isTourOpen() || isStreakOpen()) return;
+            const size = [document.getElementById('minutes').offsetWidth, innerWidth, innerHeight].join(), level = today ? Math.min(1, (step + 1) / (SEASON_STEPS + 1)) : 1; let fresh = false;
+            if (!seasonOn) { seasonOn = season.id; seasonArt = makeArt(season.id); }
+            if (size !== seasonSize) { if (!buildSeason(season)) return; seasonSize = size; fresh = true; }
+            const spot = document.querySelector('.season-canvas.flask'); if (spot) spot.style.display = document.getElementById('seconds').classList.contains('flask-shape') ? '' : 'none';
+            const more = !fresh && step > seasonWorlds[0].step5; seasonWorlds.forEach(w => { w.step5 = step; w.set(level, fresh && !seasonRise); if (more) w.top_up(); }); if (fresh || more) wakeSeason();
+            if (!today || seasonPreview || isTourOpen() || isStreakOpen()) return;
             const state = rewardState(); state.season = state.season || {}; if (state.season[season.id] === rewardDay()) return;
-            state.season[season.id] = rewardDay(); saveRewards(); setTimeout(() => showTextToast(`${season.icon} ${season.note}`, 6000), 2500);
+            state.season[season.id] = rewardDay(); saveRewards(); setTimeout(() => showTextToast(`${season.icon} ${season.note}`, 6000), festivalsNow().some(h => h.left === 0) ? 11000 : 2500); // 同一天有節日時，等節日的祝福先說完
         }
+        // 右側「夜空與背光」：遇見過的季節會收進來，跟其他環境開關一樣當天滿 240 分鐘可以用，四季只能選一個
+        function pickedSeason() { return isRightDrawerUnlockedToday() ? SEASONS.find(x => x.id === localStorage.getItem('zenSeasonPick') && (rewardState().season || {})[x.id]) || null : null; }
+        let seasonPickDrawn = '';
+        function renderSeasonPick() {
+            const met = rewardState().season || {}, pick = localStorage.getItem('zenSeasonPick') || '', key = SEASONS.map(x => met[x.id] ? 1 : 0).join('') + pick; if (key === seasonPickDrawn) return; seasonPickDrawn = key;
+            document.getElementById('season-pick').innerHTML = SEASONS.map(x => `<label class="set-chip"><input type="checkbox" data-pick="${x.id}" ${met[x.id] && pick === x.id ? 'checked' : ''} ${isRightDrawerUnlockedToday() ? '' : 'disabled'}><span>${met[x.id] ? `<b>${x.icon}</b>${x.name}` : '<b>❔</b>？？？'}</span></label>`).join('');
+        }
+        document.getElementById('season-pick').addEventListener('change', (e) => {
+            const id = e.target.dataset.pick; if (!id) return;
+            if (!(rewardState().season || {})[id]) { e.target.checked = false; showTextToast('換季那一天讀滿 1 小時，就會收進這裡', 3500); return; }
+            if (e.target.checked) localStorage.setItem('zenSeasonPick', id); else localStorage.removeItem('zenSeasonPick');
+            if (!seasonPreview && !seasonOf()) { clearSeason(); seasonRise = true; } syncSeason();
+        });
+        let brushAt = null;
+        function brushSeason(x, y, fat, target) {
+            const last = brushAt; brushAt = { x, y, t: performance.now() }; if (!seasonWorlds.length || !last || brushAt.t - last.t > 150) return;
+            if (target && target.closest && target.closest('.drawer, .mode-panel, #tour, #streak-overlay')) return;
+            seasonWorlds.forEach(w => {
+                const r = w.canvas.getBoundingClientRect(); if (!r.width || Math.max(x, last.x) < r.left - 20 || Math.min(x, last.x) > r.right + 20 || Math.max(y, last.y) < r.top || Math.min(y, last.y) > r.bottom) return;
+                const at = (p) => [(p.x - r.left) / w.u + w.area[0], (p.y - r.top) / w.u + w.area[1]]; w.from = w.from || at(last); w.to = at(brushAt); w.fat = fat; wakeSeason();
+            });
+        }
+        window.addEventListener('pointermove', (e) => { if (e.pointerType !== 'touch') brushSeason(e.clientX, e.clientY, 0, e.target); }, { passive: true });
+        window.addEventListener('touchstart', () => { brushAt = null; }, { passive: true });
+        window.addEventListener('touchmove', (e) => { const t = e.touches[0]; if (t) brushSeason(t.clientX, t.clientY, 3, e.target); }, { passive: true });
         function seasonCard() {
             const met = rewardState().season || {}, day = rewardDay(), year = new Date(day * 86400000).getUTCFullYear(), seen = SEASONS.filter(x => met[x.id]);
             const next = SEASONS.flatMap(x => [year, year + 1].map(y => ({ x, date: festDate(x, y) }))).filter(n => n.date !== null && n.date >= day).sort((a, b) => a.date - b.date)[0], when = new Date(next.date * 86400000);
-            return `<div class="set-label">四季<span style="font-weight:400; color:#777; letter-spacing:0;">　${seen.length} / ${SEASONS.length}</span></div><p class="rw-intro">只在換季的那一天出現，讀得越久越明顯。下一個：${next.x.name}（${when.getUTCMonth() + 1}/${when.getUTCDate()}）</p><div class="fest-row">${seen.map(x => `<button class="fest-chip" data-rw="season" data-id="${x.id}" title="重播">${x.icon} ${x.name}</button>`).join('')}</div>`;
+            return `<div class="set-label">四季<span style="font-weight:400; color:#777; letter-spacing:0;">　${seen.length} / ${SEASONS.length}</span></div><p class="rw-intro">只在換季的那一天，讀滿 1 小時才會出現，可以伸手碰碰看。下一個：${next.x.name}（${when.getUTCMonth() + 1}/${when.getUTCDate()}）</p><div class="fest-row">${seen.map(x => `<button class="fest-chip" data-rw="season" data-id="${x.id}" title="重播">${x.icon} ${x.name}</button>`).join('')}</div>`;
         }
-        function replaySeason(id) {
+        function replaySeason(id) { previewSeason(id, 1800, 75000); } // 十幾秒長滿，再留一分鐘可以撥著玩
+        function stopPreview() { if (seasonPreview) clearInterval(seasonPreview.timer); seasonPreview = null; clearSeason(); syncSeason(); }
+        function previewSeason(id, pace, last) {
             document.getElementById('drawer').classList.remove('open'); toggleRewardsView(false); if (seasonPreview) clearInterval(seasonPreview.timer); clearSeason();
-            const mine = seasonPreview = { season: SEASONS.find(x => x.id === id), from: Date.now() }; mine.timer = setInterval(() => { syncSeason(); if (Date.now() - mine.from > 20000) { clearInterval(mine.timer); seasonPreview = null; syncSeason(); } }, 100);
+            const mine = seasonPreview = { season: SEASONS.find(x => x.id === id), from: Date.now(), pace }; mine.timer = setInterval(() => { if (Date.now() - mine.from > last) stopPreview(); else syncSeason(); }, 200); syncSeason();
         }
+
+        // 兌換碼 TEST4：任務頁最上面多一張 5 分鐘的體驗卡，四季各一個開關，30 秒長滿。不加時數、不算遇見
+        const SEASON_TEST = 5 * 60 * 1000; let seasonTestTimer = null;
+        function seasonTestLeft() { return (parseInt(sessionStorage.getItem('zenSeasonTest')) || 0) - Date.now(); }
+        function startSeasonTest() { sessionStorage.setItem('zenSeasonTest', Date.now() + SEASON_TEST); showDrawerView('records'); runSeasonTest(); }
+        function runSeasonTest() {
+            const card = document.getElementById('season-test'); clearInterval(seasonTestTimer); if (seasonTestLeft() <= 0) return;
+            card.innerHTML = `<div class="season-test-head"><span>四季體驗</span><span id="season-test-left"></span></div><div class="season-test-row">${SEASONS.map(x => `<button class="panel-btn" data-season="${x.id}" aria-pressed="false">${x.icon}<small>${x.name}</small></button>`).join('')}</div><p class="rw-intro">點一個季節就開始，30 秒長滿，可以撥撥看。再點一次關掉。</p>`;
+            const tick = () => {
+                const left = seasonTestLeft(); if (left <= 0) { clearInterval(seasonTestTimer); sessionStorage.removeItem('zenSeasonTest'); card.innerHTML = ''; if (seasonPreview) stopPreview(); showTextToast('⏳ 四季體驗結束', 3500); return; }
+                document.getElementById('season-test-left').textContent = `剩 ${Math.floor(left / 60000)}:${String(Math.floor(left / 1000) % 60).padStart(2, '0')}`;
+                card.querySelectorAll('[data-season]').forEach(b => { const on = !!seasonPreview && seasonPreview.season.id === b.dataset.season; b.classList.toggle('active', on); b.setAttribute('aria-pressed', on); });
+            };
+            tick(); seasonTestTimer = setInterval(tick, 500);
+        }
+        document.getElementById('season-test').addEventListener('click', (e) => {
+            const btn = e.target.closest('[data-season]'); if (!btn || seasonTestLeft() <= 0) return; e.stopPropagation();
+            if (seasonPreview && seasonPreview.season.id === btn.dataset.season) { stopPreview(); btn.classList.remove('active'); } else previewSeason(btn.dataset.season, 28000 / SEASON_STEPS, seasonTestLeft());
+        });
+        runSeasonTest(); // 體驗途中重新整理，剩下的時間還在
 
         // ===== 新手導覽 =====
         // 直接把對應的面板打開，用亮框指給人看。at：要框起來的元素；open：要先打開什麼
@@ -3329,6 +3616,7 @@ function isEffectActive(effectName) {
             { title: '每天 1 小時，火焰不熄', open: 'records', at: ['.reward-head'], text: '當天滿 1 小時，連勝就多 1 天。點這個火焰可以重看動畫，每 10 天還有一份獎勵。' },
             { title: '讀書換獎勵', open: 'rewards', at: ['#rewards-body .rw-tabs'], text: '專注時遇見的螢火蟲和流星，可以換飲料、電影，或 App 裡的小東西。' },
             { title: '依習慣調整', open: 'settings', at: ['.set-chips', '.remind-row'], text: '手機會卡就打開「簡化星空」。怕忘記的話，可以設定每天幾點提醒你。' },
+            ...(window.documentPictureInPicture ? [{ title: '放一個小時鐘在桌面', open: 'settings', at: ['#widget-entry'], text: '打開後會浮在其他視窗上面，看得到時間、今日時數和連勝。拉扁變細條，拉窄變水瓶。這個網頁可以縮小，但不要關掉。' }] : []),
             { title: '備份到自己的帳號', open: 'settings', at: ['#cloud-row', '#sync-note'], text: '登入你自己的 Google 帳號，資料會存進你的雲端硬碟。換手機或電腦時，先備份，再到另一台還原。' },
             { title: '右上角：控制台', open: 'right', at: ['#theme-drawer .ctl-card'], text: '調整音量和特效音，看你的收藏。當天讀滿 240 分鐘，還能自己搭配夜空和背光。' },
             { title: '其他的，留給你發現', text: '有些東西只在專注時悄悄出現，圖鑑裡只留下影子。<br>節日快到的時候，記得來坐滿一小時。換季的那一天，也回來看看。<br>一口氣走到底的人，和離開後又回來的人，遇見的也不一樣。<p style="margin-top:10px; font-size:12px; color:#857d70;">想再看一次：左上角 → 設定 → 重看導覽</p>' }
@@ -4064,7 +4352,8 @@ function isEffectActive(effectName) {
         }
         // key 相同的音效在 gap 秒內只播一次；畫面看不到時也不播
         function canPlaySfx(key, gap) {
-            if (!isSfxOn || document.hidden || !audioCtx || audioCtx.state !== 'running') return false;
+            if (!isSfxOn || document.hidden || !audioCtx) return false;
+            if (audioCtx.state !== 'running') { audioCtx.resume().catch(() => {}); return false; } // 被系統暫停過（例如來電）：先叫醒，下一聲就有
             const now = Date.now(); if (now - (sfxLastPlayed[key] || 0) < gap * 1000) return false;
             sfxLastPlayed[key] = now; getSfxBus().gain.value = sfxGainValue(); return true;
         }
@@ -4132,6 +4421,16 @@ function isEffectActive(effectName) {
         // 媒體通知會搶走音訊焦點（Spotify 會被暫停），所以只有自己開了聲音才使用；聲音是關的就完全不碰
         function isNotifActive() { return isNotifOn && noiseType !== 'off'; }
 
+        // 內建音樂和其他 App 的音樂只播一個：其他 App 開始播時，系統會把上面這段音檔停掉，內建音樂就跟著讓出來，不再搶回去。
+        // 特效音不走這條路，所以照樣聽得到。導航語音、來電這種短暫的打斷，8 秒內結束會自動接回來
+        let yieldTimer = null;
+        function yieldMusic(audio) {
+            if (audio !== notifAudio || isPaused || noiseType === 'off' || yieldTimer) return;
+            stopNoise();
+            yieldTimer = setTimeout(() => { yieldTimer = null; if (audio === notifAudio && audio.paused && !isPaused && noiseType !== 'off') { toggleMusic(); showTextToast('其他 App 在播音樂，內建音樂先關掉，特效音照常', 4500); } }, 8000);
+        }
+        function regainMusic(audio) { if (audio !== notifAudio || !yieldTimer) return; clearTimeout(yieldTimer); yieldTimer = null; if (!isPaused && noiseType !== 'off') startNoise(); }
+
         function createNotifAudio() {
             const rate = 8000, n = rate * 10, view = new DataView(new ArrayBuffer(44 + n * 2));
             const text = (at, str) => [...str].forEach((c, i) => view.setUint8(at + i, c.charCodeAt(0)));
@@ -4140,7 +4439,7 @@ function isEffectActive(effectName) {
             view.setUint16(32, 2, true); view.setUint16(34, 16, true); text(36, 'data'); view.setUint32(40, n * 2, true);
             for (let i = 0; i < n; i++) view.setInt16(44 + i * 2, (Math.random() * 2 - 1) * 45, true);
             const audio = new Audio(URL.createObjectURL(new Blob([view], { type: 'audio/wav' })));
-            audio.loop = true; return audio;
+            audio.loop = true; audio.addEventListener('pause', () => yieldMusic(audio)); audio.addEventListener('playing', () => regainMusic(audio)); return audio;
         }
 
         // 通知圖片：小小的翻牌時鐘（分鐘）加上進度條，底色用目前階段的顏色
@@ -4165,6 +4464,7 @@ function isEffectActive(effectName) {
             if (!supportsNotif) return;
             const session = navigator.mediaSession, running = !isPaused;
             if (!isNotifActive() || (!running && timerSeconds === 0)) { // 關閉或重置：收掉通知
+                clearTimeout(yieldTimer); yieldTimer = null;
                 if (notifAudio) { notifAudio.pause(); notifAudio.removeAttribute('src'); notifAudio.load(); notifAudio = null; notifArtKey = ''; session.metadata = null; session.playbackState = 'none'; }
                 return;
             }
@@ -4174,7 +4474,7 @@ function isEffectActive(effectName) {
                 const act = (want) => () => { if (isPaused === want) togglePause('notification'); };
                 try { session.setActionHandler('play', act(true)); session.setActionHandler('pause', act(false)); } catch (e) {}
             }
-            if (running && notifAudio.paused) notifAudio.play().catch(() => {});
+            if (running && notifAudio.paused && !yieldTimer) notifAudio.play().catch(() => {});
             if (!running && !notifAudio.paused) notifAudio.pause();
             session.playbackState = running ? 'playing' : 'paused';
 
@@ -4195,14 +4495,15 @@ function isEffectActive(effectName) {
         }
 
         // 正計時或倒數進行中（或正在播放聲音）螢幕保持常亮，和聲音、通知的設定無關
+        let widgetWindow = null; // 桌面小工具；網頁縮小時由它接手保持常亮
         let wakeLock = null, wakeLockPending = false;
         async function updateWakeLock() {
             if (!navigator.wakeLock || wakeLockPending) return;
-            const wanted = () => !document.hidden && (!isPaused || isNoiseOn);
+            const wanted = () => (!document.hidden || widgetWindow) && (!isPaused || isNoiseOn);
             if (wanted() === !!wakeLock) return;
             wakeLockPending = true;
             try {
-                if (wanted()) { const lock = await navigator.wakeLock.request('screen'); wakeLock = lock; lock.addEventListener('release', () => { if (wakeLock === lock) wakeLock = null; }); }
+                if (wanted()) { const lock = await (document.hidden ? widgetWindow : window).navigator.wakeLock.request('screen'); wakeLock = lock; lock.addEventListener('release', () => { if (wakeLock === lock) wakeLock = null; }); }
                 else { const lock = wakeLock; wakeLock = null; await lock.release(); }
             } catch (e) { wakeLockPending = false; return; }
             wakeLockPending = false; updateWakeLock();
@@ -4289,7 +4590,7 @@ function isEffectActive(effectName) {
         checkDailyReset(); localStorage.setItem('zenStreakReady', '1');
         // 網頁一直開著過夜時也要換日；正在計時就等到暫停
         function rollDayIfNeeded() {
-            if (!isPaused || isClaimOpen() || document.hidden || localStorage.getItem('zenLastDate') === new Date(Date.now() - 6 * 3600 * 1000).toDateString()) return;
+            if (!isPaused || isClaimOpen() || (document.hidden && !widgetWindow) || localStorage.getItem('zenLastDate') === new Date(Date.now() - 6 * 3600 * 1000).toDateString()) return;
             checkDailyReset(); renderDrawer(); syncNoiseUI();
         }
         setTimeout(syncSeason, 0); setInterval(syncSeason, 3000); window.addEventListener('resize', syncSeason); document.addEventListener('visibilitychange', syncSeason);
@@ -4381,6 +4682,60 @@ if (!document.fullscreenEnabled) { document.getElementById('btn-fullscreen').sty
 // 點完開關就放掉焦點，空白鍵才會是暫停 / 繼續
 document.addEventListener('change', (e) => { if (e.target.type === 'checkbox') e.target.blur(); });
 setInterval(updateMiniClock, 1000);
+
+// ===== 桌面小工具（電腦版 Chrome / Edge）：浮在最上層的小視窗，直接讀這一頁的計時、時數與連勝 =====
+const pad2 = n => String(n).padStart(2, '0');
+function widgetFlip(unit, value) {
+    const old = unit.dataset.v; if (old === value) return; unit.dataset.v = value;
+    const card = (cls, v) => `<div class="zw-card ${cls}"><span>${v}</span></div>`;
+    unit.querySelectorAll('.zw-card').forEach(el => el.remove());
+    unit.insertAdjacentHTML('beforeend', card('t', value) + card('b', old || value) + (old ? card('t ft', old) + card('b fb', value) : ''));
+    if (old) setTimeout(() => { if (unit.dataset.v !== value) return; unit.querySelectorAll('.ft, .fb').forEach(el => el.remove()); unit.querySelector('.b span').textContent = value; }, 820);
+}
+function drawWidget() {
+    if (!widgetWindow) return;
+    const doc = widgetWindow.document, root = doc.querySelector('.zw'), $ = q => doc.querySelector(q); if (!root) return;
+    const w = widgetWindow.innerWidth, h = widgetWindow.innerHeight, kind = h < 110 ? 'bar' : w < h * 1.1 ? 'bottle' : 'flip';
+    const isClock = viewMode === 'clock' && isPaused; // 在跑就顯示計時，沒有在跑又停在時鐘頁才顯示時刻
+    const look = `zw ${kind}${isClock ? ' clock' : isPaused ? ' paused' : ''}`; if (root.className !== look) root.className = look;
+    const c = Math.min((w - 36) / (isClock ? 2.05 : 2.38), (h - 52) / 1.38);
+    root.style.setProperty('--c', c + 'px');
+    root.style.setProperty('--f', (kind === 'flip' ? c * .27 : kind === 'bar' ? Math.min(28, h * .5) : Math.min(w * .5, (h - 90) / 1.41)) + 'px');
+    const now = new Date(), nowH = is24HourMode ? pad2(now.getHours()) : pad2(now.getHours() % 12 || 12), nowM = pad2(now.getMinutes());
+    const over = isCountdownDone(), sec = over ? overtimeSeconds : isCountdown ? countdownTotal - timerSeconds : timerSeconds;
+    const hours = Math.floor(sec / 3600), minutes = pad2(Math.floor(sec % 3600 / 60)), today = Math.floor(totalDailySecondsGlobal / 60);
+    const set = (q, text) => { const el = $(q); if (el.textContent !== text) el.textContent = text; };
+    widgetFlip($('.zw-h'), isClock ? nowH : pad2(hours)); widgetFlip($('.zw-m'), isClock ? nowM : minutes);
+    set('.zw-ampm', is24HourMode ? '' : now.getHours() >= 12 ? 'PM' : 'AM');
+    set('.zw-sec', pad2(sec % 60)); set('.zw-text', isClock ? `${nowH}:${nowM}` : `${hours ? hours + ':' : ''}${minutes}:${pad2(sec % 60)}`);
+    set('.zw-now b', `${nowH}:${nowM}`); set('.zw-today', `${Math.floor(today / 60)}:${pad2(today % 60)}`); set('.zw-streak', String(getStreak()));
+    set('.zw-state', isClock ? '' : over ? '超時' : !isPaused ? '' : timerSeconds ? '暫停' : '點一下開始');
+    const level = isCountdown ? (countdownTotal - timerSeconds) / countdownTotal : (timerSeconds % SECONDS_PER_CYCLE) / SECONDS_PER_CYCLE;
+    doc.querySelectorAll('.zw-flask i').forEach(el => { el.style.top = `${105 - level * 93}%`; });
+}
+async function toggleWidget() {
+    if (widgetWindow) { widgetWindow.close(); return; }
+    let win; try { win = await documentPictureInPicture.requestWindow({ width: 340, height: 200 }); } catch (e) { showTextToast('小工具打不開，請再按一次', 3500); return; }
+    widgetWindow = win; const doc = win.document;
+    document.querySelectorAll('link[rel=stylesheet], #widget-css').forEach(el => doc.head.append(el.cloneNode(true)));
+    doc.title = '專注計時'; doc.body.style.cssText = 'margin:0;background:#000';
+    doc.body.innerHTML = `<svg width="0" height="0" style="position:absolute"><defs><clipPath id="zw-mask" clipPathUnits="objectBoundingBox">${document.querySelector('#flask-mask').innerHTML}</clipPath></defs></svg>
+        <div class="zw"><div class="zw-main"><div class="zw-unit zw-h"><div class="zw-ampm"></div></div><div class="zw-unit zw-m"></div><div class="zw-flask"><i></i><i></i><div class="zw-sec"></div></div></div><div class="zw-text"></div>
+        <div class="zw-foot"><span class="zw-state"></span><span class="zw-now">現在<b></b></span><span>今日<b class="zw-today"></b></span><span title="連勝天數"><svg viewBox="0 0 20 26"><path d="M10 0c1 6 8 9 8 16a8 9 0 0 1-16 1c0-4 2-6 3-9 1 2 2 3 3 3 1-4 0-7 2-11z"/></svg><b class="zw-streak"></b> 天</span></div></div>`;
+    const press = () => { if (viewMode === 'clock' && isPaused) return; if (isClaimOpen()) return; togglePause('notification'); updateWakeLock(); drawWidget(); };
+    doc.querySelector('.zw').addEventListener('click', press);
+    doc.addEventListener('keydown', (e) => { if (e.code === 'Space' && !e.repeat) { e.preventDefault(); press(); } });
+    win.addEventListener('resize', drawWidget);
+    win.setInterval(() => { runTimer(); drawWidget(); }, 250); // 網頁縮小後瀏覽器會放慢它的計時，所以由小視窗推動
+    win.setInterval(() => { updateWakeLock(); rollDayIfNeeded(); }, 1000);
+    win.addEventListener('pagehide', () => { if (widgetWindow !== win) return; widgetWindow = null; document.getElementById('widget-state').textContent = '打開 ›'; updateWakeLock(); });
+    document.getElementById('widget-state').textContent = '關閉 ×'; drawWidget();
+}
+if (!window.documentPictureInPicture) document.getElementById('widget-entry').style.display = 'none'; // 手機、平板不支援
+document.addEventListener('keydown', (e) => {
+    if (e.code !== 'KeyW' || e.repeat || e.ctrlKey || e.metaKey || e.altKey || !window.documentPictureInPicture || isTourOpen() || isClaimOpen() || /^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName)) return;
+    toggleWidget();
+});
 document.getElementById('notif-row').classList.toggle('show', supportsNotif);
 document.getElementById('chk-notif').checked = isNotifOn;
 document.getElementById('chk-notif').addEventListener('change', (e) => { isNotifOn = e.target.checked; localStorage.setItem('zenNotif', isNotifOn); updateMediaNotification(); updateWakeLock(); e.target.blur(); });
