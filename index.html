@@ -170,6 +170,11 @@
     }
     @keyframes pulseLight { 0% { transform: translate(-50%, -50%) scale(0.9); opacity: 0.75; } 100% { transform: translate(-50%, -50%) scale(1.1); opacity: 1; } }
 
+    /* 截止線的背光只在水瓶背後，也比較暗 */
+    .backlight.bottle { --bh: min(50vh, 100vw); top: calc(50% + 2.5vh); width: calc(var(--bh) * 0.5); height: calc(var(--bh) * 0.74); border-radius: 50%; filter: blur(calc(var(--bh) * 0.085)); animation-name: pulseBottle; }
+    @media (max-height: 440px) { .backlight.bottle { top: 47%; } }
+    @keyframes pulseBottle { 0% { transform: translate(-50%, -50%) scale(0.96); opacity: 0.42; } 100% { transform: translate(-50%, -50%) scale(1.04); opacity: 0.6; } }
+
     /* ===== 截止線模式：正中間的大水瓶，形狀和倒數旁邊的小水瓶一樣 ===== */
     #until-face { display: none; position: absolute; left: 50%; top: calc(50% + 2.5vh); transform: translate(-50%, -50%); --bh: min(50vh, 100vw); }
     .clock-container.until #until-face { display: block; }
@@ -188,11 +193,14 @@
     .bottle-water.b { margin-top: calc(var(--bh) * 0.022); }
     @keyframes bottleWave { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
     @keyframes bottleBob { 0% { transform: translateY(calc(var(--bh) * -0.018)); } 100% { transform: translateY(calc(var(--bh) * 0.018)); } }
+    /* 刻在瓶身上的剩餘時間：上緣暗、下緣受光，看起來是凹進去的 */
+    #bottle-carve { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity 0.8s ease; } .resting #bottle-carve { opacity: 0.55; }
+    #bottle-carve .lit { fill: rgba(255,255,255,0.18); transform: translate(2.4px, 3.4px); } #bottle-carve .cut { fill: #0c0b0a; stroke: #0c0b0a; stroke-width: 4; stroke-linejoin: miter; } #bottle-carve .bed { fill: #8d867b; transform: translate(1px, 1.4px); }
     /* 上面漏下來的時間，在這條細線由左往右累積；寬度是瓶底的兩倍 */
     #bottle-line { position: absolute; left: 50%; top: calc(100% + 5vh); width: calc(var(--bh) * 0.425); height: 2px; margin-left: calc(var(--bh) * -0.2125); border-radius: 2px; background: rgba(255,255,255,0.1); overflow: hidden; }
     #bottle-line i { position: absolute; inset: 0; background: rgba(220,220,220,0.5); transform-origin: 0 50%; transform: scaleX(0); }
     /* 偶爾從瓶底的角落漏一滴，碰到線的地方微微亮一下 */
-    #bottle-drop { position: absolute; top: 100%; width: calc(var(--bh) * 0.016); height: calc(var(--bh) * 0.022); margin-left: calc(var(--bh) * -0.008); border-radius: 50% 50% 50% 50% / 64% 64% 36% 36%; background: #c8c8c8; opacity: 0; transform-origin: 50% 0; }
+    #bottle-drop { position: absolute; top: 100%; width: calc(var(--bh) * 0.016); height: calc(var(--bh) * 0.022); margin-left: calc(var(--bh) * -0.008); border-radius: 50% 50% 50% 50% / 64% 64% 36% 36%; background: #3c3c3c; opacity: 0; transform-origin: 50% 0; }
     #bottle-glow { position: absolute; top: calc(100% + 5vh - 2px); width: calc(var(--bh) * 0.3); height: 6px; margin-left: calc(var(--bh) * -0.15); border-radius: 50%; background: radial-gradient(closest-side, rgba(255,255,255,0.75), rgba(255,255,255,0.2) 55%, transparent); opacity: 0; pointer-events: none; }
     #bottle-note { position: absolute; left: 50%; top: calc(100% + 5vh + 14px); transform: translateX(-50%); white-space: nowrap; font-family: 'Noto Serif JP', serif; font-size: 13px; letter-spacing: 2px; color: #666; font-variant-numeric: tabular-nums; }
     @media (max-height: 440px) { #until-face { top: 47%; } #bottle-note { top: calc(100% + 5vh + 8px); } }
@@ -1099,10 +1107,12 @@
                     <div class="ctl-line"><span>特效音</span><button class="ctl-switch" data-sfx-toggle="">開</button></div>
                     <div id="sfx-controls">
                         <label class="ctl-volume"><span>特效音量</span><input type="range" id="sfx-volume" min="0" max="100"></label>
-                        <div class="panel-row">
-                            <button class="panel-btn" data-sfx-test="超亮">試聽 流星</button>
+                        <div class="panel-row" style="align-items: center;">
+                            <span style="flex: none; margin-right: 4px; font-size: 13px; color: #aaa;">試聽</span>
+                            <button class="panel-btn" data-sfx-test="超亮">流星</button>
                             <button class="panel-btn" data-sfx-test="火流星">火流星</button>
                             <button class="panel-btn" data-sfx-test="晨金螢火蟲">金粉</button>
+                            <button class="panel-btn" data-sfx-test="滴水">滴水</button>
                         </div>
                     </div>
                 </div>
@@ -1161,7 +1171,7 @@
         <div id="until-face">
             <div id="bottle"><div id="bottle-sway">
                 <div class="bottle-water a"><svg viewBox="0 0 400 20" preserveAspectRatio="none"><path fill="#dcdcdc" d="M0 20 V10 C16 2 34 0 50 0 S84 2 100 10 S134 20 150 20 S184 18 200 10 C216 2 234 0 250 0 S284 2 300 10 S334 20 350 20 S384 18 400 10 V20 Z"/></svg></div><div class="bottle-water b"><svg viewBox="0 0 400 20" preserveAspectRatio="none"><path fill="#3c3c3c" d="M0 20 V10 C16 2 34 0 50 0 S84 2 100 10 S134 20 150 20 S184 18 200 10 C216 2 234 0 250 0 S284 2 300 10 S334 20 350 20 S384 18 400 10 V20 Z"/></svg></div>
-            </div></div>
+            </div><svg id="bottle-carve" viewBox="0 0 708 1000" aria-hidden="true"><path class="lit"/><path class="cut"/><path class="bed"/></svg></div>
             <i id="bottle-drop"></i>
             <div id="bottle-line"><i></i></div><i id="bottle-glow"></i>
             <div id="bottle-note"></div>
@@ -2053,7 +2063,7 @@ let steps = 0;
         })();
 
         // 🌟 魔法核心：如果它是沉金螢火蟲，沿路掉落金粉尾焰！
-        let trailInterval = null; if (ff.classList.contains('rare-blue')) playBlueFlySfx();
+        let trailInterval = null;
         if (ff.classList.contains('rare-gold')) {
             playGoldDustSfx();
             trailInterval = setInterval(() => {
@@ -2422,7 +2432,7 @@ function isEffectActive(effectName) {
         document.getElementById('new-sub-input').addEventListener('keypress', function(e) { if (e.key === 'Enter') addSubject(); });
 
         function updateBacklightAndNorthStar(cycleIndex, isActive, isPausedLocal) {
-            const backlight = document.getElementById('backlight'); const root = document.documentElement;
+            const backlight = document.getElementById('backlight'); const root = document.documentElement; backlight.classList.toggle('bottle', viewMode === 'until');
             if (!isActive || isClockHidden || isViewingMode) { backlight.style.visibility = 'hidden'; backlight.style.animationPlayState = 'paused'; return; }
             backlight.style.visibility = 'visible';
 
@@ -2796,13 +2806,48 @@ function isEffectActive(effectName) {
             if (until && until.done && until.over) return { over: true, sec: until.over, span: 3600 * Math.ceil(until.over / 3600), level: until.over / (3600 * Math.ceil(until.over / 3600)) };
             const now = Date.now(), end = until ? until.end : goalNow(), left = Math.max(0, Math.ceil((end - now) / 1000)), span = until ? Math.round((until.end - until.start) / 1000) : left; return { over: false, sec: left, span, level: Math.min(1, left / Math.max(1, span)) };
         }
+        // 瓶身刻字：復古埃及風的鑿刻筆畫，一筆一塊楔形，有粗有細、全是折角沒有圓弧
+        // 整串框在扁橢圓裡：左邊的字左窄右寬，右邊相反，中間的字上下折出尖角
+        const CARVED = {
+            0: [[0, -1, 1, -1, 1, 1, 0, 1, 0, -1]], 1: [[0.05, -0.55, 0.6, -1, 0.6, 1]], 2: [[0, -1, 1, -1, 1, -0.05, 0, 0.08, 0, 1, 1, 1]], 3: [[0, -1, 1, -1, 1, 1, 0, 1], [0.2, 0, 1, 0]], 4: [[0.1, -1, 0, 0.2, 1, 0.2], [0.85, -0.75, 0.85, 1]],
+            5: [[1, -1, 0, -1, 0, 0, 1, 0, 1, 1, 0, 1]], 6: [[1, -1, 0, -1, 0, 1, 1, 1, 1, 0, 0, 0]], 7: [[0, -1, 1, -1, 0.4, 1]], 8: [[0, -1, 1, -1, 1, 1, 0, 1, 0, -1], [0, 0, 1, 0]], 9: [[1, 0, 0, 0, 0, -1, 1, -1, 1, 1, 0, 1]], ':': [[-0.07, -0.42, 0.07, -0.16], [-0.07, 0.16, 0.07, 0.42]]
+        };
+        function carvePath(text) {
+            const gap = 0.56, size = c => c === ':' ? 0 : 1, chars = [...text], total = chars.reduce((sum, c) => sum + size(c) + gap, -gap), half = Math.min(total * 35, 172), scale = half / (total * 35), tall = 94 * scale; // 十小時以上會縮小一點，不碰到瓶邊
+            const put = (x, y) => { const u = x / total * 2 - 1; return [354 + half * Math.sin(u * 1.05) / Math.sin(1.05), 500 + tall * y * Math.sqrt(1 - 0.56 * u * u) - 16 * (1 - u * u)]; };
+            let x0 = 0, d = '';
+            const chip = (a, b, wa, wb, freeA, freeB, join = 5 * scale) => { // 一鑿：兩端粗細不同的楔形，接角的地方多鑿一點，筆尾斜切
+                const dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy) || 1, ux = dx / len, uy = dy / len, ea = freeA ? 0 : join, eb = freeB ? 0 : join, sa = freeA ? wa * 0.3 : 0, sb = freeB ? wb * 0.3 : 0;
+                const at = (p, along, side) => `${(p[0] + ux * along - uy * side).toFixed(1)} ${(p[1] + uy * along + ux * side).toFixed(1)}`;
+                d += `M${at(a, -ea - sa, -wa / 2)}L${at(b, eb + sb, -wb / 2)}L${at(b, eb - sb, wb / 2)}L${at(a, -ea + sa, wa / 2)}Z`;
+            };
+            for (const c of chars) {
+                const mid = Math.abs((x0 + size(c) / 2) / total * 2 - 1) < 0.4;
+                for (const line of CARVED[c]) {
+                    const last = line.length - 4, closed = line[0] === line[last + 2] && line[1] === line[last + 3];
+                    for (let i = 0; i <= last; i += 2) {
+                        const [X0, Y0, X1, Y1] = line.slice(i, i + 4), a = put(x0 + X0, Y0), b = put(x0 + X1, Y1), freeA = !i && !closed, freeB = i === last && !closed, w = n => n * scale;
+                        if (c === ':') chip(a, b, w(13), w(9), true, true);
+                        else if (Math.abs(Y1 - Y0) > 0.4) { const down = Y1 > Y0, thin = w(12), thick = w(19); chip(a, b, down ? thin : thick, down ? thick : thin, freeA, freeB, w(3.2)); } // 直的上細下粗
+                        else if (mid && Y0 === Y1 && Y0) { const peak = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + 13 * scale * Y0]; chip(a, peak, w(freeA ? 15 : 9), w(11), freeA, false, w(3)); chip(peak, b, w(11), w(freeB ? 15 : 9), false, freeB, w(3)); }
+                        else chip(a, b, w(freeA ? 16 : 9), w(freeB ? 16 : 9), freeA, freeB); // 橫的細，筆尾才張開
+                    }
+                }
+                x0 += size(c) + gap;
+            }
+            return d;
+        }
+        function carveTime(seconds) { // 有小時就是「時:分」，不到一小時只剩兩位數的分鐘
+            const box = document.getElementById('bottle-carve'), minutes = Math.ceil(seconds / 60), text = seconds === null ? '' : minutes >= 60 ? `${Math.floor(minutes / 60)}:${pad2(minutes % 60)}` : pad2(minutes);
+            if (box.dataset.text === text) return; box.dataset.text = text; const d = text && carvePath(text); box.querySelectorAll('path').forEach(p => p.setAttribute('d', d));
+        }
         function renderUntil() {
             const v = untilView(), box = document.getElementById('bottle'), face = box.parentElement, note = document.getElementById('bottle-note'), resting = until && isPaused && !until.done;
             const top = (105 - v.level * 91).toFixed(3) + '%'; if (box.dataset.top !== top) { box.dataset.top = top; box.style.setProperty('--level', top); } // 和小水瓶同樣的滿、空位置
             const line = document.querySelector('#bottle-line i'), done = `scaleX(${(!until ? 0 : v.over ? 1 : 1 - v.level).toFixed(4)})`; if (line.style.transform !== done) line.style.transform = done;
-            face.classList.toggle('resting', !!resting);
-            const rest = resting ? Math.max(0, Math.floor((Date.now() - (until.rest || Date.now())) / 1000)) : 0, left = v.sec < 60 ? `${v.sec} 秒` : spanText(Math.ceil(v.sec / 60) * 60);
-            const text = !until ? `到 ${clockText(goalNow())}　還有 ${left}` : resting ? `休息 ${rest >= 3600 ? Math.floor(rest / 3600) + ':' : ''}${pad2(Math.floor(rest % 3600 / 60))}:${pad2(rest % 60)}` : v.over ? `超時 ${spanText(v.sec)}` : until.done ? '時間到' : `已專注 ${spanText(timerSeconds)}`;
+            face.classList.toggle('resting', !!resting); carveTime(until && until.done ? null : v.sec);
+            const rest = resting ? Math.max(0, Math.floor((Date.now() - (until.rest || Date.now())) / 1000)) : 0;
+            const text = !until ? `目標 ${clockText(goalNow())}` : resting ? `休息 ${rest >= 3600 ? Math.floor(rest / 3600) + ':' : ''}${pad2(Math.floor(rest % 3600 / 60))}:${pad2(rest % 60)}` : v.over ? `超時 ${spanText(v.sec)}` : until.done ? '時間到' : `目標 ${clockText(until.end)}`;
             if (note.textContent !== text) note.textContent = text;
             if (until && isClaimOpen()) fillUntilClaim();
         }
@@ -2813,8 +2858,8 @@ function isEffectActive(effectName) {
         function dropWater() {
             const drop = document.getElementById('bottle-drop'), glow = document.getElementById('bottle-glow'), side = Math.random() < 0.5 ? 37 : 63, size = 0.8 + Math.random() * 0.4, line = document.getElementById('bottle-line'), fall = line.offsetTop - drop.offsetTop - drop.offsetHeight * size;
             drop.style.left = glow.style.left = side + '%';
-            drop.animate([{ transform: 'translateY(-60%) scale(0.2)', opacity: 0 }, { transform: `translateY(-25%) scale(${size * 0.8})`, opacity: 0.8, offset: 0.55 }, { transform: `translateY(0) scale(${size})`, opacity: 0.9 }], { duration: 1900, easing: 'ease-in-out' }).onfinish = () => {
-                drop.animate([{ transform: `translateY(0) scale(${size})`, opacity: 0.9 }, { transform: `translateY(${fall}px) scale(${size * 0.92}, ${size * 1.12})`, opacity: 0.9 }], { duration: 330, easing: 'cubic-bezier(0.5, 0, 1, 0.6)' }).onfinish = () => {
+            drop.animate([{ transform: 'translateY(-70%) scale(0.2)', opacity: 0 }, { transform: `translateY(-45%) scale(${size * 0.6})`, opacity: 0.8, offset: 0.35 }, { transform: `translateY(-22%) scale(${size * 0.9}, ${size * 0.95})`, opacity: 0.9, offset: 0.7 }, { transform: `translateY(-12%) scale(${size * 0.92}, ${size * 1.18})`, opacity: 0.9, offset: 0.9 }, { transform: `translateY(0) scale(${size})`, opacity: 0.9 }], { duration: 3600, easing: 'linear' }).onfinish = () => {
+                drop.animate([{ transform: `translateY(0) scale(${size})`, opacity: 0.9 }, { transform: `translateY(${fall}px) scale(${size * 0.92}, ${size * 1.12})`, opacity: 0.9 }], { duration: 520, easing: 'cubic-bezier(0.5, 0, 1, 0.6)' }).onfinish = () => {
                     playDrip(); glow.animate([{ opacity: 0, transform: 'scaleX(0.25)' }, { opacity: 0.55, transform: 'scaleX(0.7)', offset: 0.18 }, { opacity: 0, transform: 'scaleX(1.25)' }], { duration: 2000, easing: 'ease-out' });
                 };
             };
@@ -3869,7 +3914,7 @@ function isEffectActive(effectName) {
         const TOUR = [
             { title: '歡迎來到你的專注夜空', text: '讀得越久，夜空越熱鬧。花一分鐘認識一下？' },
             { title: '從右下角選模式', open: 'panel', at: ['#mode-panel'], text: '<div class="tour-modes"><b>時鐘</b><span>只看現在幾點</span><b>正計時</b><span>選了就開始，讀多久算多久</span><b>倒數</b><span>先挑幾分鐘，時間到會提醒</span><b>截止線</b><span>設一個時刻，看還剩多少時間</span></div>音樂也在這裡選，不開就不影響其他 App。' },
-            { title: '截止線：看見剩下的時間', open: 'panel', at: ['[data-mode=until]'], text: '<div class="tour-bottle"><div><div class="tour-flask"><i></i></div><u></u></div><span>瓶子裡的水是剩下的時間，會一點一點漏到下面的線上。<br>水不會停，點一下畫面是切換專注和休息。</span></div>時間到再決定要不要加進今天的時數。' },
+            { title: '截止線：看見剩下的時間', open: 'panel', at: ['[data-mode=until]'], text: '<div class="tour-bottle"><div><div class="tour-flask"><i></i></div><u></u></div><span>瓶身的數字和水都是剩下的時間，會慢慢漏到下面的線上。<br>水不會停，點一下畫面是切換專注和休息。</span></div>時間到再決定要不要加進今天的時數。' },
             { title: '點一下時鐘就暫停', at: ['.main-cards'], text: '再點一下繼續，電腦可以按空白鍵。暫停後右下角會出現「重置」，讀過的時間都會留著。' },
             { title: '夜空會跟著你長大', text: '<div class="tour-sky"><div><i>✨</i><b>30</b>流螢</div><div><i>🔵</i><b>60</b>稀有<br>螢火蟲</div><div><i>🌌</i><b>90</b>星空與<br>織星座</div><div><i>🌠</i><b>155</b>流星雨</div><div><i>🐋</i><b>240</b>星鯨</div></div>數字是今天累積的分鐘數，每天早上 6 點重新開始。' },
             { title: '左上角：任務', open: 'records', at: ['#subject-list > *'], text: '把時間記在不同科目上。點科目就能切換，長按可以拖曳排序，最下面可以新增。' },
@@ -4601,8 +4646,8 @@ function isEffectActive(effectName) {
         function previewSfx(type) {
             if (!isSfxOn || !ensureAudio()) return;
             Promise.resolve(audioCtx.state === 'running' ? 0 : audioCtx.resume()).then(() => {
-                ['meteor', 'fire', 'green', 'gold'].forEach(k => { sfxLastPlayed[k] = 0; });
-                if (type === '晨金螢火蟲') playGoldDustSfx(); else playMeteorSfx(type);
+                ['meteor', 'fire', 'green', 'gold', 'drip'].forEach(k => { sfxLastPlayed[k] = 0; });
+                if (type === '晨金螢火蟲') playGoldDustSfx(); else if (type === '滴水') playDrip(); else playMeteorSfx(type);
             });
         }
 
@@ -4715,7 +4760,7 @@ function isEffectActive(effectName) {
         ];
         let lastDrip = -1;
         function playDrip(out = null) {
-            if (!out && !canPlaySfx('drip', 5)) return; let kind; do kind = Math.floor(Math.random() * DRIPS.length); while (kind === lastDrip); lastDrip = kind; dripVoice(kind, out || sfxBus, audioCtx, audioCtx.currentTime + 0.02);
+            if (!out && !canPlaySfx('drip', 5)) return; let kind; do kind = Math.floor(Math.random() * DRIPS.length); while (kind === lastDrip); lastDrip = kind; dripVoice(kind, out || sfxBus, audioCtx, audioCtx.currentTime + 0.005);
         }
         function dripVoice(kind, out, ctx, at) {
             const tune = 0.85 + Math.random() * 0.32, loud = 0.35 + Math.random() * 0.65;
@@ -4726,21 +4771,11 @@ function isEffectActive(effectName) {
             });
         }
 
-        // 螢火蟲：都用悶而暖的音色，不用高音，才不像玻璃或鈴
-        function warm(kind, notes, late, long, level, muffle) { // notes 是音高的走向
-            const t = audioCtx.currentTime + 0.03 + late, osc = audioCtx.createOscillator(), low = audioCtx.createBiquadFilter(), gain = audioCtx.createGain(); osc.type = kind; low.type = 'lowpass'; low.frequency.value = muffle;
-            notes.forEach((f, i) => i ? osc.frequency.linearRampToValueAtTime(f, t + long * i / (notes.length - 1)) : osc.frequency.setValueAtTime(f, t));
-            gain.gain.setValueAtTime(0, t); gain.gain.linearRampToValueAtTime(level, t + Math.min(0.09, long * 0.2)); gain.gain.setTargetAtTime(0, t + long * 0.35, long * 0.2); osc.connect(low).connect(gain).connect(sfxBus); osc.start(t); osc.stop(t + long * 1.6); return { osc, gain, t };
-        }
-        // 晨金：細沙輕輕灑過，底下兩三下溫溫的木頭聲，每次排列不同
+        // 晨金：像小鑽石輕輕碰一下，一聲或兩聲，很短
         function playGoldDustSfx() {
-            if (!canPlaySfx('gold', 30)) return; whoosh(650, 1500, 1.1, 0.055); whoosh(1500, 800, 0.8, 0.03);
-            const set = [[220, 294, 370], [294, 247, 370], [185, 277, 330]][Math.floor(Math.random() * 3)]; set.forEach((f, i) => { if (i < 2 || Math.random() < 0.6) { const late = 0.12 + i * (0.17 + Math.random() * 0.07); warm('triangle', [f * 1.02, f], late, 0.34, 0.05 - i * 0.009, 900); warm('sine', [f * 3.9, f * 3.8], late, 0.05, 0.008, 1800); } });
-        }
-        // 星藍：像小翅膀拍了一下，悶悶地往上飄
-        function playBlueFlySfx() {
-            if (!canPlaySfx('bluefly', 90)) return; const f = 250 + Math.random() * 70, v = warm('triangle', [f, f * 1.32, f * 1.22], 0, 0.5, 0.05, 750), beat = audioCtx.createOscillator(), depth = audioCtx.createGain(), flap = audioCtx.createGain();
-            beat.frequency.value = 15 + Math.random() * 5; depth.gain.value = 0.4; flap.gain.value = 0.6; beat.connect(depth).connect(flap.gain); v.gain.disconnect(); v.gain.connect(flap).connect(sfxBus); beat.start(v.t); beat.stop(v.t + 0.9);
+            if (!canPlaySfx('gold', 30)) return; const f = [2093, 2349, 2637][Math.floor(Math.random() * 3)];
+            const gem = (pitch, late, level) => { ping(pitch, late, 0.22, level); ping(pitch * 2.41, late, 0.07, level * 0.3); };
+            gem(f, 0, 0.05); if (Math.random() < 0.6) gem(f * 1.335, 0.11, 0.032);
         }
 
         // 超時指針聲：滴、答交替，像翻牌鐘裡的小齒輪（屬於計時提醒，不受特效音開關影響）
