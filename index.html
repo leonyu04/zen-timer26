@@ -214,7 +214,7 @@
     #until-start { width: 100%; background: rgba(139,115,85,0.35); border-color: rgba(139,115,85,0.6); color: #fff; letter-spacing: 2px; }
     #until-field { justify-content: center; } #until-field input { width: 46px; text-align: center; } #until-field b { font-size: 24px; color: #888; line-height: 1; margin-top: -3px; }
     #until-ampm { -webkit-appearance: none; appearance: none; background: rgba(139,115,85,0.35); border: none; border-radius: 6px; padding: 6px 9px; color: #fff; font-family: inherit; font-size: 13px; cursor: pointer; } #until-ampm:disabled { opacity: 0.35; }
-    @media (max-height: 440px) { #until-face { flex-direction: row; gap: 34px; --bh: 70vh; } .bottle-text { margin-top: 0; text-align: left; } .bottle-digits { font-size: 17vh; } }
+    @media (max-height: 440px) { #until-face { flex-direction: row; gap: 34px; --bh: 70vh; } }
 
     /* ===== 手動選單按鈕 ===== */
     .menu-btn {
@@ -455,8 +455,6 @@
     .ctl-line { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.07); font-size: 12px; color: #999; }
     .ctl-line.first { margin-top: 0; padding-top: 0; border-top: none; }
     .ctl-volume.off { opacity: 0.35; pointer-events: none; }
-    .ctl-sub { font-size: 12px; color: #999; margin: 10px 0 6px; }
-    .ctl-head + .ctl-sub { margin-top: 0; }
     .ctl-switch { -webkit-appearance: none; appearance: none; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12); border-radius: 20px; padding: 5px 14px; color: #b5b5b5; font-family: inherit; font-size: 12px; cursor: pointer; }
     .ctl-switch:hover { background: rgba(139,115,85,0.4); color: #fff; }
     .ctl-switch.active { background: rgba(139,115,85,0.6); border-color: #8B7355; color: #fff; }
@@ -601,12 +599,53 @@
     .whale.gold > svg, .whale.gold .whale-calf svg { filter: sepia(1) saturate(3.2) hue-rotate(-8deg) brightness(1.25); }
 
     /* ===== 獎勵頁 ===== */
+    /* ===== 主題與造型 ===== */
+    .scene { position: absolute; inset: 0; pointer-events: none; background: center bottom / cover no-repeat; opacity: 0; transition: opacity 0.8s ease; }
+    .themed .scene { opacity: 1; } #scene-sky { z-index: -3; } #scene-far { z-index: 1; } #relic-layer { position: absolute; inset: 0; z-index: 2; overflow: hidden; } #scene-near { z-index: 3; } html[data-theme=wood] #relic-layer { z-index: 3; } /* 白鹿站在樹林前面 */
+    #fireflies-near { position: absolute; inset: 0; z-index: 4; opacity: 0; transition: opacity 2s ease; } .themed #fireflies-layer { z-index: 2; } .themed #hidden-layer { z-index: 4; }
+    #milky { position: absolute; inset: 0; opacity: 0; transition: opacity 2s ease; } #milky canvas { width: 100%; height: 100%; object-fit: cover; }
+    html:not(.themed) #relic-layer { display: none; }
+    .relic { position: absolute; left: 0; top: 0; opacity: 0; } .relic svg { display: block; width: 100%; }
+    .relic.stone { width: clamp(84px, 11vw, 150px); } .relic.dune { width: clamp(58px, 7.5vw, 104px); } .relic.wood { width: clamp(74px, 9vw, 128px); filter: drop-shadow(0 0 14px rgba(214,236,214,0.35)); } .relic.ice { width: clamp(96px, 12vw, 170px); }
+    html[data-theme=stone] { --card: linear-gradient(160deg,#a97c4b,#8a6238 55%,#6f4d2b); --seam: #3b2614; --ink: #c79a63; }
+    html[data-theme=dune] { --card: linear-gradient(180deg,#33264a,#281d3b); --seam: #171024; --ink: #e8b797; --round: min(5vw,5vh); }
+    html[data-theme=wood] { --card: linear-gradient(180deg,#1a2c24,#101e18); --seam: #07100c; --ink: #a3bda6; --round: 8px; }
+    html[data-theme=ice] { --card: linear-gradient(180deg,#213349,#182739); --seam: #0c1622; --ink: #a9cbe0; --round: min(1.2vw,1.2vh); }
+    .themed .flip-unit:not(.tiny) { background: var(--card); border-radius: var(--round, min(3vw,3vh)); } html[data-theme=dune] .flip-unit:not(.tiny) { box-shadow: 0 18px 50px rgba(30,14,40,.45); }
+    .themed .flip-unit:not(.tiny) .card { background: inherit; background-size: 100% 200%; } .themed .flip-unit:not(.tiny) .card.bottom { background-position: 0 100%; }
+    .themed .card.top { border-radius: var(--round, min(3vw,3vh)) var(--round, min(3vw,3vh)) 0 0; } .themed .card.bottom { border-radius: 0 0 var(--round, min(3vw,3vh)) var(--round, min(3vw,3vh)); }
+    .themed .card.top span { line-height: 0; transform: translateY(50%); } .themed .card.bottom span { line-height: 0; transform: translateY(-50%); }
+    .face { display: block; } .card .face.nf { height: min(35.5vw,36.5vh); } .card .face.carve { height: min(44vw,41vh); } .tiny-sec-text .face.nf { height: min(7.4vw,6.6vh); } .tiny-sec-text .face.carve { height: min(8.4vw,7.4vh); }
+    .themed .flip-unit:not(.tiny)::after { background: var(--seam); } .themed .ampm:not(.overtime), .themed #mini-clock, .themed .tiny-sec-text { color: var(--ink); } .themed #mini-clock.show { opacity: 0.6; }
+    .dyed:not(.themed) .card, .dyed:not(.themed) .tiny-sec-text { color: var(--digit); }
+    .dyed-water .water-layer-1 { background-color: var(--water-a); } .dyed-water .water-layer-2 { background-color: var(--water-b); }
+    html[data-flip] .flip-unit:not(.tiny) .flip-top, html[data-flip] .flip-unit:not(.tiny) .flip-bottom { transform: none; }
+    html[data-flip=fade] .flip-unit:not(.tiny) .flip-top { animation: lookOut 0.75s ease both; } html[data-flip=fade] .flip-unit:not(.tiny) .flip-bottom { animation: lookOut 0.75s ease both reverse; }
+    html[data-flip=sweep] .flip-unit:not(.tiny) .flip-top { animation: sweepOut 0.75s cubic-bezier(.5,0,.3,1) both; } html[data-flip=sweep] .flip-unit:not(.tiny) .flip-bottom { animation: sweepIn 0.75s cubic-bezier(.5,0,.3,1) both; }
+    html[data-flip=curtain] .flip-unit:not(.tiny) .flip-top { animation: curtainOut 0.38s ease-in both; } html[data-flip=curtain] .flip-unit:not(.tiny) .flip-bottom { animation: curtainIn 0.38s ease-out 0.38s both; }
+    @keyframes lookOut { from { opacity: 1; } to { opacity: 0; } } @keyframes sweepOut { from { clip-path: inset(0); } to { clip-path: inset(0 0 0 100%); } } @keyframes sweepIn { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+    @keyframes curtainOut { from { clip-path: inset(0); } to { clip-path: inset(100% 0 0 0); } } @keyframes curtainIn { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+    #charm { position: absolute; left: 9%; top: 100%; width: min(5vw, 4.6vh); pointer-events: none; transform-origin: 50% 0; animation: charmSway 7s ease-in-out infinite alternate; opacity: 0.75; } #charm svg { display: block; width: 100%; }
+    #charm path, #charm circle { fill: none; stroke: #8B7355; stroke-width: 1.4; } #charm .full { fill: #b8955f; stroke: none; } #charm .slit { stroke: #4b3a24; stroke-width: 1.1; } @keyframes charmSway { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+
+    .set-label i { font-style: normal; font-weight: 400; color: #777; letter-spacing: 0; margin-left: 10px; }
+    .purse { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px 2px; padding: 12px 4px; margin-bottom: 8px; border-radius: 12px; background: rgba(255,255,255,0.04); text-align: center; }
+    .purse div { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0; } .purse i { font-style: normal; font-size: 15px; line-height: 1.2; } .purse b { font: 400 14px 'Oswald', sans-serif; color: #e4e4e4; } .purse small { font-size: 10px; color: #888; }
+    .rw-pass { margin: 6px 0; font-size: 12px; color: #d9c3a0; }
+    .look-row { display: flex; align-items: center; gap: 10px; } .look-row b { font-size: 14.5px; color: #e4e4e4; white-space: nowrap; } .look-row span { font-size: 11.5px; color: #888; line-height: 1.4; } .look-row .rw-btn { margin-left: auto; }
+    .look-plain { -webkit-appearance: none; appearance: none; display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 12px 14px; margin-bottom: 10px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.1); background: #0c0c0c; color: #ccc; font: inherit; font-size: 14px; cursor: pointer; } .look-plain span { font-size: 12px; color: #999; } .look-plain.on, .look-card.on { border-color: #8B7355; } .look-plain.on span { color: #d9c3a0; }
+    .look-card { flex: none; border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 0 12px 12px; margin-bottom: 10px; background: rgba(255,255,255,0.04); overflow: hidden; }
+    .look-pic { display: flex; justify-content: center; align-items: center; gap: 5px; height: 112px; margin: 0 -12px 10px; background: center bottom / cover no-repeat; } .look-pic i { display: grid; place-items: center; width: 60px; height: 72px; border-radius: 6px; } .look-pic .face { height: 47px; } .look-pic .face.carve { height: 54px; }
+    .look-pic .stone { background: linear-gradient(160deg,#a97c4b,#6f4d2b); } .look-pic .dune { background: #2d2142; border-radius: 9px; } .look-pic .wood { background: #15251e; border-radius: 3px; } .look-pic .ice { background: #1d2d41; border-radius: 3px; }
+    .look-group { flex: none; padding: 13px 12px; margin-bottom: 8px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.08); background: rgba(255,255,255,0.04); } .look-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .look-chip { -webkit-appearance: none; appearance: none; display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px; border-radius: 18px; border: 1px dashed rgba(255,255,255,0.18); background: none; color: #8a8a8a; font: inherit; font-size: 12.5px; cursor: pointer; } .look-chip.has { border: 1px solid rgba(255,255,255,0.14); color: #ccc; background: rgba(255,255,255,0.05); } .look-chip.on { border-color: #8B7355; background: rgba(139,115,85,0.4); color: #fff; }
+    .look-chip i { width: 13px; height: 13px; border-radius: 50%; } .look-chip small { font-size: 11px; color: #999; }
+    .hid-card svg { overflow: visible; }
+    #cloud-ask { position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom)); transform: translate(-50%, 12px); z-index: 90; display: flex; align-items: center; gap: 8px; max-width: calc(100vw - 32px); box-sizing: border-box; padding: 7px 8px 7px 16px; border-radius: 22px; border: 1px solid rgba(139,115,85,0.5); background: rgba(20,18,16,0.94); color: #bbb; font-size: 12.5px; opacity: 0; visibility: hidden; transition: opacity 0.5s, transform 0.5s, visibility 0.5s; }
+    #cloud-ask.show { opacity: 1; visibility: visible; transform: translate(-50%, 0); } #cloud-ask button { -webkit-appearance: none; appearance: none; flex: none; min-height: 32px; padding: 0 12px; border-radius: 16px; border: none; background: rgba(139,115,85,0.45); color: #eee; font: inherit; cursor: pointer; } #cloud-ask button[data-cloud=later] { background: none; color: #888; padding: 0 8px; }
+    @media (max-width: 520px) { #cloud-ask { width: calc(100vw - 24px); bottom: calc(76px + env(safe-area-inset-bottom)); justify-content: flex-end; flex-wrap: wrap; } #cloud-ask span { flex: 1 1 auto; } }
     .rw-tabs { display: flex; gap: 5px; margin-bottom: 10px; }
     .rw-intro { font-size: 12px; line-height: 1.7; color: #a5a5a5; margin: 0 2px 4px; }
-    .rw-tag { display: inline-block; margin-right: 6px; padding: 1px 6px; border-radius: 5px; font-size: 10px; font-weight: 400; vertical-align: 1px; }
-    .rw-tag.real { background: rgba(120,190,130,0.18); color: #9fd3a8; }
-    .rw-tag.app { background: rgba(120,170,240,0.18); color: #a6c8f5; }
-    #rewards-body details { margin-top: 18px; } #rewards-body summary { font-size: 12.5px; color: #8B7355; font-weight: 700; cursor: pointer; padding: 6px 2px; }
     #view-rewards, #view-board { transform: translateX(120%); opacity: 0; visibility: hidden; }
     #view-rewards.active, #view-board.active { transform: translateX(0); opacity: 1; visibility: visible; }
     /* 排行榜 */
@@ -635,11 +674,6 @@
     .rw-need i::after { content: ''; display: block; height: 100%; width: var(--p); background: #8B7355; border-radius: 3px; }
     .rw-need.met, .rw-need.met b { color: #d9c3a0; }
     .rw-need b { font-weight: 400; font-family: 'Oswald', sans-serif; }
-    .rw-table { width: 100%; border-collapse: collapse; font-size: 11.5px; text-align: right; }
-    .rw-table th, .rw-table td { padding: 5px 2px; border-bottom: 1px solid rgba(255,255,255,0.06); font-weight: 400; }
-    .rw-table th { color: #8B7355; }
-    .rw-table td:first-child, .rw-table th:first-child { text-align: left; white-space: nowrap; }
-    body.meteor-show #universe-layer, body.meteor-show #shooting-stars-layer, body.firefly-show #universe-layer, body.firefly-show #fireflies-layer { opacity: 1 !important; }
     .whale-calf { position: absolute; width: 34%; }
     .whale-name { position: absolute; left: 50%; top: 104%; transform: translateX(-50%); font-family: 'Noto Serif JP', serif; font-size: 13px; letter-spacing: 3px; color: #bfe0ff; opacity: 0.55; white-space: nowrap; }
     .whale-name.flip { transform: translateX(-50%) scaleX(-1); }
@@ -844,9 +878,6 @@
     #view-settings { transform: translateX(120%); opacity: 0; visibility: hidden; }
     #view-settings.active { transform: translateX(0); opacity: 1; visibility: visible; }
     
-    .drawer-summary { background: rgba(255, 255, 255, 0.04); padding: 12px 15px; border-radius: 8px; margin-bottom: 10px; font-size: 15px; color: #666666; border: 1px solid rgba(255,255,255,0.08); letter-spacing: 1px; line-height: 1.6; }
-    .drawer-summary.last { margin-bottom: 20px; }
-    .drawer-summary .summary-date { font-family: 'Playfair Display SC', serif; font-size: 12px; color: #888; margin-bottom: 5px; letter-spacing: 1px; text-transform: uppercase;}
     .playfair-num { font-family: 'Playfair Display SC', serif; font-weight: 700; color: #ffffff; }
     .sub-time-unit { font-family: 'Playfair Display SC', serif; font-weight: 400; color: #666666; font-size: 13px; margin: 0 2px; text-transform: lowercase;}
     .sub-time-cn { font-family: 'Noto Serif JP', serif; font-size: 12px; font-weight: 400; color: #666666;}
@@ -877,17 +908,10 @@
     .add-subject button { background: rgba(139, 115, 85, 0.3); border: 1px solid rgba(139, 115, 85, 0.5); color: #fff; border-radius: 6px; padding: 0 15px; cursor: pointer; font-size: 18px; transition: background 0.2s; }
     .add-subject button:hover { background: rgba(139, 115, 85, 0.6); }
 
-    .switch { position: relative; display: inline-block; width: 44px; height: 24px; }
-    .switch input { opacity: 0; width: 0; height: 0; }
-    .slider { position: absolute; cursor: pointer; inset: 0; background-color: #333; transition: .4s; border-radius: 34px; }
-    .slider:before { position: absolute; content: ""; height: 16px; width: 16px; left: 4px; bottom: 4px; background-color: #666; transition: .4s; border-radius: 50%; }
-    input:checked + .slider { background-color: #8B7355; }
-    input:checked + .slider:before { transform: translateX(20px); background-color: #fff; }
 
     .unlock-badge { position: absolute; top: 50%; right: 5px; width: 8px; height: 8px; background-color: #e74c3c; border-radius: 50%; box-shadow: 0 0 10px #e74c3c; }
     .mobile-badge { top: 6px; right: 6px; width: 8px; height: 8px; }
 
-    .action-btn-group { display: flex; gap: 10px; margin-top: 5px; }
     .action-btn { flex: 1; background: rgba(139, 115, 85, 0.2); border: 1px solid rgba(139, 115, 85, 0.4); color: #b5b5b5; padding: 10px 0; border-radius: 8px; cursor: pointer; font-family: 'Noto Serif JP', serif; font-size: 14px; transition: all 0.2s; font-weight: 700; letter-spacing: 1px; }
     .action-btn:hover { background: rgba(139, 115, 85, 0.4); color: #fff; }
     .action-btn.active { background: rgba(139, 115, 85, 0.7); color: #fff; border-color: #8B7355; }
@@ -936,6 +960,7 @@
 <body>
     <svg width="0" height="0" style="position: absolute;">
         <defs>
+            <linearGradient id="g-stone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d130a"/><stop offset="1" stop-color="#3a2615"/></linearGradient>
             <clipPath id="flask-mask" clipPathUnits="objectBoundingBox">
                 <path d="M 0.3 0 C 0.4 0.02, 0.6 0.02, 0.7 0 C 0.65 0.08, 0.58 0.12, 0.55 0.15 C 0.9 0.3, 0.95 0.6, 0.65 1.0 L 0.35 1.0 C 0.05 0.6, 0.1 0.3, 0.45 0.15 C 0.42 0.12, 0.35 0.08, 0.3 0 Z"></path>
             </clipPath>
@@ -951,9 +976,11 @@
         <div class="unlock-badge mobile-badge" id="mobile-unlock-badge" style="display: none;"></div>
     </div>
 
+    <div class="scene" id="scene-sky"></div>
     <div id="universe-layer">
-        <div id="stars-container"><div id="stars-layer"></div></div><div id="stars-lite"></div><div id="weave-lite"></div><div id="constellations"></div><div id="hidden-layer"></div>
+        <div id="milky"></div>        <div id="stars-container"><div id="stars-layer"></div></div><div id="stars-lite"></div><div id="weave-lite"></div><div id="constellations"></div><div id="hidden-layer"></div>
         <div id="fireflies-layer"></div><div id="north-star"></div><div id="whale-layer"></div><div id="shooting-stars-layer"></div>
+        <div class="scene" id="scene-far"></div><div class="scene" id="scene-near"></div><div id="relic-layer"></div><div id="fireflies-near"></div>
     </div>
 
     <div class="backlight" id="backlight"></div>
@@ -1041,6 +1068,7 @@
                     <button class="panel-btn" onclick="backupToGoogleDrive()">↑ 備份到雲端</button>
                     <button class="panel-btn" onclick="restoreFromGoogleDrive()">↓ 從雲端還原</button>
                 </div>
+                <div class="ctl-line first" style="margin-top:12px;"><span>每 30 分鐘自動備份</span><button class="ctl-switch" id="auto-backup">關</button></div>
                 <p class="env-note" id="sync-note" style="margin-top:8px;"></p>
 
                 <div class="set-label">禮包碼</div>
@@ -1201,6 +1229,7 @@
             <div class="card-wrapper">
                 <div class="flip-unit" id="hours"></div>
                 <div class="ampm" id="ampm">PM</div>
+                <div id="charm" aria-hidden="true"></div>
             </div>
 
             <div class="flip-unit" id="minutes"></div>
@@ -1230,6 +1259,8 @@
     <button class="reset-btn" id="reset-btn">↺ 重置</button>
 
     <div id="peek-note"><span id="peek-text"></span><b id="peek-time"></b><button id="peek-stop"></button></div>
+
+    <div id="cloud-ask" role="status"></div>
 
     <div id="tour" role="dialog" aria-modal="true" aria-label="新手導覽"><div id="tour-spot"></div><div id="tour-card"></div></div>
 
@@ -1320,7 +1351,7 @@
         const restoredFromCloud = (() => {
             let data; try { data = JSON.parse(localStorage.getItem('zenRestore')); } catch (e) {}
             localStorage.removeItem('zenRestore'); if (!data) return false;
-            const keepLocal = ['zenLiteSky', 'zenReminder', 'zenNotif', 'zenTour', 'zenBoardAuth', ...(localStorage.getItem('zenBoardAuth') ? ['zenBoard'] : [])].filter(key => localStorage.getItem(key) !== null); // 和裝置有關的設定，這台設過就保留
+            const keepLocal = ['zenLiteSky', 'zenReminder', 'zenNotif', 'zenTour', 'zenBoardAuth', 'zenAutoBackup', ...(localStorage.getItem('zenBoardAuth') ? ['zenBoard'] : [])].filter(key => localStorage.getItem(key) !== null); // 和裝置有關的設定，這台設過就保留
             let next = data.storage;
             if (next) Object.keys(localStorage).filter(key => key.startsWith('zen') && !keepLocal.includes(key)).forEach(key => localStorage.removeItem(key));
             else { // 舊版備份只有部分欄位：有的換上，沒有的保留這台原本的
@@ -1339,6 +1370,7 @@
             return true;
         })();
 
+        var autoAsk = ''; // 自動備份在等什麼：login 要重新登入、conflict 雲端有別台的備份
         let isTimerMode = false;
         let isPaused = false; 
         let timerSeconds = parseInt(localStorage.getItem('zenTimerSeconds')) || 0;
@@ -1476,49 +1508,71 @@ if (savedTimerMode) {
         // 排行榜的共用資料庫（Firebase）。空著的時候排行榜只顯示自己
         const BOARD = { key: 'AIzaSyCpU0VpK_MT2RO86RNjDj8HSAuVBZda67E', db: 'https://moneysaver-5ccc5-default-rtdb.firebaseio.com' };
 
-        const BACKUP_SKIP = ['zenRestore', 'zenSync', 'zenBoardAuth']; // 只跟這台裝置有關，不進備份
+        const BACKUP_SKIP = ['zenRestore', 'zenSync', 'zenBoardAuth', 'zenAutoBackup', 'zenAutoMark']; // 只跟這台裝置有關，不進備份
         function backupSummary() { return `連勝 ${getStreak()} 天、今天 ${Math.floor(totalDailySecondsGlobal / 60)} 分鐘、收藏 ${Object.values(meteorCollection).reduce((sum, n) => sum + n, 0)} 個`; }
         function shortTime(stamp) { const d = new Date(stamp); return `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; }
         // 記住這台裝置最後一次和雲端一致是哪一份，才看得出另一台是不是更新過
         function lastSync() { return parseInt(localStorage.getItem('zenSync')) || 0; }
         function markSync(stamp) { localStorage.setItem('zenSync', stamp); showSyncNote(); }
-        function showSyncNote() { document.getElementById('sync-note').innerText = lastSync() ? `這台上次與雲端同步：${shortTime(lastSync())}` : '時數、收藏、獎勵、四季與設定，都存進你的雲端硬碟'; }
-
-        // 雲端備份主函式
-        function backupToGoogleDrive() {
-            // 這個程式存的資料名稱都以 zen 開頭，整包帶走，以後新增的項目也不會漏
-            saveSubjects(); saveRewards(); if (until) saveUntil(); else saveTimerSeconds(); // 正在跑的也先存好，備份到的才是這一秒的進度
-            const storage = {};
-            for (let i = 0; i < localStorage.length; i++) { const key = localStorage.key(i); if (key.startsWith('zen') && !BACKUP_SKIP.includes(key)) storage[key] = localStorage.getItem(key); }
-            const backupData = { version: 2, timestamp: Date.now(), storage, summary: backupSummary() };
-
-            const fileContent = JSON.stringify(backupData, null, 2);
-            const file = new Blob([fileContent], { type: 'application/json' });
-
-            // 呼叫 Google Token 授權視窗
-            const tokenClient = google.accounts.oauth2.initTokenClient({
-                client_id: CLIENT_ID,
-                scope: SCOPES,
-                callback: async (response) => {
-                    if (response.error !== undefined) {
-                        showTextToast("❌ 授權失敗", 2500);
-                        return;
-                    }
-                    showTextToast("☁️ 正在備份至 Google 雲端...", 2000);
-                    try {
-                        const cloud = await downloadFileFromDrive(response.access_token);
-                        if (cloud && cloud.timestamp !== lastSync() && !confirm(`雲端有一份這台裝置還沒同步過的備份。\n\n雲端（${shortTime(cloud.timestamp)}）：${cloud.summary || '舊版備份'}\n這台：${backupData.summary}\n\n按「確定」會用這台的資料蓋掉雲端。\n如果雲端那份比較新，請按「取消」，改按「從雲端還原」。`)) { showTextToast('已取消，雲端資料沒有變動', 3000); return; }
-                        await uploadFileToDrive(response.access_token, file);
-                        markSync(backupData.timestamp);
-                        showTextToast("✨ 雲端備份成功！", 3000);
-                    } catch (err) {
-                        console.error(err);
-                        showTextToast("❌ 備份上傳失敗", 2500);
-                    }
-                },
-            });
-            tokenClient.requestAccessToken({ prompt: '' });
+        function showSyncNote() {
+            const on = autoBackupOn(), note = autoAsk === 'conflict' ? '\n雲端有另一台的備份，自動備份先停著，等你選要用哪一份' : autoAsk === 'login' ? '\n要重新確認一次 Google 登入，才能繼續自動備份' : '';
+            document.getElementById('sync-note').innerText = lastSync() ? `這台上次與雲端同步：${shortTime(lastSync())}${on ? note : ''}` : '時數、收藏、獎勵、四季與設定，都存進你的雲端硬碟。備份過一次之後，就會自動備份';
+            const button = document.getElementById('auto-backup'); button.innerText = on ? '開' : '關'; button.classList.toggle('active', on);
         }
+        // 這個程式存的資料名稱都以 zen 開頭，整包帶走，以後新增的項目也不會漏
+        function packBackup() {
+            saveSubjects(); saveRewards(); if (until) saveUntil(); else saveTimerSeconds(); // 正在跑的也先存好，備份到的才是這一秒的進度
+            const storage = {}; for (const key of Object.keys(localStorage).sort()) if (key.startsWith('zen') && !BACKUP_SKIP.includes(key)) storage[key] = localStorage.getItem(key);
+            return { version: 2, timestamp: Date.now(), storage, summary: backupSummary() };
+        }
+        async function sendBackup(token, data) { await uploadFileToDrive(token, new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' })); localStorage.setItem('zenAutoMark', backupMark(data)); autoAsk = ''; markSync(data.timestamp); hideCloudAsk(); }
+        // 登入 Google。通行證約 1 小時，只放在記憶體裡；Google 規定要由使用者按一下才能換新的
+        let cloudPass = null;
+        function cloudLogin(then) {
+            if (!window.google) { showTextToast('Google 登入還沒載入，請確認網路後再試', 3000); return; }
+            google.accounts.oauth2.initTokenClient({ client_id: CLIENT_ID, scope: SCOPES, callback: (response) => {
+                if (response.error !== undefined) { showTextToast('❌ 授權失敗', 2500); return; }
+                cloudPass = { token: response.access_token, until: Date.now() + ((parseInt(response.expires_in) || 3600) - 120) * 1000 }; then(cloudPass.token);
+            } }).requestAccessToken({ prompt: '' });
+        }
+
+        // 手動備份
+        function backupToGoogleDrive() {
+            cloudLogin(async (token) => {
+                showTextToast("☁️ 正在備份至 Google 雲端...", 2000);
+                try {
+                    const data = packBackup(), cloud = await downloadFileFromDrive(token);
+                    if (cloud && cloud.timestamp !== lastSync() && !confirm(`雲端有一份這台裝置還沒同步過的備份。\n\n雲端（${shortTime(cloud.timestamp)}）：${cloud.summary || '舊版備份'}\n這台：${data.summary}\n\n按「確定」會用這台的資料蓋掉雲端。\n如果雲端那份比較新，請按「取消」，改按「從雲端還原」。`)) { showTextToast('已取消，雲端的備份沒有變動', 3000); return; }
+                    await sendBackup(token, data); showTextToast("✨ 雲端備份成功！", 3000);
+                } catch (err) { console.error(err); showTextToast("❌ 備份上傳失敗", 2500); }
+            });
+        }
+
+        // ===== 自動備份 =====
+        // 手動備份過一次之後才開始，每 30 分鐘看一次，資料沒變就不傳。登入過期或雲端有別台的新資料時先停下來，等休息、暫停或沒在計時的時候再問，絕不自己蓋掉
+        const AUTO_EVERY = 30 * 60 * 1000;
+        let autoTried = Date.now(), autoBusy = false, autoAskHidden = 0;
+        function autoBackupOn() { return lastSync() > 0 && localStorage.getItem('zenAutoBackup') !== 'off'; }
+        function backupMark(data) { let h = 0; const text = JSON.stringify(data.storage); for (let i = 0; i < text.length; i++) h = (h * 31 + text.charCodeAt(i)) | 0; return `${text.length}.${h}`; }
+        function hideCloudAsk() { document.getElementById('cloud-ask').classList.remove('show'); }
+        function showCloudAsk() {
+            const calm = isPaused && !document.hidden && !isViewingMode && !document.querySelector('.drawer.open') && !isTourOpen() && !isStreakOpen() && !isClaimOpen(), box = document.getElementById('cloud-ask');
+            if (!autoAsk || !autoBackupOn() || !calm || Date.now() < autoAskHidden) { hideCloudAsk(); return; } if (box.classList.contains('show') && box.dataset.why === autoAsk) return;
+            box.dataset.why = autoAsk; box.innerHTML = autoAsk === 'login' ? '<span>自動備份要再確認一次登入</span><button data-cloud="backup">繼續備份</button><button data-cloud="later" aria-label="晚點再說">×</button>'
+                : '<span>雲端有另一台的備份，要用哪一份？</span><button data-cloud="restore">用雲端的</button><button data-cloud="backup">用這台的</button><button data-cloud="later" aria-label="晚點再說">×</button>'; box.classList.add('show');
+        }
+        async function autoBackup() {
+            if (autoBusy || !autoBackupOn() || autoAsk === 'conflict' || Date.now() - Math.max(lastSync(), autoTried) < AUTO_EVERY) return;
+            const data = packBackup(); if (backupMark(data) === localStorage.getItem('zenAutoMark')) { autoTried = Date.now(); return; }
+            if (!cloudPass || cloudPass.until < Date.now()) { autoAsk = 'login'; showSyncNote(); return; }
+            autoBusy = true; autoTried = Date.now();
+            try {
+                const cloud = await downloadFileFromDrive(cloudPass.token);
+                if (cloud && cloud.timestamp !== lastSync()) autoAsk = 'conflict'; else await sendBackup(cloudPass.token, data);
+            } catch (err) { console.error(err); if (err.status === 401 || err.status === 403) { cloudPass = null; autoAsk = 'login'; } } // 其他多半是沒網路，下次再試
+            autoBusy = false; showSyncNote();
+        }
+        setInterval(() => { autoBackup(); showCloudAsk(); }, 5000);
 
         // 上傳檔案至 Google 雲端硬碟
         async function uploadFileToDrive(accessToken, file) {
@@ -1531,6 +1585,7 @@ if (savedTimerMode) {
             const searchRes = await fetch(`https://www.googleapis.com/drive/v3/files?q=name='zen_timer_backup.json' and trashed=false&orderBy=modifiedTime desc`, {
                 headers: { Authorization: `Bearer ${accessToken}` }
             });
+            if (!searchRes.ok) throw Object.assign(new Error('Search failed'), { status: searchRes.status });
             const searchData = await searchRes.json();
             
             let fileId = null;
@@ -1555,22 +1610,15 @@ if (savedTimerMode) {
                 headers: { Authorization: `Bearer ${accessToken}` },
                 body: form,
             });
-            if (!res.ok) throw new Error('Upload failed');
+            if (!res.ok) throw Object.assign(new Error('Upload failed'), { status: res.status });
         }
 
         // 雲端還原主函式
         function restoreFromGoogleDrive() {
-            const tokenClient = google.accounts.oauth2.initTokenClient({
-                client_id: CLIENT_ID,
-                scope: SCOPES,
-                callback: async (response) => {
-                    if (response.error !== undefined) {
-                        showTextToast("❌ 授權失敗", 2500);
-                        return;
-                    }
+            cloudLogin(async (token) => {
                     showTextToast("🔍 正在尋找雲端備份...", 2000);
                     try {
-                        const data = await downloadFileFromDrive(response.access_token);
+                        const data = await downloadFileFromDrive(token);
                         if (!data) {
                             showTextToast("⚠️ 找不到雲端備份檔案", 3000);
                             return;
@@ -1583,9 +1631,7 @@ if (savedTimerMode) {
                         console.error(err);
                         showTextToast("❌ 還原失敗", 2500);
                     }
-                },
             });
-            tokenClient.requestAccessToken({ prompt: '' });
         }
 
         // 從 Google 雲端硬碟下載備份檔
@@ -1593,6 +1639,7 @@ if (savedTimerMode) {
             const searchRes = await fetch(`https://www.googleapis.com/drive/v3/files?q=name='zen_timer_backup.json' and trashed=false&orderBy=modifiedTime desc`, {
                 headers: { Authorization: `Bearer ${accessToken}` }
             });
+            if (!searchRes.ok) throw Object.assign(new Error('Search failed'), { status: searchRes.status });
             const searchData = await searchRes.json();
             
             if (!searchData.files || searchData.files.length === 0) {
@@ -1607,6 +1654,15 @@ if (savedTimerMode) {
             if (!fileRes.ok) throw new Error('Download failed');
             return await fileRes.json();
         }
+
+        document.getElementById('auto-backup').addEventListener('click', () => {
+            if (!lastSync()) { showTextToast('先按一次「備份到雲端」，之後就會自動備份', 3500); return; }
+            localStorage.setItem('zenAutoBackup', autoBackupOn() ? 'off' : 'on'); showSyncNote(); if (!autoBackupOn()) hideCloudAsk();
+        });
+        document.getElementById('cloud-ask').addEventListener('click', (e) => {
+            e.stopPropagation(); const what = (e.target.closest('button') || { dataset: {} }).dataset.cloud; if (!what) return; hideCloudAsk(); autoAskHidden = Date.now() + (what === 'later' ? AUTO_EVERY : 60000);
+            if (what === 'backup') backupToGoogleDrive(); else if (what === 'restore') restoreFromGoogleDrive();
+        });
 
         // 🎁 兌換碼處理邏輯（含 ZEN666 每日限領 3 次限制）
         function redeemCode() {
@@ -1808,12 +1864,12 @@ if (savedTimerMode) {
                 let layer = document.createElement('div');
                 layer.className = 'star-layer';
                 
-                let size = (Math.random() * 1.5 + 0.8).toFixed(1); 
+                let size = ((j + Math.random()) / numLayers * 1.5 + 0.8).toFixed(1); // 大小平均分散，不會剛好整片都是小星星 
                 layer.style.width = size + 'px';
                 layer.style.height = size + 'px';
                 
                 let duration = (Math.random() * 4 + 3).toFixed(1); 
-                let delay = -(Math.random() * 10).toFixed(1); 
+                let delay = -((j * 5 % numLayers) / numLayers * 2 * duration).toFixed(1); // 明暗輪流，不會一起變暗 
                 
                 layer.style.animation = `twinkleLayer ${duration}s infinite alternate ease-in-out ${delay}s`;
 
@@ -2139,14 +2195,6 @@ let steps = 0;
         }, removeTime);
         }
 
-        function addTestRecord() {
-            const isChecked = document.getElementById('chk-test-300').checked;
-            if (isChecked) {
-                subjects.push({ id: Date.now(), name: '測試用 300 分鐘任務', totalSeconds: 18000, sessions: 1 });
-                saveSubjects(); renderDrawer(); showTextToast('已加入 300 分鐘測試記錄，解鎖控制台', 3000);
-            }
-        }
-
         // 左側欄的四個分頁：records 任務、rewards 獎勵、board 排行榜、settings 設定
         function showDrawerView(name) {
             document.getElementById('view-records').classList.toggle('hidden', name !== 'records');
@@ -2154,11 +2202,10 @@ let steps = 0;
             document.querySelectorAll('#drawer-nav button').forEach(b => b.classList.toggle('active', b.dataset.view === name));
             document.getElementById('view-' + name).scrollTop = 0; if (name === 'rewards') renderRewards(); if (name === 'board') openBoard();
         }
-        function toggleSettingsView(show) { showDrawerView(show ? 'settings' : 'records'); }
         // 每次打開都從任務開始，不停在上次離開的地方
         function resetDrawer() {
             const drawer = document.getElementById('drawer'); drawer.classList.add('no-slide');
-            rewardTab = 'real'; document.querySelector('.set-guide').open = false; showDrawerView('records');
+            rewardTab = 'theme'; document.querySelector('.set-guide').open = false; showDrawerView('records');
             void drawer.offsetWidth; drawer.classList.remove('no-slide');
         }
 
@@ -2227,26 +2274,12 @@ let steps = 0;
             el.innerText = `${stage.icon} ${stage.name}${effect ? '　·　' + effect : ''}`;
         }
 
-        // 判斷是否為第一天使用
-        function isFirstDay() {
-            const today = new Date().toDateString();
-            let installDate = localStorage.getItem('zenInstallDate');
-            if (!installDate) {
-                localStorage.setItem('zenInstallDate', today);
-                return true;
-            }
-            return installDate === today;
-        }
-
-        // 判斷今天右側環境自訂是否已解鎖
-        function isRightDrawerUnlockedToday() {
-    return totalDailySecondsGlobal >= UNLOCK_CUSTOM_THRESHOLD; 
-}
-
         // 判斷今天右側環境自訂是否已解鎖（僅依據當天總專注時長）
         function isRightDrawerUnlockedToday() {
             return totalDailySecondsGlobal >= UNLOCK_CUSTOM_THRESHOLD; // 14400秒 (240分鐘)
         }
+
+        function canDress() { return isRightDrawerUnlockedToday() || !!(rewardState().owned || {}).key; } // 背光和季節：有夜空鑰匙就不用等
 
         function checkAndUnlockDrawer(totalSec) {
             totalDailySecondsGlobal = totalSec;
@@ -2256,18 +2289,16 @@ let steps = 0;
             document.getElementById('mobile-right-btn').style.display = 'flex';
 
             // 2. 檢查當天時長是否達標，更新環境開關的互動狀態
-            const unlocked = isRightDrawerUnlockedToday();
-            document.querySelectorAll('.env-lock').forEach(el => el.classList.toggle('locked', !unlocked));
-            document.querySelectorAll('.env-grid input').forEach(chk => { chk.disabled = !unlocked && !chk.closest('.owned'); });
-            document.getElementById('env-note').innerText = unlocked ? '今日已解鎖，可以自由搭配' : `再專注 ${Math.ceil((UNLOCK_CUSTOM_THRESHOLD - totalSec) / 60)} 分鐘解鎖自訂\n特效達標時仍會自動出現`;
+            const unlocked = isRightDrawerUnlockedToday(), dress = canDress(), open = (el) => unlocked || dress && (el.id === 'season-pick' || el.id === 'emoji-selector');
+            document.querySelectorAll('.env-lock').forEach(el => el.classList.toggle('locked', !open(el)));
+            document.querySelectorAll('.env-grid input').forEach(chk => { chk.disabled = !open(chk.closest('.env-grid')) && !chk.closest('.owned'); });
+            document.getElementById('env-note').innerText = unlocked ? '今日已解鎖，可以自由搭配' : `再專注 ${Math.ceil((UNLOCK_CUSTOM_THRESHOLD - totalSec) / 60)} 分鐘解鎖${dress ? '特效開關' : '自訂'}\n特效達標時仍會自動出現`;
         }
-        // 💡 用於追蹤 5 分鐘體驗的計時器
-let trialTimeout;
 
         // 攔截未解鎖時點擊環境開關的提示
         document.querySelectorAll('.env-lock').forEach(area => {
             area.addEventListener('click', (e) => {
-                if (isRightDrawerUnlockedToday() || e.target.closest('.owned')) return;
+                if (!area.classList.contains('locked') || e.target.closest('.owned')) return;
                 e.preventDefault(); e.stopPropagation();
                 showTextToast(`還需專注 ${Math.max(1, Math.ceil((UNLOCK_CUSTOM_THRESHOLD - totalDailySecondsGlobal) / 60))} 分鐘`, 2500);
             }, true);
@@ -2297,16 +2328,18 @@ function isEffectActive(effectName) {
 }
         function updateUniverseBackground() {
     const uLayer = document.getElementById('universe-layer');
-    if (isTimerMode && isPaused && !isViewingMode) { uLayer.style.opacity = 0; return; }
+    const resting = isTimerMode && isPaused && !isViewingMode; // 暫停時夜空收起來，有主題的話只留風景
+    if (resting && !themeNow) { uLayer.style.opacity = 0; return; }
     uLayer.style.opacity = 1;
 
     // ⭐ 改用 isEffectActive 自動判定，不用再被鎖定的 checkbox 限制
-    const ff = isEffectActive('fireflies');
-    const st = isEffectActive('stars');
-    const sh = isEffectActive('shooting');
-    const ga = isEffectActive('whale');
+    const ff = !resting && isEffectActive('fireflies');
+    const st = !resting && isEffectActive('stars');
+    const sh = !resting && isEffectActive('shooting');
+    const ga = !resting && isEffectActive('whale');
 
-    document.getElementById('fireflies-layer').style.opacity = ff ? 1 : 0;
+    document.getElementById('fireflies-layer').style.opacity = document.getElementById('fireflies-near').style.opacity = ff ? 1 : 0;
+    document.getElementById('milky').style.opacity = st ? 1 : 0;
     showStars(st);
     document.getElementById('constellations').style.opacity = st ? 1 : 0;
     document.getElementById('weave-lite').style.opacity = st && isLiteSky ? 1 : 0;
@@ -2486,7 +2519,7 @@ function isEffectActive(effectName) {
             backlight.style.visibility = 'visible';
 
             // ⭐ 修改：判斷是否達成了 240分鐘解鎖條件，且開啟了「強制鎖定背光」
-            const isUnlocked = isRightDrawerUnlockedToday();
+            const isUnlocked = canDress();
             let activeCycle = cycleIndex;
             if (isUnlocked && isCustomGlowLocked) {
                 activeCycle = customGlowIndex; // 替換為強制選擇的階段
@@ -2505,23 +2538,25 @@ function isEffectActive(effectName) {
             if (isPausedLocal) backlight.style.animationPlayState = 'paused'; else backlight.style.animationPlayState = 'running';
         }
 
+        var themeNow = '', lookReady = false; // 目前畫面上的主題（截止線時一定是空的）；造型那一段載入好了沒
         function updateUnit(id, newValue) {
             const unit = document.getElementById(id); const currentValue = unit.dataset.value;
-            if (currentValue === newValue) return; unit.dataset.value = newValue;
-            if (!currentValue || currentValue === "") { unit.innerHTML = `<div class="card top"><span>${newValue}</span></div><div class="card bottom"><span>${newValue}</span></div>`; return; }
+            if (currentValue === newValue) return; unit.dataset.value = newValue; const face = (v) => digitFace(v, id);
+            if (!currentValue || currentValue === "") { unit.innerHTML = `<div class="card top"><span>${face(newValue)}</span></div><div class="card bottom"><span>${face(newValue)}</span></div>`; return; }
+            if (id === 'minutes' && viewMode !== 'until' && (!isTimerMode || !isPaused)) lookFlip();
 
-            const staticTop = unit.querySelector('.card.top:not(.flip-top)'); if (staticTop) staticTop.innerHTML = `<span>${newValue}</span>`;
-            const flipTop = document.createElement('div'); flipTop.className = `card top flip-top`; flipTop.innerHTML = `<span>${currentValue}</span>`;
-            const flipBottom = document.createElement('div'); flipBottom.className = `card bottom flip-bottom`; flipBottom.innerHTML = `<span>${newValue}</span>`;
+            const staticTop = unit.querySelector('.card.top:not(.flip-top)'); if (staticTop) staticTop.innerHTML = `<span>${face(newValue)}</span>`;
+            const flipTop = document.createElement('div'); flipTop.className = `card top flip-top`; flipTop.innerHTML = `<span>${face(currentValue)}</span>`;
+            const flipBottom = document.createElement('div'); flipBottom.className = `card bottom flip-bottom`; flipBottom.innerHTML = `<span>${face(newValue)}</span>`;
             unit.appendChild(flipTop); unit.appendChild(flipBottom);
             setTimeout(() => {
-                const staticBottom = unit.querySelector('.card.bottom:not(.flip-bottom)'); if (staticBottom) staticBottom.innerHTML = `<span>${newValue}</span>`;
+                const staticBottom = unit.querySelector('.card.bottom:not(.flip-bottom)'); if (staticBottom) staticBottom.innerHTML = `<span>${face(newValue)}</span>`;
                 if (flipTop.parentNode) flipTop.remove(); if (flipBottom.parentNode) flipBottom.remove();
             }, 800);
         }
 
         function updateWater(secText, progress, isTimerActive) {
-            document.getElementById('sec-text').innerText = secText;
+            setSecText(secText);
             const container = document.getElementById('water-container');
             const wave1 = document.getElementById('water-wave-1'); const wave2 = document.getElementById('water-wave-2');
             
@@ -2708,7 +2743,7 @@ function isEffectActive(effectName) {
             const prevTotal = currentTotal - seconds;
             totalDailySecondsGlobal = currentTotal;
             const use = JSON.parse(localStorage.getItem('zenModeUse') || '{}'); use[engineMode()] = (use[engineMode()] || 0) + seconds; localStorage.setItem('zenModeUse', JSON.stringify(use)); // 最愛用的模式
-            logFocus(seconds); growWeave(prevTotal, currentTotal); checkFestival(prevTotal, currentTotal);
+            logFocus(seconds); growRelic(seconds, currentTotal); if (!quiet && !isUntil && !isCountdownDone()) lookTick(currentTotal); growWeave(prevTotal, currentTotal); checkFestival(prevTotal, currentTotal);
             if (!document.hidden && !(isTimerMode && isPaused)) renderWeave();
             const unlocked = prevTotal < UNLOCK_CUSTOM_THRESHOLD && currentTotal >= UNLOCK_CUSTOM_THRESHOLD;
             if (unlocked) renderDrawer();
@@ -2932,6 +2967,7 @@ function isEffectActive(effectName) {
             const v = untilView(), box = document.getElementById('bottle'), face = box.parentElement, note = document.getElementById('bottle-note'), resting = until && isPaused && !until.done;
             const top = (105 - v.level * 91).toFixed(3) + '%'; if (box.dataset.top !== top) { box.dataset.top = top; box.style.setProperty('--level', top); } // 和小水瓶同樣的滿、空位置
             const line = document.querySelector('#bottle-line i'), done = `scaleX(${(!until ? 0 : v.over ? 1 : 1 - v.level).toFixed(4)})`; if (line.style.transform !== done) line.style.transform = done;
+            if (until && !until.done && viewMode === 'until' && [1, 2].includes(Math.floor(v.sec) % 60)) wakeSpeaker(true); // 石門快要響了
             face.classList.toggle('resting', !!resting); carveTime(until && until.done ? null : v.sec);
             const rest = resting ? Math.max(0, Math.floor((Date.now() - (until.rest || Date.now())) / 1000)) : 0;
             const text = !until ? `目標 ${clockText(goalNow())}` : resting ? `休息 ${rest >= 3600 ? Math.floor(rest / 3600) + ':' : ''}${pad2(Math.floor(rest % 3600 / 60))}:${pad2(rest % 60)}` : v.over ? `超時 ${spanText(v.sec)}` : until.done ? '時間到' : `目標 ${clockText(until.end)}`;
@@ -2943,6 +2979,7 @@ function isEffectActive(effectName) {
         let nextDrop = 0;
         function leak(now) { if (!nextDrop) nextDrop = now + (60 + Math.random() * 240) * 1000; if (now < nextDrop) return; nextDrop = 0; if (viewMode === 'until' && !document.hidden && !isClockHidden && !isViewingMode && !isClaimOpen()) dropWater(); }
         function dropWater() {
+            setTimeout(() => wakeSpeaker(true), 300);
             const drop = document.getElementById('bottle-drop'), glow = document.getElementById('bottle-glow'), side = Math.random() < 0.5 ? 37 : 63, size = 0.8 + Math.random() * 0.4, line = document.getElementById('bottle-line'), fall = line.offsetTop - drop.offsetTop - drop.offsetHeight * size;
             drop.style.left = glow.style.left = side + '%';
             drop.animate([{ transform: 'translateY(-70%) scale(0.2)', opacity: 0 }, { transform: `translateY(-45%) scale(${size * 0.6})`, opacity: 0.5, offset: 0.35 }, { transform: `translateY(-22%) scale(${size * 0.9}, ${size * 0.95})`, opacity: 0.6, offset: 0.7 }, { transform: `translateY(-12%) scale(${size * 0.92}, ${size * 1.18})`, opacity: 0.6, offset: 0.9 }, { transform: `translateY(0) scale(${size})`, opacity: 0.6 }], { duration: 3600, easing: 'linear' }).onfinish = () => {
@@ -3041,7 +3078,7 @@ function isEffectActive(effectName) {
         }
 
         function syncUntilUI() { // 右下角面板裡的設定
-            const on = viewMode === 'until', busy = !!until || isPeeking(); document.getElementById('until-settings').classList.toggle('show', on); document.getElementById('clock-area').classList.toggle('until', on); if (!on) return;
+            const on = viewMode === 'until', busy = !!until || isPeeking(); document.getElementById('until-settings').classList.toggle('show', on); document.getElementById('clock-area').classList.toggle('until', on); if (lookReady) applyTheme(); if (!on) return;
             const goal = until ? until.end : goalNow(), d = new Date(goal), h = d.getHours(), fill = (id, value) => { const el = document.getElementById(id); if (document.activeElement !== el) el.value = value; el.disabled = busy; };
             fill('until-h', is24HourMode ? pad2(h) : h % 12 || 12); fill('until-m', pad2(d.getMinutes())); const half = document.getElementById('until-ampm'); half.style.display = is24HourMode ? 'none' : ''; half.innerText = h >= 12 ? 'PM' : 'AM'; half.disabled = busy;
             const hour = 3600000, first = Math.ceil((Date.now() + 25 * 60000) / hour) * hour; document.getElementById('until-quick').innerHTML = [0, 1, 2, 3].map(k => first + k * hour).map(t => `<button class="panel-btn preset-btn ${t === goal ? 'active' : ''}" data-until="${t}" ${busy ? 'disabled' : ''}>${clockText(t).replace(/ .M$/, '')}<small>${cyclesIn((t - Date.now()) / 60000)} 週期</small></button>`).join('');
@@ -3119,7 +3156,7 @@ function isEffectActive(effectName) {
         function presentHidden(h) {
             if (document.hidden) { missedHidden.push(h); return; }
             h.show(); showTextToast(`❔ 隱藏款出現：${h.name}！`, 5000);
-            if (canPlaySfx('hidden', 10)) ping(880, 0, 1.1, 0.03);
+            playVoice(h.id);
         }
         document.addEventListener('visibilitychange', () => { if (!document.hidden) missedHidden.splice(0).forEach((h, i) => setTimeout(() => presentHidden(h), 2500 + i * 6000)); });
 
@@ -3219,7 +3256,6 @@ function isEffectActive(effectName) {
                 });
             }, time * 0.6);
             setTimeout(() => { clearInterval(timer); star.remove(); }, time + 100);
-            if (canPlaySfx('hidden-meteor', 10)) whoosh(2200, 600, 0.6, 0.12);
         }
         function spawnHiddenBeast(kind) {
             const layer = document.getElementById('hidden-layer'), beast = document.createElement('div'); beast.className = 'hid-beast ' + kind; beast.innerHTML = { jelly: jellySvg, phoenix: phoenixSvg, fox: foxSvg }[kind]('live-' + kind);
@@ -3447,26 +3483,6 @@ function isEffectActive(effectName) {
                 node.el.classList.toggle('done', !weaving); node.el.style.opacity = weaving ? 1 : 0.6;
                 drawWeave(node, weaving ? w.sec / WEAVE_TIME : 1);
             });
-        }
-        // 兌換「星座之夜」：30 秒內滿天星座一起織好
-        function constellationNight() {
-            document.getElementById('drawer').classList.remove('open'); toggleRewardsView(false); document.body.classList.add('fest-show');
-            const layer = document.getElementById('hidden-layer'), size = Math.round(Math.max(90, Math.min(150, Math.min(innerWidth, innerHeight) * 0.26))), card = faceBox(), spots = [];
-            for (let i = 0; i < 400 && spots.length < 9; i++) {
-                const x = Math.random() * (innerWidth - size), y = Math.random() * (innerHeight - size);
-                if (x + size > card.left && x < card.right && y + size > card.top && y < card.bottom || spots.some(q => Math.hypot(q[0] - x, q[1] - y) < size * 1.05)) continue;
-                spots.push([x, y]);
-            }
-            spots.forEach(([x, y], i) => {
-                const shape = newShape(false), el = document.createElement('div'); el.className = 'weave-shape'; el.style.cssText = `left:${x}px; top:${y}px; width:${size}px; height:${size}px;`;
-                const at = (k) => shape.p[k].map(v => (v * size).toFixed(1));
-                el.innerHTML = `<svg viewBox="0 0 ${size} ${size}">${shape.e.map(([a, b]) => { const [x1, y1] = at(a), [x2, y2] = at(b); return `<line pathLength="1" stroke-dasharray="1 2" stroke-dashoffset="1" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`; }).join('')}${shape.p.map((_, k) => { const [cx, cy] = at(k); return `<circle class="lit" cx="${cx}" cy="${cy}" r="1.5"/>`; }).join('')}</svg>`;
-                layer.appendChild(el);
-                el.animate([{ opacity: 0 }, { opacity: 0.85, offset: 0.08 }, { opacity: 0.85, offset: 0.9 }, { opacity: 0 }], { duration: 29000 - i * 900, delay: i * 900, fill: 'both' }).onfinish = () => el.remove();
-                el.querySelectorAll('line').forEach((line, k) => line.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: 2400, delay: 1500 + i * 900 + k * 2300, fill: 'both', easing: 'ease-in-out' }));
-            });
-            setTimeout(() => document.body.classList.remove('fest-show'), 30500);
-            return '抬頭看看吧';
         }
 
         // ===== 節日彩蛋 =====
@@ -4059,10 +4075,10 @@ function isEffectActive(effectName) {
         }
         // 右側「夜空與背光」：遇見過的季節會收進來，跟其他環境開關一樣當天滿 240 分鐘可以用，四季只能選一個
         function ownsSeason(id) { return !!(rewardState().owned || {})[id]; } // 用兌換碼拿到的，不受當天時數限制
-        function pickedSeason() { const id = localStorage.getItem('zenSeasonPick'); return id && (ownsSeason(id) || isRightDrawerUnlockedToday() && (rewardState().season || {})[id]) ? SEASONS.find(x => x.id === id) || null : null; }
+        function pickedSeason() { const id = localStorage.getItem('zenSeasonPick'); return id && (ownsSeason(id) || canDress() && (rewardState().season || {})[id]) ? SEASONS.find(x => x.id === id) || null : null; }
         let seasonPickDrawn = '';
         function renderSeasonPick() {
-            const met = rewardState().season || {}, pick = localStorage.getItem('zenSeasonPick') || '', open = isRightDrawerUnlockedToday(), key = SEASONS.map(x => met[x.id] ? 1 : 0).join('') + pick + Object.keys(rewardState().owned || {}) + open; if (key === seasonPickDrawn) return; seasonPickDrawn = key;
+            const met = rewardState().season || {}, pick = localStorage.getItem('zenSeasonPick') || '', open = canDress(), key = SEASONS.map(x => met[x.id] ? 1 : 0).join('') + pick + Object.keys(rewardState().owned || {}) + open; if (key === seasonPickDrawn) return; seasonPickDrawn = key;
             document.getElementById('season-pick').innerHTML = SEASONS.map(x => { const own = ownsSeason(x.id), has = own || met[x.id]; return `<label class="set-chip ${own ? 'owned' : ''}"><input type="checkbox" data-pick="${x.id}" ${has && pick === x.id ? 'checked' : ''} ${open || own ? '' : 'disabled'}><span>${has ? `<b>${x.icon}</b>${x.name}` : '<b>❔</b>？？？'}</span></label>`; }).join('');
         }
         document.getElementById('season-pick').addEventListener('change', (e) => {
@@ -4085,7 +4101,7 @@ function isEffectActive(effectName) {
             const hit = seasonWorlds.some(w => { const r = w.canvas.getBoundingClientRect(); return r.width && w.pop((e.clientX - r.left) / w.u + w.area[0], (e.clientY - r.top) / w.u + w.area[1], (e.pointerType === 'touch' ? 13 : 7) / w.u); });
             if (hit) { e.stopPropagation(); e.preventDefault(); wakeSeason(); }
         }, true);
-        // 抓雪：滑鼠按下去就抓；手指在雪上停一下或往上提才算抓，左右掃仍然是撥雪
+        // 抓雪：滑鼠按下去就抓；手指從雪上滑過去就會滾出雪球，不用長按；從雪的外面掃進來、或滑鼠不按著掃過，仍然是撥雪
         let snowHand = null, snowClock = 0, snowGaze = null; // { w, reach }
         function snowSpot(e, x, y) {
             const w = seasonWorlds[0]; if (seasonOn !== 'winter' || !w || viewMode === 'until' || document.querySelector('.drawer.open') || isTourOpen() || isStreakOpen() || isClaimOpen()) return null;
@@ -4105,9 +4121,9 @@ function isEffectActive(effectName) {
         window.addEventListener('contextmenu', (e) => { if (snowHand) { e.preventDefault(); e.stopPropagation(); } }, true); // 手機長按抓雪時不要觸發重置
         let snowTouch = null;
         window.addEventListener('touchstart', (e) => {
-            if (snowTouch) snowTouch(); if (e.touches.length > 1) return; const t = e.touches[0], at = snowSpot(e, t.clientX, t.clientY); if (!at) return; const reach = 15 / at.w.u, ball = at.w.reachBall(at.x, at.y, reach); if (!ball && !at.w.reachSnow(at.x, at.y, reach)) return;
-            const el = e.target, from = [t.clientX, t.clientY]; let wait = 0; const take = () => { clearTimeout(wait); wait = 0; return snowGrab(at, 15); }, stop = () => { clearTimeout(wait); wait = 0; el.removeEventListener('touchmove', move); el.removeEventListener('touchend', end); el.removeEventListener('touchcancel', end); snowTouch = null; if (snowHand) { snowDrop(); return true; } };
-            const move = (m) => { const f = m.touches[0]; if (!f) return; if (wait) { const dx = f.clientX - from[0], dy = f.clientY - from[1]; if (Math.hypot(dx, dy) < 7) return; if (dy < 0 && -dy > Math.abs(dx) * 0.8) take(); else { stop(); return; } } if (snowHand) snowMove(f.clientX, f.clientY); };
+            if (snowTouch) snowTouch(); if (e.touches.length > 1) return; const t = e.touches[0], at = snowSpot(e, t.clientX, t.clientY); if (!at) return; const reach = 18 / at.w.u, ball = at.w.reachBall(at.x, at.y, reach); if (!ball && !at.w.reachSnow(at.x, at.y, reach)) return;
+            const el = e.target, from = [t.clientX, t.clientY]; let wait = 0; const take = () => { clearTimeout(wait); wait = 0; return snowGrab(at, 18); }, stop = () => { clearTimeout(wait); wait = 0; el.removeEventListener('touchmove', move); el.removeEventListener('touchend', end); el.removeEventListener('touchcancel', end); snowTouch = null; if (snowHand) { snowDrop(); return true; } };
+            const move = (m) => { const f = m.touches[0]; if (!f) return; if (wait) { const dx = f.clientX - from[0], dy = f.clientY - from[1]; if (Math.hypot(dx, dy) < 6) return; take(); } if (snowHand) snowMove(f.clientX, f.clientY); };
             const end = (m) => { if (stop()) { swipe = null; swipeEnd = performance.now(); if (m.cancelable) m.preventDefault(); } };
             el.addEventListener('touchmove', move, { passive: true }); el.addEventListener('touchend', end); el.addEventListener('touchcancel', end); snowTouch = stop; if (ball) take(); else wait = setTimeout(take, 190);
         }, { capture: true, passive: true });
@@ -4156,11 +4172,11 @@ function isEffectActive(effectName) {
             { title: '夜空會跟著你長大', text: '<div class="tour-sky"><div><i>✨</i><b>30</b>流螢</div><div><i>🔵</i><b>60</b>稀有<br>螢火蟲</div><div><i>🌌</i><b>90</b>星空與<br>織星座</div><div><i>🌠</i><b>155</b>流星雨</div><div><i>🐋</i><b>240</b>星鯨</div></div>數字是今天累積的分鐘，早上 6 點歸零。' },
             { title: '左上角：任務', open: 'records', at: ['#subject-list > *'], text: '把時間記在不同科目上。點科目就能切換，長按可以拖曳排序，最下面可以新增。' },
             { title: '每天 1 小時，火焰不熄', open: 'records', at: ['.reward-head'], text: '當天滿 1 小時，連勝就多 1 天。點這個火焰可以重看動畫，每 10 天還有一份獎勵。' },
-            { title: '讀書換獎勵', open: 'rewards', at: ['#rewards-body .rw-tabs'], text: '專注時遇見的螢火蟲和流星，可以換飲料、電影，或 App 裡的小東西。' },
+            { title: '讀書換獎勵', open: 'rewards', at: ['#rewards-body .rw-tabs'], text: '專注時遇見的螢火蟲和流星，可以換主題、季節和時鐘的小物。換到的永久都是你的。' },
             { title: '和朋友一起讀', open: 'board', at: ['#drawer-nav [data-view=board]'], text: '排行榜看得到彼此今天專注多久、現在是專注還是休息。想加入再加入，正在做的事也可以隱藏。' },
             { title: '依習慣調整', open: 'settings', at: ['.set-chips', '.remind-row'], text: '手機會卡就打開「簡化星空」。怕忘記的話，可以設定每天幾點提醒你。' },
             ...(window.documentPictureInPicture ? [{ title: '放一個小時鐘在桌面', open: 'settings', at: ['#widget-entry'], text: '打開後會浮在其他視窗上面，看得到時間、今日時數和連勝。拉扁變細條，拉窄變水瓶。這個網頁可以縮小，但不要關掉。' }] : []),
-            { title: '備份到自己的帳號', open: 'settings', at: ['#cloud-row', '#sync-note'], text: '時數、收藏、獎勵和設定，全部存進你自己的 Google 雲端硬碟。換裝置時先備份，再到另一台還原。' },
+            { title: '備份到自己的帳號', open: 'settings', at: ['#cloud-row', '#sync-note'], text: '時數、收藏、獎勵和設定，全部存進你自己的 Google 雲端硬碟。備份過一次之後，每 30 分鐘會自動再備份。換裝置時，到另一台按還原。' },
             { title: '右上角：控制台', open: 'right', at: ['#theme-drawer .ctl-card'], text: '調整音量、試聽特效音，看你的收藏。當天讀滿 240 分鐘，還能自己搭配夜空、背光和遇見過的季節。' },
             { title: '其他的，留給你發現', text: '有些東西只在專注時出現，圖鑑只留影子。<br>節日快到的時候，記得來坐滿一小時。換季的那一天，也回來看看。<br>一口氣走到底的人，和離開後又回來的人，遇見的也不一樣。<p style="margin-top:10px; font-size:12px; color:#857d70;">想再看一次：左上角 → 設定 → 重看導覽</p>' }
         ];
@@ -4273,59 +4289,328 @@ function isEffectActive(effectName) {
         showSyncNote(); if (restoredFromCloud) setTimeout(() => showTextToast('✨ 雲端還原成功！', 3500), 600);
         setInterval(checkReminder, 20000); document.addEventListener('visibilitychange', () => { if (!document.hidden) checkReminder(); });
 
-        // ===== 獎勵兌換 =====
+        // ===== 造型：主題、數字顏色、水色、翻頁動畫、聲音、掛飾 =====
+        // 主題只換翻頁時鐘（時鐘、正計時、倒數）；截止線永遠是原本的黑色。背景都畫成靜態圖，手機才不會卡
+        // land 裡 NEAR 之前是遠景（流星、星空在它後面），之後是近景
+        const rotSk=l=>l.map(s=>({c:s.c,p:s.p.map(([x,y])=>[60-x,120-y])})), SS=(...p)=>({p}), CC=(...p)=>({c:1,p});
+        const SK = {
+         dune:{0:[CC([6,28],[40,4],[54,22],[54,92],[20,116],[6,98])],1:[SS([12,32],[36,8],[36,116])],2:[SS([5,32],[40,4],[54,20],[54,44],[8,111],[57,111])],3:[SS([6,24],[40,4],[54,18],[54,42],[26,58],[54,72],[54,94],[20,116],[4,100])],4:[SS([36,4],[5,84],[59,84]),SS([43,50],[43,116])],5:[SS([53,9],[12,9],[10,60],[40,46],[54,62],[54,92],[20,116],[4,100])],6:[SS([46,3],[6,52],[6,98],[20,116],[54,92],[54,66],[40,52],[7,76])],7:[SS([3,10],[56,10],[20,117])],8:[CC([13,24],[40,4],[50,18],[50,38],[24,57],[13,44]),CC([6,74],[40,50],[54,66],[54,94],[20,116],[6,102])]},
+         wood:{0:[CC([12,8],[48,14],[53,108],[7,113])],1:[SS([12,34],[33,8],[33,116])],2:[SS([7,24],[14,8],[48,13],[50,46],[8,108],[57,114])],3:[SS([7,8],[49,13],[26,50],[50,62],[52,104],[6,113])],4:[SS([32,4],[5,74],[59,84]),SS([43,44],[43,117])],5:[SS([52,12],[13,7],[11,50],[48,59],[51,103],[6,113])],6:[SS([38,4],[10,58],[7,113],[53,108],[49,60],[12,54])],7:[SS([4,7],[55,13],[25,117])],8:[CC([14,7],[46,12],[48,50],[12,55]),CC([11,53],[49,48],[54,107],[6,113])],9:[SS([48,66],[11,58],[12,8],[48,13],[50,62],[27,117])]},
+         ice:{0:[CC([33,1],[56,52],[27,119],[4,68])],1:[SS([10,36],[34,4],[34,119])],2:[SS([6,36],[31,4],[53,36],[7,112],[58,112])],3:[SS([7,8],[51,33],[21,57],[54,82],[10,116])],4:[SS([38,2],[5,80],[60,80]),SS([44,46],[44,119])],5:[SS([54,8],[16,8],[10,49],[54,78],[12,116])],6:[SS([42,1],[4,82],[27,118],[55,79],[36,50],[9,74])],7:[SS([3,9],[56,9],[22,119])],8:[CC([33,2],[51,26],[29,54],[11,31]),CC([31,54],[56,82],[27,118],[4,89])]}, // 山稜：只有斜線和尖角，沒有直立的長框
+        };
+        for (const k of ['dune', 'ice']) SK[k][9] = rotSk(SK[k][6]);
+        const cross=(a,b,c,d)=>{const x=b[0]-a[0],y=b[1]-a[1],u=d[0]-c[0],v=d[1]-c[1],k=x*v-y*u;if(Math.abs(k)<1e-3)return b;const t=((c[0]-a[0])*v-(c[1]-a[1])*u)/k;return[a[0]+x*t,a[1]+y*t];};
+        const PP=l=>'M'+l.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L')+'Z';
+        // 折線變成有粗細的筆畫；wid(dx,dy)→[起,迄]寬；cut 是收筆的斜切方向
+        function outline(s,wid,cut){const p=s.p,n=p.length,segs=[],cu=cut||[];for(let i=0;i<(s.c?n:n-1);i++){const a=p[i],b=p[(i+1)%n],dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy),nx=-dy/L,ny=dx/L,[w0,w1]=wid(dx/L,dy/L,i,n,L);segs.push([-1,0,1].map(k=>[[a[0]+nx*w0/2*k,a[1]+ny*w0/2*k],[b[0]+nx*w1/2*k,b[1]+ny*w1/2*k]]));}
+         const side=k=>{const o=[],m=segs.length;for(let i=0;i<=m;i++){const A=segs[(i-1+m)%m][k],B=segs[i%m][k];if(s.c){if(i<m)o.push(cross(A[0],A[1],B[0],B[1]));}else if(i===0){o.push(cut?cross(B[0],B[1],p[0],[p[0][0]+cu[0][0],p[0][1]+cu[0][1]]):B[0]);}else if(i===m){o.push(cut?cross(A[0],A[1],p[n-1],[p[n-1][0]+cu[1][0],p[n-1][1]+cu[1][1]]):A[1]);}else o.push(cross(A[0],A[1],B[0],B[1]));}return o;};
+         return{l:side(0),m:side(1),r:side(2)};}
+        const solid=(o,c)=>c?PP(o.l)+PP(o.r.slice().reverse()):PP(o.l.concat(o.r.slice().reverse()));
+        // 收筆：直的筆畫用主題的斜切，橫的用立著的斜切；6 和 9 收在自己的筆身裡
+        const CUT = (v, h) => (d, end, ch) => end && (ch === '6' || ch === '9') ? [0, 1] : Math.abs(d[1]) < .42 ? h : v;
+        const cuts=(s,f,ch)=>{const p=s.p,n=p.length,u=(a,b)=>{const x=b[0]-a[0],y=b[1]-a[1],L=Math.hypot(x,y);return[x/L,y/L];};return[f(u(p[0],p[1]),false,ch),f(u(p[n-2],p[n-1]),true,ch)];};
+        const draw=(s,wid,f,ch)=>{const o=outline(s,wid,s.c?null:cuts(s,f,ch));return`<path ${s.c?'fill-rule="evenodd" ':''}d="${solid(o,s.c)}"/>`;};
+        const NUM = {
+         wood(ch){const f=CUT([1,-.3],[-.3,1]);return SK.wood[ch].map(s=>draw(s,(x,y)=>Math.abs(y)>.8?(y>0?[8,14.5]:[14.5,8]):Math.abs(y)<.35?[7,7]:y>0?[6.5,13]:[13,6.5],f,ch)).join('');},
+         dune(ch){const f=CUT([1,-.42],[.55,1]);return SK.dune[ch].map(s=>draw(s,(x,y)=>Math.abs(y)>.92?(y>0?[13.5,13.5]:[7,7]):Math.abs(y)<.1?[6.5,6.5]:x*y<0?[5.5,11]:[11,8],f,ch)).join('');},
+         ice(ch){const f=(d,end)=>end&&(ch==='6'||ch==='9')?[-.55,1]:Math.abs(d[1])<.75&&!(d[0]>0&&d[1]<0)?[.12,1]:[1,-.45],tone=['#5f87a6','#8db0ca','#c2d9e8','#f4fafd'];return SK.ice[ch].map(s=>{const o=outline(s,()=>[12.5,12.5],s.c?null:cuts(s,f,ch)),n=s.p.length;return s.p.map((a,i)=>{if(!s.c&&i===n-1)return'';const b=s.p[(i+1)%n],j=s.c?(i+1)%n:i+1,L=Math.hypot(b[0]-a[0],b[1]-a[1]),nx=-(b[1]-a[1])/L,ny=(b[0]-a[0])/L;return[[o.l,-1],[o.r,1]].map(([e,k])=>{const lit=-(nx*k*.55+ny*k*.83),c=tone[lit>.55?3:lit>.05?2:lit>-.55?1:0];return`<path fill="${c}" stroke="${c}" stroke-width=".4" d="${PP([o.m[i],o.m[j],e[j],e[i]])}"/>`;}).join('');}).join('');}).join('');}
+        };
+        const pair = (t, k, c) => `<svg class="face nf" viewBox="-13 -10 162 140" fill="${c}">${[...t].map((d, i) => `<g transform="translate(${i * 76} 0)">${NUM[k](d)}</g>`).join('')}</svg>`;
+        const boxes = {}; function stoneBox(right) { if (!boxes[right]) { const svg = document.createElementNS('http://www.w3.org/2000/svg','svg'), g = document.createElementNS('http://www.w3.org/2000/svg','path'); g.setAttribute('d', (right ? carvePath('88:88').parts.slice(3) : carvePath('88:88').parts.slice(0,2)).join('')); svg.append(g); document.body.append(svg); const b = g.getBBox(); svg.remove(); boxes[right] = `${b.x-3} ${562-104} ${b.width+6} 208`; } return boxes[right]; }
+        const FACES = {
+         stone: (t, right) => { const all = carvePath(right ? '88:' + t : t + ':88').parts, d = (right ? all.slice(3) : all.slice(0, 2)).join(''); return `<svg class="face carve" viewBox="${stoneBox(right)}"><path d="${d}" transform="translate(1.6 2)" fill="#e2b77a" opacity=".55"/><path d="${d}" fill="url(#g-stone)"/></svg>`; },
+         dune: t => pair(t, 'dune', '#f3c69c'), ice: t => pair(t, 'ice', '#fff'), wood: t => pair(t, 'wood', '#cddcc6')
+        };
+        const warm = (s) => { const g = rnd(s); for (let i = 0; i < 6; i++) g(); return g; };
+        const rnd = (s) => () => (s = (s*16807)%2147483647)/2147483647;
+        const ridge = (seed, y, amp, step, sharp) => { const r = rnd(seed); let d = `M-20 900V${y}`, x = -20, up = r()>.5; while (x < 1620) { const nx = x+step*(.6+r()*.8), ny = y+(up?-1:1)*amp*(.3+r()*.7); d += sharp ? `L${nx.toFixed(0)} ${ny.toFixed(0)}` : `S${(nx-step*.42).toFixed(0)} ${ny.toFixed(0)} ${nx.toFixed(0)} ${ny.toFixed(0)}`; x = nx; up = !up; } return d+'V900Z'; };
+        const sky = (id, stops, more='') => `<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1">${stops.map(([o,c])=>`<stop offset="${o}" stop-color="${c}"/>`).join('')}</linearGradient></defs><rect x="-10" width="1620" height="900" fill="url(#${id})"/>${more}</svg>`;
+        const land = (s) => `<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice">${s}</svg>`;
+        const lin = (id,a,b,y0=0,y1=1) => `<linearGradient id="${id}" x1="0" y1="${y0}" x2="0" y2="${y1}"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+        const NEAR = '<!--near-->';
+        // 一排針葉樹：底下是起伏的山坡，樹一棵棵站在稜線上；only 只畫某幾段
+        const pines = (seed, y, amp, step, tall, fill, only) => { const g = warm(seed * 101 + 7), wave = x => y + Math.sin(x / 210 + seed) * amp * .6 + Math.sin(x / 93 + seed * 2.3) * amp * .4; let hill = `M-20 900V${wave(-20).toFixed(0)}`, trees = '';
+          for (let x = -20; x <= 1640; x += 20) hill += `L${x} ${wave(x).toFixed(0)}`;
+          for (let x = -20; x < 1640; x += step * (.55 + g() * .8)) { const h = tall * (.55 + g() * .75), b = wave(x) + 8, w = h * (.17 + g() * .06), n = 5; if (only && !only.some(([a, c]) => x >= a && x <= c)) continue; let l = '', r = '';
+            for (let k = 1; k <= n; k++) { const t = k / n, yy = b - h + h * t * .94, ww = w * (.18 + .82 * t); l += `L${(x + ww).toFixed(1)} ${(yy + (g() - .5) * 3).toFixed(1)}L${(x + ww * .52).toFixed(1)} ${(yy - h * .035).toFixed(1)}`; r = `L${(x - ww * .52).toFixed(1)} ${(yy - h * .035).toFixed(1)}L${(x - ww).toFixed(1)} ${(yy + (g() - .5) * 3).toFixed(1)}` + r; }
+            trees += `M${x.toFixed(1)} ${(b - h).toFixed(1)}${l}L${(x + 1.5).toFixed(1)} ${b}H${(x - 1.5).toFixed(1)}${r}Z`; }
+          return `<path d="${hill}V900Z${trees}" fill="url(#${fill})"/>`; };
+        const mist = (y, h, o) => `<g opacity="${o}"><rect x="-20" y="${y - h}" width="1640" height="${h}" fill="url(#mist)"/><rect x="-20" y="${-y - h * .5}" width="1640" height="${h * .5}" fill="url(#mist)" transform="scale(1 -1)"/></g>`;
+        const THEMES = {
+         stone: { fx:1290, name:'尼羅',
+          sky: () => sky('s1',[[0,'#0b0a10'],[.55,'#1b1417'],[.8,'#3a2519'],[1,'#4b2f1b']]),
+          land: () => land(`<circle cx="1370" cy="170" r="44" fill="#14100f"/><circle cx="1370" cy="170" r="44" fill="#e9cfa0" opacity=".28"/><defs>${lin('p1','#5a3d25','#2a1b10')}${lin('p2','#3b2717','#1d130b')}</defs><path d="M1010 720L1250 455L1490 720Z" fill="url(#p1)"/><path d="M1250 455L1490 720H1330Z" fill="#20150c" opacity=".7"/><path d="M170 730L330 555L490 730Z" fill="url(#p1)" opacity=".85"/><path d="M330 555L490 730H385Z" fill="#20150c" opacity=".65"/><path d="${ridge(7,728,9,300)}" fill="url(#p2)"/>`)+NEAR+land(`<path d="M-10 800H1610V900H-10Z" fill="#150d07"/><path d="M-10 806H1610" stroke="#7a5530" stroke-width="2" opacity=".6"/>${Array.from({length:41},(_,i)=>{const x=i*40;return `<path d="${i%4===0?`M${x} 860V826H${x+22}V848H${x+10}V838`:i%4===1?`M${x} 860L${x+11} 826L${x+22} 860`:i%4===2?`M${x} 832H${x+22}M${x} 845H${x+22}M${x} 858H${x+22}`:`M${x+11} 826V860M${x} 836L${x+11} 826L${x+22} 836`}" fill="none" stroke="#6b4a2a" stroke-width="3" opacity=".55"/>`}).join('')}`) },
+         dune: { fx:1340, name:'暮丘',
+          sky: () => sky('s2',[[0,'#0f1024'],[.32,'#251f40'],[.54,'#55395a'],[.7,'#8f5862'],[.8,'#b8765f'],[1,'#c98a63']]),
+          land: () => land(`<circle cx="1385" cy="560" r="58" fill="#6d4557"/><circle cx="1385" cy="560" r="150" fill="#ffe3bd" opacity=".10"/><circle cx="1385" cy="560" r="96" fill="#ffe3bd" opacity=".20"/><circle cx="1385" cy="560" r="58" fill="#ffd9ae" opacity=".5"/><defs>${lin('d1','#8f5a66','#9d6764')}${lin('d2','#6b4260','#7b4c60')}${lin('d3','#432c4b','#543552')}${lin('d4','#20182f','#291e3a')}</defs><path d="M250 720V600Q250 560 285 556H330Q352 560 352 590V640Q352 612 392 612Q430 612 430 650V720ZM300 720V640Q300 618 318 618Q336 618 336 640V720Z" fill="#7d4d5e" fill-rule="evenodd"/><path d="${ridge(21,668,30,330)}" fill="url(#d1)"/><path d="${ridge(5,724,40,420)}" fill="url(#d2)"/><path d="${ridge(33,790,36,480)}" fill="url(#d3)"/>`)+NEAR+land(`<path d="${ridge(12,846,26,560)}" fill="url(#d4)"/><g stroke-linecap="round" stroke-linejoin="round" fill="none"><g stroke="#241935"><path d="M1236 838V704" stroke-width="29"/><path d="M1236 778H1212Q1196 778 1196 762V738" stroke-width="18"/><path d="M1236 758H1262Q1278 758 1278 742V702" stroke-width="18"/><path d="M1318 842V800" stroke-width="17"/><path d="M1318 822H1332Q1338 822 1338 816V808" stroke-width="9"/></g><g stroke="#a8647a" stroke-width="2.4" opacity=".75"><path d="M1248.500 742V704Q1248 694 1241 692"/><path d="M1248.500 836V773"/><path d="M1285 742V702Q1285 697 1281 695"/><path d="M1203 756V738"/><path d="M1325 838V828"/></g><g stroke="#46304f" stroke-width="1.8" opacity=".9"><path d="M1230 834V706M1239 834V706M1275 740V706M1194 758V742M1316 838V802"/></g></g><g transform="translate(-415 -40)" opacity=".85" fill="#4d3a62"><path d="M640 300q26 0 26 28q0 16-18 32h-16q-18-16-18-32q0-28 26-28Z" fill="#e8a98d"/><path d="M640 300q10 6 10 28q0 18-6 32h-8q-6-14-6-32q0-22 10-28Z" fill="#f6d3ae"/><rect x="633" y="368" width="14" height="10" rx="2"/></g>`) },
+         wood: { fx:1400, name:'深林',
+          sky: () => sky('s3',[[0,'#070d0f'],[.35,'#0e1b1a'],[.6,'#1d352e'],[.8,'#36584a'],[1,'#2a4739']]),
+          land: () => land(`<defs>${[['f1','#4a6f5e','#3f6352'],['f2','#345a49','#2f5343'],['f3','#234335','#264739'],['f4','#14291f','#1a3428'],['mist','rgba(190,214,198,0)','rgba(190,214,198,.34)']].map(([a,b,c])=>lin(a,b,c)).join('')}</defs>${pines(3,560,70,22,52,'f1')}${mist(628,120,.75)}${pines(8,640,60,30,84,'f2')}${mist(716,120,.8)}${pines(15,726,44,42,128,'f3')}${mist(800,110,.62)}`)+NEAR+land(`${pines(27,846,30,66,190,'f4',[[-20,420],[1130,1640]])}${mist(880,90,.4)}<path d="M-20 900V872Q300 850 640 874T1200 866T1620 858V900Z" fill="#0a1510"/>`) },
+         ice: { fx:1290, name:'雪稜',
+          sky: () => sky('s6',[[0,'#08101f'],[.5,'#10233a'],[.8,'#27455f'],[1,'#3f647c']], `<defs>${lin('a1','rgba(120,226,184,0)','rgba(120,226,184,.30)')}${lin('a2','rgba(130,170,230,0)','rgba(120,190,214,.22)')}</defs><filter id="au" x="-10%" y="-20%" width="120%" height="140%"><feGaussianBlur stdDeviation="9 5"/></filter><g filter="url(#au)" opacity=".62">${[['a1',150,250,30,3],['a2',60,330,44,9]].map(([f,top,low,amp,q])=>Array.from({length:58},(_,i)=>{const r=warm(i*29+q),x=i*29-40,y=low+Math.sin(x/190+q)*amp+Math.sin(x/71+q)*amp*.35-(x-800)*.07,h=(low-top)*(.55+r()*.75);return `<rect x="${x}" y="${(y-h).toFixed(0)}" width="31" height="${h.toFixed(0)}" fill="url(#${f})" opacity="${(.45+r()*.55).toFixed(2)}"/>`}).join('')).join('')}</g>`),
+          land: () => land(`<path d="M-20 900V640L150 470L230 560L330 430L520 660L640 590L800 700L960 600L1090 660L1260 400L1370 540L1450 480L1620 640V900Z" fill="#2c4a63"/><g fill="#a9c9dc" opacity=".62"><path d="M150 470L98 522L132 540L160 516L186 534L230 560Z"/><path d="M330 430L280 498L314 520L338 488L372 530L414 532Z"/><path d="M1260 400L1200 493L1238 512L1262 478L1300 520L1352 517Z"/><path d="M1450 480L1406 513L1440 528L1500 527Z"/></g><path d="M330 430L520 660L400 700L352 560ZM1260 400L1370 540L1390 690L1290 560Z" fill="#1c3247" opacity=".7"/>`)+NEAR+land(`<defs>${lin('sn1','#6f8ca3','#3a5268')}${lin('sn2','#8fa9bb','#40586d')}</defs><path d="M-20 900V748Q160 716 380 752T820 756T1230 730T1620 752V900Z" fill="url(#sn1)" opacity=".92"/><g fill="#12212f">${Array.from({length:15},(_,i)=>{const r=warm(i*97+3),left=i<6,x=left?20+i*48+r()*20:1190+(i-6)*50+r()*22,h=44+r()*52,y=766+r()*20;return `<path d="M${x.toFixed(0)} ${(y-h).toFixed(0)}l${(h*.13).toFixed(0)} ${(h*.36).toFixed(0)}h-${(h*.05).toFixed(0)}l${(h*.1).toFixed(0)} ${(h*.32).toFixed(0)}h-${(h*.05).toFixed(0)}l${(h*.09).toFixed(0)} ${(h*.32).toFixed(0)}h-${(h*.44).toFixed(0)}l${(h*.09).toFixed(0)} -${(h*.32).toFixed(0)}h-${(h*.05).toFixed(0)}l${(h*.1).toFixed(0)} -${(h*.32).toFixed(0)}h-${(h*.05).toFixed(0)}Z"/>`}).join('')}</g><path d="M-20 900V822Q240 786 520 818T1010 822T1400 800T1620 822V900Z" fill="url(#sn2)"/><path d="M-20 822Q240 786 520 818T1010 822T1400 800T1620 822" fill="none" stroke="#c7d9e4" stroke-width="2" opacity=".35"/>`) }
+        };
+        let wear = {}; try { wear = JSON.parse(localStorage.getItem('zenWear')) || {}; } catch (e) {} // 目前使用中的造型：{ theme, color, water, flip, tick, flipsfx, charm, milky }
+        function digitFace(text, unit) { return themeNow && /^\d\d$/.test(text) ? FACES[themeNow](text, unit === 'minutes') : text; }
+        function setSecText(text) {
+            const el = document.getElementById('sec-text'); el.dataset.text = text; if (wear.flipsfx && (text === '58' || text === '02')) wakeSpeaker(true); // 快要翻頁了 const key = (themeNow || '') + text; if (el.dataset.key === key) return; el.dataset.key = key;
+            if (!themeNow || !/^\d\d$/.test(text)) el.innerText = text;
+            else el.innerHTML = themeNow === 'stone' ? `<svg class="face carve" viewBox="184 392 340 340"><path d="${carvePath(text).parts.join('')}" fill="#c79a63"/></svg>` : FACES[themeNow](text);
+        }
+        const scenes = {};
+        function sceneUrl(id, part, box = '0 0 1600 900') { // 一層背景 → 一張圖
+            const key = id + part + box; if (scenes[key]) return scenes[key];
+            const t = THEMES[id], all = part === 'sky' ? t.sky() : t.land(), [far, near] = all.split(NEAR), svg = part !== 'near' ? far : near.replace('slice">', 'slice">' + (far.match(/<defs>[\s\S]*?<\/defs>/g) || []).join('')); // 近景和遠景共用漸層
+            return scenes[key] = `url("data:image/svg+xml,${encodeURIComponent(svg.replace('<svg viewBox="0 0 1600 900"', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${box}"`)).replace(/'/g, '%27')}")`;
+        }
+        function drawScene() {
+            const t = THEMES[themeNow]; if (!t) return;
+            const w = 900 * innerWidth / innerHeight, box = w < 900 ? `${Math.round(Math.min(1600 - w, t.fx - w / 2))} 0 ${Math.round(w)} 900` : undefined; // 直式畫面：只取最好看的那一段
+            for (const part of ['sky', 'far', 'near']) document.getElementById('scene-' + part).style.backgroundImage = sceneUrl(themeNow, part, box);
+        }
+        window.addEventListener('resize', drawScene);
+        function applyTheme() {
+            const id = viewMode !== 'until' && THEMES[wear.theme] && hasLook(wear.theme) ? wear.theme : ''; if (id === (themeNow || '')) return;
+            themeNow = id; const root = document.documentElement; root.classList.toggle('themed', !!id); if (id) root.dataset.theme = id; else delete root.dataset.theme; drawScene(); updateUniverseBackground();
+            for (const unit of ['hours', 'minutes']) { const el = document.getElementById(unit); el.querySelectorAll('.flip-top, .flip-bottom').forEach(c => c.remove()); el.querySelectorAll('.card span').forEach(s => { s.innerHTML = digitFace(el.dataset.value, unit); }); }
+            setSecText(document.getElementById('sec-text').dataset.text || '00'); if (seasonOn) { seasonSize = ''; syncSeason(); } // 卡片圓角不同，積雪和枝葉要重新貼合
+        }
+        function applyWear() {
+            const root = document.documentElement, find = (slot) => { const g = SHOP.find(x => x.slot === slot), i = g.items.find(x => x.id === wear[slot]); return i && hasLook(i.id) ? i : null; };
+            const color = find('color'), water = find('water'), flip = find('flip'), charm = find('charm');
+            root.classList.toggle('dyed', !!color); if (color) root.style.setProperty('--digit', color.tone);
+            root.classList.toggle('dyed-water', !!water); if (water) { root.style.setProperty('--water-a', water.tone); root.style.setProperty('--water-b', water.deep); }
+            if (flip) root.dataset.flip = flip.id; else delete root.dataset.flip;
+            document.getElementById('charm').innerHTML = charm ? CHARMS[charm.id] : ''; drawMilky(); applyTheme();
+        }
+        function setWear(slot, id) { const was = wear.theme || ''; if (id) wear[slot] = id; else delete wear[slot]; localStorage.setItem('zenWear', JSON.stringify(wear)); applyWear(); if (slot === 'theme' && was !== (id || '')) swapThemeSound(was, id || ''); }
+        // 銀河：星空亮起時，天上多一條很淡的光帶。只畫一次，不會動
+        function drawMilky() {
+            const el = document.getElementById('milky'), on = !!wear.milky && hasLook('milky'); if (!on) { el.innerHTML = ''; return; } if (el.firstChild) return;
+            const c = document.createElement('canvas'), w = c.width = 900, h = c.height = 560, pen = c.getContext('2d'), r = rnd(4211), bell = () => (r() + r() + r() + r()) / 2 - 1;
+            const at = (t, off) => [t * w, h * (0.86 - 0.72 * t + 0.1 * Math.sin(t * 5)) + off];
+            for (let i = 0; i < 320; i++) { const [x, y] = at(r() * 1.2 - 0.1, bell() * 70), s = 45 + r() * 75, g = pen.createRadialGradient(x, y, 0, x, y, s); g.addColorStop(0, `rgba(${i % 3 ? '176,190,226' : '214,190,206'},0.0095)`); g.addColorStop(1, 'rgba(176,190,226,0)'); pen.fillStyle = g; pen.fillRect(x - s, y - s, s * 2, s * 2); }
+            for (let i = 0; i < 1500; i++) { const [x, y] = at(r(), bell() * 78), s = r(); pen.fillStyle = `rgba(226,232,250,${(0.06 + s * s * 0.4).toFixed(2)})`; pen.fillRect(x, y, s > 0.96 ? 1.5 : 0.9, s > 0.96 ? 1.5 : 0.9); }
+            el.appendChild(c);
+        }
+        // 讀秒的滴答聲：很輕，只在計時中，跟著特效音開關
+        const TICKS = {
+            watch: (n) => { whoosh(n % 2 ? 4200 : 3300, n % 2 ? 3300 : 2600, 0.025, 0.05); ping(n % 2 ? 2300 : 1900, 0, 0.03, 0.007); },
+            block: (n) => { ping(n % 2 ? 540 : 460, 0, 0.05, 0.03); ping(n % 2 ? 1180 : 1010, 0, 0.02, 0.01); },
+            glass: (n) => { ping(n % 2 ? 2637 : 2093, 0, 0.09, 0.009); }
+        };
+        function lookTick(n) { if (wear.tick && hasLook(wear.tick) && canPlaySfx('look-tick', 0.7)) TICKS[wear.tick](n); }
+        // 主題翻頁聲：一顆顆碎粒去敲幾個共鳴音，再疊上自己的底層，才有材質，不是一片沙沙聲
+        function playLayer(buffer, level) { const src = audioCtx.createBufferSource(), gain = audioCtx.createGain(); src.buffer = buffer; gain.gain.value = level; src.connect(gain).connect(sfxBus); src.start(audioCtx.currentTime + 0.02); }
+        function ringBuffer(ctx, long, fill) { // fill(grain, tone)：grain 是有音高的碎粒，tone 是會衰減的共鳴
+            const rate = ctx.sampleRate, n = Math.round(rate * long), out = ctx.createBuffer(2, n, rate), side = [out.getChannelData(0), out.getChannelData(1)];
+            const add = (i, v, pan) => { if (i >= 0 && i < n) { side[0][i] += v * (1 - pan * 0.6); side[1][i] += v * (1 + pan * 0.6); } };
+            const grain = (at, freq, tail, power, pan = 0) => { const w = 2 * Math.PI * freq / rate, d = Math.exp(-1 / (tail * rate)), a = 2 * d * Math.cos(w), b = d * d, hit = Math.round(rate * 0.0012), from = Math.round(at * rate), len = Math.round(tail * rate * 6); let y1 = 0, y2 = 0; for (let i = 0; i < len; i++) { const y = a * y1 - b * y2 + (i < hit ? (Math.random() * 2 - 1) * Math.sin(w) : 0); y2 = y1; y1 = y; add(from + i, y * power, pan); } };
+            const tone = (at, f0, f1, tail, power, pan = 0, soft = 0.003) => { let ph = Math.random() * 6; const from = Math.round(at * rate), len = Math.round(tail * rate * 6); for (let i = 0; i < len; i++) { const t = i / rate; ph += 2 * Math.PI * (f1 + (f0 - f1) * Math.exp(-t / (tail * 0.5))) / rate; add(from + i, Math.sin(ph) * power * Math.min(1, t / soft) * Math.exp(-t / tail), pan); } };
+            fill(grain, tone, add); let top = 0; for (const d of side) for (let i = 0; i < n; i++) top = Math.max(top, Math.abs(d[i])); const fade = rate * 0.1; for (const d of side) for (let i = 0; i < n; i++) d[i] *= Math.min(1, (n - i) / fade) / top; return out;
+        }
+        const between = (a, b) => a + Math.random() * (b - a);
+        // 深林：一陣純粹的風從樹林間穿過去，由遠到近再走遠，沒有任何碎聲
+        function windBuffer(ctx) {
+            const rate = ctx.sampleRate, long = 1.9, n = Math.round(rate * long), out = ctx.createBuffer(2, n, rate), tune = between(0.92, 1.08);
+            for (let c = 0; c < 2; c++) {
+                const d = out.getChannelData(c); let soft = 0, l1 = 0, b1 = 0, l2 = 0, b2 = 0, top = 0;
+                for (let i = 0; i < n; i++) {
+                    const t = i / rate, u = t / long, gust = Math.sin(Math.PI * Math.pow(u, 0.72)) ** 2 * (0.86 + 0.14 * Math.sin(t * 9 + c)); soft += ((Math.random() * 2 - 1) - soft) * 0.16; // 先把高頻磨掉，才不會沙沙的
+                    const f1 = (210 + 250 * gust) * tune, f2 = (430 + 330 * gust + 30 * Math.sin(t * 5 + c)) * tune, k1 = 2 * Math.sin(Math.PI * f1 / rate), k2 = 2 * Math.sin(Math.PI * f2 / rate);
+                    l1 += k1 * b1; b1 += k1 * (soft - l1 - 0.7 * b1); l2 += k2 * b2; b2 += k2 * (soft - l2 - 0.16 * b2);
+                    d[i] = (b1 * 1.1 + b2 * 0.34 * gust) * gust * (1 + (c ? 1 : -1) * (u - 0.5) * 0.7); top = Math.max(top, Math.abs(d[i]));
+                }
+                for (let i = 0; i < n; i++) d[i] /= top;
+            }
+            return out;
+        }
+        // 雪稜：兩塊厚冰輕輕碰在一起，低沉的冰身加上一點清亮的邊，乾淨不帶霧
+        function iceBuffer(ctx) { return ringBuffer(ctx, 1.3, (grain, tone) => {
+            const block = (at, size, power, pan) => [[1, 0.15, 1], [1.83, 0.12, 0.55], [2.71, 0.1, 0.42], [4.16, 0.075, 0.26], [5.93, 0.05, 0.13], [8.4, 0.03, 0.06]].forEach(([k, tail, v]) => tone(at, size * k * between(0.985, 1.015), size * k, tail, v * power, pan, 0.0015));
+            const size = between(172, 236), gap = between(0.075, 0.12); block(0.01, size, 1, -0.35); block(0.01 + gap, size * between(1.24, 1.42), between(0.4, 0.62), 0.45); if (Math.random() < 0.4) block(0.01 + gap * 2.6, size * between(1.5, 1.7), 0.2, 0.1); }); }
+        // 暮丘：手拍陶壺。四種拍法，音高和力道每次不同，不會連著兩次一樣
+        let lastJar = -1;
+        function jarBuffer(ctx) {
+            let way; do way = Math.floor(Math.random() * 4); while (way === lastJar); lastJar = way; const tune = between(0.88, 1.14), hard = between(0.75, 1);
+            return ringBuffer(ctx, 1, (grain, tone) => {
+                const hit = (at, list, power = 1) => list.forEach(([f0, f1, tail, v]) => tone(at, f0 * tune, f1 * tune, tail * (0.8 + hard * 0.25), v * power, 0, 0.004));
+                if (way === 0) hit(0.01, [[96, 172, 0.12, 1], [340, 356, 0.05, 0.32], [812, 790, 0.022, 0.16 * hard]]); // 掌心蓋住壺口，悶悶地往上揚
+                else if (way === 1) hit(0.01, [[236, 128, 0.15, 1], [372, 360, 0.06, 0.3], [905, 880, 0.02, 0.12 * hard]]); // 手掌離開壺口，往下沉
+                else if (way === 2) hit(0.01, [[298, 292, 0.08, 1], [476, 470, 0.055, 0.5], [1130, 1105, 0.03, 0.22 * hard], [132, 128, 0.09, 0.45]]); // 指尖敲壺身，比較亮
+                else { hit(0.01, [[298, 292, 0.05, 0.6], [640, 632, 0.03, 0.24]]); hit(between(0.12, 0.16), [[104, 186, 0.13, 1], [340, 352, 0.05, 0.26]]); } // 先點一下壺身，再拍壺口
+            });
+        }
+        // 尼羅：低低撥兩下豎琴，第二個音每次不同，像水面上的回應
+        let lastHarp = -1;
+        function harpBuffer(ctx) {
+            const notes = [220, 261.63, 293.66, 329.63, 392]; let pick; do pick = Math.floor(Math.random() * 5); while (pick === lastHarp); lastHarp = pick;
+            return ringBuffer(ctx, 1.5, (grain, tone) => {
+                const pluck = (at, f, power, pan) => { for (let k = 1; k <= 9; k++) tone(at, f * k * Math.sqrt(1 + 0.00025 * k * k) * 1.002, f * k * Math.sqrt(1 + 0.00025 * k * k), 0.34 / (1 + 0.55 * (k - 1)), power * Math.abs(Math.sin(k * Math.PI * 0.31)) / Math.pow(k, 1.15), pan, 0.002); tone(at, 105, 98, 0.05, power * 0.3, pan, 0.002); }; // 弦的泛音＋琴身的一點悶響
+                pluck(0.01, 146.83, 1, -0.3); pluck(0.01 + between(0.13, 0.17), notes[pick], 0.62, 0.35);
+            });
+        }
+        // 隱藏款和稀客的出場聲：每一種都有自己的輪廓。sing 是有起伏的長音，path(u) 給頻率，u 從 0 到 1
+        function voiceBuffer(ctx, long, fill) {
+            return ringBuffer(ctx, long, (grain, tone, add) => {
+                const rate = ctx.sampleRate;
+                const sing = (at, len, path, power, { pan = 0, rise = 0.2, over = [1, 0.18, 0.06], vib = 0, air = 0 } = {}) => {
+                    let ph = 0, soft = 0; const from = Math.round(at * rate), n = Math.round(len * rate);
+                    for (let i = 0; i < n; i++) { const u = i / n, env = u < rise ? Math.sin(u / rise * Math.PI / 2) ** 2 : Math.cos((u - rise) / (1 - rise) * Math.PI / 2) ** 2; ph += 2 * Math.PI * path(u) * (1 + vib * u * Math.sin(i / rate * 34)) / rate; soft += ((Math.random() * 2 - 1) - soft) * 0.2; let v = soft * air; over.forEach((o, k) => { v += o * Math.sin(ph * (k + 1)); }); add(from + i, v * env * power, pan); }
+                };
+                fill(tone, sing);
+            });
+        }
+        const bar = (tone, at, f, power, pan, tail = 0.3) => [[1, 1, 1], [3.93, 0.32, 0.2], [9.2, 0.12, 0.05]].forEach(([k, t, v]) => tone(at, f * k, f * k, tail * t, v * power, pan, 0.003)); // 木質琴鍵
+        const VOICES = {
+            crimson: [1.3, 0.1, (tone) => { bar(tone, 0.01, 329.63, 0.8, -0.3, 0.26); bar(tone, 0.17, 246.94, 1, 0.3, 0.36); tone(0.17, 126, 123.5, 0.22, 0.5, 0, 0.01); }], // 餘燼：溫溫的兩聲往下落
+            moon: [2, 0.075, (tone, sing) => { sing(0, 1.9, () => 523.25, 1, { rise: 0.22, over: [1, 0.05, 0.1], pan: -0.5 }); sing(0, 1.9, () => 526.2, 0.9, { rise: 0.26, over: [1, 0.04], pan: 0.5 }); sing(0.25, 1.5, () => 784.6, 0.28, { rise: 0.4, over: [1] }); }], // 月光：玻璃缽慢慢亮起來，再淡掉
+            violet: [1.6, 0.1, (tone, sing) => { sing(0, 0.75, u => 160 + 260 * u * u, 0.9, { rise: 0.75, over: [1, 0.5, 0.28, 0.12] }); [[0.6, 622.25, -0.8], [0.7, 466.16, 0], [0.8, 369.99, 0.8]].forEach(([at, f, pan]) => { tone(at, f * 1.01, f, 0.2, 0.62, pan, 0.004); tone(at, f * 2, f * 2, 0.09, 0.18, pan, 0.004); }); }], // 紫焰：低音往上推，裂成左中右三個音
+            rainbow: [1.7, 0.085, (tone) => [392, 440, 523.25, 587.33, 659.25, 783.99].forEach((f, i) => { const at = 0.01 + i * 0.085, pan = -0.9 + i * 0.36; tone(at, f, f, 0.26, 0.75, pan, 0.006); tone(at, f * 2, f * 2, 0.12, 0.2, pan, 0.006); tone(at, f / 2, f / 2, 0.2, 0.28, pan, 0.01); })], // 彩虹：六個顏色由左到右各一個音
+            jelly: [2, 0.1, (tone, sing) => [[0, 230, 400, -0.5], [0.42, 285, 510, 0.4], [0.86, 345, 640, 0]].forEach(([at, a, b, pan], i) => { sing(at, 0.72, u => a + (b - a) * u ** 1.6 + 7 * Math.sin(u * 19), 1 - i * 0.2, { rise: 0.3, over: [1, 0.12], pan }); })], // 水母：在水裡一收一放，往上游三下
+            phoenix: [1.9, 0.095, (tone, sing) => { sing(0, 0.42, u => 440 + 150 * Math.sin(u * Math.PI / 2), 0.7, { rise: 0.35, over: [1, 0.3, 0.12, 0.05], air: 0.12, pan: -0.4 }); sing(0.34, 1.35, u => 587 + 293 * Math.min(1, u * 3.2) - 60 * Math.max(0, u - 0.6), 1, { rise: 0.22, over: [1, 0.32, 0.13, 0.05], vib: 0.02, air: 0.12, pan: 0.3 }); [0.1, 0.62].forEach(at => tone(at, 105, 62, 0.13, 0.6, 0, 0.03)); }], // 鳳凰：笛子般的長鳴，底下拍兩次翅膀
+            pair: [1.5, 0.085, (tone) => { const ring = (at, f, power, pan) => { tone(at, f, f, 0.24, power, pan, 0.005); tone(at, f * 2.76, f * 2.76, 0.07, power * 0.16, pan, 0.003); }; ring(0.01, 440, 0.9, -1); ring(0.19, 554.37, 0.9, 1); ring(0.46, 440, 0.6, -1); ring(0.46, 659.25, 0.6, 1); }], // 雙生：左邊一聲、右邊一聲，最後合在一起
+            fox: [1.3, 0.1, (tone, sing) => { [[0.01, 196, -0.7], [0.13, 220, -0.35], [0.25, 247, 0]].forEach(([at, f, pan]) => bar(tone, at, f, 0.75, pan, 0.11)); sing(0.42, 0.6, u => 392 + 200 * Math.sin(Math.min(1, u * 1.7) * Math.PI / 2), 0.6, { rise: 0.18, over: [1, 0.2, 0.08], pan: 0.5 }); }], // 星狐：輕輕跑三步，停下來回頭
+            stone: [1.2, 0.085, (tone, sing) => { sing(0, 0.8, u => 96 + 34 * u, 1, { rise: 0.35, over: [0.5, 0.9, 0.6, 0.4, 0.22, 0.12] }); [0.62, 0.66].forEach((at, i) => { tone(at, 698, 698, 0.2, 0.3, i ? 0.6 : -0.6, 0.006); tone(at, 1108, 1108, 0.1, 0.12, i ? 0.6 : -0.6, 0.004); }); }], // 聖甲蟲：振翅的低鳴，停下時閃一下金屬光
+            dune: [0.9, 0.09, (tone, sing) => { sing(0.01, 0.15, u => 520 + 300 * Math.sin(u * Math.PI), 0.8, { rise: 0.3, over: [1, 0.45, 0.2, 0.08], air: 0.1, pan: -0.3 }); sing(0.24, 0.24, u => 560 + 380 * Math.sin(u * Math.PI * 0.85), 1, { rise: 0.25, over: [1, 0.4, 0.18, 0.07], air: 0.1, pan: 0.2 }); }], // 沙狐：小小叫兩聲
+            wood: [2, 0.095, (tone, sing) => { sing(0, 0.9, u => 146.8 + 3 * u, 0.8, { rise: 0.35, over: [1, 0.55, 0.3, 0.14, 0.06], pan: -0.4 }); sing(0.55, 1.35, () => 220, 0.9, { rise: 0.3, over: [1, 0.5, 0.26, 0.11, 0.04], pan: 0.35, vib: 0.004 }); }], // 白鹿：遠遠的一聲號角，往上接一個音
+            ice: [1.5, 0.1, (tone, sing) => [[0, 0.2, 0.55], [0.34, 0.24, 0.7], [0.62, 0.62, 1]].forEach(([at, len, power]) => sing(at, len, u => 318 - 26 * u, power, { rise: 0.28, over: [1, 0.1, 0.05], air: 0.05, pan: 0.2 }))] // 雪鴞：呼、呼、呼——
+        };
+        function playVoice(id, gap = 5) { if (canPlaySfx('voice-' + id, gap)) { const [long, level, fill] = VOICES[id]; playLayer(voiceBuffer(audioCtx, long, fill), level); } }
+        // 換分鐘時的翻頁聲
+        const FLIPS = {
+            paper: () => { whoosh(1500, 500, 0.12, 0.09); ping(170, 0.09, 0.05, 0.05); },
+            'flip-stone': () => playLayer(harpBuffer(audioCtx), 0.15), // 石門聲只留給截止線
+            'flip-dune': () => playLayer(jarBuffer(audioCtx), 0.15), 'flip-wood': () => playLayer(windBuffer(audioCtx), 0.13), 'flip-ice': () => playLayer(iceBuffer(audioCtx), 0.15)
+        };
+        function lookFlip(test) { if (wear.flipsfx && hasLook(wear.flipsfx) && canPlaySfx('look-flip', test ? 0.2 : 5)) FLIPS[wear.flipsfx](); }
+        const CHARMS = {
+            moon: '<svg viewBox="0 0 40 110"><path d="M20 0V66"/><circle cx="20" cy="30" r="1.8" class="full"/><path class="full" d="M27 68A17 17 0 1 0 34 95A14 14 0 0 1 27 68Z"/></svg>',
+            star: '<svg viewBox="0 0 40 110"><path d="M20 0V58M9 0V34"/><path class="full" d="M20 58L24 74L38 80L24 86L20 104L16 86L2 80L16 74Z"/><path class="full" d="M9 34L11 40L16 42L11 44L9 50L7 44L2 42L7 40Z"/></svg>',
+            feather: '<svg viewBox="0 0 40 110"><path d="M20 0V52"/><circle cx="20" cy="50" r="2.4" class="full"/><path class="full" d="M20 53C31 62 34 80 20 108C17 100 14 98 13 92L17 91L11 86C9 76 12 62 20 53Z"/><path class="slit" d="M20 58V102M20 72L27 66M20 82L28 75M20 92L26 86"/></svg>'
+        };
+
+
+        // 主題的稀客：只在那個主題底下、當天讀滿 1 小時後偶爾出現，集滿可以換那個主題的翻頁聲
+        const mirror = (d, w) => d + `<g transform="translate(${w} 0) scale(-1 1)">${d}</g>`;
+        const RELICS = {
+            stone: { name: '聖甲蟲', icon: '🪲', svg: `<svg viewBox="0 0 200 96">${mirror(`<path fill="#e3b869" d="M90 40L62 22L30 12L2 12L14 24L34 34L60 44L88 54Z"/><path fill="#b9853f" d="M88 50L60 41L32 32L14 25L26 42L46 52L70 58L88 61Z"/><path fill="#7d5526" d="M88 58L68 56L46 51L30 45L44 60L62 66L88 67Z"/><path stroke="#5a3a17" stroke-width="1.3" fill="none" d="M76 33L70 58M62 24L56 52M46 18L42 48M30 13L28 40"/><path stroke="#c9974f" stroke-width="3" fill="none" stroke-linejoin="bevel" d="M88 68L78 76L80 88M92 76L86 84L90 94"/>`, 200)}<circle cx="100" cy="12" r="9.5" fill="#f2d089"/><path fill="#c9974f" d="M100 26L111 30L114 40L86 40L89 30Z"/><path fill="#e3b869" d="M86 42L114 42L119 58L113 76L100 84L87 76L81 58Z"/><path stroke="#6b4720" stroke-width="1.8" fill="none" d="M100 44V83M84 50H116"/></svg>` },
+            dune: { name: '沙狐', icon: '🦊', svg: `<svg viewBox="0 0 120 120"><path fill="#c98a6c" d="M84 118L108 112L116 96L112 82L102 76L106 92L98 102L82 104Z"/><path fill="#f3d2ae" d="M102 76L112 82L114 90L106 88Z"/><path fill="#e0a37d" d="M44 60L70 60L84 82L90 118H40L42 90Z"/><path fill="#f6dcbc" d="M46 64L60 66L62 92L54 118H42L44 90Z"/><path stroke="#a96a58" stroke-width="1.6" d="M56 118L60 92M72 118L70 98" fill="none"/><path fill="#e0a37d" d="M30 6L50 34L40 44L28 38Z"/><path fill="#8b4f52" d="M33 15L45 34L39 40L32 36Z"/><path fill="#e0a37d" d="M82 8L58 34L66 46L80 40Z"/><path fill="#8b4f52" d="M78 17L63 35L67 41L77 37Z"/><path fill="#eab68f" d="M36 36L56 31L74 38L74 54L58 66L40 72L28 66L32 50Z"/><path fill="#f8e4c8" d="M32 56L48 58L56 64L40 72L28 66Z"/><path fill="#2b1a2c" d="M28 63L34 62L33 68L28 67ZM46 47L52 45L52 50L47 51Z"/></svg>` },
+            wood: { name: '白鹿', icon: '🦌', svg: `<svg viewBox="0 0 150 170"><g fill="#e6efe2"><path d="M40 52L54 46L64 56L70 78L98 80L122 84L130 96L126 112L118 112L112 104L86 110L70 108L58 98L52 72L44 66L28 66L22 62Z"/><path d="M60 98L74 104L70 130L72 164L66 164L63 132Z"/><path d="M110 98L126 98L124 118L130 136L128 164L122 164L121 138L112 122Z"/><path d="M54 46L68 38L70 44L60 52Z"/></g><g fill="#b9ccb9"><path d="M74 104L84 106L80 132L84 164L78 164L74 132Z"/><path d="M100 104L112 104L112 124L116 140L112 164L106 164L108 140L100 122Z"/><path d="M122 84L134 92L132 106L126 98Z"/></g><path fill="none" stroke="#e6efe2" stroke-width="3.2" stroke-linejoin="bevel" d="M50 47L44 30L50 12L46 2M44 30L30 20L28 6M48 18L60 8M56 46L62 30L78 22L82 8M62 30L58 18M78 22L92 20"/><path fill="#1c2f27" d="M40 56L44 54L45 58L41 59ZM22 61L27 62L25 65Z"/></svg>` },
+            ice: { name: '雪鴞', icon: '🦉', svg: `<svg viewBox="0 0 220 110">${mirror(`<path fill="#f1f7fb" d="M96 42L70 26L40 22L12 30L0 44L20 46L44 52L70 62L96 68Z"/><path fill="#bcd3e2" d="M0 44L20 46L44 52L70 62L96 68L92 76L74 74L70 68L56 70L52 62L38 62L34 55L20 56L16 49L4 52Z"/><path fill="none" stroke="#8fb0c6" stroke-width="2" d="M30 34L36 40M46 33L52 40M62 38L68 46M78 44L84 52M22 38L26 42M54 45L60 52"/>`, 220)}<path fill="#f8fbfd" d="M94 40L110 34L126 40L128 66L120 86L126 102L110 96L94 102L100 86L92 66Z"/><path fill="none" stroke="#a9c4d5" stroke-width="2" d="M102 68L106 72L110 68L114 72L118 68M104 80L110 84L116 80"/><path fill="#ffffff" d="M94 30L102 18H118L126 30L122 46L110 52L98 46Z"/><path fill="#d6e4ee" d="M99 30L108 28L110 44L101 41ZM121 30L112 28L110 44L119 41Z"/><path fill="#e8b84e" d="M102 32L106 31L107 36L103 37ZM118 32L114 31L113 36L117 37Z"/><path fill="#29435a" d="M108 38H112L110 45Z"/></svg>` }
+        };
+        const RELIC_FROM = 3600, RELIC_DAY = 2, RELIC_NEED = 5; // 當天 1 小時後才會來，一天最多 2 次
+        const relicName = (theme) => RELICS[theme].name;
+        function growRelic(seconds, total) { // 專注時間前進就抽一次：上次之後至少 10 分鐘，平均約 45 分鐘，75 分鐘一定來
+            if (!themeNow || total < RELIC_FROM) return;
+            const state = rewardState(), day = rewardDay(); if (!state.relic || state.relic.day !== day) state.relic = { day, met: 0, sec: (state.relic || {}).sec || 0 };
+            const r = state.relic; if (r.met >= RELIC_DAY) return; r.sec += seconds;
+            if (document.hidden || isPeeking() || r.sec < 600 || r.sec < 4500 && Math.random() > seconds / 2400) return; // 畫面關著時先等著，看得到的時候才來
+            const type = relicName(themeNow), first = !((state.relics || {})[type]); r.met++; r.sec = 0; state.items[type] = (state.items[type] || 0) + 1; state.relics = { ...state.relics, [type]: ((state.relics || {})[type] || 0) + 1 }; saveRewards();
+            showRelic(themeNow); setTimeout(() => showTextToast(first ? `${RELICS[themeNow || 'stone'].icon} 遇見了${type}，收進「圖鑑」` : `${type} ×${state.items[type]}`, 4000), 2500);
+        }
+        function showRelic(theme) {
+            const layer = document.getElementById('relic-layer'), el = document.createElement('div'); el.className = 'relic ' + theme; el.innerHTML = RELICS[theme].svg; layer.appendChild(el); setTimeout(() => playVoice(theme), { stone: 1500, dune: 1700, wood: 2600, ice: 3200 }[theme]); // 等牠看得見了才出聲
+            const W = innerWidth, H = innerHeight, k = Math.max(W / 1600, H / 900), w = el.offsetWidth, h = el.offsetHeight, left = Math.random() < 0.5, card = document.querySelector('.main-cards').getBoundingClientRect();
+            const side = left ? Math.max(8, card.left / 2 - w / 2) : Math.min(W - w - 8, (card.right + W) / 2 - w / 2), at = (x, y, more, offset, opacity = 1) => ({ transform: `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) ${more}`, offset, opacity });
+            const ground = (y) => H - (900 - y) * k - h; let path, time, ease = 'linear';
+            if (theme === 'stone') { time = 22000; ease = 'ease-in-out'; const low = ground(800), high = Math.max(H * 0.08, card.top - h * 0.9); path = [at(side, low + h, 'scale(.8)', 0, 0), at(side, low - H * 0.1, 'scale(.9)', 0.22), at(side, (low + high) / 2, 'scale(1)', 0.5), at(side, high, 'scale(.8)', 0.84), at(side, high - H * 0.05, 'scale(.7)', 1, 0)]; }
+            else if (theme === 'dune') { time = 17000; const up = ground(852), down = up + h * 1.2, face = left ? 'scaleX(-1)' : ''; path = [at(side, down, face, 0), at(side, up, face, 0.12), at(side, up, face, 0.44), at(side, up, left ? '' : 'scaleX(-1)', 0.441), at(side, up, left ? '' : 'scaleX(-1)', 0.62), at(side, up, face, 0.621), at(side, up, face, 0.86), at(side, down, face, 1)]; }
+            else if (theme === 'wood') { time = 20000; const y = ground(872), face = left ? 'scaleX(-1)' : '', go = (left ? 1 : -1) * w * 0.1; path = [at(side - go, y, face, 0, 0), at(side, y, face, 0.24, 0.92), at(side, y, face, 0.74, 0.92), at(side + go, y, face, 1, 0)]; }
+            else { time = 15000; const a = left ? -w * 1.1 : W * 1.02, b = left ? W * 1.02 : -w * 1.1, y = Math.max(H * 0.06, card.top - h * 1.15), tilt = left ? 1 : -1; path = [at(a, y + H * 0.05, `rotate(${-6 * tilt}deg)`, 0), at(a + (b - a) * 0.5, y, `rotate(${2 * tilt}deg)`, 0.5), at(b, y - H * 0.04, `rotate(${-5 * tilt}deg)`, 1)]; }
+            el.animate(path, { duration: time, easing: ease, fill: 'both' }).onfinish = () => el.remove();
+        }
+        // 圖鑑：還沒遇見的只看得到輪廓
+        function relicCard() {
+            const met = rewardState().relics || {};
+            return `<div class="set-label">主題稀客<i>${Object.values(RELICS).filter(r => met[r.name]).length} / 4</i></div><p class="rw-intro">用著那個主題、當天讀滿 1 小時之後，偶爾會來看你。集滿 ${RELIC_NEED} 隻可以換那個主題的翻頁聲。</p><div class="hid-grid">${Object.entries(RELICS).map(([id, r]) => `<button class="hid-card ${met[r.name] ? 'met' : ''}" data-rw="relic" data-id="${id}">${r.svg}<span>${met[r.name] ? r.name : THEMES[id].name}</span>${met[r.name] ? `<b>×${met[r.name]}</b>` : ''}</button>`).join('')}</div>`;
+        }
+
+        // ===== 兌換項目 =====
+        // 換到的記在 rewardState().owned，進備份。cost：扣收集品；big：可以用大獎券，其他可以用小物券；free：不用換
+        const SHOP = [
+            { slot: 'theme', tab: 'theme', title: '主題', note: '卡片、字形和背景一起換', big: true, items: [
+                { id: 'stone', name: '尼羅', cost: { '螢火蟲': 3500 } }, { id: 'dune', name: '暮丘', cost: { '晨金螢火蟲': 600, '人造衛星': 60 } },
+                { id: 'wood', name: '深林', cost: { '星藍螢火蟲': 1500, '星座': 40 } }, { id: 'ice', name: '雪稜', cost: { '超長': 120, '綠色': 25 } }] },
+            { slot: 'season', tab: 'theme', title: '四季', note: '換季當天讀滿 1 小時免費送', big: true, cost: { '螢火蟲': 6000, '晨金螢火蟲': 800 }, items: SEASONS.map(x => ({ id: x.id, name: `${x.icon} ${x.name}` })) },
+            { slot: 'milky', tab: 'theme', title: '銀河', note: '星空亮起時，多一條淡淡的光帶', big: true, base: '關', cost: { '超亮': 100 }, items: [{ id: 'milky', name: '銀河' }] },
+            { slot: 'key', tab: 'theme', title: '夜空鑰匙', note: '背光和收集到的季節，每天一開始就能自己換', big: true, cost: { '火流星': 150, '星鯨': 4 }, items: [{ id: 'key', name: '夜空鑰匙' }] },
+
+            { slot: 'color', tab: 'small', title: '數字顏色', note: '用在原本的黑色時鐘', base: '原本', cost: { '螢火蟲': 900 }, items: [
+                { id: 'c-moon', name: '月白', tone: '#b9b7b0' }, { id: 'c-gold', name: '古金', tone: '#a98754' }, { id: 'c-mist', name: '霧藍', tone: '#6f8799' }, { id: 'c-moss', name: '苔綠', tone: '#72876c' }, { id: 'c-rose', name: '檀紅', tone: '#94675f' }] },
+            { slot: 'water', tab: 'small', title: '水瓶的水色', note: '計時旁邊的小水瓶', base: '原本', cost: { '星藍螢火蟲': 700 }, items: [
+                { id: 'w-sea', name: '海藍', tone: 'rgba(120,176,214,.4)', deep: 'rgba(38,70,96,.92)' }, { id: 'w-amber', name: '琥珀', tone: 'rgba(222,172,96,.4)', deep: 'rgba(98,66,28,.92)' }, { id: 'w-mint', name: '薄荷', tone: 'rgba(138,200,168,.38)', deep: 'rgba(40,80,64,.92)' }, { id: 'w-grape', name: '葡萄', tone: 'rgba(172,142,206,.4)', deep: 'rgba(68,48,94,.92)' }] },
+            { slot: 'flip', tab: 'small', title: '翻頁動畫', note: '換分鐘時數字怎麼出現', base: '翻牌', cost: { '晨金螢火蟲': 250 }, items: [{ id: 'fade', name: '淡入' }, { id: 'sweep', name: '拂過' }, { id: 'curtain', name: '落幕' }] },
+            { slot: 'charm', tab: 'small', title: '掛飾', note: '掛在時鐘左下角', base: '不掛', cost: { '星座': 35 }, items: [{ id: 'moon', name: '月牙' }, { id: 'star', name: '雙星' }, { id: 'feather', name: '羽毛' }] },
+            { slot: 'tick', tab: 'small', title: '讀秒聲', note: '計時中輕輕的滴答', base: '關', cost: { '人造衛星': 40 }, items: [{ id: 'watch', name: '懷錶' }, { id: 'block', name: '木塊' }, { id: 'glass', name: '玻璃' }] },
+            { slot: 'flipsfx', tab: 'small', title: '翻頁聲', note: '用各主題的稀客換，先點一下可以試聽', base: '關', noPass: true, items: [{ id: 'paper', name: '紙牌', free: true }, { id: 'flip-stone', name: '豎琴', cost: { '聖甲蟲': RELIC_NEED } }, { id: 'flip-dune', name: '陶壺', cost: { '沙狐': RELIC_NEED } }, { id: 'flip-wood', name: '風聲', cost: { '白鹿': RELIC_NEED } }, { id: 'flip-ice', name: '冰塊', cost: { '雪鴞': RELIC_NEED } }] }
+        ];
+        const iconOf = (type) => REWARD_ITEMS[type] || Object.values(RELICS).find(r => r.name === type).icon;
+        const lookOf = (id) => { for (const group of SHOP) { const item = group.items.find(i => i.id === id); if (item) return { group, item, cost: item.cost || group.cost }; } return null; };
+        function hasLook(id) { const { item } = lookOf(id) || {}; return !!item && (!!item.free || !!(rewardState().owned || {})[id]); }
+        function passFor(group) { return group.noPass ? 0 : (rewardState().pass || {})[group.big ? 'big' : 'small'] || 0; }
+        function canPay(cost) { return Object.entries(cost).every(([type, n]) => (rewardState().items[type] || 0) >= n); }
+        function tapLook(id) {
+            const { group, item, cost } = lookOf(id), state = rewardState(), slot = group.slot;
+            if (hasLook(id)) { // 已經有的：點一下使用，再點一下拿掉
+                if (slot === 'key') return;
+                if (slot === 'season') { const on = localStorage.getItem('zenSeasonPick') === id; if (on) localStorage.removeItem('zenSeasonPick'); else localStorage.setItem('zenSeasonPick', id); if (!seasonPreview && !seasonOf()) { clearSeason(); seasonRise = true; } syncSeason(); renderRewards(); return; }
+                setWear(slot, wear[slot] === id ? '' : id); renderRewards(); if (slot === 'tick' && wear.tick) { ensureAudio(); lookTick(0); } if (slot === 'flipsfx') { ensureAudio(); lookFlip(true); } return;
+            }
+            if (slot === 'flipsfx' && ensureAudio() && canPlaySfx('look-try', 0.4)) FLIPS[id](); // 還沒換到也能先聽
+            if (slot === 'season' && (state.season || {})[id] && rewardConfirm !== id) showTextToast('這個季節你已經收集到了，換了之後不用等解鎖就能開', 4500);
+            const pass = passFor(group);
+            if (!pass && !canPay(cost)) { showTextToast('還差 ' + Object.entries(cost).filter(([type, n]) => (state.items[type] || 0) < n).map(([type, n]) => `${iconOf(type)} ${REWARD_NAMES[type] || type} ${(n - (state.items[type] || 0)).toLocaleString()}`).join('、'), 3500); return; }
+            if (rewardConfirm !== id) { askConfirm(id); return; }
+            rewardConfirm = ''; clearTimeout(rewardConfirmTimer); if (pass) state.pass[group.big ? 'big' : 'small']--; else for (const type in cost) state.items[type] -= cost[type];
+            state.owned = { ...state.owned, [id]: 1 }; saveRewards(); renderDrawer(); checkAndUnlockDrawer(totalDailySecondsGlobal);
+            if (slot === 'season') tapLook(id); else if (slot !== 'key') { setWear(slot, id); if (slot === 'tick') lookTick(0); } renderRewards(); showTextToast(`🎁 換到「${item.name}」了`, 3500);
+        }
+
+        // ===== 獎勵 =====
         // 兌換用的數量另外記，收藏紀錄永遠不會被扣。只在專注計時中累積，而且每天每種有上限，掛著網頁不會變多。
         const REWARD_ITEMS = { '螢火蟲': '✨', '星藍螢火蟲': '🔵', '晨金螢火蟲': '🟡', '人造衛星': '🛰️', '星座': '✦', '超亮': '💫', '超長': '☄️', '火流星': '🔥', '綠色': '🟢', '星鯨': '🐋' };
         const REWARD_NAMES = { '超亮': '超亮流星', '超長': '超長流星', '綠色': '綠色流星' };
-        const REWARD_TABS = {
-            real: ['現實生活', '換到的是一張「券」，獎勵要你自己在生活中兌現。先收著，真的去做的那天再按「使用」。名稱可以按 ✎ 改。', [['easy', '輕鬆換', '一天 1～2 小時'], ['three', '三天挑戰', '不扣收集品'], ['mid', '認真換', '約 2～3 小時的一天'], ['high', '星鯨級', '要好幾個讀到星鯨的日子']]],
-            app: ['App 內', '換到的是這個計時器裡的東西，按下去馬上生效。', [['show', '現在就看', '每天各 1 次'], ['help', '小幫手', ''], ['keep', '永久擁有', '']]],
-            streak: ['🔥 連勝', '', [...[10, 20, 30, 40, 50, 60, 70, 80, 90, 100].map(n => [String(n), `連續 ${n} 天`, '']), ['110', '100 天以後', '每 10 天']]],
-            hidden: ['❔ 隱藏', '有些東西只在專注時悄悄出現，圖鑑裡沒寫是什麼。點輪廓看線索。', [['found', '圖鑑獎勵', '不扣收集品']]]
-        };
-        // kind：real 是現實生活的券，app 是計時器裡的東西
-        // cost：扣收集品；streak：連續 3 天每天至少幾小時；sum：3 天內累計幾小時；best：最長連勝天數；per：[幾天內, 最多幾次]
+        const REWARD_TABS = { theme: '主題', small: '小物', streak: '連勝', hidden: '圖鑑' };
+        // cost：扣收集品；best：最長連勝天數；found：遇見幾種隱藏款
+        // 今日加成：只加數量、不加出現機率；付出的和加成的不是同一種，一天只能選一種，不能疊
+        const BOOSTS = { 'b-fly': ['星藍螢火蟲', '晨金螢火蟲'], 'b-star': ['人造衛星', '星座'], 'b-meteor': ['超亮', '超長', '火流星', '綠色'] }, BOOST_RATE = 0.5;
+        function boostNow() { const b = rewardState().boost; return b && b.day === rewardDay() ? b : null; }
+        const boostBlock = (id) => { const b = boostNow(); return b ? b.id === id ? '加成中' : '今天已選' : ''; };
+        const startBoost = (id, text) => { rewardState().boost = { day: rewardDay(), id, part: {} }; return `${text}，到明早 6 點`; };
         const REWARDS = [
-            { id: 'rest', kind: 'real', group: 'easy', icon: '📱', name: '15 分鐘自由時間', desc: '滑手機、發呆都可以。每天 1 次', cost: { '螢火蟲': 200 }, per: [1, 1] },
-            { id: 'drink', kind: 'real', group: 'easy', icon: '🧋', name: '買一杯喜歡的飲料', desc: '一週最多 2 次', cost: { '螢火蟲': 360 }, per: [7, 2] },
-            { id: 'sleep', kind: 'real', group: 'three', icon: '😴', name: '多睡 30 分鐘', desc: '用在不趕時間的早上', sum: 6, per: [3, 1] },
-            { id: 'movie', kind: 'real', group: 'three', icon: '🎞️', name: '看一部電影', desc: '一週最多 1 次', streak: 3, per: [7, 1] },
-            { id: 'episode', kind: 'real', group: 'mid', icon: '🎬', name: '看一集影集或玩一局遊戲', desc: '一週最多 2 次', cost: { '星藍螢火蟲': 250 }, per: [7, 2] },
-            { id: 'dessert', kind: 'real', group: 'mid', icon: '🍰', name: '吃一份甜點', desc: '一週最多 1 次', cost: { '晨金螢火蟲': 60 }, per: [7, 1] },
-            { id: 'stars', kind: 'real', group: 'mid', icon: '🌃', name: '去看一次夜景或散步看星星', desc: '兩週最多 1 次', cost: { '星座': 20 }, per: [14, 1] },
-            { id: 'meal', kind: 'real', group: 'high', icon: '🍜', name: '好好吃一頓', desc: '一週最多 1 次', cost: { '星鯨': 2, '火流星': 28 }, per: [7, 1] },
-            { id: 'buy', kind: 'real', group: 'high', icon: '🛍️', name: '買一樣想要的小東西', desc: '兩週最多 1 次', cost: { '星鯨': 3, '超亮': 50 }, per: [14, 1] },
-            { id: 'half', kind: 'real', group: 'high', icon: '🌤️', name: '放半天假', desc: '兩週最多 1 次', cost: { '星鯨': 4, '綠色': 20 }, per: [14, 1] },
+            { id: 'b-fly', tab: 'boost', icon: '✨', name: '螢火加成', desc: '今天捕獲的星藍、晨金螢火蟲多一半', cost: { '螢火蟲': 400 }, blocked: () => boostBlock('b-fly'), run: () => startBoost('b-fly', '星藍和晨金多一半') },
+            { id: 'b-star', tab: 'boost', icon: '✦', name: '星空加成', desc: '今天捕獲的人造衛星、星座多一半', cost: { '晨金螢火蟲': 40 }, blocked: () => boostBlock('b-star'), run: () => startBoost('b-star', '衛星和星座多一半') },
+            { id: 'b-meteor', tab: 'boost', icon: '☄️', name: '流星加成', desc: '今天捕獲的四種特殊流星多一半', cost: { '星藍螢火蟲': 150 }, blocked: () => boostBlock('b-meteor'), run: () => startBoost('b-meteor', '特殊流星多一半') },
 
-            { id: 'wish', kind: 'app', group: 'show', icon: '🌠', name: '流星雨 30 秒', desc: '夜空立刻下起滿天流星，不計入收藏', cost: { '螢火蟲': 140 }, per: [1, 1], run: () => startShow('meteor-show', plainMeteor, 150) },
-            { id: 'glow', kind: 'app', group: 'show', icon: '✨', name: '螢火蟲之夜 30 秒', desc: '滿畫面的螢火蟲，不計入收藏', cost: { '星藍螢火蟲': 60 }, per: [1, 1], run: () => startShow('firefly-show', plainFirefly, 130) },
-            { id: 'night', kind: 'app', group: 'show', icon: '✦', name: '星座之夜 30 秒', desc: '滿天星座一起慢慢織好，不計入收藏', cost: { '星座': 10 }, per: [1, 1], run: constellationNight },
-            { id: 'luck', kind: 'app', group: 'help', icon: '🌱', name: '幸運值 +5', desc: '加在今天，明天遇見特殊流星的機率會高一點', streak: 1, per: [3, 1], run: () => { luckValue += 5; localStorage.setItem('zenLuckValue', luckValue); return '幸運值 +5'; } },
-            { id: 'guard', kind: 'app', group: 'help', icon: '🛡️', name: '守護星', desc: '某天沒讀滿 1 小時會自動用掉，連勝不中斷', cost: { '晨金螢火蟲': 70 }, blocked: () => rewardState().guard >= guardMax() && `已有 ${guardMax()} 顆`, run: () => { giveGuard(); return '守護星已就位'; } },
-            { id: 'name', kind: 'app', group: 'keep', icon: '🐋', name: '替星鯨取名字', desc: '牠游過夜空時會帶著名字，之後可再改', cost: { '星鯨': 1 }, once: true, run: renameWhale },
-            { id: 'calf', kind: 'app', group: 'keep', icon: '🐳', name: '小鯨魚', desc: '從此跟著星鯨一起游', cost: { '星鯨': 7 }, once: true, run: () => '小鯨魚加入了，下次星鯨出現時就看得到' },
+            { id: 'guard', tab: 'small', icon: '🛡️', name: '守護星', desc: '某天沒讀滿 1 小時會自動用掉，連勝不中斷', cost: { '晨金螢火蟲': 70 }, blocked: () => rewardState().guard >= guardMax() && `已有 ${guardMax()} 顆`, run: () => { giveGuard(); return '守護星已就位'; } },
+            { id: 'name', tab: 'small', icon: '🐋', name: '替星鯨取名字', desc: '牠游過夜空時會帶著名字，之後可再改', cost: { '星鯨': 1 }, once: true, run: renameWhale },
+            { id: 'calf', tab: 'small', icon: '🐳', name: '小鯨魚', desc: '從此跟著星鯨一起游', cost: { '星鯨': 7 }, once: true, run: () => '小鯨魚加入了，下次星鯨出現時就看得到' },
 
-            { id: 't10', kind: 'app', group: '10', icon: '🔵', name: '藍焰 ＋ 守護星', desc: '火焰變成藍色，並送 1 顆守護星', best: 10, run: () => { giveGuard(); return lightFlame(1, '藍焰點燃了'); } },
-            { id: 't20', kind: 'app', group: '20', icon: '🎵', name: '翠焰 ＋ 專屬曲「星海」', desc: '「讀書情境」多一首新曲', best: 20, run: () => lightFlame(2, '「星海」已加入讀書情境') },
-            { id: 't30', kind: 'app', group: '30', icon: '🌌', name: '紫焰 ＋ 北斗七星', desc: '星空出現時，左上角永久多一個星座', best: 30, run: () => lightFlame(3, '北斗七星升起了') },
-            { id: 't40', kind: 'app', group: '40', icon: '🛡️', name: '櫻焰 ＋ 守護星上限 2 顆', desc: '從此可以多存 1 顆，並馬上送 1 顆', best: 40, also: giveGuard, run: () => lightFlame(4, '守護星可以存 2 顆了') },
-            { id: 't50', kind: 'app', group: '50', icon: '🎶', name: '霜焰 ＋ 專屬曲「黎明」', desc: '「讀書情境」再多一首新曲', best: 50, run: () => lightFlame(5, '「黎明」已加入讀書情境') },
-            { id: 't60', kind: 'app', group: '60', icon: '🐋', name: '金焰 ＋ 金色星鯨', desc: '星鯨游過夜空時永久變成金色', best: 60, run: () => lightFlame(6, '金色星鯨誕生了') },
-            { id: 't70', kind: 'real', group: '70', icon: '🍽️', name: '約朋友吃一頓大餐', desc: 'App 內另送「赤蓮」火焰', best: 70, also: () => lightFlame(7, '') },
-            { id: 't80', kind: 'app', group: '80', icon: '✴️', name: '極光焰 ＋ 獵戶座', desc: '會變色的火焰，星空右側再多一個星座', best: 80, run: () => lightFlame(8, '獵戶座升起了') },
-            { id: 't90', kind: 'real', group: '90', icon: '🏖️', name: '放一整天假', desc: '附 1 顆守護星，放假那天不會斷。App 內另送「星夜焰」', best: 90, also: () => { giveGuard(); lightFlame(9, ''); } },
-            { id: 't100', kind: 'real', group: '100', icon: '👑', name: '送自己一份大禮', desc: '挑一個想很久的東西。App 內另送「星鯨之焰」', best: 100, also: () => lightFlame(10, '') },
-            { id: 't110', kind: 'real', group: '110', icon: '🎁', name: '自己挑一個獎勵', desc: '100 天以後，每再 10 天領 1 次', best: 110, every: 10 },
+            { id: 't10', icon: '🔵', name: '藍焰 ＋ 守護星', desc: '火焰變成藍色，並送 1 顆守護星', best: 10, run: () => { giveGuard(); return lightFlame(1, '藍焰點燃了'); } },
+            { id: 't20', icon: '🎵', name: '翠焰 ＋ 專屬曲「星海」', desc: '「讀書情境」多一首新曲', best: 20, run: () => lightFlame(2, '「星海」已加入讀書情境') },
+            { id: 't30', icon: '🌌', name: '紫焰 ＋ 北斗七星', desc: '星空出現時，左上角永久多一個星座', best: 30, run: () => lightFlame(3, '北斗七星升起了') },
+            { id: 't40', icon: '🛡️', name: '櫻焰 ＋ 守護星上限 2 顆', desc: '從此可以多存 1 顆，並馬上送 1 顆', best: 40, also: giveGuard, run: () => lightFlame(4, '守護星可以存 2 顆了') },
+            { id: 't50', icon: '🎶', name: '霜焰 ＋ 專屬曲「黎明」', desc: '「讀書情境」再多一首新曲', best: 50, run: () => lightFlame(5, '「黎明」已加入讀書情境') },
+            { id: 't60', icon: '🐋', name: '金焰 ＋ 金色星鯨', desc: '星鯨游過夜空時永久變成金色', best: 60, run: () => lightFlame(6, '金色星鯨誕生了') },
+            { id: 't70', icon: '🎟️', name: '赤蓮焰 ＋ 小物券', desc: '任選一件小物，不扣收集品', best: 70, run: () => { givePass('small'); return lightFlame(7, '赤蓮點燃了，小物券已收好'); } },
+            { id: 't80', icon: '✴️', name: '極光焰 ＋ 獵戶座', desc: '會變色的火焰，星空右側再多一個星座', best: 80, run: () => lightFlame(8, '獵戶座升起了') },
+            { id: 't90', icon: '🛡️', name: '星夜焰 ＋ 守護星 ＋ 小物券', desc: '任選一件小物，再送 1 顆守護星', best: 90, run: () => { giveGuard(); givePass('small'); return lightFlame(9, '星夜焰點燃了，小物券已收好'); } },
+            { id: 't100', icon: '👑', name: '星鯨之焰 ＋ 大獎券', desc: '任選一個主題、季節或夜空，不扣收集品', best: 100, run: () => { givePass('big'); return lightFlame(10, '星鯨之焰點燃了，大獎券已收好'); } },
+            { id: 't110', icon: '🎟️', name: '小物券', desc: '100 天以後，每再 10 天領 1 張', best: 110, every: 10, run: () => { givePass('small'); return '小物券已收好'; } },
 
-            { id: 'found3', kind: 'real', group: 'found', icon: '🔎', name: '半天的自由探索', desc: '去一個一直想去的地方', found: 3, once: true },
-            { id: 'found8', kind: 'real', group: 'found', icon: '🗝️', name: '實現一個大願望', desc: '八種隱藏款全部遇見的人才有', found: 8, once: true }
+            { id: 'found3', icon: '🎟️', name: '小物券', desc: '遇見 3 種隱藏款', found: 3, once: true, run: () => { givePass('small'); return '小物券已收好'; } },
+            { id: 'found8', icon: '🗝️', name: '大獎券', desc: '八種隱藏款全部遇見的人才有', found: 8, once: true, run: () => { givePass('big'); return '大獎券已收好'; } }
         ];
+        // 以前換到的現實生活券，還沒用的都留著
+        const OLD_VOUCHERS = { rest: '📱 15 分鐘自由時間', drink: '🧋 買一杯喜歡的飲料', sleep: '😴 多睡 30 分鐘', movie: '🎞️ 看一部電影', episode: '🎬 看一集影集或玩一局遊戲', dessert: '🍰 吃一份甜點', stars: '🌃 去看一次夜景', meal: '🍜 好好吃一頓', buy: '🛍️ 買一樣想要的小東西', half: '🌤️ 放半天假', t70: '🍽️ 約朋友吃一頓大餐', t90: '🏖️ 放一整天假', t100: '👑 送自己一份大禮', t110: '🎁 自己挑一個獎勵', found3: '🔎 半天的自由探索', found8: '🗝️ 實現一個大願望', s20: '🏖️ 放一整天假', s40: '🍽️ 約朋友吃一頓大餐', s60: '👑 送自己一份大禮', s70: '🎁 自己挑一個獎勵' };
         REWARDS.forEach(r => { if (r.best && !r.every) r.once = true; });
         function streakGoal(r) { return r.best + (r.every || 0) * (rewardState().used[r.id] || []).length; }
         function guardMax() { return (rewardState().used.t40 || []).length ? 2 : 1; }
         function giveGuard() { rewardState().guard = Math.min(guardMax(), (rewardState().guard || 0) + 1); }
+        function givePass(kind) { const state = rewardState(); state.pass = { ...state.pass, [kind]: ((state.pass || {})[kind] || 0) + 1 }; }
         function lightFlame(index, text) { rewardState().flame = index; return `${text}。點連勝天數看看新火焰`; }
-        let rewardTab = 'real';
+        let rewardTab = 'theme';
         const REWARD_DAY = 14400; // 每日目標：讀到星鯨
 
         function rewardState() {
@@ -4351,31 +4636,34 @@ function isEffectActive(effectName) {
         }
         const REWARD_CAPS = expectedItems(0, REWARD_DAY); Object.keys(REWARD_CAPS).forEach(k => { REWARD_CAPS[k] = Math.ceil(REWARD_CAPS[k] * 1.1); }); REWARD_CAPS['星鯨'] = 1; REWARD_CAPS['星座'] = WEAVE_PER_DAY * 3;
 
-        function earnItem(type, count) {
+        function earnItem(type, count, unseen) {
             const state = rewardState(), day = rewardDay();
             if (state.today.day !== day) state.today = { day, items: {} };
             const add = Math.min(count, (REWARD_CAPS[type] || 0) - (state.today.items[type] || 0));
             if (add <= 0) return;
             state.today.items[type] = (state.today.items[type] || 0) + add; state.items[type] = (state.items[type] || 0) + add;
+            const boost = boostNow(); if (!boost || !BOOSTS[boost.id].includes(type)) return;
+            const sum = (boost.part[type] || 0) + add * BOOST_RATE, extra = Math.floor(sum); boost.part[type] = sum - extra; if (!extra) return; // 半個先記著，湊滿一個再給
+            state.items[type] += extra; if (!unseen) { meteorCollection[type] = (meteorCollection[type] || 0) + extra; localStorage.setItem('zenMeteorCollection', JSON.stringify(meteorCollection)); renderMeteorCollection(); }
         }
         // 螢幕關著時動畫不會跑，改用同樣的機率補上這段時間該遇到的數量
         function earnUnseen(from, to) {
             const expected = expectedItems(from, to, getMeteorRate(), luckValue, yesterdayLuck);
-            for (const type in expected) { const n = Math.floor(expected[type]) + (Math.random() < expected[type] % 1 ? 1 : 0); if (n) earnItem(type, n); }
+            for (const type in expected) { const n = Math.floor(expected[type]) + (Math.random() < expected[type] % 1 ? 1 : 0); if (n) earnItem(type, n, true); }
             saveRewards();
         }
         // 畫面上真的遇到的：原本的生成函式不動，只在外面看它多收了什麼
-        function countSpawn(spawn) {
+        function countSpawn(spawn, then) {
             return function () {
-                const before = { ...meteorCollection }; spawn();
+                const before = { ...meteorCollection }; spawn(); if (then) then();
                 if (isPaused || document.hidden) return;
                 let changed = false;
                 for (const type in meteorCollection) { const n = meteorCollection[type] - (before[type] || 0); if (n > 0 && type !== '星鯨') { earnItem(type, n); changed = true; } }
                 if (changed) saveRewards();
             };
         }
-        const plainMeteor = spawnMeteorInstance, plainFirefly = spawnFireflyInstance;
-        spawnMeteorInstance = countSpawn(spawnMeteorInstance); spawnFireflyInstance = countSpawn(spawnFireflyInstance); spawnSatellite = countSpawn(spawnSatellite);
+                spawnMeteorInstance = countSpawn(spawnMeteorInstance); spawnFireflyInstance = countSpawn(spawnFireflyInstance, () => { if (themeNow && Math.random() < 0.35) document.getElementById('fireflies-near').append(document.getElementById('fireflies-layer').lastElementChild); }); // 有主題時，一部分螢火蟲飛在近景前面
+        spawnSatellite = countSpawn(spawnSatellite);
 
         function logFocus(seconds) {
             const state = rewardState(), day = rewardDay(), before = state.focus[day] || 0;
@@ -4393,89 +4681,83 @@ function isEffectActive(effectName) {
             return true;
         }
 
-        // 每個條件回傳 { label, now, goal, text }
+        // 每個條件回傳 { label, now, goal }
+        function costNeeds(cost) { return Object.entries(cost).map(([type, goal]) => ({ label: `${iconOf(type)} ${REWARD_NAMES[type] || type}`, now: rewardState().items[type] || 0, goal })); }
         function rewardNeeds(r) {
-            const state = rewardState(), day = rewardDay(), hours = (d) => (state.focus[d] || 0) / 3600;
-            if (r.best) return [{ label: '最長連勝', now: Math.min(streakGoal(r), state.bestStreak || 0), goal: streakGoal(r) }];
-            if (r.found) return [{ label: '遇見過的隱藏款', now: hiddenFound(), goal: r.found }];
-            if (r.cost) return Object.entries(r.cost).map(([type, goal]) => ({ label: `${REWARD_ITEMS[type]} ${REWARD_NAMES[type] || type}`, now: state.items[type] || 0, goal }));
-            if (r.sum) { const now = Math.floor((hours(day) + hours(day - 1) + hours(day - 2)) * 10) / 10; return [{ label: `3 天內累計 ${r.sum} 小時`, now, goal: r.sum }]; }
-            let run = 0; for (let d = hours(day) >= r.streak ? day : day - 1; hours(d) >= r.streak && run < 3; d--) run++;
-            return [{ label: `連續 3 天，每天滿 ${r.streak} 小時`, now: run, goal: 3 }];
+            if (r.best) return [{ label: '最長連勝', now: Math.min(streakGoal(r), rewardState().bestStreak || 0), goal: streakGoal(r) }];
+            return r.found ? [{ label: '遇見過的隱藏款', now: hiddenFound(), goal: r.found }] : costNeeds(r.cost);
         }
-        // 防通膨：這些日常小獎勵合計每 7 天最多換 5 張，想要哪幾樣自己挑
-        const WEEKLY = ['drink', 'sleep', 'movie', 'episode', 'dessert'], WEEKLY_MAX = 5;
-        function weeklyUsed() { return WEEKLY.reduce((n, id) => n + (rewardState().used[id] || []).filter(d => rewardDay() - d < 7).length, 0); }
         // 換不了的原因；空字串代表可以換
         function rewardBlock(r) {
-            const state = rewardState(), used = state.used[r.id] || [];
-            if (r.once && used.length) return r.kind === 'real' ? '已領取' : '已擁有';
-            const blocked = r.blocked && r.blocked(); if (blocked) return blocked;
-            if (WEEKLY.includes(r.id) && weeklyUsed() >= WEEKLY_MAX) return '本週已滿';
-            if (r.per) { const recent = used.filter(d => rewardDay() - d < r.per[0]); if (recent.length >= r.per[1]) return r.per[0] === 1 ? '明天再來' : `${r.per[0] - (rewardDay() - Math.min(...recent))} 天後`; }
-            return rewardNeeds(r).every(n => n.now >= n.goal) ? '' : '還不夠';
+            if (r.once && (rewardState().used[r.id] || []).length) return '已擁有';
+            return r.blocked && r.blocked() || (rewardNeeds(r).every(n => n.now >= n.goal) ? '' : '還不夠');
         }
-        function rewardName(r) { return rewardState().names[r.id] || r.name; }
 
         let rewardConfirm = '', rewardConfirmTimer;
+        function askConfirm(id) { rewardConfirm = id; clearTimeout(rewardConfirmTimer); rewardConfirmTimer = setTimeout(() => { rewardConfirm = ''; renderRewards(); }, 3500); renderRewards(); } // 第一下先確認，避免手滑
         function redeemReward(id) {
-            const r = REWARDS.find(x => x.id === id), state = rewardState();
-            if (!r || rewardBlock(r)) return;
-            if (rewardConfirm !== id) { // 第一下先確認，避免手滑
-                rewardConfirm = id; clearTimeout(rewardConfirmTimer); rewardConfirmTimer = setTimeout(() => { rewardConfirm = ''; renderRewards(); }, 3500);
-                renderRewards(); return;
-            }
+            const r = REWARDS.find(x => x.id === id), state = rewardState(); if (!r || rewardBlock(r)) return;
+            if (rewardConfirm !== id) { askConfirm(id); return; }
             rewardConfirm = ''; clearTimeout(rewardConfirmTimer);
-            const message = r.run ? r.run() : `換到一張券「${rewardName(r)}」，收在「現實生活」最上面`;
-            if (message === false) { renderRewards(); return; } // 取消取名，不扣
+            const message = r.run(); if (message === false) { renderRewards(); return; } // 取消取名，不扣
             for (const type in r.cost || {}) state.items[type] -= r.cost[type];
-            state.used[id] = [...(state.used[id] || []), rewardDay()].slice(-6);
+            state.used[id] = r.every ? [...(state.used[id] || []), rewardDay()] : [...(state.used[id] || []), rewardDay()].slice(-6);
             if (r.also) r.also();
-            if (r.kind === 'real') state.vouchers[id] = (state.vouchers[id] || 0) + 1;
-            saveRewards(); renderDrawer(); renderConstellations(); syncNoiseUI(); if (message) showTextToast(`🎁 ${message}`, 4000);
+            saveRewards(); renderDrawer(); renderConstellations(); syncNoiseUI(); showTextToast(`🎁 ${message}`, 4000);
         }
         function rewardAction(action, id) {
-            const r = REWARDS.find(x => x.id === id), state = rewardState();
+            const state = rewardState();
             if (action === 'tab') { rewardTab = id; renderRewards(); document.getElementById('view-rewards').scrollTop = 0; }
+            else if (action === 'look') tapLook(id);
+            else if (action === 'base') { setWear(id, ''); renderRewards(); }
             else if (action === 'flame') { state.flame = +id; saveRewards(); renderRewards(); showStreak(); }
             else if (action === 'clue') { const h = HIDDEN.find(x => x.id === id); if (hiddenState().count[id]) h.show(); showTextToast(hiddenState().count[id] ? `${h.name}：${h.clue}` : `線索：${h.clue}`, 5000); }
+            else if (action === 'relic') showTextToast((state.relics || {})[RELICS[id].name] ? `${RELICS[id].name}：住在「${THEMES[id].name}」，現有 ${state.items[RELICS[id].name] || 0} 隻` : `用「${THEMES[id].name}」主題讀書，牠會來看你`, 4000);
             else if (action === 'fest') replayFestival(id);
             else if (action === 'season') replaySeason(id);
             else if (action === 'redeem') redeemReward(id);
-            else if (action === 'use' && state.vouchers[id] > 0) { state.vouchers[id]--; saveRewards(); renderRewards(); showTextToast(r ? `${r.icon} 去享受吧：${rewardName(r)}` : '🎁 去享受吧', 4000); }
-            else if (action === 'rename' && id === 'name') { if (renameWhale() !== false) { saveRewards(); renderRewards(); } }
-            else if (action === 'rename') { const name = prompt('改成你自己想要的獎勵：', rewardName(r)); if (name !== null) { state.names[id] = name.trim().slice(0, 20); saveRewards(); renderRewards(); } }
+            else if (action === 'use' && state.vouchers[id] > 0) { state.vouchers[id]--; saveRewards(); renderRewards(); showTextToast(`🎁 去享受吧：${state.names[id] || OLD_VOUCHERS[id] || '獎勵'}`, 4000); }
+            else if (action === 'rename' && renameWhale() !== false) { saveRewards(); renderRewards(); }
         }
 
         function renderRewards() {
             const state = rewardState(); if (getStreak() > (state.bestStreak || 0)) { state.bestStreak = getStreak(); saveRewards(); }
-            const ready = REWARDS.filter(r => !rewardBlock(r)).length;
+            const gifts = REWARDS.filter(r => !r.cost && !rewardBlock(r)).length + SHOP[0].items.filter(i => !hasLook(i.id) && canPay(i.cost)).length; // 提醒數字只算可以領的和換得起的主題
             document.getElementById('hidden-note').innerText = `${hiddenFound()} / ${HIDDEN.length} ›`;
-            document.getElementById('reward-entry-note').innerText = ready || '';
+            document.getElementById('reward-entry-note').innerText = gifts || '';
             if (!document.getElementById('view-rewards').classList.contains('active')) return;
-            const esc = (t) => t.replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
-            const oldVouchers = [['s20', '🏖️', '放一整天假'], ['s40', '🍽️', '約朋友吃一頓大餐'], ['s60', '👑', '送自己一份大禮'], ['s70', '🎁', '自己挑一個獎勵']].map(([id, icon, name]) => ({ id, icon, name })); // 上一版領到、還沒用的券
-            const vouchers = [...REWARDS, ...oldVouchers].filter(r => state.vouchers[r.id] > 0).map(r => `<div class="rw-item ready"><span class="rw-icon">${r.icon}</span><span class="rw-name">${esc(rewardName(r))} ×${state.vouchers[r.id]}</span><button class="rw-btn" data-rw="use" data-id="${r.id}">使用</button></div>`).join('');
+            const esc = (t) => t.replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`), num = (n) => n.toLocaleString();
+            const label = (title, note) => `<div class="set-label">${title}${note ? `<i>${note}</i>` : ''}</div>`;
+            const needs = (list) => `<div class="rw-needs">${list.map(n => `<div class="rw-need ${n.now >= n.goal ? 'met' : ''}"><span>${n.label}</span><b>${num(n.now)} / ${num(n.goal)}</b><i style="--p:${Math.min(100, n.now / n.goal * 100)}%"></i></div>`).join('')}</div>`;
             const card = (r) => {
-                const block = rewardBlock(r), owned = r.once && block.startsWith('已');
-                const edit = r.kind === 'real' || (r.id === 'name' && owned) ? `<button data-rw="rename" data-id="${r.id}" title="改名" aria-label="改名">✎</button>` : '';
-                const title = r.id === 'name' && owned ? `星鯨的名字：${state.whaleName}` : rewardName(r);
-                const needs = owned ? '' : `<div class="rw-needs">${rewardNeeds(r).map(n => `<div class="rw-need ${n.now >= n.goal ? 'met' : ''}"><span>${n.label}</span><b>${n.now} / ${n.goal}</b><i style="--p:${Math.min(100, n.now / n.goal * 100)}%"></i></div>`).join('')}</div>`;
-                return `<div class="rw-item ${block ? '' : 'ready'}"><span class="rw-icon">${r.icon}</span><div><div class="rw-name">${r.best || r.found ? `<span class="rw-tag ${r.kind}">${r.kind === 'real' ? '現實' : 'App'}</span>` : ''}${esc(title)}${edit}</div><div class="rw-desc">${r.desc}</div></div><button class="rw-btn" data-rw="redeem" data-id="${r.id}" ${block ? 'disabled' : ''}>${block || (rewardConfirm === r.id ? '確定？' : r.best || r.found ? '領取' : '兌換')}</button>${needs}</div>`;
+                const block = rewardBlock(r), owned = block === '已擁有', named = r.id === 'name' && owned;
+                return `<div class="rw-item ${block ? '' : 'ready'}"><span class="rw-icon">${r.icon}</span><div><div class="rw-name">${esc(named ? `星鯨叫「${state.whaleName}」` : r.name)}${named ? '<button data-rw="rename" title="改名" aria-label="改名">✎</button>' : ''}</div><div class="rw-desc">${r.best ? `連續 ${streakGoal(r)} 天・` : ''}${r.desc}</div></div><button class="rw-btn" data-rw="redeem" data-id="${r.id}" ${block ? 'disabled' : ''}>${block || (rewardConfirm === r.id ? '確定？' : r.cost ? '兌換' : '領取')}</button>${owned ? '' : needs(rewardNeeds(r))}</div>`;
             };
-            const hours = [1, 2, 3, 4], expected = hours.map(h => expectedItems(0, h * 3600, getMeteorRate(), 0, yesterdayLuck));
-            const rows = Object.keys(REWARD_ITEMS).map(type => `<tr><td>${REWARD_ITEMS[type]} ${REWARD_NAMES[type] || type}</td>${hours.map((h, i) => `<td>${type === '星鯨' ? (h === 4 ? 1 : 0) : type === '星座' ? Math.floor(Math.max(0, Math.min(WEAVE_PER_DAY, (h * 3600 - THRESHOLD_STARS) / WEAVE_TIME))) : Math.round(expected[i][type])}</td>`).join('')}<td>${state.items[type] || 0}</td></tr>`).join('');
-            const [, intro, groups] = REWARD_TABS[rewardTab], shown = REWARDS.filter(r => rewardTab === 'streak' ? r.best : rewardTab === 'hidden' ? r.found : !r.best && !r.found && r.kind === rewardTab);
-            const body = document.getElementById('rewards-body'), wasOpen = body.querySelector('details')?.open;
-            body.innerHTML = `<div class="rw-tabs">${Object.entries(REWARD_TABS).map(([key, [label]]) => `<button class="panel-btn ${key === rewardTab ? 'active' : ''}" data-rw="tab" data-id="${key}">${label}</button>`).join('')}</div>`
-                + `<p class="rw-intro">${rewardTab === 'streak' ? `每天專注滿 1 小時就算 1 天。目前 ${getStreak()} 天，最長 ${state.bestStreak || 0} 天。獎勵看最長紀錄，斷掉也不會收回。` : intro}${rewardTab === 'real' ? `<br>飲料、甜點、影集、電影、多睡這幾樣，7 天內合計最多換 ${WEEKLY_MAX} 張，目前 ${weeklyUsed()} 張。` : ''}</p>`
-                + (rewardTab === 'real' && vouchers ? `<div class="set-label">我的券</div>${vouchers}` : '')
-                + (rewardTab === 'hidden' ? `<div class="hid-grid">${HIDDEN.map(hiddenCard).join('')}</div>${festivalCard()}${seasonCard()}` : '')
-                + (rewardTab === 'streak' ? `<div class="flame-row">${FLAMES.map((f, i) => { const has = ownedFlames().includes(i); return `<button class="${has ? '' : 'no'} ${has && i === (state.flame || 0) ? 'on' : ''}" ${has ? `data-rw="flame" data-id="${i}"` : 'disabled'}>${flameSvg(f, 'mini-flame-' + i)}${has ? f.name : (i * 10) + ' 天'}</button>`; }).join('')}</div>` : '')
-                + groups.map(([key, title, note]) => `<div class="set-label">${title}<span style="font-weight:400; color:#777; letter-spacing:0;">　${note}</span></div>${shown.filter(r => r.group === key).map(card).join('')}`).join('')
-                + (rewardTab === 'streak' || rewardTab === 'hidden' ? '' : `<details ${wasOpen ? 'open' : ''}><summary>一天大約能收集多少</summary><table class="rw-table"><tr><th>專注時數</th>${hours.map(h => `<th>${h}h</th>`).join('')}<th>現有</th></tr>${rows}</table>
-                   <p class="rw-desc">「現有」是可以拿來換的數量，只在計時中累積，螢幕關著也算。每種一天最多收到 4 小時的份量，星鯨一天 1 隻。兌換不會扣掉「我的收藏」。</p></details>`);
+            const using = (g, id) => g.slot === 'season' ? localStorage.getItem('zenSeasonPick') === id : g.slot === 'key' || wear[g.slot] === id;
+            const priced = (g, cost) => passFor(g) ? '<div class="rw-pass">🎟️ 可以用券換，不扣收集品</div>' : needs(costNeeds(cost));
+            const themeCards = (g) => `<button class="look-plain ${wear.theme && hasLook(wear.theme) ? '' : 'on'}" data-rw="base" data-id="theme"><b>原本的黑色</b><span>${wear.theme && hasLook(wear.theme) ? '換回來' : '使用中'}</span></button>` + g.items.map(i => {
+                const has = hasLook(i.id), on = has && wear.theme === i.id;
+                return `<div class="look-card ${on ? 'on' : ''}"><div class="look-pic" style="background-image:${['near', 'far', 'sky'].map(p => sceneUrl(i.id, p).replace(/"/g, "'")).join(',')}"><i class="${i.id}">${FACES[i.id]('10')}</i><i class="${i.id}">${FACES[i.id]('28', true)}</i></div><div class="look-row"><b>${i.name}</b><button class="rw-btn" data-rw="look" data-id="${i.id}">${on ? '使用中' : has ? '使用' : rewardConfirm === i.id ? '確定？' : '兌換'}</button></div>${has ? '' : priced(g, i.cost)}</div>`;
+            }).join('');
+            const row = (g) => {
+                const left = g.items.filter(i => !hasLook(i.id)), own = g.items.filter(i => i.cost);
+                const chip = (i) => { const has = hasLook(i.id), on = has && using(g, i.id); return `<button class="look-chip ${has ? 'has' : ''} ${on ? 'on' : ''}" data-rw="look" data-id="${i.id}">${i.tone ? `<i style="background:${i.deep ? `linear-gradient(${i.tone}, ${i.deep})` : i.tone}"></i>` : ''}${rewardConfirm === i.id ? '確定換？' : g.slot === 'key' ? has ? '已擁有' : '兌換' : i.name}${has || g.slot === 'key' ? '' : own.length ? `<small>${costNeeds(i.cost).map(n => `${n.label.split(' ')[0]} ${n.now}/${n.goal}`).join('')}</small>` : ''}</button>`; };
+                return `<div class="look-group"><div class="look-row"><b>${g.title}</b><span>${g.note}</span></div>${left.length && g.cost ? priced(g, g.cost) : ''}<div class="look-chips">${g.base ? `<button class="look-chip has ${wear[g.slot] && hasLook(wear[g.slot]) ? '' : 'on'}" data-rw="base" data-id="${g.slot}">${g.base}</button>` : ''}${g.items.map(chip).join('')}</div></div>`;
+            };
+            const vouchers = Object.keys(state.vouchers).filter(id => state.vouchers[id] > 0).map(id => `<div class="rw-item ready"><span class="rw-icon">🎟️</span><span class="rw-name">${esc(state.names[id] || OLD_VOUCHERS[id] || '獎勵')} ×${state.vouchers[id]}</span><button class="rw-btn" data-rw="use" data-id="${id}">使用</button></div>`).join('');
+            const passes = [['big', '大獎券', '任選一個主題、季節或夜空'], ['small', '小物券', '任選一件小物']].filter(([k]) => (state.pass || {})[k]).map(([k, name, note]) => `<div class="rw-pass">🎟️ ${name} ×${state.pass[k]}，${note}</div>`).join('');
+            const purse = `<div class="purse">${Object.keys(REWARD_ITEMS).map(type => `<div title="${REWARD_NAMES[type] || type}"><i>${REWARD_ITEMS[type]}</i><b>${num(state.items[type] || 0)}</b><small>${{ '星藍螢火蟲': '星藍', '晨金螢火蟲': '晨金', '人造衛星': '衛星' }[type] || type}</small></div>`).join('')}</div>${passes}`;
+            if (!REWARD_TABS[rewardTab]) rewardTab = 'theme';
+            const groups = SHOP.filter(g => g.tab === rewardTab), body = document.getElementById('rewards-body');
+            const pages = {
+                theme: () => purse + label('主題', '截止線維持黑色') + themeCards(groups[0]) + label('夜空與季節') + groups.slice(1).map(row).join(''),
+                small: () => purse + label('今日加成', '一天選一種') + REWARDS.filter(r => r.tab === 'boost').map(card).join('') + label('時鐘小物', '點一下使用') + groups.map(row).join('') + label('永久擁有') + REWARDS.filter(r => r.tab === 'small').map(card).join('') + (vouchers ? label('以前換到的券') + vouchers : ''),
+                streak: () => `<p class="rw-intro">每天專注滿 1 小時就算 1 天。目前 ${getStreak()} 天，最長 ${state.bestStreak || 0} 天。獎勵看最長紀錄，斷掉也不會收回。</p><div class="flame-row">${FLAMES.map((f, i) => { const has = ownedFlames().includes(i); return `<button class="${has ? '' : 'no'} ${has && i === (state.flame || 0) ? 'on' : ''}" ${has ? `data-rw="flame" data-id="${i}"` : 'disabled'}>${flameSvg(f, 'mini-flame-' + i)}${has ? f.name : (i * 10) + ' 天'}</button>`; }).join('')}</div>` + REWARDS.filter(r => r.best).map(card).join(''),
+                hidden: () => '<p class="rw-intro">有些東西只在專注時悄悄出現。點輪廓看線索。</p>' + relicCard() + label('隱藏款', `${hiddenFound()} / ${HIDDEN.length}`) + `<div class="hid-grid">${HIDDEN.map(hiddenCard).join('')}</div>` + REWARDS.filter(r => r.found).map(card).join('') + festivalCard() + seasonCard()
+            };
+            body.innerHTML = `<div class="rw-tabs">${Object.entries(REWARD_TABS).map(([key, name]) => `<button class="panel-btn ${key === rewardTab ? 'active' : ''}" data-rw="tab" data-id="${key}">${name}</button>`).join('')}</div>` + pages[rewardTab]();
         }
+        lookReady = true; applyWear();
         function toggleRewardsView(show) { showDrawerView(show ? 'rewards' : 'records'); }
         document.getElementById('drawer-nav').addEventListener('click', (e) => { const btn = e.target.closest('button'); if (btn) { btn.blur(); showDrawerView(btn.dataset.view); } });
         function openRewards() { document.getElementById('theme-drawer').classList.remove('open'); document.getElementById('drawer').classList.add('open'); toggleRewardsView(true); }
@@ -4484,16 +4766,6 @@ function isEffectActive(effectName) {
             e.stopPropagation(); rewardAction(btn.dataset.rw, btn.dataset.id); // 內容會重畫，別讓外層誤以為點到了側欄外面
         });
 
-        // 30 秒的流星雨或螢火蟲之夜：借用原本的生成函式，但不計入收藏
-        function startShow(name, spawn, count) {
-            document.getElementById('drawer').classList.remove('open'); toggleRewardsView(false); document.body.classList.add(name);
-            for (let i = 0; i < count; i++) setTimeout(() => {
-                const keep = { ...meteorCollection }; spawn(); meteorCollection = keep;
-                localStorage.setItem('zenMeteorCollection', JSON.stringify(meteorCollection)); renderMeteorCollection();
-            }, 1200 + Math.random() * 28800);
-            setTimeout(() => document.body.classList.remove(name), 36000);
-            return '好好看一會兒吧';
-        }
         function renameWhale() {
             const name = prompt('星鯨的名字：', rewardState().whaleName); if (name === null || !name.trim()) return false;
             rewardState().whaleName = name.trim().slice(0, 12); return `牠叫「${rewardState().whaleName}」了`;
@@ -4609,7 +4881,7 @@ function isEffectActive(effectName) {
         function getSoundStage() {
             if (soundStageLock >= 0 && soundStageLock <= unlockedStage()) return soundStageLock;
             if (!isTimerMode && isPaused) return 0;
-            if (isCustomGlowLocked && isRightDrawerUnlockedToday()) return customGlowIndex; // 與鎖定的背光一致
+            if (isCustomGlowLocked && canDress()) return customGlowIndex; // 與鎖定的背光一致
             return Math.min(getCurrentCycle(), SOUND_STAGES.length - 1);
         }
 
@@ -4813,10 +5085,30 @@ function isEffectActive(effectName) {
                 else if (!turnOn && p.type !== 'off') { p.last = p.type; p.type = 'off'; p.byMaster = true; }
             }
             localStorage.setItem('zenSoundPrefs', JSON.stringify(soundPrefs)); applySoundPrefs(mode);
-            if (turnOn) startNoise(); else stopNoise();
+            clearTimeout(demoTimer); if (demoVoice) { demoVoice.gain.setTargetAtTime(0, audioCtx.currentTime, 0.08); demoVoice = null; }
+            if (!turnOn) stopNoise(); else { demoNoise(); demoTimer = setTimeout(() => { if (!isPaused && !isNoiseOn) startNoise(2); }, 2200); syncNoiseUI(); } // 正在計時：示範完接著淡入你選的音樂；沒在計時就只示範
             updateMediaNotification();
         }
+        // 打開背景音樂時的示範：一小段白噪音，慢慢亮起來再退下去
+        let demoVoice = null, demoTimer = 0;
+        function demoNoise() {
+            if (!ensureAudio()) return; const rate = audioCtx.sampleRate, n = Math.round(rate * 2.4), buffer = audioCtx.createBuffer(2, n, rate);
+            for (let c = 0; c < 2; c++) { const d = buffer.getChannelData(c); let a = 0, b = 0; for (let i = 0; i < n; i++) { const w = Math.random() * 2 - 1, u = i / n; a += (w - a) * 0.35; b += (w - b) * 0.04; d[i] = (a * 0.3 + b * 0.9) * Math.sin(Math.PI * Math.pow(u, 0.8)) ** 2; } }
+            const src = audioCtx.createBufferSource(), gain = audioCtx.createGain(); src.buffer = buffer; gain.gain.value = 0.25 + 0.5 * noiseGainValue(); src.connect(gain).connect(audioCtx.destination); src.start(audioCtx.currentTime + 0.05);
+            demoVoice = gain; src.onended = () => { if (demoVoice === gain) demoVoice = null; };
+        }
         document.getElementById('music-switch').addEventListener('click', (e) => { e.currentTarget.blur(); toggleMusic(); });
+        // 每個主題各記一份：正計時和倒數選了什麼、開還是關、多大聲。換過去就照上次的樣子，上次是關的就保持安靜
+        function swapThemeSound(from, to) {
+            let all = {}; try { all = JSON.parse(localStorage.getItem('zenThemeSound')) || {}; } catch (e) {}
+            const { timer, countdown } = soundPrefs; all[from || 'plain'] = { timer: { ...timer }, countdown: { ...countdown }, volume: noiseVolume }; localStorage.setItem('zenThemeSound', JSON.stringify(all));
+            const next = all[to || 'plain']; if (!next) return; // 第一次用這個主題：沿用現在的
+            Object.assign(soundPrefs.timer, next.timer); Object.assign(soundPrefs.countdown, next.countdown); localStorage.setItem('zenSoundPrefs', JSON.stringify(soundPrefs)); noiseVolume = next.volume; localStorage.setItem('zenNoiseVolume', noiseVolume);
+            const mode = heardMode(); if (mode === 'until') { syncNoiseUI(); return; } // 截止線有自己的設定，不跟著主題換
+            applySoundPrefs(mode); if (noiseSource) noiseGain.gain.setTargetAtTime(noiseGainValue(), audioCtx.currentTime, 0.3);
+            if (noiseType === 'off') { if (isNoiseOn) stopNoise(); else syncNoiseUI(); } else if (isNoiseOn) followSoundStage(); else startNoise(1);
+            updateMediaNotification();
+        }
         function panelSoundMode() { return viewMode === 'clock' ? engineMode() : viewMode; }
         function selectNoise(type, mode = panelSoundMode()) { setSound(mode, { type }); }
         // 點某一首：試聽並固定；再點一次恢復自動
@@ -4879,7 +5171,7 @@ function isEffectActive(effectName) {
         let sfxVolume = isNaN(savedSfxVolume) ? 60 : savedSfxVolume;
         // 有背景音樂時自動再大一點，才不會被蓋過去
         function sfxGainValue() { return Math.pow(sfxVolume / 60, 1.5) * (isNoiseOn ? 1.5 : 1); }
-        function toggleSfx() { isSfxOn = !isSfxOn; localStorage.setItem('zenSfx', isSfxOn); syncSfxUI(); if (isSfxOn) previewSfx('超亮'); }
+        function toggleSfx() { isSfxOn = !isSfxOn; localStorage.setItem('zenSfx', isSfxOn); syncSfxUI(); if (isSfxOn) previewSfx('石門'); }
         function syncSfxUI() {
             document.querySelectorAll('[data-sfx-toggle]').forEach(b => { b.classList.toggle('active', isSfxOn); b.innerText = b.dataset.sfxToggle + (isSfxOn ? '開' : '關'); });
             document.getElementById('sfx-controls').classList.toggle('off', !isSfxOn);
@@ -4887,6 +5179,7 @@ function isEffectActive(effectName) {
         }
         // 試聽滴水：從按鈕下緣凝出一滴，落到一條小細線上才出聲，跟截止線畫面同一個樣子，只是凝得快一點
         function showTestDrip() {
+            wakeSpeaker(true);
             document.querySelectorAll('.test-drip').forEach(e => e.remove()); const b = document.querySelector('[data-sfx-test="滴水"]').getBoundingClientRect(), box = document.createElement('div'); box.className = 'test-drip'; box.innerHTML = '<i></i><u></u><b></b>';
             box.style.left = b.left + b.width / 2 + 'px'; box.style.top = b.bottom + 'px'; document.body.appendChild(box); const [drop, line, glow] = box.children;
             line.animate([{ opacity: 0 }, { opacity: 1, offset: 0.12 }, { opacity: 1, offset: 0.8 }, { opacity: 0 }], { duration: 4200 }).onfinish = () => box.remove();
@@ -4897,27 +5190,34 @@ function isEffectActive(effectName) {
             };
         }
         // 試聽：不受「幾分鐘最多一次」的限制
-        function previewSfx(type) {
-            if (!isSfxOn || !ensureAudio()) return;
-            Promise.resolve(audioCtx.state === 'running' ? 0 : audioCtx.resume()).then(() => {
-                ['meteor', 'fire', 'green', 'gold', 'drip', 'stone'].forEach(k => { sfxLastPlayed[k] = 0; });
-                if (type === '晨金螢火蟲') playGoldDustSfx(); else if (type === '滴水') showTestDrip(); else if (type === '石門') playStone(stonePlan(true)); else playMeteorSfx(type);
-            });
+        async function previewSfx(type) {
+            if (!isSfxOn || !ensureAudio()) return; const awake = () => audioCtx.state === 'running' ? 0 : Promise.race([audioCtx.resume().catch(() => {}), new Promise(done => setTimeout(done, 700))]);
+            await awake(); if (audioCtx.state !== 'running' && !isNoiseOn) { audioCtx.close().catch(() => {}); audioCtx = sfxBus = fireVoice = null; speakerOn = 0; ensureAudio(); await awake(); } // 被系統停住叫不醒，就換一個新的
+            ['meteor', 'fire', 'green', 'gold', 'drip', 'stone'].forEach(k => { sfxLastPlayed[k] = 0; });
+            if (type === '晨金螢火蟲') playGoldDustSfx(); else if (type === '滴水') showTestDrip(); else if (type === '石門') playStone(stonePlan(true)); else playMeteorSfx(type);
         }
 
         // 音效都直接輸出、不加回音，一次就是短短一聲
         function getSfxBus() {
             if (sfxBus) return sfxBus;
-            sfxBus = audioCtx.createGain(); sfxBus.connect(audioCtx.destination);
+            sfxBus = audioCtx.createGain(); sfxDelay = audioCtx.createDelay(1); sfxBus.connect(sfxDelay).connect(audioCtx.destination);
             const n = audioCtx.sampleRate; sfxNoise = audioCtx.createBuffer(1, n, n); const d = sfxNoise.getChannelData(0); for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
             return sfxBus;
+        }
+        // 沒有背景音樂時，手機的喇叭安靜一陣子就會休眠，醒來要零點幾秒，很短的音效剛好被吃掉。
+        // 所以閒置過後先送一段聽不到的極小聲叫醒它，音效晚一點點再出；知道等一下會響的，就提早叫醒，才不會慢半拍
+        let speakerOn = 0, sfxDelay = null;
+        function wakeSpeaker(early) {
+            if (!isSfxOn || !audioCtx || audioCtx.state !== 'running' || document.hidden) return; getSfxBus();
+            const now = audioCtx.currentTime, asleep = now > speakerOn && !isNoiseOn; if (isNoiseOn || early) sfxDelay.delayTime.value = 0; else if (asleep) sfxDelay.delayTime.value = 0.35; speakerOn = now + 2.5;
+            if (!asleep) return; const src = audioCtx.createBufferSource(), gain = audioCtx.createGain(); src.buffer = sfxNoise; src.loop = true; gain.gain.value = 0.00012; src.connect(gain).connect(audioCtx.destination); src.start(); src.stop(now + 2.4);
         }
         // key 相同的音效在 gap 秒內只播一次；畫面看不到時也不播
         function canPlaySfx(key, gap) {
             if (!isSfxOn || document.hidden || !audioCtx) return false;
             if (audioCtx.state !== 'running') { audioCtx.resume().catch(() => {}); return false; } // 被系統暫停過（例如來電）：先叫醒，下一聲就有
             const now = Date.now(); if (now - (sfxLastPlayed[key] || 0) < gap * 1000) return false;
-            sfxLastPlayed[key] = now; getSfxBus().gain.value = sfxGainValue(); return true;
+            sfxLastPlayed[key] = now; getSfxBus().gain.value = sfxGainValue(); wakeSpeaker(); return true;
         }
         function ping(freq, delay, decay, level, out = sfxBus) {
             const t = audioCtx.currentTime + 0.03 + delay, osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
