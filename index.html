@@ -688,6 +688,7 @@
     .env-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 10px; }
     .env-grid .set-chip b { font-size: 19px; }
     .env-lock.locked { opacity: 0.35; }
+    #season-pick.locked { opacity: 1; } #season-pick.locked .set-chip:not(.owned) { opacity: 0.35; } #season-pick.locked .owned, #season-pick.locked .owned * { cursor: pointer; }
     .env-lock.locked, .env-lock.locked * { cursor: not-allowed; }
     .glow-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
     .glow-row .stage-emoji-btn { margin: 0; min-width: 0; min-height: 36px; padding: 0; }
@@ -1690,6 +1691,10 @@ if (savedTimerMode) {
                     showTextToast("⏳ 體驗卡任務已到期消失，控制台重新鎖定", 4500);
                 }, 5 * 60 * 1000);
             }
+            else if (code.replace(/\s+/g, '') === 'GETWINTER') { // 永久擁有冬至：右側「夜空與背光」隨時開關，跟著備份走
+                const state = rewardState(), had = ownsSeason('winter'); state.owned = { ...state.owned, winter: 1 }; saveRewards(); localStorage.setItem('zenSeasonPick', 'winter');
+                if (!seasonPreview && seasonOn !== 'winter') { clearSeason(); seasonRise = true; } syncSeason(); message = had ? '❄️ 你已經擁有冬至了，幫你打開' : '❄️ 獲得冬至！右側「夜空與背光」可以隨時開關';
+            }
             else if (code === 'TEST4') {
                 startSeasonTest(); message = "🌸 四季體驗開始，5 分鐘內隨你切換";
             }
@@ -2253,7 +2258,7 @@ let steps = 0;
             // 2. 檢查當天時長是否達標，更新環境開關的互動狀態
             const unlocked = isRightDrawerUnlockedToday();
             document.querySelectorAll('.env-lock').forEach(el => el.classList.toggle('locked', !unlocked));
-            document.querySelectorAll('.env-grid input').forEach(chk => { chk.disabled = !unlocked; });
+            document.querySelectorAll('.env-grid input').forEach(chk => { chk.disabled = !unlocked && !chk.closest('.owned'); });
             document.getElementById('env-note').innerText = unlocked ? '今日已解鎖，可以自由搭配' : `再專注 ${Math.ceil((UNLOCK_CUSTOM_THRESHOLD - totalSec) / 60)} 分鐘解鎖自訂\n特效達標時仍會自動出現`;
         }
         // 💡 用於追蹤 5 分鐘體驗的計時器
@@ -2262,7 +2267,7 @@ let trialTimeout;
         // 攔截未解鎖時點擊環境開關的提示
         document.querySelectorAll('.env-lock').forEach(area => {
             area.addEventListener('click', (e) => {
-                if (isRightDrawerUnlockedToday()) return;
+                if (isRightDrawerUnlockedToday() || e.target.closest('.owned')) return;
                 e.preventDefault(); e.stopPropagation();
                 showTextToast(`還需專注 ${Math.max(1, Math.ceil((UNLOCK_CUSTOM_THRESHOLD - totalDailySecondsGlobal) / 60))} 分鐘`, 2500);
             }, true);
@@ -3887,7 +3892,7 @@ function isEffectActive(effectName) {
             pour(x, v) { const s = this.snowAt(x); if (!s) return; for (let d = -14; d <= 14; d++) { const i = Math.round((x - s.a) / this.cell) + d; if (i > 1 && i < s.n - 1) s.h[i] += v / this.cell / 15 * (1 - Math.abs(d) / 15); } s.warm = 0.35; }
             spots(m) { // 一疊裡每顆的位置，連同搖晃
                 const s = this.snowAt(m.x), deep = s ? s.h[Math.round((m.x - s.a) / this.cell)] || 0 : 0; let y = (this.edge(m.x) ?? 0) - Math.min(deep, 3) * 0.55, up = 0;
-                return m.list.map((b, k) => { const flat = m.sink ? 1 - 0.42 * b.sq : 1, step = (k ? (m.list[k - 1].r + b.r) * 0.8 : b.r * 0.93) * flat; up += step; const at = [m.x + Math.sin(m.tilt) * (up - m.list[0].r * 0.93), y - up * Math.cos(m.tilt)]; if (m.sink) { const e = this.soft(m, k); at[0] += m.lean * [-1.5, 2.5, -4, 7][k] * this.big * 0.38 * e; at[1] += (y - b.r - at[1]) * e * e; } return at; });
+                return m.list.map((b, k) => { const step = k ? (m.list[k - 1].r + b.r) * 0.8 : b.r * 0.93; up += step; return [m.x + Math.sin(m.tilt) * (up - m.list[0].r * 0.93), y - up * Math.cos(m.tilt)]; });
             }
             thicken(sec) { // 一直下雪：整片一起慢慢變厚，到一定厚度就停，不會淹掉雪人
                 if (this.shown < 1 || this.thick >= 1.5) return false; this.owed = (this.owed || 0) + sec / (seasonPreview ? 180 : 3000); if (this.owed < 0.004) return false; const was = this.thick; this.thick = Math.min(1.5, was + this.owed); this.owed = 0;
@@ -3914,12 +3919,13 @@ function isEffectActive(effectName) {
             crumble(b, push) { // 雪球散開：幾乎都鋪回積雪，只飄起一點細雪
                 this.pour(b.x, b.v * 0.6); this.powder(b.x, b.y, 14, b.r * 1.8, push * 0.15, -2, 14); for (let k = 0; k < 4; k++) this.clump(b.x + (Math.random() - 0.5) * b.r * 1.6, b.y, 0.5 + Math.random() * 0.8, push * 0.2);
             }
-            melt(m, dt) { // 疊太高：從下面開始軟掉，一顆顆慢慢往下滑，融成一坨雪
-                const was = m.sink; m.sink = Math.min(1, was + dt / 3.4); const s = this.snowAt(m.x), c = Math.round((m.x - s.a) / this.cell), wide = Math.round(29 * this.big / this.cell), all = m.list.reduce((n, b) => n + b.v, 0) * 0.6, add = all * (ease01(m.sink) - ease01(was)) / 29 / this.big;
-                for (let i = Math.max(2, c - wide); i <= Math.min(s.n - 2, c + wide); i++) s.h[i] += add * Math.cos((i - c) / wide * Math.PI / 2) ** 1.4 * 1.1 * (1 + 0.1 * Math.sin(i * 0.11 + m.x) + 0.03 * Math.sin(i * 0.27 + m.x * 3));
-                m.list.forEach((b, k) => { b.sq = 1.5 * this.soft(m, k); b.vq = 0; }); m.tilt *= Math.exp(-1.5 * dt); if (m.sink >= 1) this.men.splice(this.men.indexOf(m), 1);
+            melt(m, dt) { // 疊太高：整疊很快軟下來，變成一座圓圓的小雪丘
+                const was = m.sink; if (!m.top) { const at = this.spots(m), k = at.length - 1; m.top = (this.edge(m.x) ?? 0) - at[k][1] + m.list[k].r; } m.sink = Math.min(1, was + dt / 1.05);
+                const s = this.snowAt(m.x), c = Math.round((m.x - s.a) / this.cell), [wide, high] = this.dome(m), n = Math.round(wide / this.cell), add = high * (ease01(m.sink) - ease01(was));
+                for (let i = Math.max(2, c - n); i <= Math.min(s.n - 2, c + n); i++) s.h[i] += add * this.bell((i - c) / n); if (m.sink >= 1) this.men.splice(this.men.indexOf(m), 1);
             }
-            soft(m, k) { return ease01((m.sink - k * 0.05) / 0.8); }
+            bell(u) { return (0.5 + 0.5 * Math.cos(Math.min(1, Math.abs(u)) * Math.PI)) ** 0.75; }
+            dome(m) { const all = m.list.reduce((n, b) => n + b.v, 0) * 0.85 * this.big * this.big, wide = Math.sqrt(all / 0.44); return [wide, all / wide / 1.1]; } // 最後那座雪丘的半寬和高
             moveBalls(dt) {
                 let busy = false; const soft = (b) => { b.vq += (-b.sq * 420 - b.vq * 16) * dt; b.sq += b.vq * dt; b.r += (b.want - b.r) * Math.min(1, dt * 11); if (Math.abs(b.vq) + Math.abs(b.sq) * 20 + Math.abs(b.want - b.r) * 5 > 0.03) busy = true; };
                 const h = this.hold;
@@ -3935,7 +3941,7 @@ function isEffectActive(effectName) {
                         if (m.sink) { this.crumble(b, 0); return false; }
                         if (Math.abs(b.vx) > 95 || fast > 175) { m.spin += Math.sign(b.vx) * 0.9; this.crumble(b, b.vx); return false; } // 用丟的：雪球散掉，雪人只晃一晃
                         if (hit === top && Math.abs(b.x - x) < sum * 0.62) { // 疊上去
-                            m.spin += Math.max(-1.6, Math.min(1.6, (b.x - x) * 0.32 + b.vx * 0.012)); b.sq = 0; b.vq = Math.min(5, b.vy * 0.05 + 1); m.list[top].vq += 2; this.powder((x + b.x) / 2, y - m.list[top].r, 7, b.r, 0, -4, 26); m.list.push(b); m.vx = 0; const n = m.list.length; if (n < 4) m.face = b.dir || (Math.random() < 0.5 ? 1 : -1); if (n < 4) m.dress = 0; if (n < 4) b.want = Math.min(b.want, m.list[top].want * 0.88); else { m.sink = 0.001; m.lean = Math.sign(b.x - x) || 1; } return false;
+                            m.spin += Math.max(-1.6, Math.min(1.6, (b.x - x) * 0.32 + b.vx * 0.012)); b.sq = 0; b.vq = Math.min(5, b.vy * 0.05 + 1); m.list[top].vq += 2; this.powder((x + b.x) / 2, y - m.list[top].r, 7, b.r, 0, -4, 26); m.list.push(b); m.vx = 0; const n = m.list.length; if (n < 4) m.face = b.dir || (Math.random() < 0.5 ? 1 : -1); if (n < 4) m.dress = 0; if (n < 4) b.want = Math.min(b.want, m.list[top].want * 0.88); else { m.sink = 0.001; m.spin = m.tilt = 0; } return false;
                         }
                         const away = Math.sign(b.x - x) || 1; b.x = x + away * Math.sqrt(Math.max(0, (sum * 0.84) ** 2 - (b.y - y) ** 2)); b.vx = away * Math.max(9, Math.abs(b.vx) * 0.5); // 沒疊準就從旁邊滑下去
                     }
@@ -3980,12 +3986,11 @@ function isEffectActive(effectName) {
                 p.fillStyle = p.strokeStyle = '#dd7552'; p.beginPath(); p.moveTo(-0.8, -0.3); p.quadraticCurveTo(0, -0.02, 0.76, -0.32); p.lineTo(0.84, 0.02); p.quadraticCurveTo(0.05, 0.36, -0.84, 0.06); p.closePath(); p.fill(); p.stroke(); p.restore();
             }
             drawMan(m) { // 兩顆就有臉，第三顆放上去，臉換到最上面那顆
-                const p = this.pen, at = this.spots(m), top = Math.min(2, m.list.length - 1), g = m.list.length > 1 ? ease01(m.dress) * (m.sink ? 1 - ease01(m.sink * 2.2) : 1) : 0; m.long = m.long || 0.38 + Math.random() * 0.3;
-                if (m.sink) { // 融化時整疊連成一坨，不是一顆顆分開的石頭
-                    const row = m.list.map((b, k) => [at[k][0], at[k][1] + b.r * b.sq * 0.5, b.r * (1 + b.sq * 0.5) * (0.55 + 0.42 * ease01(m.sink * 3)), b.r * (1 - b.sq * 0.5)]), floor = (this.edge(m.x) ?? 0) + 0.2, lump = new Path2D(), n = row.length - 1, [tx, ty, tw, th] = row[n], foot = row[0][2] * (1 + 0.5 * ease01(m.sink));
-                    lump.moveTo(m.x - foot, floor); let px = m.x - foot, py = floor; row.forEach(([x, y, w]) => { lump.quadraticCurveTo(px, py, (px + x - w) / 2, (py + y) / 2); px = x - w; py = y; }); lump.quadraticCurveTo(px, py, tx - tw * 0.7, ty - th * 0.75); lump.quadraticCurveTo(tx, ty - th * 1.25, tx + tw * 0.7, ty - th * 0.75);
-                    px = tx + tw; py = ty; [...row].reverse().slice(1).forEach(([x, y, w]) => { lump.quadraticCurveTo(px, py, (px + x + w) / 2, (py + y) / 2); px = x + w; py = y; }); lump.quadraticCurveTo(px, py, m.x + foot, floor); lump.closePath();
-                    p.save(); m.list.forEach((b, k) => this.drawBall(b, ...at[k])); p.fillStyle = '#e8e8e7'; p.fill(lump); p.clip(lump); const w = foot * 1.5; p.globalAlpha = 0.8 * ease01(m.sink * 3); p.drawImage(seasonArt.shade, m.x - w, ty - th, w * 2, (floor - ty + th) * 1.15); p.restore();
+                const p = this.pen, at = this.spots(m), top = Math.min(2, m.list.length - 1), g = m.list.length > 1 ? ease01(m.dress) * 1 : 0; m.long = m.long || 0.38 + Math.random() * 0.3;
+                if (m.sink) { // 融化：一個圓頂從雪人的高度平順地往下、往外攤開，雪人縮在裡面
+                    const e = ease01(m.sink), y0 = (this.edge(m.x) ?? 0) + 0.3, [wide, high] = this.dome(m), r0 = Math.max(...m.list.map(b => b.r)), H = m.top * (1 - e) + high * 0.98 * e, w = r0 * 0.95 * (1 - e) + wide * e, lump = new Path2D(), p2 = 0.3 * (1 - e) + 0.75 * e;
+                    lump.moveTo(m.x - w, y0); for (let k = -30; k <= 30; k++) lump.lineTo(m.x + w * k / 30, y0 - H * (0.5 + 0.5 * Math.cos(k / 30 * Math.PI)) ** p2); lump.closePath(); const show = ease01(m.sink * 2.6);
+                    p.save(); p.fillStyle = '#e8e8e7'; p.fill(lump); if (show < 1) { p.save(); p.globalAlpha = 1 - show; p.translate(m.x, y0); p.scale(1, H / m.top); p.translate(-m.x, -y0); m.list.forEach((b, k) => this.drawBall(b, ...at[k])); p.restore(); } p.clip(lump); p.globalAlpha = 0.7 * show; p.drawImage(seasonArt.shade, m.x - w, y0 - H, w * 2, H * 1.25); p.restore(); return;
                 } else m.list.forEach((b, k) => { const up = m.list[k + 1]; this.drawBall(b, ...at[k], up && [...at[k + 1], up.r]); }); if (!g) return;
                 const [x, y] = at[top], r = m.list[top].r, [bx, by] = at[top - 1], br = m.list[top - 1].r, f = m.face; p.save(); p.globalAlpha = g;
                 this.stick(bx - br * 0.86, by - br * 0.1, Math.PI + 0.5 - (1 - g) * 0.9, 0.35 + br * 0.13, -1); this.stick(bx + br * 0.86, by - br * 0.1, -0.5 + (1 - g) * 0.9, 0.35 + br * 0.13);
@@ -4039,10 +4044,10 @@ function isEffectActive(effectName) {
         }
         function wakeSeason() { if (!seasonFrame && seasonWorlds.length) { seasonLast = performance.now() - 16; seasonFrame = requestAnimationFrame(seasonTick); } }
         function syncSeason() {
-            const step = seasonStepNow(), today = step < 0 ? null : seasonPreview ? seasonPreview.season : seasonOf(), season = today || (step < 0 ? null : pickedSeason()); renderSeasonPick(); // 還沒滿 1 小時，什麼都不出現
+            const step = seasonStepNow(), today = step < 0 ? null : seasonPreview ? seasonPreview.season : seasonOf(), season = today || pickedSeason(); renderSeasonPick(); // 還沒滿 1 小時，什麼都不出現（自己擁有的除外）
             if (seasonOn && (!season || season.id !== seasonOn)) clearSeason();
             if (!season || document.hidden) return;
-            const size = [document.getElementById('minutes').offsetWidth, innerWidth, innerHeight].join(), level = today ? Math.min(1, (step + 1) / (SEASON_STEPS + 1)) : 1; let fresh = false;
+            const size = [document.getElementById('minutes').offsetWidth, innerWidth, innerHeight].join(), level = today && (seasonPreview || !(ownsSeason(today.id) && pickedSeason() === today)) ? Math.min(1, (step + 1) / (SEASON_STEPS + 1)) : 1; let fresh = false;
             if (!seasonOn) { seasonOn = season.id; seasonArt = makeArt(season.id); }
             if (size !== seasonSize) { if (!buildSeason(season)) return; document.documentElement.classList.toggle('snow-on', season.id === 'winter'); seasonSize = size; fresh = true; }
             const spot = document.querySelector('.season-canvas.flask'); if (spot) spot.style.display = document.getElementById('seconds').classList.contains('flask-shape') ? '' : 'none';
@@ -4053,15 +4058,16 @@ function isEffectActive(effectName) {
             state.season[season.id] = rewardDay(); saveRewards(); setTimeout(() => showTextToast(`${season.icon} ${season.note}`, 6000), festivalsNow().some(h => h.left === 0) ? 11000 : 2500); // 同一天有節日時，等節日的祝福先說完
         }
         // 右側「夜空與背光」：遇見過的季節會收進來，跟其他環境開關一樣當天滿 240 分鐘可以用，四季只能選一個
-        function pickedSeason() { return isRightDrawerUnlockedToday() ? SEASONS.find(x => x.id === localStorage.getItem('zenSeasonPick') && (rewardState().season || {})[x.id]) || null : null; }
+        function ownsSeason(id) { return !!(rewardState().owned || {})[id]; } // 用兌換碼拿到的，不受當天時數限制
+        function pickedSeason() { const id = localStorage.getItem('zenSeasonPick'); return id && (ownsSeason(id) || isRightDrawerUnlockedToday() && (rewardState().season || {})[id]) ? SEASONS.find(x => x.id === id) || null : null; }
         let seasonPickDrawn = '';
         function renderSeasonPick() {
-            const met = rewardState().season || {}, pick = localStorage.getItem('zenSeasonPick') || '', key = SEASONS.map(x => met[x.id] ? 1 : 0).join('') + pick; if (key === seasonPickDrawn) return; seasonPickDrawn = key;
-            document.getElementById('season-pick').innerHTML = SEASONS.map(x => `<label class="set-chip"><input type="checkbox" data-pick="${x.id}" ${met[x.id] && pick === x.id ? 'checked' : ''} ${isRightDrawerUnlockedToday() ? '' : 'disabled'}><span>${met[x.id] ? `<b>${x.icon}</b>${x.name}` : '<b>❔</b>？？？'}</span></label>`).join('');
+            const met = rewardState().season || {}, pick = localStorage.getItem('zenSeasonPick') || '', open = isRightDrawerUnlockedToday(), key = SEASONS.map(x => met[x.id] ? 1 : 0).join('') + pick + Object.keys(rewardState().owned || {}) + open; if (key === seasonPickDrawn) return; seasonPickDrawn = key;
+            document.getElementById('season-pick').innerHTML = SEASONS.map(x => { const own = ownsSeason(x.id), has = own || met[x.id]; return `<label class="set-chip ${own ? 'owned' : ''}"><input type="checkbox" data-pick="${x.id}" ${has && pick === x.id ? 'checked' : ''} ${open || own ? '' : 'disabled'}><span>${has ? `<b>${x.icon}</b>${x.name}` : '<b>❔</b>？？？'}</span></label>`; }).join('');
         }
         document.getElementById('season-pick').addEventListener('change', (e) => {
             const id = e.target.dataset.pick; if (!id) return;
-            if (!(rewardState().season || {})[id]) { e.target.checked = false; showTextToast('換季那一天讀滿 1 小時，就會收進這裡', 3500); return; }
+            if (!ownsSeason(id) && !(rewardState().season || {})[id]) { e.target.checked = false; showTextToast('換季那一天讀滿 1 小時，就會收進這裡', 3500); return; }
             if (e.target.checked) localStorage.setItem('zenSeasonPick', id); else localStorage.removeItem('zenSeasonPick');
             if (!seasonPreview && !seasonOf()) { clearSeason(); seasonRise = true; } syncSeason();
         });
