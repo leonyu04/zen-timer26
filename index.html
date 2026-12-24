@@ -183,10 +183,10 @@
     #bottle { position: relative; height: var(--bh); width: calc(var(--bh) * 0.708); background: #1a1a1a; overflow: hidden; clip-path: url(#flask-mask); -webkit-clip-path: url(#flask-mask); }
     #bottle-sway { transition: opacity 0.8s ease; } .resting #bottle-sway { opacity: 0.45; }
     /* 水波只平移，晃動只旋轉，都不重畫，手機才不會卡。水比瓶子寬，歪一點也不會露出邊 */
-    #bottle-sway { position: absolute; left: -30%; width: 160%; height: 125%; top: var(--level, 14%); transform-origin: 50% 0; will-change: transform; }
+    #bottle-sway { position: absolute; left: -30%; width: 160%; height: 125%; top: 0; translate: 0 calc(var(--bh) * 0.14); transform-origin: 50% 0; will-change: transform; }
     .bottle-water { position: absolute; inset: 0; }
     .bottle-water svg { position: absolute; left: 0; top: calc(var(--bh) * -0.03); width: 400%; height: calc(var(--bh) * 0.06); will-change: transform; animation: bottleWave 3.4s linear infinite; }
-    .bottle-water::after { content: ''; position: absolute; left: 0; right: 0; top: calc(var(--bh) * 0.029); bottom: 0; background: #3c3c3c; } /* 顏色和小水瓶一樣；透明度加在整層，接縫才看不出來 */
+    .bottle-water::after { content: ''; position: absolute; left: -40%; right: -40%; top: calc(var(--bh) * 0.029); bottom: 0; background: #3c3c3c; } /* 顏色和小水瓶一樣；透明度加在整層，接縫才看不出來 */
     .bottle-water.a::after { background: #dcdcdc; } .bottle-water.a { opacity: 0.35; } .bottle-water.b { opacity: 0.9; }
     .bottle-water.a { animation: bottleBob 2.6s ease-in-out infinite alternate; }
     .bottle-water.b svg { animation-duration: 4.6s; animation-direction: reverse; }
@@ -1068,7 +1068,7 @@
                     <button class="panel-btn" onclick="backupToGoogleDrive()">↑ 備份到雲端</button>
                     <button class="panel-btn" onclick="restoreFromGoogleDrive()">↓ 從雲端還原</button>
                 </div>
-                <div class="ctl-line first" style="margin-top:12px;"><span>每 30 分鐘自動備份</span><button class="ctl-switch" id="auto-backup">關</button></div>
+                <div class="ctl-line first" style="margin-top:12px;"><span>自動同步</span><button class="ctl-switch" id="auto-backup">關</button></div>
                 <p class="env-note" id="sync-note" style="margin-top:8px;"></p>
 
                 <div class="set-label">禮包碼</div>
@@ -1098,6 +1098,7 @@
                         <li><strong>連勝：</strong>每天專注滿 1 小時就算 1 天，早上 6 點換日。點左側的天數可重看火焰動畫。</li>
                         <li><strong>任務管理：</strong>左側可新增專注科目，長按即可拖曳排序。</li>
                         <li><strong>系統防護：</strong>重整不漏秒，圖鑑與時數皆可備份至雲端。</li>
+                        <li><strong>多台裝置：</strong>每台先備份或還原過一次，之後打開會先看雲端有沒有更新的，暫停或結束時傳上去。兩台都有新紀錄時會合在一起，合不起來才問你。沒網路時照常使用。</li>
                     </ul>
                     
                     <!-- 垂直時間軸 (Timeline) -->
@@ -1346,7 +1347,7 @@
         const restoredFromCloud = (() => {
             let data; try { data = JSON.parse(localStorage.getItem('zenRestore')); } catch (e) {}
             localStorage.removeItem('zenRestore'); if (!data) return false;
-            const keepLocal = ['zenLiteSky', 'zenReminder', 'zenNotif', 'zenTour', 'zenBoardAuth', 'zenAutoBackup', ...(localStorage.getItem('zenBoardAuth') ? ['zenBoard'] : [])].filter(key => localStorage.getItem(key) !== null); // 和裝置有關的設定，這台設過就保留
+            const keepLocal = ['zenLiteSky', 'zenReminder', 'zenNotif', 'zenTour', 'zenBoardAuth', 'zenAutoBackup', 'zenAutoMark', 'zenSyncBase', 'zenSyncSent', 'zenCloudPass', ...(localStorage.getItem('zenBoardAuth') ? ['zenBoard'] : [])].filter(key => localStorage.getItem(key) !== null); // 和裝置有關的設定，這台設過就保留
             let next = data.storage;
             if (next) Object.keys(localStorage).filter(key => key.startsWith('zen') && !keepLocal.includes(key)).forEach(key => localStorage.removeItem(key));
             else { // 舊版備份只有部分欄位：有的換上，沒有的保留這台原本的
@@ -1503,15 +1504,15 @@ if (savedTimerMode) {
         // 排行榜的共用資料庫（Firebase）。空著的時候排行榜只顯示自己
         const BOARD = { key: 'AIzaSyCpU0VpK_MT2RO86RNjDj8HSAuVBZda67E', db: 'https://moneysaver-5ccc5-default-rtdb.firebaseio.com' };
 
-        const BACKUP_SKIP = ['zenRestore', 'zenSync', 'zenBoardAuth', 'zenAutoBackup', 'zenAutoMark']; // 只跟這台裝置有關，不進備份
+        const BACKUP_SKIP = ['zenRestore', 'zenSync', 'zenBoardAuth', 'zenAutoBackup', 'zenAutoMark', 'zenSyncBase', 'zenSyncSent', 'zenCloudPass']; // 只跟這台裝置有關，不進備份
         function backupSummary() { return `連勝 ${getStreak()} 天、今天 ${Math.floor(totalDailySecondsGlobal / 60)} 分鐘、收藏 ${Object.values(meteorCollection).reduce((sum, n) => sum + n, 0)} 個`; }
         function shortTime(stamp) { const d = new Date(stamp); return `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; }
         // 記住這台裝置最後一次和雲端一致是哪一份，才看得出另一台是不是更新過
         function lastSync() { return parseInt(localStorage.getItem('zenSync')) || 0; }
         function markSync(stamp) { localStorage.setItem('zenSync', stamp); showSyncNote(); }
         function showSyncNote() {
-            const on = autoBackupOn(), note = autoAsk === 'conflict' ? '\n雲端有另一台的備份，自動備份先停著，等你選要用哪一份' : autoAsk === 'login' ? '\n要重新確認一次 Google 登入，才能繼續自動備份' : '';
-            document.getElementById('sync-note').innerText = lastSync() ? `這台上次與雲端同步：${shortTime(lastSync())}${on ? note : ''}` : '時數、收藏、獎勵、四季與設定，都存進你的雲端硬碟。備份過一次之後，就會自動備份';
+            const on = autoBackupOn(), note = autoAsk === 'conflict' ? '\n兩台都有新紀錄，自動同步先停著，等你選要用哪一份' : autoAsk === 'login' ? '\n按一下「同步」，就會拿到其他裝置的最新進度' : '';
+            document.getElementById('sync-note').innerText = lastSync() ? `這台上次與雲端同步：${shortTime(lastSync())}${on ? note : ''}` : '時數、收藏、獎勵、四季與設定，都存進你的雲端硬碟。備份過一次之後，就會自動同步';
             const button = document.getElementById('auto-backup'); button.innerText = on ? '開' : '關'; button.classList.toggle('active', on);
         }
         // 這個程式存的資料名稱都以 zen 開頭，整包帶走，以後新增的項目也不會漏
@@ -1520,14 +1521,15 @@ if (savedTimerMode) {
             const storage = {}; for (const key of Object.keys(localStorage).sort()) if (key.startsWith('zen') && !BACKUP_SKIP.includes(key)) storage[key] = localStorage.getItem(key);
             return { version: 2, timestamp: Date.now(), storage, summary: backupSummary() };
         }
-        async function sendBackup(token, data) { await uploadFileToDrive(token, new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' })); localStorage.setItem('zenAutoMark', backupMark(data)); autoAsk = ''; markSync(data.timestamp); hideCloudAsk(); }
-        // 登入 Google。通行證約 1 小時，只放在記憶體裡；Google 規定要由使用者按一下才能換新的
-        let cloudPass = null;
+        async function sendBackup(token, data) { localStorage.setItem('zenSyncSent', JSON.stringify({ timestamp: data.timestamp, storage: data.storage })); await uploadFileToDrive(token, new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' })); autoAsk = ''; rememberSync(data.timestamp, data.storage); hideCloudAsk(); }
+        // 登入 Google。通行證約 1 小時，記在這台裝置，1 小時內重開不用再按；過期後 Google 規定要由使用者按一下才能換新的
+        let cloudPass = null; try { cloudPass = JSON.parse(localStorage.getItem('zenCloudPass')); } catch (e) {}
+        function setPass(pass) { cloudPass = pass; if (pass) localStorage.setItem('zenCloudPass', JSON.stringify(pass)); else localStorage.removeItem('zenCloudPass'); }
         function cloudLogin(then) {
             if (!window.google) { showTextToast('Google 登入還沒載入，請確認網路後再試', 3000); return; }
-            google.accounts.oauth2.initTokenClient({ client_id: CLIENT_ID, scope: SCOPES, callback: (response) => {
+            google.accounts.oauth2.initTokenClient({ client_id: CLIENT_ID, scope: SCOPES, error_callback: () => showTextToast('沒有完成登入，這台的資料沒有變動', 3000), callback: (response) => {
                 if (response.error !== undefined) { showTextToast('❌ 授權失敗', 2500); return; }
-                cloudPass = { token: response.access_token, until: Date.now() + ((parseInt(response.expires_in) || 3600) - 120) * 1000 }; then(cloudPass.token);
+                setPass({ token: response.access_token, until: Date.now() + ((parseInt(response.expires_in) || 3600) - 120) * 1000 }); then(cloudPass.token);
             } }).requestAccessToken({ prompt: '' });
         }
 
@@ -1543,31 +1545,130 @@ if (savedTimerMode) {
             });
         }
 
-        // ===== 自動備份 =====
-        // 手動備份過一次之後才開始，每 30 分鐘看一次，資料沒變就不傳。登入過期或雲端有別台的新資料時先停下來，等休息、暫停或沒在計時的時候再問，絕不自己蓋掉
-        const AUTO_EVERY = 30 * 60 * 1000;
-        let autoTried = Date.now(), autoBusy = false, autoAskHidden = 0;
+        // ===== 兩台裝置都有新紀錄時怎麼合在一起 =====
+        // 以上次一致的那一份（base）為準，看這台（mine）和雲端（cloud）各自多了什麼，兩邊都加上去。合不起來就回傳 null，改成問使用者
+        const TIMER_KEYS = ['zenIsTimerMode', 'zenTimerSeconds', 'zenCountdownElapsed', 'zenCountdownTotal', 'zenIsCountdown', 'zenOvertime', 'zenIsUntil', 'zenUntil', 'zenUntilFocus', 'zenCountdownClaim']; // 計時到一半的進度各裝置分開
+        const DEVICE_KEYS = ['zenLiteSky', 'zenReminder', 'zenNotif', 'zenTour', 'zenDrawerViewed', 'zenBoard']; // 和裝置有關的設定，不拿來判斷有沒有更新
+        const parseKey = (box, key, empty) => { try { return JSON.parse(box[key]) ?? empty; } catch (e) { return empty; } };
+        const sameValue = (a, b) => a === b || JSON.stringify(sortKeys(a)) === JSON.stringify(sortKeys(b));
+        function sortKeys(v) { return v && typeof v === 'object' && !Array.isArray(v) ? Object.fromEntries(Object.keys(v).sort().map(k => [k, sortKeys(v[k])])) : v; }
+        function studyDate(offset = 0) { return new Date(Date.now() - 6 * 3600 * 1000 + offset * 86400000).toDateString(); }
+        // 只有一邊改過就用改過的；兩邊都改過，數量就把兩邊多的加起來，其他用這台的
+        function mergeValue(base, mine, cloud, add) {
+            if (!add && sameValue(mine, cloud)) return mine; if (sameValue(mine, base)) return cloud; if (sameValue(cloud, base)) return mine;
+            const plain = (v) => v && typeof v === 'object' && !Array.isArray(v);
+            if (plain(mine) && plain(cloud)) { const b = plain(base) ? base : {}, out = {}; for (const k of new Set([...Object.keys(cloud), ...Object.keys(mine)])) { const v = mergeValue(b[k], mine[k], cloud[k], add); if (v !== undefined) out[k] = v; } return out; }
+            if (Array.isArray(mine) && Array.isArray(cloud)) return [...new Set([...cloud, ...mine])];
+            if (add && (typeof mine === 'number' || typeof cloud === 'number')) return Math.round(((+cloud || 0) + (+mine || 0) - (+base || 0)) * 100) / 100;
+            return mine;
+        }
+        // 把前幾天的那一份換到今天，規則和每日結算（checkDailyReset）一樣
+        function rollStorage(box) {
+            const s = { ...box }, today = studyDate(); if (!s.zenLastDate || s.zenLastDate === today) return s; const days = Math.round((new Date(today) - new Date(s.zenLastDate)) / 86400000); if (days < 0) return null;
+            const list = parseKey(s, 'zenSubjects', []), total = list.reduce((sum, x) => sum + (x.totalSeconds || 0), 0), rewards = parseKey(s, 'zenRewards', {}), reached = total >= STREAK_GOAL, missed = (reached ? 0 : 1) + days - 1; let streak = (parseInt(s.zenMeteorStreak) || 0) + (reached ? 1 : 0), rate = parseFloat(s.zenMeteorRate) || 750;
+            const saved = missed > 0 && streak > 0 && (rewards.guard || 0) >= missed; if (saved) { rewards.guard -= missed; s.zenRewards = JSON.stringify(rewards); }
+            if (missed === 0 || saved) rate = Math.min(1200, rate + (reached ? 64.28 * total / 60 / 150 : 0)); else { streak = 0; rate = 750; }
+            return Object.assign(s, { zenMeteorStreak: String(streak), zenMeteorRate: String(rate), zenHighestStage: '0', zenYesterdayLuck: s.zenLuckValue || '0', zenLuckValue: '0', zenLastDate: today, zenSubjects: JSON.stringify(list.map(x => ({ ...x, totalSeconds: 0, sessions: 0 }))) });
+        }
+        // 上次一致之後，這台有沒有自己的新紀錄（只是開著、換日不算）
+        function hasNewWork(base, mine) {
+            const a = parseKey(base, 'zenRewards', {}), b = parseKey(mine, 'zenRewards', {}); if (Object.keys(b.focus || {}).some(d => (b.focus[d] || 0) > ((a.focus || {})[d] || 0))) return true;
+            if (base.zenLastDate === mine.zenLastDate && (+mine.zenLuckValue || 0) !== (+base.zenLuckValue || 0)) return true;
+            return ['items', 'used', 'owned', 'vouchers', 'pass', 'relics', 'fest', 'season', 'hidden'].some(k => !sameValue(a[k] || {}, b[k] || {}));
+        }
+        function mergeStorage(base, mine, cloudRaw) {
+            const today = studyDate(), cloud = cloudRaw && rollStorage(cloudRaw); if (!base || !cloud || mine.zenLastDate !== today || !cloud.zenLastDate) return null;
+            const work = hasNewWork(base, mine), sameDay = base.zenLastDate === today, out = {};
+            for (const key of new Set([...Object.keys(cloud), ...Object.keys(mine)])) { // 設定類：誰改過就用誰的
+                if (TIMER_KEYS.includes(key)) { if (mine[key] !== undefined) out[key] = mine[key]; continue; }
+                const parse = (v) => { if (v === undefined) return v; try { return JSON.parse(v); } catch (e) { return v; } }, a = parse(base[key]), b = parse(mine[key]), c = parse(cloudRaw[key]), v = mergeValue(a, b, c, key === 'zenMeteorCollection' || key === 'zenModeUse');
+                if (v !== undefined) out[key] = sameValue(v, b) ? mine[key] : sameValue(v, c) ? cloudRaw[key] : typeof v === 'string' ? v : JSON.stringify(v);
+            }
+            const DAY = ['zenLastDate', 'zenMeteorStreak', 'zenMeteorRate', 'zenHighestStage', 'zenYesterdayLuck', 'zenLuckValue', 'zenStreakReady', 'zenDrawerViewed']; for (const key of DAY) { delete out[key]; const from = work ? mine : cloud; if (from[key] !== undefined) out[key] = from[key]; }
+            const mineR = parseKey(mine, 'zenRewards', {}), cloudR = parseKey(cloud, 'zenRewards', {});
+            if (!work) out.zenRewards = JSON.stringify({ ...cloudR, flame: mergeValue(parseKey(base, 'zenRewards', {}).flame, mineR.flame, cloudR.flame), whaleName: mergeValue(parseKey(base, 'zenRewards', {}).whaleName, mineR.whaleName, cloudR.whaleName) });
+            else {
+                const raw = parseKey(cloudRaw, 'zenRewards', {}), baseR = parseKey(base, 'zenRewards', {}), num = (box, key) => parseFloat(box[key]) || 0, cloudWins = num(cloud, 'zenMeteorStreak') > num(mine, 'zenMeteorStreak');
+                if (cloudWins) for (const key of ['zenMeteorStreak', 'zenMeteorRate']) out[key] = cloud[key]; else if (num(cloud, 'zenMeteorStreak') === num(mine, 'zenMeteorStreak')) out.zenMeteorRate = String(Math.max(num(cloud, 'zenMeteorRate'), num(mine, 'zenMeteorRate')));
+                out.zenHighestStage = String(Math.max(num(mine, 'zenHighestStage'), num(cloud, 'zenHighestStage'))); out.zenYesterdayLuck = String(Math.max(num(mine, 'zenYesterdayLuck'), num(cloud, 'zenYesterdayLuck')));
+                out.zenLuckValue = String(Math.max(0, num(cloud, 'zenLuckValue') + num(mine, 'zenLuckValue') - (sameDay ? num(base, 'zenLuckValue') : 0)));
+                const gotBoth = (box) => Object.keys((mineR[box]) || {}).some(id => (raw[box] || {})[id] && !(baseR[box] || {})[id]); if (gotBoth('owned') || gotBoth('used')) return null; // 兩台各自換了同一樣東西：不知道該退哪一份，問他
+                const r = mergeValue(baseR, mineR, raw, true), later = (key, pick) => { const a = mineR[key], b = raw[key]; r[key] = !a || !b ? a || b : a.day === b.day ? pick(a, b) : a.day > b.day ? a : b; if (r[key] === undefined) delete r[key]; };
+                later('today', (a, b) => ({ day: a.day, items: mergeValue((baseR.today || {}).day === a.day ? baseR.today.items : {}, a.items, b.items, true) })); later('relic', (a, b) => a.met >= b.met ? a : b); later('weave', (a, b) => a.n >= b.n ? a : b); later('boost', (a) => a);
+                for (const key of ['bestStreak', 'streakShown']) if (mineR[key] || raw[key]) r[key] = Math.max(mineR[key] || 0, raw[key] || 0); r.flame = mergeValue(baseR.flame, mineR.flame, raw.flame); if (r.flame === undefined) delete r.flame;
+                for (const box of ['season', 'owned']) if (mineR[box] || raw[box]) r[box] = Object.fromEntries([...new Set([...Object.keys(mineR[box] || {}), ...Object.keys(raw[box] || {})])].map(id => [id, Math.max((mineR[box] || {})[id] || 0, (raw[box] || {})[id] || 0)]));
+                r.guard = Math.min((r.used && (r.used.t40 || []).length) ? 2 : 1, (cloudWins ? cloudR.guard || 0 : raw.guard || 0) + Math.max(0, (mineR.guard || 0) - (baseR.guard || 0)));
+                const low = (v) => typeof v === 'number' ? v < 0 : !!v && typeof v === 'object' && Object.values(v).some(low); if (low(r.items) || low(r.pass) || low(r.vouchers) || low(parseKey(out, 'zenMeteorCollection', {}))) return null; // 兩台加起來花得比有的還多
+                if (r.hidden && r.hidden.miss) for (const id in r.hidden.miss) r.hidden.miss[id] = Math.max(0, r.hidden.miss[id]);
+                out.zenRewards = JSON.stringify(r);
+            }
+            const list = parseKey(cloud, 'zenSubjects', []).map(x => ({ ...x })), baseList = parseKey(base, 'zenSubjects', []), mineList = parseKey(mine, 'zenSubjects', []); // 科目：同一天的時間兩邊相加，新增、改名、刪掉的也照各自改過的
+            for (const x of mineList) {
+                const old = baseList.find(s => s.id === x.id), there = list.find(s => s.id === x.id), extra = (k) => Math.max(0, (x[k] || 0) - (sameDay && old ? old[k] || 0 : 0));
+                if (there) { if (!old && there.name !== x.name) return null; if (!old || old.name !== x.name) there.name = x.name; there.totalSeconds = (there.totalSeconds || 0) + extra('totalSeconds'); there.sessions = (there.sessions || 0) + extra('sessions'); }
+                else if (!old || extra('totalSeconds') > 0) list.push({ ...x, totalSeconds: extra('totalSeconds'), sessions: extra('sessions') });
+            }
+            const kept = list.filter(x => x.totalSeconds > 0 || !baseList.some(s => s.id === x.id) || mineList.some(s => s.id === x.id)); if (!kept.length) return null;
+            out.zenSubjects = JSON.stringify(kept); if (!kept.some(x => String(x.id) === String(out.zenActiveSub))) out.zenActiveSub = String(kept[0].id);
+            if (mine.zenInstallDate && cloud.zenInstallDate) out.zenInstallDate = new Date(mine.zenInstallDate) < new Date(cloud.zenInstallDate) ? mine.zenInstallDate : cloud.zenInstallDate;
+            return { storage: out, work };
+        }
+
+        // ===== 自動同步 =====
+        // 手動備份或還原過一次之後才開始。打開、回到畫面時先看雲端有沒有更新的；暫停、結束、離開時把新紀錄傳上去；一直開著就每 30 分鐘看一次。
+        // 絕不默默蓋掉任何一邊：只有一邊有新紀錄就用那一邊，兩邊都有就合起來，合不起來才停下來問。計時進行中不換資料
+        const AUTO_EVERY = 30 * 60 * 1000, CLOUD_WAIT = 8000;
+        let syncBusy = false, syncAgain = '', syncSeen = 0, syncPending = false, autoAskHidden = 0, wasFocusing = false, focusedHere = false;
         function autoBackupOn() { return lastSync() > 0 && localStorage.getItem('zenAutoBackup') !== 'off'; }
-        function backupMark(data) { let h = 0; const text = JSON.stringify(data.storage); for (let i = 0; i < text.length; i++) h = (h * 31 + text.charCodeAt(i)) | 0; return `${text.length}.${h}`; }
+        function backupMark(data, all) { // 只看真正的紀錄和設定；計時到一半的進度、和裝置有關的設定不算，兩台才不會一直互傳。圖鑑累計光開著也會多幾隻，跟著下次一起傳就好（all 時才算進去）
+            const text = JSON.stringify(Object.keys(data.storage).filter(k => !TIMER_KEYS.includes(k) && !DEVICE_KEYS.includes(k) && (all || k !== 'zenMeteorCollection')).sort().map(k => { try { return [k, sortKeys(JSON.parse(data.storage[k]))]; } catch (e) { return [k, data.storage[k]]; } })); let h = 0; for (let i = 0; i < text.length; i++) h = (h * 31 + text.charCodeAt(i)) | 0; return `${text.length}.${h}`;
+        }
         function hideCloudAsk() { document.getElementById('cloud-ask').classList.remove('show'); }
+        function isCalm() { return isPaused && !document.hidden && !isViewingMode && !document.querySelector('.drawer.open') && !isTourOpen() && !isStreakOpen() && !isClaimOpen(); }
         function showCloudAsk() {
-            const calm = isPaused && !document.hidden && !isViewingMode && !document.querySelector('.drawer.open') && !isTourOpen() && !isStreakOpen() && !isClaimOpen(), box = document.getElementById('cloud-ask');
-            if (!autoAsk || !autoBackupOn() || !calm || Date.now() < autoAskHidden) { hideCloudAsk(); return; } if (box.classList.contains('show') && box.dataset.why === autoAsk) return;
-            box.dataset.why = autoAsk; box.innerHTML = autoAsk === 'login' ? '<span>自動備份要再確認一次登入</span><button data-cloud="backup">繼續備份</button><button data-cloud="later" aria-label="晚點再說">×</button>'
-                : '<span>雲端有另一台的備份，要用哪一份？</span><button data-cloud="restore">用雲端的</button><button data-cloud="backup">用這台的</button><button data-cloud="later" aria-label="晚點再說">×</button>'; box.classList.add('show');
+            const box = document.getElementById('cloud-ask');
+            if (!autoAsk || !autoBackupOn() || !isCalm() || Date.now() < autoAskHidden) { hideCloudAsk(); return; } if (box.classList.contains('show') && box.dataset.why === autoAsk) return;
+            box.dataset.why = autoAsk; box.innerHTML = autoAsk === 'login' ? '<span>☁️ 和其他裝置同步進度</span><button data-cloud="sync">同步</button><button data-cloud="later" aria-label="晚點再說">×</button>'
+                : '<span>兩台都有新紀錄，要用哪一份？</span><button data-cloud="restore">用雲端的</button><button data-cloud="backup">用這台的</button><button data-cloud="later" aria-label="晚點再說">×</button>'; box.classList.add('show');
         }
-        async function autoBackup() {
-            if (autoBusy || !autoBackupOn() || autoAsk === 'conflict' || Date.now() - Math.max(lastSync(), autoTried) < AUTO_EVERY) return;
-            const data = packBackup(); if (backupMark(data) === localStorage.getItem('zenAutoMark')) { autoTried = Date.now(); return; }
-            if (!cloudPass || cloudPass.until < Date.now()) { autoAsk = 'login'; showSyncNote(); return; }
-            autoBusy = true; autoTried = Date.now();
+        // 現在可不可以換上新資料（會重新整理一次）：沒在計時、沒打開任何面板，也不是專注到一半的暫停
+        function canSwap() { return isCalm() && !until && !(focusedHere && (timerSeconds > 0 || overtimeSeconds > 0)) && !/^(INPUT|TEXTAREA)$/.test((document.activeElement || {}).tagName); }
+        function rememberSync(stamp, storage) { localStorage.setItem('zenSyncBase', JSON.stringify(storage)); localStorage.setItem('zenAutoMark', backupMark({ storage })); markSync(stamp); }
+        const within = (job) => Promise.race([job, new Promise((ok, no) => setTimeout(() => no(new Error('timeout')), CLOUD_WAIT))]);
+        async function syncNow(why) {
+            if (!autoBackupOn() || autoAsk === 'conflict') return; if (syncBusy) { syncAgain = why; return; }
+            const tapped = why === 'tap', leaving = why === 'leave'; if (!leaving) rollDayIfNeeded(); let data = packBackup();
+            const changed = backupMark(data) !== localStorage.getItem('zenAutoMark'); if ((leaving || why === 'pause') && !changed && !syncPending) return;
+            if (!cloudPass || cloudPass.until < Date.now()) { autoAsk = 'login'; showSyncNote(); showCloudAsk(); return; }
+            syncBusy = true;
             try {
-                const cloud = await downloadFileFromDrive(cloudPass.token);
-                if (cloud && cloud.timestamp !== lastSync()) autoAsk = 'conflict'; else await sendBackup(cloudPass.token, data);
-            } catch (err) { console.error(err); if (err.status === 401 || err.status === 403) { cloudPass = null; autoAsk = 'login'; } } // 其他多半是沒網路，下次再試
-            autoBusy = false; showSyncNote();
+                const cloud = await within(downloadFileFromDrive(cloudPass.token)); syncSeen = Date.now(); autoAsk = ''; hideCloudAsk(); syncPending = false; data = packBackup();
+                if (cloud && cloud.timestamp !== lastSync()) { let sent = null; try { sent = JSON.parse(localStorage.getItem('zenSyncSent')); } catch (e) {} if (sent && sent.timestamp === cloud.timestamp) rememberSync(sent.timestamp, sent.storage); } // 上次傳到一半被關掉，但其實傳成功了
+                if (!cloud || cloud.timestamp === lastSync()) {
+                    if (backupMark(data) !== localStorage.getItem('zenAutoMark')) await sendBackup(cloudPass.token, data); else if (cloud && cloud.storage && !localStorage.getItem('zenSyncBase')) localStorage.setItem('zenSyncBase', JSON.stringify(cloud.storage));
+                    if (tapped) showTextToast('☁️ 已經是最新的了', 2500);
+                } else {
+                    let base = null; try { base = JSON.parse(localStorage.getItem('zenSyncBase')); } catch (e) {}
+                    const plan = mergeStorage(base, data.storage, cloud.storage);
+                    if (!plan) { if (!isPaused) syncPending = true; else autoAsk = 'conflict'; }
+                    else if (backupMark(plan, true) === backupMark(data, true)) { rememberSync(cloud.timestamp, cloud.storage); if (backupMark(data) !== backupMark(cloud)) await sendBackup(cloudPass.token, data); }
+                    else if (canSwap()) {
+                        rememberSync(cloud.timestamp, cloud.storage); localStorage.setItem('zenRestore', JSON.stringify({ version: 2, timestamp: cloud.timestamp, storage: plan.storage }));
+                        sessionStorage.setItem('zenSyncTold', plan.work ? '☁️ 兩台的紀錄合在一起了' : '☁️ 已換成最新的進度'); location.reload(); return;
+                    } else syncPending = true; // 正在忙：等計時結束、面板關上再換
+                }
+            } catch (err) { console.error(err); if (err.status === 401 || err.status === 403) { setPass(null); autoAsk = 'login'; } else if (tapped) showTextToast('連不上雲端，先用這台的資料', 3000); } // 沒網路就用這台的，下次再試
+            syncBusy = false; showSyncNote(); showCloudAsk(); if (syncAgain) { const next = syncAgain; syncAgain = ''; syncNow(next); }
         }
-        setInterval(() => { autoBackup(); showCloudAsk(); }, 5000);
+        setInterval(() => {
+            if (!isPaused) wasFocusing = focusedHere = true; else if (wasFocusing) { wasFocusing = false; syncNow('pause'); }
+            if (syncPending && canSwap() && Date.now() - syncSeen > 15000 || Date.now() - Math.max(syncSeen, syncOpened) > AUTO_EVERY && !document.hidden) { syncOpened = Date.now(); syncNow('auto'); }
+            showCloudAsk();
+        }, 5000);
+        let syncOpened = Date.now();
+        setTimeout(() => { const told = sessionStorage.getItem('zenSyncTold'); if (told) { sessionStorage.removeItem('zenSyncTold'); showTextToast(told, 3500); } syncNow('open'); }, 0);
+        document.addEventListener('visibilitychange', () => { if (document.hidden) syncNow('leave'); else if (Date.now() - syncSeen > 60000) syncNow('back'); });
+        window.addEventListener('online', () => syncNow('back'));
 
         // 上傳檔案至 Google 雲端硬碟
         async function uploadFileToDrive(accessToken, file) {
@@ -1621,7 +1722,7 @@ if (savedTimerMode) {
 
                         if (!confirm(`要用雲端的備份取代這台裝置的資料嗎？\n\n雲端（${shortTime(data.timestamp)}）：${data.summary || '舊版備份'}\n這台：${backupSummary()}`)) { showTextToast('已取消，這台的資料沒有變動', 3000); return; }
                         // 先放在一旁，重新整理時在程式啟動前一次換上，才不會被正在跑的計時蓋掉
-                        localStorage.setItem('zenRestore', JSON.stringify(data)); location.reload();
+                        if (data.storage) rememberSync(data.timestamp, data.storage); localStorage.setItem('zenRestore', JSON.stringify(data)); location.reload();
                     } catch (err) {
                         console.error(err);
                         showTextToast("❌ 還原失敗", 2500);
@@ -1651,12 +1752,12 @@ if (savedTimerMode) {
         }
 
         document.getElementById('auto-backup').addEventListener('click', () => {
-            if (!lastSync()) { showTextToast('先按一次「備份到雲端」，之後就會自動備份', 3500); return; }
-            localStorage.setItem('zenAutoBackup', autoBackupOn() ? 'off' : 'on'); showSyncNote(); if (!autoBackupOn()) hideCloudAsk();
+            if (!lastSync()) { showTextToast('先按一次「備份到雲端」，之後就會自動同步', 3500); return; }
+            localStorage.setItem('zenAutoBackup', autoBackupOn() ? 'off' : 'on'); showSyncNote(); if (autoBackupOn()) syncNow('open'); else hideCloudAsk();
         });
         document.getElementById('cloud-ask').addEventListener('click', (e) => {
-            e.stopPropagation(); const what = (e.target.closest('button') || { dataset: {} }).dataset.cloud; if (!what) return; hideCloudAsk(); autoAskHidden = Date.now() + (what === 'later' ? AUTO_EVERY : 60000);
-            if (what === 'backup') backupToGoogleDrive(); else if (what === 'restore') restoreFromGoogleDrive();
+            e.stopPropagation(); const what = (e.target.closest('button') || { dataset: {} }).dataset.cloud; if (!what) return; hideCloudAsk(); autoAskHidden = Date.now() + (what === 'later' ? AUTO_EVERY : what === 'sync' ? 5000 : 60000);
+            if (what === 'sync') cloudLogin(() => syncNow('tap')); else if (what === 'backup') backupToGoogleDrive(); else if (what === 'restore') restoreFromGoogleDrive();
         });
 
         // 🎁 兌換碼處理邏輯（含 ZEN666 每日限領 3 次限制）
@@ -2948,9 +3049,8 @@ function isEffectActive(effectName) {
             playStone(plan);
         }
         function renderUntil() {
-            const v = untilView(), box = document.getElementById('bottle'), face = box.parentElement, note = document.getElementById('bottle-note'), resting = until && isPaused && !until.done;
-            const top = (105 - v.level * 91).toFixed(3) + '%'; if (box.dataset.top !== top) { box.dataset.top = top; box.style.setProperty('--level', top); } // 和小水瓶同樣的滿、空位置
-            const line = document.querySelector('#bottle-line i'), done = `scaleX(${(!until ? 0 : v.over ? 1 : 1 - v.level).toFixed(4)})`; if (line.style.transform !== done) line.style.transform = done;
+            const v = untilView(), face = document.getElementById('until-face'), note = document.getElementById('bottle-note'), resting = until && isPaused && !until.done;
+            if (viewMode === 'until') { flowWater(); if (!swayFrame) drawSway(); }
             if (until && !until.done && viewMode === 'until' && [1, 2].includes(Math.floor(v.sec) % 60)) wakeSpeaker(true); // 石門快要響了
             face.classList.toggle('resting', !!resting); carveTime(until && until.done ? null : v.sec);
             const rest = resting ? Math.max(0, Math.floor((Date.now() - (until.rest || Date.now())) / 1000)) : 0;
@@ -2973,27 +3073,68 @@ function isEffectActive(effectName) {
             };
         }
 
-        // 水面跟著晃：滑鼠移動或拿著平板晃，像彈簧一樣歪一點點再盪回來；停了就不再計算
-        const SWAY_MAX = 5; let sway = 0, swaySpeed = 0, swayFrame = 0, swayLast = 0, calmX = null;
-        function swayTick(now) {
-            const dt = Math.min(0.04, (now - swayLast) / 1000); swayLast = now;
-            swaySpeed += (-sway * 34 - swaySpeed * 1.5) * dt; sway = Math.max(-SWAY_MAX, Math.min(SWAY_MAX, sway + swaySpeed * dt)); const rest = Math.abs(sway) < 0.03 && Math.abs(swaySpeed) < 0.12; if (rest) sway = swaySpeed = 0;
-            document.getElementById('bottle-sway').style.transform = `rotate(${sway.toFixed(3)}deg)`; swayFrame = rest || viewMode !== 'until' ? 0 : requestAnimationFrame(swayTick);
+        // 水位：整段時間只交給瀏覽器一個動畫，一路平穩往下，不再每秒跳一格；每次畫面更新只檢查有沒有跑掉（例如手機睡了一陣子）
+        const levelAt = (level) => 1.05 - level * 0.91; // 水面在瓶高的哪裡，和小水瓶同樣的滿、空位置
+        let levelMove = null;
+        function levelNow() {
+            if (!until) return 1; const now = Date.now();
+            if (!until.done) return Math.max(0, Math.min(1, (until.end - now) / (until.end - until.start)));
+            const over = until.over + (isPaused || !until.over ? 0 : Math.min(1, (now - lastTickTime) / 1000)), hour = 3600 * Math.max(1, Math.ceil(until.over / 3600)); return Math.min(1, over / hour);
         }
+        function flowWater() {
+            const level = levelNow(), over = !!until && until.done, moving = !!until && (!over || !isPaused), key = `${until ? until.start + '.' + until.end : ''}.${over ? Math.ceil(until.over / 3600) : ''}.${moving}`, now = performance.now();
+            const goal = over ? 1 : 0, rest = !moving ? 0 : over ? (1 - level) * 3600000 * Math.max(1, Math.ceil(until.over / 3600)) : until.end - Date.now(), m = levelMove;
+            if (m && m.key === key && Math.abs((m.rest > 0 ? m.from + (m.goal - m.from) * Math.min(1, (now - m.at) / m.rest) : m.from) - level) < 0.004) return;
+            if (m) m.runs.forEach(run => run.cancel()); levelMove = { key, from: level, goal, rest, at: now, runs: [] };
+            const slide = (id, frame, from, to) => { const el = document.querySelector(id); Object.assign(el.style, frame(from)); if (rest > 0) levelMove.runs.push(el.animate([frame(from), frame(to)], { duration: rest, easing: 'linear', fill: 'forwards' })); };
+            slide('#bottle-sway', l => ({ translate: `0 calc(var(--bh) * ${levelAt(l).toFixed(5)})` }), level, goal);
+            slide('#bottle-line i', l => ({ transform: `scaleX(${l.toFixed(5)})` }), over ? 1 : until ? 1 - level : 0, 1);
+        }
+
+        // 水面跟著晃：手機、平板傾斜多少，水面就反方向傾多少（跟真的水一樣保持水平），有慣性，會來回盪幾下再停；滑鼠只輕輕推一下
+        const SWAY_MAX = 5, TILT_MAX = 40; let sway = 0, swaySpeed = 0, swayFrame = 0, swayLast = 0, tiltGoal = 0, tiltSeen = 0, swayDrawn = '';
+        // 瓶身很不規則，只轉水面的話水量看起來會變：先數好瓶子每一直條從上到下有多少，再把水面上下移到水量剛好一樣
+        const FLASK_COLS = 40, FLASK_ROWS = 56; let flaskSums = null;
+        function flaskShape() {
+            const c = document.createElement('canvas').getContext('2d'), path = new Path2D(document.querySelector('#flask-mask path').getAttribute('d')); flaskSums = [];
+            for (let i = 0; i < FLASK_COLS; i++) { const sums = [0]; for (let j = 0; j < FLASK_ROWS; j++) sums.push(sums[j] + (c.isPointInPath(path, (i + 0.5) / FLASK_COLS, (j + 0.5) / FLASK_ROWS) ? 1 : 0)); flaskSums.push(sums); }
+        }
+        function waterBelow(y, slope) { // 水面中央在 y、斜率 slope 時，瓶子裡有多少水
+            let all = 0; for (let i = 0; i < FLASK_COLS; i++) { const sums = flaskSums[i], at = Math.max(0, Math.min(FLASK_ROWS, (y + ((i + 0.5) / FLASK_COLS - 0.5) * 0.708 * slope) * FLASK_ROWS)), j = Math.floor(at); all += sums[FLASK_ROWS] - sums[j] - ((sums[j + 1] ?? sums[j]) - sums[j]) * (at - j); } return all;
+        }
+        function waterShift(level, angle) { // 傾斜後水面中央要上下移多少（以瓶高為 1）
+            if (Math.abs(angle) < 1 || level <= 0) return 0; if (!flaskSums) flaskShape();
+            const y = levelAt(level), slope = Math.tan(angle * Math.PI / 180), want = waterBelow(y, 0); let low = y - 0.4, high = y + 0.4; for (let i = 0; i < 14; i++) { const mid = (low + high) / 2; if (waterBelow(mid, slope) > want) low = mid; else high = mid; } return (low + high) / 2 - y;
+        }
+        function drawSway() {
+            const look = `translateY(calc(var(--bh) * ${waterShift(levelNow(), sway).toFixed(4)})) rotate(${sway.toFixed(3)}deg)`; if (look !== swayDrawn) document.getElementById('bottle-sway').style.transform = swayDrawn = look;
+        }
+        function swayTick(now) {
+            const dt = Math.min(0.04, (now - swayLast) / 1000), tilting = tiltSeen > 0; swayLast = now;
+            swaySpeed += ((tiltGoal - sway) * (tilting ? 40 : 34) - swaySpeed * (tilting ? 3.2 : 1.5)) * dt; const most = tilting ? TILT_MAX + 3 : SWAY_MAX, next = sway + swaySpeed * dt; sway = Math.max(-most, Math.min(most, next)); if (sway !== next) swaySpeed *= -0.2; // 碰到瓶壁就彈回來一點
+            const rest = Math.abs(tiltGoal - sway) < (tilting ? 0.12 : 0.03) && Math.abs(swaySpeed) < (tilting ? 0.5 : 0.12); if (rest) { sway = tilting ? sway : 0; swaySpeed = 0; }
+            drawSway(); swayFrame = rest || viewMode !== 'until' ? 0 : requestAnimationFrame(swayTick);
+        }
+        function wakeWater() { if (!swayFrame) { swayLast = performance.now(); swayFrame = requestAnimationFrame(swayTick); } }
         function pushWater(force) {
-            if (viewMode !== 'until' || document.hidden) return; swaySpeed = Math.max(-26, Math.min(26, swaySpeed + force)); if (!swayFrame) { swayLast = performance.now(); swayFrame = requestAnimationFrame(swayTick); }
+            if (viewMode !== 'until' || document.hidden) return; swaySpeed = Math.max(-26, Math.min(26, swaySpeed + force)); wakeWater();
         }
         window.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse' && e.movementX) pushWater(Math.max(-8, Math.min(8, e.movementX * 0.07))); }, { passive: true });
-        function feelMotion(e) { // 只看晃動，不看拿的角度：先扣掉慢慢變化的重力
-            if (viewMode !== 'until') { calmX = null; return; } const g = e.accelerationIncludingGravity; if (!g || g.x === null) return;
-            const turn = (screen.orientation ? screen.orientation.angle : window.orientation || 0) * Math.PI / 180, x = g.x * Math.cos(turn) + g.y * Math.sin(turn); if (calmX === null) calmX = x; calmX += (x - calmX) * 0.06; const kick = x - calmX; if (Math.abs(kick) > 0.35) pushWater(Math.max(-3, Math.min(3, -kick * 0.55)));
+        const GRAVITY_SIGN = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1) ? -1 : 1; // 蘋果的重力方向和其他手機相反
+        let tiltRaw = 0;
+        function feelMotion(e) {
+            if (viewMode !== 'until' || document.hidden) return; const g = e.accelerationIncludingGravity; if (!g || g.x === null || g.y === null) return;
+            const x = g.x * GRAVITY_SIGN, y = g.y * GRAVITY_SIGN, turn = screen.orientation ? screen.orientation.angle : window.orientation || 0, flat = Math.max(0, Math.min(1, (Math.hypot(x, y) - 1.5) / 2)); // 平放在桌上時分不出左右，水面就回到水平
+            let angle = ((Math.atan2(x, y) * 180 / Math.PI - turn) % 360 + 540) % 360 - 180; if (Math.abs(angle) > 120 && angle * tiltRaw < 0) angle = -angle; // 快倒過來時不要突然翻到另一邊
+            const size = Math.abs(angle), soft = size <= 30 ? size : 30 + 10 * (1 - Math.exp((30 - size) / 10)); // 30 度以內一比一，再斜就慢慢停在瓶子裡
+            tiltRaw += (Math.sign(angle) * soft * flat - tiltRaw) * (tiltSeen ? 0.35 : 1); tiltSeen = 1;
+            if (Math.abs(tiltRaw - tiltGoal) > 0.4) { tiltGoal = tiltRaw; wakeWater(); } // 手的細微抖動不算，水靜下來就不再計算
         }
+        window.addEventListener('devicemotion', feelMotion, { passive: true }); // 沒有感測器或沒允許就不會有動靜，水面只剩波紋
         let motionAsked = false;
-        function listenMotion() { // iPad、iPhone 要先問過使用者
-            if (motionAsked || !window.DeviceMotionEvent) return; motionAsked = true; const on = () => window.addEventListener('devicemotion', feelMotion, { passive: true });
-            if (DeviceMotionEvent.requestPermission) DeviceMotionEvent.requestPermission().then(ok => { if (ok === 'granted') on(); }).catch(() => { motionAsked = false; }); else on();
+        function listenMotion() { // iPad、iPhone 要先問過使用者，而且要在他點畫面的時候問
+            if (motionAsked || !window.DeviceMotionEvent || !DeviceMotionEvent.requestPermission) return; motionAsked = true; DeviceMotionEvent.requestPermission().catch(() => { motionAsked = false; });
         }
-        if (window.DeviceMotionEvent && !DeviceMotionEvent.requestPermission) listenMotion();
 
         // 每 0.25 秒：專注中就記秒數，到點時分成「到點前」和「超時」
         let restTick = 0;
@@ -4162,7 +4303,7 @@ function isEffectActive(effectName) {
             { title: '和朋友一起讀', open: 'board', at: ['#drawer-nav [data-view=board]'], text: '排行榜看得到彼此今天專注多久、現在是專注還是休息。想加入再加入，正在做的事也可以隱藏。' },
             { title: '依習慣調整', open: 'settings', at: ['.set-chips', '.remind-row'], text: '手機會卡就打開「簡化星空」。怕忘記的話，可以設定每天幾點提醒你。' },
             ...(window.documentPictureInPicture ? [{ title: '放一個小時鐘在桌面', open: 'settings', at: ['#widget-entry'], text: '打開後會浮在其他視窗上面，看得到時間、今日時數和連勝。拉扁變細條，拉窄變水瓶。這個網頁可以縮小，但不要關掉。' }] : []),
-            { title: '備份到自己的帳號', open: 'settings', at: ['#cloud-row', '#sync-note'], text: '時數、收藏、獎勵和設定，全部存進你自己的 Google 雲端硬碟。備份過一次之後，每 30 分鐘會自動再備份。換裝置時，到另一台按還原。' },
+            { title: '備份到自己的帳號', open: 'settings', at: ['#cloud-row', '#sync-note'], text: '時數、收藏、獎勵和設定，全部存進你自己的 Google 雲端硬碟。另一台按一次還原，之後兩台會自動同步：打開時先拿最新的，暫停或結束時傳上去。隔一陣子再打開，要點一下「同步」。' },
             { title: '右上角：控制台', open: 'right', at: ['#theme-drawer .ctl-card'], text: '調整音量、試聽特效音。當天讀滿 240 分鐘，還能自己搭配夜空、背光和遇見過的季節。' },
             { title: '其他的，留給你發現', text: '有些東西只在專注時出現，圖鑑只留影子。<br>節日快到的時候，記得來坐滿一小時。換季的那一天，也回來看看。<br>一口氣走到底的人，和離開後又回來的人，遇見的也不一樣。<p style="margin-top:10px; font-size:12px; color:#857d70;">想再看一次：左上角 → 設定 → 重看導覽</p>' }
         ];
@@ -4303,9 +4444,9 @@ function isEffectActive(effectName) {
          ice(ch){const f=(d,end)=>end&&(ch==='6'||ch==='9')?[-.55,1]:Math.abs(d[1])<.75&&!(d[0]>0&&d[1]<0)?[.12,1]:[1,-.45],tone=['#5f87a6','#8db0ca','#c2d9e8','#f4fafd'];return SK.ice[ch].map(s=>{const o=outline(s,()=>[12.5,12.5],s.c?null:cuts(s,f,ch)),n=s.p.length;return s.p.map((a,i)=>{if(!s.c&&i===n-1)return'';const b=s.p[(i+1)%n],j=s.c?(i+1)%n:i+1,L=Math.hypot(b[0]-a[0],b[1]-a[1]),nx=-(b[1]-a[1])/L,ny=(b[0]-a[0])/L;return[[o.l,-1],[o.r,1]].map(([e,k])=>{const lit=-(nx*k*.55+ny*k*.83),c=tone[lit>.55?3:lit>.05?2:lit>-.55?1:0];return`<path fill="${c}" stroke="${c}" stroke-width=".4" d="${PP([o.m[i],o.m[j],e[j],e[i]])}"/>`;}).join('');}).join('');}).join('');}
         };
         const pair = (t, k, c) => `<svg class="face nf" viewBox="-13 -10 162 140" fill="${c}">${[...t].map((d, i) => `<g transform="translate(${i * 76} 0)">${NUM[k](d)}</g>`).join('')}</svg>`;
-        const boxes = {}; function stoneBox(right) { if (!boxes[right]) { const svg = document.createElementNS('http://www.w3.org/2000/svg','svg'), g = document.createElementNS('http://www.w3.org/2000/svg','path'); g.setAttribute('d', (right ? carvePath('88:88').parts.slice(3) : carvePath('88:88').parts.slice(0,2)).join('')); svg.append(g); document.body.append(svg); const b = g.getBBox(); svg.remove(); boxes[right] = `${b.x-3} ${562-104} ${b.width+6} 208`; } return boxes[right]; }
+        const boxes = {}; function stoneBox(right) { if (!boxes[right]) { const svg = document.createElementNS('http://www.w3.org/2000/svg','svg'), g = document.createElementNS('http://www.w3.org/2000/svg','path'); g.setAttribute('d', (right ? carvePath('88:88').parts.slice(3) : carvePath('88:88').parts.slice(0,2)).join('')); svg.append(g); document.body.append(svg); const b = g.getBBox(); svg.remove(); boxes[right] = [b.width + 6, b.y + b.height / 2 - 103]; } return boxes[right]; }
         const FACES = {
-         stone: (t, right) => { const all = carvePath(right ? '88:' + t : t + ':88').parts, d = (right ? all.slice(3) : all.slice(0, 2)).join(''); return `<svg class="face carve" viewBox="${stoneBox(right)}"><path d="${d}" transform="translate(1.6 2)" fill="#e2b77a" opacity=".55"/><path d="${d}" fill="url(#g-stone)"/></svg>`; },
+         stone: (t, right) => { const [wide, top] = stoneBox(right), all = carvePath(right ? '88:' + t : t + ':88').parts, d = (right ? all.slice(3) : all.slice(0, 2)).join(''), xs = d.match(/-?[\d.]+ -?[\d.]+/g).map(parseFloat), left = (Math.min(...xs) + Math.max(...xs)) / 2 + 0.8 - wide / 2; return `<svg class="face carve" viewBox="${left} ${top} ${wide} 208"><path d="${d}" transform="translate(1.6 2)" fill="#e2b77a" opacity=".55"/><path d="${d}" fill="url(#g-stone)"/></svg>`; },
          dune: t => pair(t, 'dune', '#f3c69c'), ice: t => pair(t, 'ice', '#fff'), wood: t => pair(t, 'wood', '#cddcc6')
         };
         const warm = (s) => { const g = rnd(s); for (let i = 0; i < 6; i++) g(); return g; };
@@ -4342,7 +4483,7 @@ function isEffectActive(effectName) {
         function setSecText(text) {
             const el = document.getElementById('sec-text'); el.dataset.text = text; if ((wear.flipsfx || themeTest) && (text === '58' || text === '02')) wakeSpeaker(true); /* 快要翻頁了 */ const key = (themeNow || '') + text; if (el.dataset.key === key) return; el.dataset.key = key;
             if (!themeNow || !/^\d\d$/.test(text)) el.innerText = text;
-            else el.innerHTML = themeNow === 'stone' ? `<svg class="face carve" viewBox="184 392 340 340"><path d="${carvePath(text).parts.join('')}" fill="#c79a63"/></svg>` : FACES[themeNow](text);
+            else el.innerHTML = themeNow === 'stone' ? `<svg class="face carve" viewBox="184 370 340 340"><path d="${carvePath(text).parts.join('')}" fill="#c79a63"/></svg>` : FACES[themeNow](text);
         }
         const scenes = {};
         function sceneUrl(id, part, box = '0 0 1600 900') { // 一層背景 → 一張圖
@@ -4400,8 +4541,8 @@ function isEffectActive(effectName) {
         }
         const between = (a, b) => a + Math.random() * (b - a);
         // 深林：一陣純粹的風從樹林間穿過去，由遠到近再走遠，沒有任何碎聲
-        function windBuffer(ctx) {
-            const rate = ctx.sampleRate, long = 1.9, n = Math.round(rate * long), out = ctx.createBuffer(2, n, rate), tune = between(0.92, 1.08);
+        function windBuffer(ctx, long = 1.9) {
+            const rate = ctx.sampleRate, n = Math.round(rate * long), out = ctx.createBuffer(2, n, rate), tune = between(0.92, 1.08);
             for (let c = 0; c < 2; c++) {
                 const d = out.getChannelData(c); let soft = 0, l1 = 0, b1 = 0, l2 = 0, b2 = 0, top = 0;
                 for (let i = 0; i < n; i++) {
@@ -5132,12 +5273,11 @@ function isEffectActive(effectName) {
             if (!turnOn) stopNoise(); else { demoNoise(); demoTimer = setTimeout(() => { if (!isPaused && !isNoiseOn) startNoise(2); }, 2200); syncNoiseUI(); } // 正在計時：示範完接著淡入你選的音樂；沒在計時就只示範
             updateMediaNotification();
         }
-        // 打開背景音樂時的示範：一小段白噪音，慢慢亮起來再退下去
+        // 打開背景音樂時的示範：一陣很小聲的風，慢慢浮出再淡掉
         let demoVoice = null, demoTimer = 0;
         function demoNoise() {
-            if (!ensureAudio()) return; const rate = audioCtx.sampleRate, n = Math.round(rate * 2.4), buffer = audioCtx.createBuffer(2, n, rate);
-            for (let c = 0; c < 2; c++) { const d = buffer.getChannelData(c); let a = 0, b = 0; for (let i = 0; i < n; i++) { const w = Math.random() * 2 - 1, u = i / n; a += (w - a) * 0.35; b += (w - b) * 0.04; d[i] = (a * 0.3 + b * 0.9) * Math.sin(Math.PI * Math.pow(u, 0.8)) ** 2; } }
-            const src = audioCtx.createBufferSource(), gain = audioCtx.createGain(); src.buffer = buffer; gain.gain.value = 0.25 + 0.5 * noiseGainValue(); src.connect(gain).connect(audioCtx.destination); src.start(audioCtx.currentTime + 0.05);
+            if (!ensureAudio()) return;
+            const src = audioCtx.createBufferSource(), gain = audioCtx.createGain(); src.buffer = windBuffer(audioCtx, 2.6); gain.gain.value = Math.min(0.1, 0.04 + 0.06 * noiseGainValue()); src.connect(gain).connect(audioCtx.destination); src.start(audioCtx.currentTime + 0.05);
             demoVoice = gain; src.onended = () => { if (demoVoice === gain) demoVoice = null; };
         }
         document.getElementById('music-switch').addEventListener('click', (e) => { e.currentTarget.blur(); toggleMusic(); });
