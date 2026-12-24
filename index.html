@@ -508,7 +508,7 @@
     #weave-lite { position: absolute; inset: 0; opacity: 0; transition: opacity 2s ease; }
     .weave-shape { position: absolute; will-change: transform, opacity; opacity: 0; transition: opacity 3s ease; }
     .weave-shape svg { display: block; width: 100%; height: 100%; overflow: visible; }
-    .weave-shape line { stroke: #e6e6e6; stroke-width: 0.6; stroke-linecap: round; opacity: 0.6; }
+    .weave-shape line { stroke: #e6e6e6; stroke-width: 0.6; stroke-linecap: round; opacity: 0.75; }
     .weave-shape circle { fill: #f2f2f2; opacity: 0.4; transition: opacity 3s ease; }
     .weave-shape circle.lit { opacity: 1; }
     .weave-shape .weave-tip { opacity: 0.9; animation: weaveTip 2.4s ease-in-out infinite alternate; }
@@ -527,6 +527,18 @@
     #streak-fest svg { width: min(13vh, 84px); height: min(13vh, 84px); overflow: visible; }
     .fest-fall { position: absolute; top: -10px; width: 4px; height: 4px; border-radius: 50%; opacity: 0; pointer-events: none; animation: festFall 7s linear infinite; }
     @keyframes festFall { 0% { transform: translate(0, 0); opacity: 0; } 12% { opacity: 0.75; } 80% { opacity: 0.5; } 100% { transform: translate(24px, 96vh); opacity: 0; } }
+    /* 換季彩蛋：飄落物都在卡片後面，卡片頂端的草、藤、葉、雪畫在 canvas 上 */
+    .season-air { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 5; opacity: 0; transition: opacity 2.5s ease; }
+    .season-air.show { opacity: 1; }
+    .season-air > i { position: absolute; left: 0; top: 0; display: block; will-change: transform; }
+    .season-air > i > * { display: block; }
+    .season-air .flake { border-radius: 50%; background: radial-gradient(circle, rgba(236,242,250,0.95), rgba(214,226,242,0.5) 45%, rgba(214,226,242,0) 72%); }
+    .season-air .beam { position: absolute; top: -25%; height: 150%; transform: rotate(24deg); background: linear-gradient(90deg, rgba(255,226,150,0), rgba(255,226,150,0.16) 45%, rgba(255,236,185,0.2) 55%, rgba(255,226,150,0)); -webkit-mask-image: linear-gradient(#000 10%, transparent 82%); mask-image: linear-gradient(#000 10%, transparent 82%); }
+    .season-ledge { opacity: 0.8; position: absolute; top: 0; width: min(48vw, 45vh); height: 0; z-index: 15; pointer-events: none; }
+    .season-ledge canvas { position: absolute; transform-origin: 50% var(--root); }
+    .season-ledge.sway canvas { animation: ledgeSway 8s ease-in-out infinite alternate; }
+    .season-ledge.sway canvas + canvas { animation-duration: 6.5s; animation-delay: -2s; }
+    @keyframes ledgeSway { from { transform: skewX(-1.2deg); } to { transform: skewX(1.2deg); } }
     .fest-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 4px; }
     .fest-chip { -webkit-appearance: none; appearance: none; background: rgba(255,255,255,0.04); border: 1px solid rgba(217,195,160,0.35); border-radius: 14px; padding: 6px 10px; color: #ccc; font-family: inherit; font-size: 12px; cursor: pointer; }
 
@@ -723,8 +735,31 @@
     /* 置中標題設定 */
     .header-row { position: relative; display: flex; justify-content: center; align-items: center; margin-top: -10px; margin-bottom: 15px; min-height: 32px; }
     .drawer h3 { margin: 0; font-size: 22px; font-weight: 700; letter-spacing: 2px; color: #8B7355; text-align: center; }
-    .settings-btn { position: absolute; right: 0; background: none; border: none; color: #8B7355; font-size: 20px; cursor: pointer; transition: transform 0.2s; padding: 0; }
-    .settings-btn:hover { transform: rotate(90deg); }
+    /* 左側欄底部的三個分頁 */
+    .drawer-nav { display: flex; flex: 0 0 auto; padding: 6px 12px calc(6px + env(safe-area-inset-bottom)); border-top: 1px solid rgba(255,255,255,0.07); background: rgba(12,12,12,0.6); }
+    .drawer-nav button { -webkit-appearance: none; appearance: none; position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 0; background: none; border: none; border-radius: 10px; color: #777; font-family: inherit; font-size: 12px; letter-spacing: 1px; cursor: pointer; transition: color 0.2s, background 0.2s; }
+    .drawer-nav button:hover { color: #bbb; }
+    .drawer-nav button.active { color: #d9c3a0; background: rgba(139,115,85,0.22); }
+    .drawer-nav svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    .drawer-nav b { position: absolute; top: 4px; left: calc(50% + 9px); min-width: 16px; height: 16px; padding: 0 4px; box-sizing: border-box; border-radius: 8px; background: #8B7355; color: #fff; font: 700 10px/16px 'Oswald', sans-serif; letter-spacing: 0; }
+    .drawer-nav b:empty { display: none; }
+    .drawer.no-slide .drawer-view { transition: none; }
+
+    /* 新手導覽 */
+    #tour { position: fixed; inset: 0; z-index: 1300; display: none; font-family: 'Noto Serif JP', serif; touch-action: none; }
+    #tour.show { display: block; }
+    #tour-spot { position: absolute; border-radius: 14px; border: 1px solid rgba(217,195,160,0.8); box-shadow: 0 0 0 9999px rgba(0,0,0,0.72); transition: left 0.3s ease, top 0.3s ease, width 0.3s ease, height 0.3s ease; }
+    #tour-spot.none { border-color: transparent; }
+    #tour-card { position: absolute; width: min(320px, calc(100vw - 32px)); box-sizing: border-box; padding: 18px 18px 14px; border-radius: 14px; background: #171411; border: 1px solid rgba(139,115,85,0.6); box-shadow: 0 12px 40px rgba(0,0,0,0.8); color: #c9c4bb; font-size: 14px; line-height: 1.75; transition: left 0.3s ease, top 0.3s ease; }
+    #tour-card h4 { margin: 0 0 6px; color: #d9c3a0; font-size: 17px; letter-spacing: 1px; }
+    #tour-card p { margin: 0; }
+    .tour-sky { display: grid; grid-template-columns: repeat(5, 1fr); margin: 10px 0; text-align: center; font-size: 11px; line-height: 1.5; color: #a8a298; }
+    .tour-sky i { display: block; font-style: normal; font-size: 20px; }
+    .tour-sky b { display: block; font: 700 14px 'Oswald', sans-serif; color: #fff; }
+    .tour-foot { display: flex; align-items: center; gap: 8px; margin-top: 14px; }
+    .tour-foot span { flex: 1; font: 400 12px 'Oswald', sans-serif; color: #857d70; letter-spacing: 1px; }
+    .tour-foot button { -webkit-appearance: none; appearance: none; min-height: 38px; padding: 0 14px; border-radius: 19px; border: 1px solid rgba(255,255,255,0.12); background: none; color: #a8a298; font-family: inherit; font-size: 13px; cursor: pointer; }
+    .tour-foot button.main { background: rgba(139,115,85,0.7); border-color: #8B7355; color: #fff; }
 
     .drawer-view-container { position: relative; flex: 1; }
     /* 左右間距微調，騰出空間給不換行文字 */
@@ -818,7 +853,6 @@
             <div class="drawer-view" id="view-records">
                 <div class="header-row">
                     <h3>今日專注</h3>
-                    <button class="settings-btn" onclick="toggleSettingsView(true)" title="設定與簡介">⚙️</button>
                 </div>
                 <div class="today-hero">
                     <div id="summary-date" class="summary-date"></div>
@@ -841,7 +875,6 @@
                         <div title="由昨天的幸運值加成"><span class="playfair-num"><span id="rare-chance">7.5</span>%</span>稀有機率<small>昨日幸運 <span id="yesterday-luck-val">0</span> 點<br>加成 +<span id="yesterday-luck-bonus">0.0</span>%</small></div>
                         <div title="點泡泡累積，會加成明天的稀有機率"><span id="luck-value" class="playfair-num">0</span>今日幸運值<small>明日加成<br>+<span id="today-luck-bonus">0.0</span>%</small></div>
                     </div>
-                    <button class="reward-entry" onclick="openRewards()"><span>🎁 獎勵兌換</span><span id="reward-entry-note"></span></button>
                 </div>
 
                 <div class="subject-list" id="subject-list"></div>
@@ -854,7 +887,6 @@
             <div class="drawer-view" id="view-rewards">
                 <div class="header-row">
                     <h3>獎勵</h3>
-                    <button class="settings-btn" onclick="toggleRewardsView(false)" title="返回" style="font-size:32px; font-weight: 300;">×</button>
                 </div>
                 <div id="rewards-body"></div>
             </div>
@@ -862,9 +894,10 @@
             <div class="drawer-view" id="view-settings">
                 <div class="header-row">
                     <h3>設定</h3>
-                    <button class="settings-btn" onclick="toggleSettingsView(false)" title="返回" style="font-size:32px; font-weight: 300;">×</button>
                 </div>
                 
+                <button class="reward-entry" style="margin: 0 0 18px;" onclick="startTour()"><span>🧭 重看導覽</span><span>一分鐘 ›</span></button>
+
                 <div class="set-label" style="margin-top: 0;">畫面</div>
                 <div class="set-chips">
                     <label class="set-chip"><input type="checkbox" id="chk-fullscreen" onchange="toggleFullScreen()"><span><b>⛶</b>全螢幕</span></label>
@@ -881,8 +914,8 @@
                 </div>
                 <p class="env-note" id="remind-note" style="margin-top:8px;"></p>
 
-                <div class="set-label">雲端資料</div>
-                <div class="set-row">
+                <div class="set-label">雲端備份（用自己的 Google 帳號）</div>
+                <div class="set-row" id="cloud-row">
                     <button class="panel-btn" onclick="backupToGoogleDrive()">↑ 備份到雲端</button>
                     <button class="panel-btn" onclick="restoreFromGoogleDrive()">↓ 從雲端還原</button>
                 </div>
@@ -907,7 +940,7 @@
                         <li><strong>全螢幕：</strong>按右下角按鈕旁的方框，或鍵盤 F。</li>
                         <li><strong>超時：</strong>倒數結束後會有小小的指針聲，按重置可把超出的時間加入總時數。</li>
                         <li><strong>聲音：</strong>在右下角面板選音樂，正計時與倒數各記各的；音量與特效在右側控制台。成長曲依今天的總時長解鎖，讀書情境隨時可選。</li>
-                        <li><strong>獎勵：</strong>左側「獎勵兌換」用專注時收集到的螢火蟲、流星與星鯨來換，分成現實生活與 App 內兩種。</li>
+                        <li><strong>獎勵：</strong>左側欄的「獎勵」用專注時收集到的螢火蟲、流星與星鯨來換，分成現實生活與 App 內兩種。</li>
                         <li><strong>隱藏圖鑑：</strong>有 8 種隱藏款只在專注計時中出現，在獎勵頁的「隱藏」看線索。</li>
                         <li><strong>節日：</strong>台灣的節日前兩天到當天，讀滿 1 小時會有螢火蟲排成節日圖案，連勝火焰也會應景。</li>
                         <li><strong>連勝：</strong>每天專注滿 1 小時就算 1 天，早上 6 點換日。點左側的天數可重看火焰動畫。</li>
@@ -964,6 +997,11 @@
                     </div>
                 </details>
             </div>
+        </div>
+        <div class="drawer-nav" id="drawer-nav">
+            <button data-view="records"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg>任務</button>
+            <button data-view="rewards"><svg viewBox="0 0 24 24"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7C9 7 7 6 7 4.5S9.5 2.5 12 7M12 7c3 0 5-1 5-2.5S14.5 2.5 12 7"/></svg>獎勵<b id="reward-entry-note"></b></button>
+            <button data-view="settings"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/></svg>設定</button>
         </div>
     </div>
 
@@ -1055,6 +1093,8 @@
 
     <div id="peek-note"><span id="peek-text"></span><b id="peek-time"></b><button id="peek-stop"></button></div>
 
+    <div id="tour" role="dialog" aria-modal="true" aria-label="新手導覽"><div id="tour-spot"></div><div id="tour-card"></div></div>
+
     <div id="streak-overlay" role="dialog" aria-modal="true" aria-label="連勝天數">
         <button id="streak-close" aria-label="關閉">×</button>
         <div id="streak-fest"></div>
@@ -1120,11 +1160,15 @@
     </div>
 
     <script>
+        // 第一次使用：還沒有任何紀錄的裝置，載入後自動播導覽（看完或跳過就不再出現）
+        const isFirstVisit = !localStorage.getItem('zenRestore') && (localStorage.getItem('zenTour') === 'new' || !['zenLastDate', 'zenSubjects', 'zenInstallDate'].some(key => localStorage.getItem(key)));
+        if (localStorage.getItem('zenRestore')) localStorage.setItem('zenTour', 'done'); // 會還原備份的人已經用過了
+        else if (isFirstVisit) localStorage.setItem('zenTour', 'new');
         // 雲端還原：在讀取任何資料之前，把備份換上去
         const restoredFromCloud = (() => {
             let data; try { data = JSON.parse(localStorage.getItem('zenRestore')); } catch (e) {}
             localStorage.removeItem('zenRestore'); if (!data) return false;
-            const keepLocal = ['zenLiteSky', 'zenReminder', 'zenNotif'].filter(key => localStorage.getItem(key) !== null); // 和裝置有關的設定，這台設過就保留
+            const keepLocal = ['zenLiteSky', 'zenReminder', 'zenNotif', 'zenTour'].filter(key => localStorage.getItem(key) !== null); // 和裝置有關的設定，這台設過就保留
             let next = data.storage;
             if (next) Object.keys(localStorage).filter(key => key.startsWith('zen') && !keepLocal.includes(key)).forEach(key => localStorage.removeItem(key));
             else { // 舊版備份只有部分欄位：有的換上，沒有的保留這台原本的
@@ -1280,7 +1324,7 @@ if (savedTimerMode) {
         // 記住這台裝置最後一次和雲端一致是哪一份，才看得出另一台是不是更新過
         function lastSync() { return parseInt(localStorage.getItem('zenSync')) || 0; }
         function markSync(stamp) { localStorage.setItem('zenSync', stamp); showSyncNote(); }
-        function showSyncNote() { document.getElementById('sync-note').innerText = lastSync() ? `這台上次與雲端同步：${shortTime(lastSync())}` : '時數、收藏、獎勵、連勝與設定會全部備份'; }
+        function showSyncNote() { document.getElementById('sync-note').innerText = lastSync() ? `這台上次與雲端同步：${shortTime(lastSync())}` : '時數、收藏、獎勵與設定，都存進你自己的雲端硬碟'; }
 
         // 雲端備份主函式
         function backupToGoogleDrive() {
@@ -1516,6 +1560,7 @@ if (savedTimerMode) {
 
         function toggleDrawer(side) {
             if (side === 'left') {
+                if (!document.getElementById('drawer').classList.contains('open')) resetDrawer();
                 document.getElementById('drawer').classList.toggle('open');
                 document.getElementById('theme-drawer').classList.remove('open');
             } else {
@@ -1934,13 +1979,21 @@ let steps = 0;
             }
         }
 
-        function toggleSettingsView(showSettings) {
-            const viewRecords = document.getElementById('view-records');
-            const viewSettings = document.getElementById('view-settings');
-            if(showSettings) { viewRecords.classList.add('hidden'); viewSettings.classList.add('active'); } 
-            else { viewRecords.classList.remove('hidden'); viewSettings.classList.remove('active'); }
+        // 左側欄的三個分頁：records 任務、rewards 獎勵、settings 設定
+        function showDrawerView(name) {
+            document.getElementById('view-records').classList.toggle('hidden', name !== 'records');
+            for (const view of ['rewards', 'settings']) document.getElementById('view-' + view).classList.toggle('active', name === view);
+            document.querySelectorAll('#drawer-nav button').forEach(b => b.classList.toggle('active', b.dataset.view === name));
+            document.getElementById('view-' + name).scrollTop = 0; if (name === 'rewards') renderRewards();
         }
-        
+        function toggleSettingsView(show) { showDrawerView(show ? 'settings' : 'records'); }
+        // 每次打開都從任務開始，不停在上次離開的地方
+        function resetDrawer() {
+            const drawer = document.getElementById('drawer'); drawer.classList.add('no-slide');
+            rewardTab = 'real'; document.querySelector('.set-guide').open = false; showDrawerView('records');
+            void drawer.offsetWidth; drawer.classList.remove('no-slide');
+        }
+
         function toggleFullScreen() {
             if (!document.fullscreenElement) { document.documentElement.requestFullscreen().catch(err => { console.log(err.message); }); } 
             else { if (document.exitFullscreen) document.exitFullscreen(); }
@@ -2925,7 +2978,7 @@ function isEffectActive(effectName) {
                 const spot = [Math.random() * innerWidth, Math.random() * innerHeight]; let cost = 0;
                 for (let k = 0; k <= 5; k++) { // 接下來這段時間裡，有多少被時鐘擋住或跑出畫面
                     const [x, y] = turnSky(spot, speed * minutes * k / 5), box = [x - half, x + half, y - half, y + half];
-                    cost += 1 - over(box[0], box[1], 8, innerWidth - 8) * over(box[2], box[3], 8, innerHeight - 8) / size ** 2;
+                    cost += 1 - over(box[0], box[1], 8, innerWidth - 8) * over(box[2], box[3], 64, innerHeight - 56) / size ** 2;
                     cost += over(box[0], box[1], card.left, card.right) * over(box[2], box[3], card.top, card.bottom) / size ** 2;
                 }
                 taken.forEach(([x, y, s]) => { cost += 4 * Math.max(0, 1 - Math.hypot(x - spot[0], y - spot[1]) / ((s + size) * 0.62)); });
@@ -2982,7 +3035,7 @@ function isEffectActive(effectName) {
                     if (node.seen && (x < -out || x > innerWidth + out || y < -out || y > innerHeight + out)) { node.seen = false; placeWeave(node, minutes, !weaving); } // 轉出畫面了，從另一邊再升起
                     else if (x > 0 && x < innerWidth && y > 0 && y < innerHeight) node.seen = true;
                 }
-                node.el.classList.toggle('done', !weaving); node.el.style.opacity = weaving ? 0.85 : 0.42;
+                node.el.classList.toggle('done', !weaving); node.el.style.opacity = weaving ? 1 : 0.6;
                 drawWeave(node, weaving ? w.sec / WEAVE_TIME : 1);
             });
         }
@@ -3105,6 +3158,228 @@ function isEffectActive(effectName) {
             document.getElementById('drawer').classList.remove('open'); toggleRewardsView(false); document.body.classList.add('fest-show');
             playFestival(FESTIVALS.find(f => f.id === id)); setTimeout(() => document.body.classList.remove('fest-show'), 16500);
         }
+
+        // ===== 換季彩蛋：春分、夏至、秋分、冬至，只在當天出現 =====
+        // 日期用台灣時間的節氣，2026～2045 逐年核對過；一天從早上 6 點算起
+        const SEASONS = [
+            { id: 'spring', name: '春分', icon: '🌱', note: '春分，草悄悄長出來了', on: (y) => y % 4 === 3 ? 321 : 320 },
+            { id: 'summer', name: '夏至', icon: '🌿', note: '夏至，一年裡白天最長的一天', on: () => 621 },
+            { id: 'autumn', name: '秋分', icon: '🍁', note: '秋分，葉子開始紅了', on: (y) => y % 4 === 0 || (y > 2040 && y % 4 === 1) ? 922 : 923 },
+            { id: 'winter', name: '冬至', icon: '❄️', note: '冬至，下雪了', on: lunarDay(5) }
+        ];
+        const SEASON_FULL = 90 * 60; // 今天讀滿 90 分鐘，卡片上就積滿
+        let seasonOn = null, seasonDrawn = '', seasonPreview = null;
+        function seasonOf(day = rewardDay()) { const year = new Date(day * 86400000).getUTCFullYear(); return SEASONS.find(x => festDate(x, year) === day) || null; }
+        // 固定種子的亂數：每次重畫，草和葉子都長在同一個位置
+        function seeded(n) { return () => { n = (n + 0x6D2B79F5) | 0; let t = Math.imul(n ^ (n >>> 15), 1 | n); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+        const ease01 = (v) => { v = Math.max(0, Math.min(1, v)); return v * v * (3 - 2 * v); };
+
+        // 楓葉：七個尖角，中心在 (0,0)，葉尖朝上，半徑 1
+        const MAPLE = (() => {
+            const tips = [[-128, 0.5], [-84, 0.8], [-41, 0.95], [0, 1.08], [41, 0.95], [84, 0.8], [128, 0.5]], at = (deg, r) => [Math.sin(deg * Math.PI / 180) * r, -Math.cos(deg * Math.PI / 180) * r], path = new Path2D();
+            path.moveTo(0, 0.16);
+            tips.forEach(([deg, r], i) => {
+                const wide = 15, [x, y] = at(deg, r), [ax, ay] = at(deg - wide, r * 0.62), [bx, by] = at(deg + wide, r * 0.62), next = tips[i + 1], [nx, ny] = next ? at((deg + next[0]) / 2, 0.3) : [0, 0.16];
+                path.quadraticCurveTo(ax, ay, x, y); path.quadraticCurveTo(bx, by, nx, ny);
+            });
+            path.closePath(); return { path, tips, at };
+        })();
+        function drawMaple(ctx, size, [light, dark]) {
+            const fill = ctx.createRadialGradient(0, 0, 0.05, 0, 0, 1.05); fill.addColorStop(0, light); fill.addColorStop(1, dark);
+            ctx.save(); ctx.scale(size, size); ctx.fillStyle = fill; ctx.fill(MAPLE.path); ctx.lineCap = 'round';
+            ctx.strokeStyle = 'rgba(255,214,160,0.28)'; ctx.lineWidth = 0.028; ctx.beginPath(); MAPLE.tips.forEach(([deg, r]) => { ctx.moveTo(0, 0); ctx.lineTo(...MAPLE.at(deg, r * 0.78)); }); ctx.stroke();
+            ctx.strokeStyle = dark; ctx.lineWidth = 0.055; ctx.beginPath(); ctx.moveTo(0, 0.1); ctx.quadraticCurveTo(0.04, 0.4, 0.16, 0.62); ctx.stroke(); ctx.restore();
+        }
+        const MAPLE_COLORS = [['#c8592f', '#8c2f20'], ['#d17a35', '#a3441f'], ['#d6a04a', '#a9662a'], ['#a93b2a', '#6e211c'], ['#c96a33', '#7f2c1d']];
+        // 一般葉子：葉柄在 (0,0)，往上長，長度 1
+        function drawLeaf(ctx, size, [light, dark], wide = 0.36) {
+            const fill = ctx.createLinearGradient(-wide, 0, wide, 0); fill.addColorStop(0, light); fill.addColorStop(0.5, light); fill.addColorStop(0.52, dark); fill.addColorStop(1, dark);
+            ctx.save(); ctx.scale(size, size); ctx.fillStyle = fill; ctx.beginPath(); ctx.moveTo(0, 0); ctx.bezierCurveTo(-wide * 1.5, -0.12, -wide * 1.05, -0.68, 0, -1); ctx.bezierCurveTo(wide * 1.05, -0.68, wide * 1.5, -0.12, 0, 0); ctx.fill(); ctx.restore();
+        }
+        const VINE_COLORS = [['#7d9c5a', '#5c7d45'], ['#69884c', '#4a6a3a'], ['#8fab67', '#6b8a4e']];
+        function drawPetal(ctx, size, color) { ctx.save(); ctx.scale(size, size); ctx.fillStyle = color; ctx.beginPath(); ctx.moveTo(0, 0); ctx.bezierCurveTo(-0.62, -0.3, -0.42, -0.95, -0.1, -1); ctx.lineTo(0, -0.88); ctx.lineTo(0.1, -1); ctx.bezierCurveTo(0.42, -0.95, 0.62, -0.3, 0, 0); ctx.fill(); ctx.restore(); }
+
+        // 卡片頂端：u 是卡片寬的 1%，edge(x) 是圓角卡片上緣的高度，g 是 0～1 的累積程度
+        const LEDGE = {
+            spring([back, front], u, edge, g, rnd) {
+                for (let i = 0; i < 110; i++) {
+                    const near = i % 5 > 1, ctx = near ? front : back, x = 3 + rnd() * 94, clump = 0.55 + 0.45 * Math.sin(x * 0.17 + rnd() * 0.7) * Math.sin(x * 0.06 + 1), tall = (near ? 2.4 + rnd() * 3.4 : 3.2 + rnd() * 4.2) * (0.6 + clump * 0.6), lean = (rnd() - 0.5) * 5.5, tone = rnd(), start = rnd() * 0.55, k = ease01((g - start) / 0.45), w = (0.42 + rnd() * 0.4) * (0.6 + k * 0.4);
+                    if (k <= 0) continue;
+                    const y = edge(x) + 0.5, h = tall * k, tipX = x + lean * k, tipY = y - h, fill = ctx.createLinearGradient(0, y * u, 0, tipY * u);
+                    fill.addColorStop(0, near ? '#35502f' : '#24381f'); fill.addColorStop(1, near ? (tone > 0.6 ? '#a3bd72' : '#83a75c') : '#56773f');
+                    ctx.fillStyle = fill; ctx.beginPath(); ctx.moveTo((x - w) * u, y * u); ctx.quadraticCurveTo((x - w * 0.7 + lean * 0.12) * u, (y - h * 0.6) * u, tipX * u, tipY * u); ctx.quadraticCurveTo((x + w * 0.8 + lean * 0.22) * u, (y - h * 0.5) * u, (x + w) * u, y * u); ctx.fill();
+                }
+                for (let i = 0; i < 4; i++) { // 小花最後才開
+                    const x = 8 + (i + 0.15 + rnd() * 0.7) * 21, tall = 4.5 + rnd() * 3, lean = (rnd() - 0.5) * 3, size = 1.25 + rnd() * 0.65, pink = rnd() > 0.55, turn = rnd() * 6, start = 0.45 + rnd() * 0.35, k = ease01((g - start) / 0.2), y = edge(x), fx = x + lean, fy = y - tall * k;
+                    if (k <= 0) continue;
+                    front.strokeStyle = '#6d8f4e'; front.lineWidth = 0.38 * u; front.beginPath(); front.moveTo(x * u, y * u); front.quadraticCurveTo(x * u, (y - tall * k * 0.6) * u, fx * u, fy * u); front.stroke();
+                    front.save(); front.translate(fx * u, fy * u); front.scale(1, 0.82); front.rotate(turn); for (let p = 0; p < 5; p++) { front.rotate(Math.PI * 0.4); drawPetal(front, size * k * u, pink ? '#dcb0b6' : '#dfdccf'); } front.fillStyle = '#cfa651'; front.beginPath(); front.arc(0, 0, size * 0.27 * k * u, 0, 7); front.fill(); front.restore();
+                }
+            },
+            summer([back, front], u, edge, g, rnd, flip) {
+                const X = (x) => (flip ? 100 - x : x) * u, sag = (x) => edge(x) - 0.4 + Math.sin(x * 0.19 + (flip ? 2 : 0)) * 0.9, reach = 2 + 96 * ease01(g / 0.7), leaves = [];
+                const line = (ctx, pts, w) => { ctx.strokeStyle = '#4f6b3a'; ctx.lineWidth = w * u; ctx.lineCap = ctx.lineJoin = 'round'; ctx.beginPath(); pts.forEach(([x, y], i) => i ? ctx.lineTo(X(x), y * u) : ctx.moveTo(X(x), y * u)); ctx.stroke(); };
+                const main = []; for (let x = 2; x <= reach; x += 1.5) main.push([x, sag(x)]);
+                if (g > 0.01) line(front, main, 0.62);
+                for (let x = 3; x < 98; x += 2.5 + rnd() * 1.8) leaves.push({ ctx: rnd() > 0.35 ? front : back, x, y: sag(x), a: (rnd() - 0.5) * 2.6, size: 3 + rnd() * 2.2, c: VINE_COLORS[Math.floor(rnd() * 3)], at: x / 98 * 0.7 });
+                [[4, 16], [16, 8], [30, 11], [66, 7], [86, 11]].forEach(([x, long], n) => { // 垂下來的細藤，兩側長、中間短，不會壓到數字
+                    const born = x / 98 * 0.7, k = ease01((g - born) / 0.4), bend = (rnd() - 0.5) * 3, pts = [], swing = (t) => x + Math.sin(t * 3.4 + n) * 1.2 * t + bend * t;
+                    for (let t = 0; t <= 1.001; t += 0.05) if (t <= k) pts.push([swing(t), sag(x) + long * t]);
+                    if (pts.length > 1) line(front, pts, 0.36);
+                    for (let t = 0.14, side = 1; t <= 1; t += 2.5 / long, side = -side) leaves.push({ ctx: front, x: swing(t), y: sag(x) + long * t, a: Math.PI - side * (0.75 + rnd() * 0.35), size: (3.9 + rnd() * 0.8) * (1.1 - t * 0.5), c: VINE_COLORS[Math.floor(rnd() * 3)], at: born + 0.4 * t });
+                });
+                leaves.forEach(l => { const k = ease01((g - l.at) / 0.12); if (k <= 0) return; l.ctx.save(); l.ctx.translate(X(l.x), l.y * u); l.ctx.rotate(flip ? -l.a : l.a); drawLeaf(l.ctx, l.size * k * u, l.c); l.ctx.restore(); });
+                [[10, 0.5], [37, 0.4], [80, -0.4]].forEach(([x, dy], i) => { // 牽牛花
+                    const size = 2.6 + rnd() * 0.8, k = ease01((g - 0.62 - i * 0.1) / 0.14); if (k <= 0) return;
+                    front.save(); front.translate(X(x), (sag(x) + dy) * u); front.scale(size * k * u, size * k * u * 0.9); front.rotate(rnd() * 6);
+                    const fill = front.createRadialGradient(0, 0, 0.08, 0, 0, 1); fill.addColorStop(0, '#f1ecd9'); fill.addColorStop(0.3, '#b9b6dc'); fill.addColorStop(0.75, '#7477b8'); fill.addColorStop(1, '#5d60a3');
+                    front.fillStyle = fill; front.beginPath(); for (let a = 0; a <= 60; a++) { const t = a / 60 * Math.PI * 2, r = 0.95 + 0.05 * Math.cos(t * 5); front.lineTo(Math.cos(t) * r, Math.sin(t) * r); } front.fill();
+                    front.strokeStyle = 'rgba(232,230,248,0.5)'; front.lineWidth = 0.09; front.lineCap = 'round'; front.beginPath(); for (let p = 0; p < 5; p++) { const t = p * Math.PI * 0.4; front.moveTo(Math.cos(t) * 0.25, Math.sin(t) * 0.25); front.lineTo(Math.cos(t) * 0.86, Math.sin(t) * 0.86); } front.stroke(); front.restore();
+                });
+            },
+            autumn([back, front], u, edge, g, rnd) {
+                const total = 18;
+                for (let i = 0; i < total; i++) { // 先鋪一層，再疊第二層
+                    const upper = i >= 13, x = upper ? 12 + rnd() * 76 : 5 + ((i * 5) % 13 + rnd()) * 6.9, size = 3.9 + rnd() * 2.3, turn = rnd() * 6.28, flat = 0.5 + rnd() * 0.3, tilt = (rnd() - 0.5) * 0.7, color = MAPLE_COLORS[Math.floor(rnd() * 5)], k = ease01((g - i / total * 0.94) / 0.05);
+                    if (k <= 0) continue;
+                    const ctx = upper || i % 3 ? front : back, y = edge(x) - size * flat * 0.5 - (upper ? 2 + rnd() * 1.6 : 0) - (1 - k) * 9;
+                    ctx.save(); ctx.globalAlpha = k; ctx.translate(x * u, y * u); ctx.rotate(tilt); ctx.scale(1, flat); ctx.rotate(turn); ctx.shadowColor = 'rgba(0,0,0,0.55)'; ctx.shadowBlur = 1.2 * u; ctx.shadowOffsetY = 0.5 * u; drawMaple(ctx, size * u, color); ctx.restore();
+                }
+            },
+            winter([, ctx], u, edge, g, rnd) {
+                const p = [rnd() * 6, rnd() * 6, rnd() * 6, rnd() * 6], wave = (x) => 0.74 + 0.12 * Math.sin(x * 0.07 + p[0]) + 0.07 * Math.sin(x * 0.15 + p[1]) + 0.03 * Math.sin(x * 0.37 + p[2]), side = (x) => ease01(Math.min(x, 100 - x) / 13), thick = Math.min(1, g * 2.2);
+                const deep = ease01(g * 1.05) * 4, top = (x) => edge(x) - deep * wave(x) * (0.12 + 0.88 * side(x)), low = (x) => edge(x) + thick * (0.3 + side(x) * (0.45 + 0.3 * Math.sin(x * 0.33 + p[3]) + 0.22 * Math.sin(x * 0.71 + p[1]) + 0.1 * Math.sin(x * 1.7 + p[2])));
+                if (g > 0.03) {
+                    const body = new Path2D(); for (let x = 0.8; x <= 99.2; x += 0.3) body.lineTo(x * u, top(x) * u); for (let x = 99.2; x >= 0.8; x -= 0.3) body.lineTo(x * u, low(x) * u); body.closePath();
+                    const fill = ctx.createLinearGradient(0, -deep * 0.9 * u, 0, 1.6 * u); fill.addColorStop(0, '#d9e1ec'); fill.addColorStop(0.4, '#b4c1d3'); fill.addColorStop(0.8, '#8595ad'); fill.addColorStop(1, '#5f6e86');
+                    ctx.save(); ctx.globalAlpha = Math.min(1, g * 6); ctx.fillStyle = fill; ctx.shadowColor = 'rgba(0,0,0,0.7)'; ctx.shadowBlur = 1.4 * u; ctx.shadowOffsetY = 0.7 * u; ctx.fill(body); ctx.shadowColor = 'rgba(205,220,240,0.55)'; ctx.shadowBlur = 0.9 * u; ctx.shadowOffsetY = 0; ctx.fill(body);
+                    ctx.clip(body); // 雪的顆粒：越靠上越亮，讓表面鬆鬆的
+                    for (let i = 0; i < 900; i++) { const x = 1 + rnd() * 98, d = rnd() ** 1.6, t = top(x), y = t + (low(x) - t) * d, r = 0.12 + rnd() * 0.3; ctx.fillStyle = rnd() > 0.34 ? `rgba(246,249,253,${(0.42 * (1 - d) + 0.06).toFixed(2)})` : `rgba(92,110,138,${(0.1 + d * 0.16).toFixed(2)})`; ctx.beginPath(); ctx.arc(x * u, y * u, r * u, 0, 7); ctx.fill(); }
+                    ctx.restore();
+                }
+                for (let i = 0; i < 260; i++) { // 表面的雪粒：一開始只有零星幾顆，之後讓邊緣不會太平滑
+                    const x = 1.5 + rnd() * 97, r = 0.09 + rnd() * 0.17, up = rnd() * 0.28, light = 0.35 + rnd() * 0.5; if (g < i / 260 * 0.3 + 0.004) continue;
+                    ctx.fillStyle = `rgba(228,236,247,${light.toFixed(2)})`; ctx.beginPath(); ctx.arc(x * u, (top(x) - up) * u, r * u, 0, 7); ctx.fill();
+                }
+            }
+        };
+        function paintLedges(season, g) {
+            const unit = document.getElementById('minutes'), wide = unit.offsetWidth; if (!wide) return;
+            const key = [season.id, Math.round(g * 240), wide, innerHeight].join(); if (key === seasonDrawn) return; seasonDrawn = key;
+            const u = wide / 100, scale = Math.min(2, window.devicePixelRatio || 1), radius = (parseFloat(getComputedStyle(unit).borderTopLeftRadius) || 0) / u, up = 17, down = 30, side = 8;
+            const edge = (x) => { const near = Math.min(x, 100 - x); return near >= radius ? 0 : radius - Math.sqrt(Math.max(0, radius * radius - (radius - Math.max(0, near)) ** 2)); };
+            [0, 1].forEach(n => {
+                let box = document.getElementById('season-ledge-' + n);
+                if (!box) { box = document.createElement('div'); box.id = 'season-ledge-' + n; box.className = 'season-ledge'; box.style[n ? 'right' : 'left'] = 0; box.innerHTML = '<canvas></canvas><canvas></canvas>'; document.querySelector('.main-cards').appendChild(box); }
+                box.classList.toggle('sway', season.id === 'spring');
+                const pens = [...box.children].map(c => { c.width = Math.round((100 + side * 2) * u * scale); c.height = Math.round((up + down) * u * scale); c.style.cssText = `left:${-side * u}px; top:${-up * u}px; width:${(100 + side * 2) * u}px; height:${(up + down) * u}px; --root:${up * u}px`; const pen = c.getContext('2d'); pen.setTransform(scale, 0, 0, scale, side * u * scale, up * u * scale); return pen; });
+                LEDGE[season.id](pens, u, edge, g, seeded(n * 977 + 31), n === 1);
+            });
+        }
+        function clearSeason() { document.querySelectorAll('.season-ledge').forEach(i => i.remove()); document.querySelectorAll('.season-air').forEach(i => { i.classList.remove('show'); setTimeout(() => i.remove(), 2600); }); seasonOn = null; seasonDrawn = ''; }
+        // 只是提醒今天是什麼日子，不能搶走注意力：花瓣和葉子同時大約 2 片、雪約 10 點，busy 是每一輪裡真正在飄的時間比例
+        // 飄落物只動 transform，由顯示晶片合成，不會每格重畫
+        function startAir(season) {
+            const layer = document.createElement('div'); layer.className = 'season-air'; document.body.appendChild(layer); requestAnimationFrame(() => requestAnimationFrame(() => layer.classList.add('show')));
+            const kind = season.id, count = { spring: 4, summer: 3, autumn: 4, winter: 14 }[kind], busy = kind === 'winter' ? 0.7 : 0.45, rand = (a, b) => a + Math.random() * (b - a);
+            if (kind === 'summer') [[12, 15, 14], [58, 18, 17]].forEach(([left, width, sec]) => { const beam = document.createElement('div'); beam.className = 'beam'; beam.style.cssText = `left:${left}%; width:${width}vmax`; layer.appendChild(beam); beam.animate([{ opacity: 0.3 }, { opacity: 0.7 }], { duration: sec * 1000, direction: 'alternate', iterations: Infinity, easing: 'ease-in-out' }); });
+            for (let i = 0; i < count; i++) {
+                const outer = document.createElement('i'), x = ((i * 5) % count + Math.random()) / count * 104 - 2; let inner, size, sec, turn;
+                if (kind === 'winter') { size = i % 6 === 0 ? rand(9, 13) : rand(3.5, 7); inner = document.createElement('span'); inner.className = 'flake'; inner.style.cssText = `width:${size}px; height:${size}px; opacity:${i % 6 === 0 ? 0.25 : rand(0.35, 0.7)}`; sec = rand(13, 24); turn = ['', '']; }
+                else {
+                    size = { spring: rand(8, 12), summer: rand(11, 15), autumn: rand(17, 27) }[kind]; inner = document.createElement('canvas'); inner.width = inner.height = Math.round(size * 2.4); inner.style.cssText = `width:${size}px; height:${size}px; opacity:${rand(0.5, 0.75)}`;
+                    const pen = inner.getContext('2d'); pen.translate(inner.width / 2, inner.width * (kind === 'autumn' ? 0.54 : 0.98));
+                    if (kind === 'spring') drawPetal(pen, inner.width * 0.94, i % 3 ? '#d9adb4' : '#e4d3cf'); else if (kind === 'summer') drawLeaf(pen, inner.width * 0.94, VINE_COLORS[i % 3], 0.3); else drawMaple(pen, inner.width * 0.45, MAPLE_COLORS[i % 5]);
+                    const a = rand(0, 360), b = a + rand(90, 200) * (i % 2 ? 1 : -1), c = rand(20, 65); sec = kind === 'autumn' ? rand(13, 21) : rand(15, 25); turn = [` rotate(${a}deg) rotateX(${c}deg)`, ` rotate(${b}deg) rotateX(${-c * 0.6}deg)`];
+                }
+                outer.appendChild(inner); layer.appendChild(outer);
+                const drift = rand(-6, 10), sway = kind === 'winter' ? rand(8, 22) : rand(22, 48);
+                outer.animate([{ transform: `translate(${x}vw, -5vh)` }, { transform: `translate(${x + drift}vw, 105vh)`, offset: busy }, { transform: `translate(${x + drift}vw, 105vh)` }], { duration: sec * 1000 / busy, iterations: Infinity }).currentTime = (i + Math.random()) / count * sec * 1000 / busy; // 錯開，不會一次掉一堆
+                inner.animate([{ transform: `translateX(${-sway}px)${turn[0]}` }, { transform: `translateX(${sway}px)${turn[1]}` }], { duration: rand(3200, 5600), direction: 'alternate', iterations: Infinity, easing: 'ease-in-out' }).currentTime = Math.random() * 5000;
+            }
+        }
+        function syncSeason() {
+            const season = seasonPreview ? seasonPreview.season : seasonOf();
+            if (seasonOn && (!season || season.id !== seasonOn)) clearSeason();
+            if (!season || document.hidden) return;
+            if (!seasonOn) { seasonOn = season.id; startAir(season); }
+            paintLedges(season, seasonPreview ? Math.min(1, (Date.now() - seasonPreview.from) / 11000) : Math.min(1, totalDailySecondsGlobal / SEASON_FULL));
+            if (seasonPreview || isTourOpen() || isStreakOpen()) return;
+            const state = rewardState(); state.season = state.season || {}; if (state.season[season.id] === rewardDay()) return;
+            state.season[season.id] = rewardDay(); saveRewards(); setTimeout(() => showTextToast(`${season.icon} ${season.note}`, 6000), 2500);
+        }
+        function seasonCard() {
+            const met = rewardState().season || {}, day = rewardDay(), year = new Date(day * 86400000).getUTCFullYear(), seen = SEASONS.filter(x => met[x.id]);
+            const next = SEASONS.flatMap(x => [year, year + 1].map(y => ({ x, date: festDate(x, y) }))).filter(n => n.date !== null && n.date >= day).sort((a, b) => a.date - b.date)[0], when = new Date(next.date * 86400000);
+            return `<div class="set-label">四季<span style="font-weight:400; color:#777; letter-spacing:0;">　${seen.length} / ${SEASONS.length}</span></div><p class="rw-intro">只在換季的那一天出現，讀得越久越明顯。下一個：${next.x.name}（${when.getUTCMonth() + 1}/${when.getUTCDate()}）</p><div class="fest-row">${seen.map(x => `<button class="fest-chip" data-rw="season" data-id="${x.id}" title="重播">${x.icon} ${x.name}</button>`).join('')}</div>`;
+        }
+        function replaySeason(id) {
+            document.getElementById('drawer').classList.remove('open'); toggleRewardsView(false); if (seasonPreview) clearInterval(seasonPreview.timer); clearSeason();
+            const mine = seasonPreview = { season: SEASONS.find(x => x.id === id), from: Date.now() }; mine.timer = setInterval(() => { syncSeason(); if (Date.now() - mine.from > 20000) { clearInterval(mine.timer); seasonPreview = null; syncSeason(); } }, 100);
+        }
+
+        // ===== 新手導覽 =====
+        // 直接把對應的面板打開，用亮框指給人看。at：要框起來的元素；open：要先打開什麼
+        const TOUR = [
+            { title: '歡迎來到你的專注夜空', text: '讀得越久，夜空越熱鬧。花一分鐘認識一下？' },
+            { title: '從右下角開始', open: 'panel', at: ['#mode-panel'], text: '選「正計時」就會開始；選「倒數」先挑時間，再點畫面開始。音樂也在這裡選，不開音樂就不會影響其他 App。' },
+            { title: '點一下時鐘就暫停', at: ['.main-cards'], text: '再點一下繼續，電腦可以按空白鍵。暫停後右下角會出現「重置」，讀過的時間都會留著。' },
+            { title: '夜空會跟著你長大', text: '<div class="tour-sky"><div><i>✨</i><b>30</b>流螢</div><div><i>🔵</i><b>60</b>稀有<br>螢火蟲</div><div><i>🌌</i><b>90</b>星空與<br>織星座</div><div><i>🌠</i><b>155</b>流星雨</div><div><i>🐋</i><b>240</b>星鯨</div></div>數字是今天累積的分鐘數，每天早上 6 點重新開始。' },
+            { title: '左上角：任務', open: 'records', at: ['#subject-list > *'], text: '把時間記在不同科目上。點科目就能切換，長按可以拖曳排序，最下面可以新增。' },
+            { title: '每天 1 小時，火焰不熄', open: 'records', at: ['.reward-head'], text: '當天滿 1 小時，連勝就多 1 天。點這個火焰可以重看動畫，每 10 天還有一份獎勵。' },
+            { title: '讀書換獎勵', open: 'rewards', at: ['#rewards-body .rw-tabs'], text: '專注時遇見的螢火蟲和流星，可以換飲料、電影，或 App 裡的小東西。' },
+            { title: '依習慣調整', open: 'settings', at: ['.set-chips', '.remind-row'], text: '手機會卡就打開「簡化星空」。怕忘記的話，可以設定每天幾點提醒你。' },
+            { title: '備份到自己的帳號', open: 'settings', at: ['#cloud-row', '#sync-note'], text: '登入你自己的 Google 帳號，資料會存進你的雲端硬碟。換手機或電腦時，先備份，再到另一台還原。' },
+            { title: '右上角：控制台', open: 'right', at: ['#theme-drawer .ctl-card'], text: '調整音量和特效音，看你的收藏。當天讀滿 240 分鐘，還能自己搭配夜空和背光。' },
+            { title: '其他的，留給你發現', text: '有些東西只在專注時悄悄出現，圖鑑裡只留下影子。<br>節日快到的時候，記得來坐滿一小時。換季的那一天，也回來看看。<br>一口氣走到底的人，和離開後又回來的人，遇見的也不一樣。<p style="margin-top:10px; font-size:12px; color:#857d70;">想再看一次：左上角 → 設定 → 重看導覽</p>' }
+        ];
+        let tourStep = -1, tourTimer;
+        function isTourOpen() { return tourStep >= 0; }
+        function startTour() { closeStreak(); document.getElementById('tour').classList.add('show'); clearInterval(tourTimer); tourTimer = setInterval(placeTour, 120); showTourStep(0); }
+        function endTour() {
+            tourStep = -1; clearInterval(tourTimer); localStorage.setItem('zenTour', 'done'); document.getElementById('tour').classList.remove('show');
+            toggleModePanel(false); document.getElementById('drawer').classList.remove('open'); document.getElementById('theme-drawer').classList.remove('open');
+        }
+        function showTourStep(index) {
+            if (index >= TOUR.length) { endTour(); return; }
+            tourStep = Math.max(0, index); const step = TOUR[tourStep], last = tourStep === TOUR.length - 1, left = document.getElementById('drawer'), onLeft = ['records', 'rewards', 'settings'].includes(step.open);
+            toggleModePanel(step.open === 'panel'); document.getElementById('theme-drawer').classList.toggle('open', step.open === 'right');
+            if (onLeft) { if (!left.classList.contains('open')) resetDrawer(); left.classList.add('no-slide'); showDrawerView(step.open); void left.offsetWidth; left.classList.remove('no-slide'); } left.classList.toggle('open', onLeft);
+            document.getElementById('tour-card').innerHTML = `<h4>${step.title}</h4><div>${step.text}</div><div class="tour-foot"><span>${tourStep + 1} / ${TOUR.length}</span>${last ? '' : '<button data-tour="end">跳過</button>'}${tourStep ? '<button data-tour="back">上一步</button>' : ''}<button class="main" data-tour="next">${last ? '開始專注' : tourStep ? '下一步' : '開始導覽'}</button></div>`;
+            const target = step.at && document.querySelector(step.at[0]), view = target && target.closest('.drawer-view');
+            if (view) view.scrollTop += target.getBoundingClientRect().top - innerHeight * 0.3; // 只上下捲，側欄還在滑動時才不會被推歪
+            placeTour();
+        }
+        // 面板滑出來需要一點時間，所以開著的時候持續對準
+        function placeTour() {
+            if (!isTourOpen()) return;
+            const step = TOUR[tourStep], spot = document.getElementById('tour-spot'), card = document.getElementById('tour-card'), w = card.offsetWidth, h = card.offsetHeight, gap = 14;
+            const boxes = (step.at || []).map(q => document.querySelector(q).getBoundingClientRect());
+            spot.classList.toggle('none', !boxes.length);
+            let x = (innerWidth - w) / 2, y = (innerHeight - h) / 2;
+            if (!boxes.length) spot.style.cssText = `left:${innerWidth / 2}px; top:${innerHeight / 2}px; width:0; height:0;`;
+            else {
+                const l = Math.max(4, Math.min(...boxes.map(b => b.left)) - 8), t = Math.max(4, Math.min(...boxes.map(b => b.top)) - 8), r = Math.min(innerWidth - 4, Math.max(...boxes.map(b => b.right)) + 8), b = Math.min(innerHeight - 4, Math.max(...boxes.map(b => b.bottom)) + 8);
+                spot.style.cssText = `left:${l}px; top:${t}px; width:${r - l}px; height:${b - t}px;`;
+                const fitX = Math.max(16, Math.min(innerWidth - w - 16, (l + r - w) / 2)), fitY = Math.max(16, Math.min(innerHeight - h - 16, (t + b - h) / 2));
+                if (innerHeight - b > h + gap + 10) [x, y] = [fitX, b + gap];
+                else if (t > h + gap + 10) [x, y] = [fitX, t - h - gap];
+                else if (innerWidth - r > w + gap + 10) [x, y] = [r + gap, fitY];
+                else if (l > w + gap + 10) [x, y] = [l - w - gap, fitY];
+                else [x, y] = [fitX, innerHeight - h - 16]; // 放不下就貼著底部
+            }
+            card.style.left = `${Math.round(x)}px`; card.style.top = `${Math.round(y)}px`;
+        }
+        document.getElementById('tour').addEventListener('click', (e) => {
+            e.stopPropagation(); const btn = e.target.closest('[data-tour]'); if (!btn) return;
+            if (btn.dataset.tour === 'end') endTour(); else showTourStep(tourStep + (btn.dataset.tour === 'back' ? -1 : 1));
+        });
+        window.addEventListener('keydown', (e) => { // 導覽時鍵盤只控制導覽，不會誤觸計時
+            if (!isTourOpen()) return;
+            e.stopImmediatePropagation();
+            if (e.code === 'Escape') endTour(); else if (['ArrowRight', 'Space', 'Enter'].includes(e.code)) { e.preventDefault(); if (!e.repeat) showTourStep(tourStep + 1); } else if (e.code === 'ArrowLeft') showTourStep(tourStep - 1);
+        }, true);
+        if (isFirstVisit) setTimeout(startTour, 900);
 
         // ===== 每日連勝提醒 =====
         // 網頁開著（或還留在背景）時準時跳通知；完全關掉後網頁無法自己定時，所以另外提供加到手機日曆
@@ -3331,6 +3606,7 @@ function isEffectActive(effectName) {
             else if (action === 'flame') { state.flame = +id; saveRewards(); renderRewards(); showStreak(); }
             else if (action === 'clue') { const h = HIDDEN.find(x => x.id === id); if (hiddenState().count[id]) h.show(); showTextToast(hiddenState().count[id] ? `${h.name}：${h.clue}` : `線索：${h.clue}`, 5000); }
             else if (action === 'fest') replayFestival(id);
+            else if (action === 'season') replaySeason(id);
             else if (action === 'redeem') redeemReward(id);
             else if (action === 'use' && state.vouchers[id] > 0) { state.vouchers[id]--; saveRewards(); renderRewards(); showTextToast(r ? `${r.icon} 去享受吧：${rewardName(r)}` : '🎁 去享受吧', 4000); }
             else if (action === 'rename' && id === 'name') { if (renameWhale() !== false) { saveRewards(); renderRewards(); } }
@@ -3341,7 +3617,7 @@ function isEffectActive(effectName) {
             const state = rewardState(); if (getStreak() > (state.bestStreak || 0)) { state.bestStreak = getStreak(); saveRewards(); }
             const ready = REWARDS.filter(r => !rewardBlock(r)).length;
             document.getElementById('hidden-note').innerText = `${hiddenFound()} / ${HIDDEN.length} ›`;
-            document.getElementById('reward-entry-note').innerText = ready ? `${ready} 項可換 ›` : '›';
+            document.getElementById('reward-entry-note').innerText = ready || '';
             if (!document.getElementById('view-rewards').classList.contains('active')) return;
             const esc = (t) => t.replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
             const oldVouchers = [['s20', '🏖️', '放一整天假'], ['s40', '🍽️', '約朋友吃一頓大餐'], ['s60', '👑', '送自己一份大禮'], ['s70', '🎁', '自己挑一個獎勵']].map(([id, icon, name]) => ({ id, icon, name })); // 上一版領到、還沒用的券
@@ -3360,16 +3636,14 @@ function isEffectActive(effectName) {
             body.innerHTML = `<div class="rw-tabs">${Object.entries(REWARD_TABS).map(([key, [label]]) => `<button class="panel-btn ${key === rewardTab ? 'active' : ''}" data-rw="tab" data-id="${key}">${label}</button>`).join('')}</div>`
                 + `<p class="rw-intro">${rewardTab === 'streak' ? `每天專注滿 1 小時就算 1 天。目前 ${getStreak()} 天，最長 ${state.bestStreak || 0} 天。獎勵看最長紀錄，斷掉也不會收回。` : intro}${rewardTab === 'real' ? `<br>飲料、甜點、影集、電影、多睡這幾樣，7 天內合計最多換 ${WEEKLY_MAX} 張，目前 ${weeklyUsed()} 張。` : ''}</p>`
                 + (rewardTab === 'real' && vouchers ? `<div class="set-label">我的券</div>${vouchers}` : '')
-                + (rewardTab === 'hidden' ? `<div class="hid-grid">${HIDDEN.map(hiddenCard).join('')}</div>${festivalCard()}` : '')
+                + (rewardTab === 'hidden' ? `<div class="hid-grid">${HIDDEN.map(hiddenCard).join('')}</div>${festivalCard()}${seasonCard()}` : '')
                 + (rewardTab === 'streak' ? `<div class="flame-row">${FLAMES.map((f, i) => { const has = ownedFlames().includes(i); return `<button class="${has ? '' : 'no'} ${has && i === (state.flame || 0) ? 'on' : ''}" ${has ? `data-rw="flame" data-id="${i}"` : 'disabled'}>${flameSvg(f, 'mini-flame-' + i)}${has ? f.name : (i * 10) + ' 天'}</button>`; }).join('')}</div>` : '')
                 + groups.map(([key, title, note]) => `<div class="set-label">${title}<span style="font-weight:400; color:#777; letter-spacing:0;">　${note}</span></div>${shown.filter(r => r.group === key).map(card).join('')}`).join('')
                 + (rewardTab === 'streak' || rewardTab === 'hidden' ? '' : `<details ${wasOpen ? 'open' : ''}><summary>一天大約能收集多少</summary><table class="rw-table"><tr><th>專注時數</th>${hours.map(h => `<th>${h}h</th>`).join('')}<th>現有</th></tr>${rows}</table>
                    <p class="rw-desc">「現有」是可以拿來換的數量，只在計時中累積，螢幕關著也算。每種一天最多收到 4 小時的份量，星鯨一天 1 隻。兌換不會扣掉「我的收藏」。</p></details>`);
         }
-        function toggleRewardsView(show) {
-            document.getElementById('view-records').classList.toggle('hidden', show); document.getElementById('view-settings').classList.remove('active');
-            document.getElementById('view-rewards').classList.toggle('active', show); if (show) renderRewards();
-        }
+        function toggleRewardsView(show) { showDrawerView(show ? 'rewards' : 'records'); }
+        document.getElementById('drawer-nav').addEventListener('click', (e) => { const btn = e.target.closest('button'); if (btn) { btn.blur(); showDrawerView(btn.dataset.view); } });
         function openRewards() { document.getElementById('theme-drawer').classList.remove('open'); document.getElementById('drawer').classList.add('open'); toggleRewardsView(true); }
         document.getElementById('view-rewards').addEventListener('click', (e) => {
             const btn = e.target.closest('[data-rw]'); if (!btn) return;
@@ -4018,6 +4292,7 @@ function isEffectActive(effectName) {
             if (!isPaused || isClaimOpen() || document.hidden || localStorage.getItem('zenLastDate') === new Date(Date.now() - 6 * 3600 * 1000).toDateString()) return;
             checkDailyReset(); renderDrawer(); syncNoiseUI();
         }
+        setTimeout(syncSeason, 0); setInterval(syncSeason, 3000); window.addEventListener('resize', syncSeason); document.addEventListener('visibilitychange', syncSeason);
         setInterval(rollDayIfNeeded, 30000); document.addEventListener('visibilitychange', rollDayIfNeeded);
         // 💡 對抗瀏覽器背景休眠：回到畫面時立刻依實際時間補上秒數，並恢復聲音
         document.addEventListener('visibilitychange', () => {
@@ -4076,7 +4351,7 @@ document.getElementById('peek-stop').addEventListener('click', releasePeek);
 
 // ===== 倒數尚未開始時：滾輪、上下鍵切換四個預設時間；點畫面開始 =====
 const PRESETS = [[15, '卡關題'], [30, '低能量'], [60, '一單元'], [100, '模擬考']];
-function isArmed() { return viewMode === 'countdown' && !isPeeking() && isPaused && timerSeconds === 0 && !isClaimOpen() && !isStreakOpen() && !isViewingMode; }
+function isArmed() { return viewMode === 'countdown' && !isPeeking() && isPaused && timerSeconds === 0 && !isClaimOpen() && !isStreakOpen() && !isTourOpen() && !isViewingMode; }
 function stepPreset(up) {
     const now = countdownTotal / 60;
     const next = up ? PRESETS.find(([m]) => m > now) : [...PRESETS].reverse().find(([m]) => m < now);
