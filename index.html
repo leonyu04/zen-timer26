@@ -1047,10 +1047,11 @@
 
                 <div class="set-label" style="margin-top: 0;">畫面</div>
                 <div class="set-chips">
-                    <label class="set-chip"><input type="checkbox" id="chk-fullscreen" onchange="toggleFullScreen()"><span><b>⛶</b>全螢幕</span></label>
+                    <input type="checkbox" id="chk-fullscreen" hidden>
                     <label class="set-chip"><input type="checkbox" id="chk-24hr" onchange="toggle24Hr()"><span><b>24H</b>24 小時制</span></label>
                     <label class="set-chip"><input type="checkbox" id="chk-show-seconds" onchange="toggleShowSeconds()"><span><b>:00</b>顯示秒數</span></label>
                     <label class="set-chip" title="手機會卡時打開：星星固定不動、一樣會閃爍"><input type="checkbox" id="chk-lite-sky" onchange="toggleLiteSky()"><span><b>✦</b>簡化星空</span></label>
+                    <label class="set-chip" title="聲音斷斷續續時打開：聽起來差不多，手機比較輕鬆"><input type="checkbox" id="chk-lite-music" onchange="toggleLiteMusic()"><span><b>♪</b>簡化音樂音效</span></label>
                 </div>
 
                 <button class="reward-entry" id="widget-entry" onclick="toggleWidget()" title="快捷鍵 W"><span>🗔 桌面小工具</span><span id="widget-state">打開 ›</span></button>
@@ -1087,7 +1088,7 @@
                         <li><strong>模式切換：</strong>在畫面上左右滑（滑鼠按住拖），或按右下角圖示，切換時鐘、正計時、倒數、截止線。</li>
                         <li><strong>切換不中斷：</strong>切到別頁時計時照跑；正計時與倒數一次只能跑一個，要先暫停才能開始另一個。</li>
                         <li><strong>倒數選時間：</strong>上下滑、滾輪或上下鍵切換四個預設時間，也可以點分鐘數直接輸入，點畫面開始。</li>
-                        <li><strong>手機會卡：</strong>在上方「畫面」打開簡化星空，星星不再旋轉，但仍會閃爍。</li>
+                        <li><strong>手機會卡：</strong>在上方「畫面」打開簡化星空，星星不再旋轉，但仍會閃爍。聲音斷斷續續的話，再打開簡化音樂音效。</li>
                         <li><strong>全螢幕：</strong>按右下角按鈕旁的方框，或鍵盤 F。</li>
                         <li><strong>超時：</strong>倒數結束後會有小小的指針聲，按重置可把超出的時間加入總時數。</li>
                         <li><strong>聲音：</strong>在右下角面板選音樂，正計時與倒數各記各的，每個主題也分開記；音量與特效在右側控制台。成長曲依今天的總時長解鎖，讀書情境隨時可選。</li>
@@ -1347,7 +1348,7 @@
         const restoredFromCloud = (() => {
             let data; try { data = JSON.parse(localStorage.getItem('zenRestore')); } catch (e) {}
             localStorage.removeItem('zenRestore'); if (!data) return false;
-            const keepLocal = ['zenLiteSky', 'zenReminder', 'zenNotif', 'zenTour', 'zenBoardAuth', 'zenAutoBackup', 'zenAutoMark', 'zenSyncBase', 'zenSyncSent', 'zenCloudPass', ...(localStorage.getItem('zenBoardAuth') ? ['zenBoard'] : [])].filter(key => localStorage.getItem(key) !== null); // 和裝置有關的設定，這台設過就保留
+            const keepLocal = ['zenLiteSky', 'zenLiteMusic', 'zenReminder', 'zenNotif', 'zenTour', 'zenBoardAuth', 'zenAutoBackup', 'zenAutoMark', 'zenSyncBase', 'zenSyncSent', 'zenCloudPass', ...(localStorage.getItem('zenBoardAuth') ? ['zenBoard'] : [])].filter(key => localStorage.getItem(key) !== null); // 和裝置有關的設定，這台設過就保留
             let next = data.storage;
             if (next) Object.keys(localStorage).filter(key => key.startsWith('zen') && !keepLocal.includes(key)).forEach(key => localStorage.removeItem(key));
             else { // 舊版備份只有部分欄位：有的換上，沒有的保留這台原本的
@@ -1548,7 +1549,7 @@ if (savedTimerMode) {
         // ===== 兩台裝置都有新紀錄時怎麼合在一起 =====
         // 以上次一致的那一份（base）為準，看這台（mine）和雲端（cloud）各自多了什麼，兩邊都加上去。合不起來就回傳 null，改成問使用者
         const TIMER_KEYS = ['zenIsTimerMode', 'zenTimerSeconds', 'zenCountdownElapsed', 'zenCountdownTotal', 'zenIsCountdown', 'zenOvertime', 'zenIsUntil', 'zenUntil', 'zenUntilFocus', 'zenCountdownClaim']; // 計時到一半的進度各裝置分開
-        const DEVICE_KEYS = ['zenLiteSky', 'zenReminder', 'zenNotif', 'zenTour', 'zenDrawerViewed', 'zenBoard']; // 和裝置有關的設定，不拿來判斷有沒有更新
+        const DEVICE_KEYS = ['zenLiteSky', 'zenLiteMusic', 'zenReminder', 'zenNotif', 'zenTour', 'zenDrawerViewed', 'zenBoard']; // 和裝置有關的設定，不拿來判斷有沒有更新
         const parseKey = (box, key, empty) => { try { return JSON.parse(box[key]) ?? empty; } catch (e) { return empty; } };
         const sameValue = (a, b) => a === b || JSON.stringify(sortKeys(a)) === JSON.stringify(sortKeys(b));
         function sortKeys(v) { return v && typeof v === 'object' && !Array.isArray(v) ? Object.fromEntries(Object.keys(v).sort().map(k => [k, sortKeys(v[k])])) : v; }
@@ -4301,7 +4302,7 @@ function isEffectActive(effectName) {
             { title: '讀書換獎勵', open: 'rewards', at: ['#rewards-body .rw-tabs'], text: '專注時遇見的螢火蟲、流星和星座，可以換主題、季節和時鐘的小物。換到的永久都是你的。' },
             { title: '換一個主題', open: 'rewards', at: ['#rewards-body .look-card'], text: '背景、卡片和數字會一起換，用在時鐘、正計時和倒數；截止線維持黑色。每個主題會記住自己的音樂。<br>選好主題，當天滿 1 小時後，那裡的稀客偶爾會來看你：平均約 40 分鐘一次，最久 75 分鐘，一天最多 2 次。切到截止線也遇得到。' },
             { title: '和朋友一起讀', open: 'board', at: ['#drawer-nav [data-view=board]'], text: '排行榜看得到彼此今天專注多久、現在是專注還是休息。想加入再加入，正在做的事也可以隱藏。' },
-            { title: '依習慣調整', open: 'settings', at: ['.set-chips', '.remind-row'], text: '手機會卡就打開「簡化星空」。怕忘記的話，可以設定每天幾點提醒你。' },
+            { title: '依習慣調整', open: 'settings', at: ['.set-chips', '.remind-row'], text: '手機會卡就打開「簡化星空」，聲音斷斷續續就打開「簡化音樂音效」。怕忘記的話，可以設定每天幾點提醒你。' },
             ...(window.documentPictureInPicture ? [{ title: '放一個小時鐘在桌面', open: 'settings', at: ['#widget-entry'], text: '打開後會浮在其他視窗上面，看得到時間、今日時數和連勝。拉扁變細條，拉窄變水瓶。這個網頁可以縮小，但不要關掉。' }] : []),
             { title: '備份到自己的帳號', open: 'settings', at: ['#cloud-row', '#sync-note'], text: '時數、收藏、獎勵和設定，全部存進你自己的 Google 雲端硬碟。另一台按一次還原，之後兩台會自動同步：打開時先拿最新的，暫停或結束時傳上去。隔一陣子再打開，要點一下「同步」。' },
             { title: '右上角：控制台', open: 'right', at: ['#theme-drawer .ctl-card'], text: '調整音量、試聽特效音。當天讀滿 240 分鐘，還能自己搭配夜空、背光和遇見過的季節。' },
@@ -4661,7 +4662,7 @@ function isEffectActive(effectName) {
         const SHOP = [
             { slot: 'theme', tab: 'theme', title: '主題', note: '卡片、字形和背景一起換', big: true, items: [
                 { id: 'stone', name: '尼羅', cost: { '螢火蟲': 3500 } }, { id: 'dune', name: '暮丘', cost: { '晨金螢火蟲': 600, '人造衛星': 60 } },
-                { id: 'wood', name: '深林', cost: { '星藍螢火蟲': 1500, '星座': 40 } }, { id: 'ice', name: '雪稜', cost: { '超長': 120, '綠色': 25 } }] },
+                { id: 'wood', name: '深林', cost: { '綠色': 25, '星座': 40 } }, { id: 'ice', name: '雪稜', cost: { '星藍螢火蟲': 1500, '超長': 120 } }] },
             { slot: 'season', tab: 'theme', title: '四季', note: '換季當天讀滿 1 小時免費送', big: true, cost: { '螢火蟲': 6000, '晨金螢火蟲': 800 }, items: SEASONS.map(x => ({ id: x.id, name: `${x.icon} ${x.name}` })) },
             { slot: 'milky', tab: 'theme', title: '銀河', note: '星空亮起時，多一條淡淡的光帶', big: true, base: '關', cost: { '超亮': 100 }, items: [{ id: 'milky', name: '銀河' }] },
             { slot: 'key', tab: 'theme', title: '夜空鑰匙', note: '背光和收集到的季節，每天一開始就能自己換', big: true, cost: { '火流星': 150, '星鯨': 4 }, items: [{ id: 'key', name: '夜空鑰匙' }] },
@@ -4999,7 +5000,7 @@ function isEffectActive(effectName) {
         }
 
         // ===== 聲音：直接用 Web Audio 產生，不需要音檔，離線也能用 =====
-        let audioCtx = null, noiseSource = null, noiseGain = null;
+        let audioCtx = null, musicCtx = null, noiseSource = null, noiseGain = null;
         // 正計時與倒數各有一組聲音設定；下面三個變數是「目前載入的那一組」
         let noiseType = 'off', soundStageLock = -1, presetSoundLock = -1, soundMode = 'timer';
         const soundPrefs = loadSoundPrefs();
@@ -5026,6 +5027,22 @@ function isEffectActive(effectName) {
             if (audioCtx.state !== 'running') audioCtx.resume().catch(() => {});
             return audioCtx;
         }
+
+        // 背景音樂另外走一條：一次先備好約 0.2 秒，手機忙著畫星空時才不會斷。特效音要即時，留在原本那條
+        // 簡化音樂：照樂曲原本的取樣率 24000 直接播，省掉一半運算，一次備好約 0.35 秒；音符、殘響、底噪都一樣
+        let isLiteMusic = localStorage.getItem('zenLiteMusic') === 'true', musicRest;
+        function ensureMusic() {
+            const Ctx = window.AudioContext || window.webkitAudioContext; clearTimeout(musicRest); if (musicCtx && musicCtx.state === 'closed') musicCtx = null;
+            if (!musicCtx) { try { musicCtx = new Ctx(isLiteMusic ? { latencyHint: 1, sampleRate: 24000 } : { latencyHint: 0.2 }); } catch (e) { musicCtx = new Ctx(); } } // 太舊的瀏覽器不能指定，就用預設的
+            if (musicCtx.state !== 'running') musicCtx.resume().catch(() => {}); return musicCtx;
+        }
+        function restMusic() { clearTimeout(musicRest); if (!navigator.audioSession) musicRest = setTimeout(() => { if (!isNoiseOn && !steadyPlaying && musicCtx && musicCtx.state === 'running') musicCtx.suspend().catch(() => {}); }, 3000); } // 停了就讓它休息，省電
+        function toggleLiteMusic() {
+            isLiteMusic = document.getElementById('chk-lite-music').checked; localStorage.setItem('zenLiteMusic', isLiteMusic); const old = musicCtx; clearTimeout(musicRest);
+            if (old) { fadeOutNoise(0.25); musicCtx = null; setTimeout(() => old.close().catch(() => {}), 2000); if (isNoiseOn) startNoise(0.8); }
+            showTextToast(isLiteMusic ? '已簡化音樂音效，比較不會斷' : '已換回完整音樂音效', 2500);
+        }
+        document.getElementById('chk-lite-music').checked = isLiteMusic;
 
         function noiseGainValue() { return Math.pow(noiseVolume / 100, 2) * 2; }
 
@@ -5195,6 +5212,7 @@ function isEffectActive(effectName) {
                 }
             });
 
+            if (noiseSource && ctx.suspend) for (let at = 6; at < loop + tail; at += 6) ctx.suspend(at).then(() => setTimeout(() => ctx.resume(), 120)).catch(() => {}); // 上一首還在播：分段慢慢算，不跟它搶
             const rendered = await ctx.startRendering();
             const len = loop * rate, fade = 2 * rate, out = ctx.createBuffer(2, len, rate);
             const [bright, amount] = cfg.bed;
@@ -5217,16 +5235,15 @@ function isEffectActive(effectName) {
 
         function fadeOutNoise(time) {
             if (!noiseSource) return;
-            noiseGain.gain.cancelScheduledValues(audioCtx.currentTime);
-            noiseGain.gain.setTargetAtTime(0, audioCtx.currentTime, time);
-            noiseSource.stop(audioCtx.currentTime + time * 6); noiseSource = null;
+            const now = noiseGain.context.currentTime; noiseGain.gain.cancelScheduledValues(now); noiseGain.gain.setTargetAtTime(0, now, time);
+            noiseSource.stop(now + time * 6); noiseSource = null;
         }
 
         async function startNoise(fadeTime = 0.4) {
             if (noiseType === 'off' || !ensureAudio()) return;
             // iPhone：讓靜音鍵開著時也能播放
             if (navigator.audioSession) { try { navigator.audioSession.type = 'playback'; } catch (e) {} }
-            const token = ++noiseToken;
+            ensureMusic(); const token = ++noiseToken;
             isNoiseOn = true; playingTrack = getTrack();
             syncNoiseUI();
             let buffer;
@@ -5234,15 +5251,15 @@ function isEffectActive(effectName) {
             catch (e) { console.error(e); if (token === noiseToken) { stopNoise(); showTextToast('這個瀏覽器無法播放這個聲音', 3500); } return; }
             if (token !== noiseToken) return; // 合成期間已經暫停或換了聲音
             fadeOutNoise(Math.max(0.25, fadeTime));
-            noiseSource = audioCtx.createBufferSource(); noiseSource.buffer = buffer; noiseSource.loop = true;
-            noiseGain = audioCtx.createGain(); noiseGain.gain.value = 0;
-            noiseGain.gain.setTargetAtTime(noiseGainValue(), audioCtx.currentTime, fadeTime);
-            noiseSource.connect(noiseGain).connect(audioCtx.destination); noiseSource.start();
+            const ctx = ensureMusic(); noiseSource = ctx.createBufferSource(); noiseSource.buffer = buffer; noiseSource.loop = true;
+            noiseGain = ctx.createGain(); noiseGain.gain.value = 0;
+            noiseGain.gain.setTargetAtTime(noiseGainValue(), ctx.currentTime, fadeTime);
+            noiseSource.connect(noiseGain).connect(ctx.destination); noiseSource.start();
         }
 
         function stopNoise() { noiseToken++; isNoiseOn = false;
             if (navigator.audioSession) { try { navigator.audioSession.type = 'ambient'; } catch (e) {} } // 不佔用音訊，讓其他 App 繼續播
-            fadeOutNoise(0.25); syncNoiseUI(); }
+            fadeOutNoise(0.25); restMusic(); syncNoiseUI(); }
 
         // 階段或倒數時長改變時，慢慢淡入下一首
         function followSoundStage() {
@@ -5288,7 +5305,7 @@ function isEffectActive(effectName) {
             const next = all[to || 'plain']; if (!next) return; // 第一次用這個主題：沿用現在的
             Object.assign(soundPrefs.timer, next.timer); Object.assign(soundPrefs.countdown, next.countdown); localStorage.setItem('zenSoundPrefs', JSON.stringify(soundPrefs)); noiseVolume = next.volume; localStorage.setItem('zenNoiseVolume', noiseVolume);
             const mode = heardMode(); if (mode === 'until') { syncNoiseUI(); return; } // 截止線有自己的設定，不跟著主題換
-            applySoundPrefs(mode); if (noiseSource) noiseGain.gain.setTargetAtTime(noiseGainValue(), audioCtx.currentTime, 0.3);
+            applySoundPrefs(mode); if (noiseSource) noiseGain.gain.setTargetAtTime(noiseGainValue(), musicCtx.currentTime, 0.3);
             if (noiseType === 'off') { if (isNoiseOn) stopNoise(); else syncNoiseUI(); } else if (isNoiseOn) followSoundStage(); else startNoise(1);
             updateMediaNotification();
         }
@@ -5375,7 +5392,7 @@ function isEffectActive(effectName) {
         // 試聽：不受「幾分鐘最多一次」的限制
         async function previewSfx(type) {
             if (!isSfxOn || !ensureAudio()) return; const awake = () => audioCtx.state === 'running' ? 0 : Promise.race([audioCtx.resume().catch(() => {}), new Promise(done => setTimeout(done, 700))]);
-            await awake(); if (audioCtx.state !== 'running' && !isNoiseOn) { audioCtx.close().catch(() => {}); audioCtx = sfxBus = fireVoice = null; speakerOn = 0; ensureAudio(); await awake(); } // 被系統停住叫不醒，就換一個新的
+            await awake(); if (audioCtx.state !== 'running' && !isNoiseOn) { audioCtx.close().catch(() => {}); audioCtx = sfxBus = null; speakerOn = 0; ensureAudio(); await awake(); } // 被系統停住叫不醒，就換一個新的
             ['meteor', 'fire', 'green', 'gold', 'drip', 'stone'].forEach(k => { sfxLastPlayed[k] = 0; });
             if (type === '晨金螢火蟲') playGoldDustSfx(); else if (type === '滴水') showTestDrip(); else if (type === '石門') playStone(stonePlan(true)); else playMeteorSfx(type);
         }
@@ -5402,13 +5419,26 @@ function isEffectActive(effectName) {
             const now = Date.now(); if (now - (sfxLastPlayed[key] || 0) < gap * 1000) return false;
             sfxLastPlayed[key] = now; getSfxBus().gain.value = sfxGainValue(); wakeSpeaker(); return true;
         }
+        // 比較長、比較複雜的音效：聲音和原本一樣，只是晚約 0.2 秒出來。make(rate) 給左右聲道
+        let steadyPlaying = 0, fireWorker = null, fireJob = 0;
+        async function playSteady(make, still = () => true) {
+            const ctx = ensureMusic(), half = ctx.sampleRate === 24000, rate = half ? 48000 : ctx.sampleRate; steadyPlaying++;
+            const done = () => { steadyPlaying--; if (!isNoiseOn) restMusic(); };
+            try {
+                let sides = await make(rate); if (ctx.state !== 'running') await Promise.race([ctx.resume().catch(() => {}), new Promise(ok => setTimeout(ok, 700))]);
+                if (!still() || ctx.state !== 'running') { done(); return null; }
+                if (half) sides = sides.map(d => { const o = new Float32Array(d.length >> 1); for (let i = 0; i < o.length; i++) o[i] = (d[2 * i] + d[2 * i + 1]) / 2; return o; }); // 簡化音樂的輸出是一半取樣率，先兩格平均成一格
+                const buffer = ctx.createBuffer(sides.length, sides[0].length, ctx.sampleRate), src = ctx.createBufferSource(), gain = ctx.createGain(); sides.forEach((d, i) => buffer.copyToChannel(d, i));
+                src.buffer = buffer; gain.gain.value = sfxGainValue(); src.connect(gain).connect(ctx.destination); src.onended = done; src.start(ctx.currentTime + 0.03 + (sfxDelay.delayTime.value ? 0.15 : 0)); return { src, gain };
+            } catch (e) { console.error(e); done(); return null; }
+        }
         function ping(freq, delay, decay, level, out = sfxBus) {
             const t = audioCtx.currentTime + 0.03 + delay, osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
             osc.frequency.value = freq; gain.gain.setValueAtTime(0.0001, t); gain.gain.exponentialRampToValueAtTime(level, t + 0.015); gain.gain.exponentialRampToValueAtTime(0.0001, t + decay);
             osc.connect(gain).connect(out); osc.start(t); osc.stop(t + decay + 0.05);
         }
         function whoosh(from, to, time, level, out = sfxBus) {
-            const t = audioCtx.currentTime + 0.03, src = audioCtx.createBufferSource(), band = audioCtx.createBiquadFilter(), gain = audioCtx.createGain();
+            const ctx = out.context, t = ctx.currentTime + 0.03, src = ctx.createBufferSource(), band = ctx.createBiquadFilter(), gain = ctx.createGain();
             src.buffer = sfxNoise; src.loop = true; band.type = 'bandpass'; band.Q.value = 0.9;
             band.frequency.setValueAtTime(from, t); band.frequency.exponentialRampToValueAtTime(to, t + time);
             gain.gain.setValueAtTime(0.0001, t); gain.gain.exponentialRampToValueAtTime(level, t + time * 0.3); gain.gain.exponentialRampToValueAtTime(0.0001, t + time);
@@ -5417,18 +5447,19 @@ function isEffectActive(effectName) {
         function playMeteorSfx(type) {
             // 特殊流星一小時可能超過 60 顆，所以整體最多約 2 分鐘響一次；火流星與綠色流星各自計算
             if (type === '綠色' ? !canPlaySfx('green', 20) : type === '火流星' ? !canPlaySfx('fire', 60) : !canPlaySfx('meteor', 120)) return;
-            if (type === '火流星') { whoosh(1100, 380, 0.5, 0.17); crackle(0.12, 0.75, 0.2); } // 咻 + 一點燃燒聲
+            if (type === '火流星') playSteady(async (rate) => { const Offline = window.OfflineAudioContext || window.webkitOfflineAudioContext, ctx = new Offline(1, Math.round(rate * 1.1), rate); whoosh(1100, 380, 0.5, 0.17, ctx.destination); crackle(0.12, 0.75, 0.2, ctx.destination); return [(await ctx.startRendering()).getChannelData(0)]; }); // 咻 + 一點燃燒聲
             else if (type === '超長') whoosh(2600, 700, 0.5, 0.13);
             else whoosh(3000, 1100, 0.32, 0.12);
         }
         // 燃燒聲：零星、越來越疏的細小爆裂
-        function crackle(delay, time, level) {
+        function crackle(delay, time, level, out) {
+            const ctx = out.context;
             for (let i = 0; i < 14; i++) {
-                const at = Math.pow(Math.random(), 1.6) * time, t = audioCtx.currentTime + 0.03 + delay + at;
-                const src = audioCtx.createBufferSource(), low = audioCtx.createBiquadFilter(), gain = audioCtx.createGain();
+                const at = Math.pow(Math.random(), 1.6) * time, t = ctx.currentTime + 0.03 + delay + at;
+                const src = ctx.createBufferSource(), low = ctx.createBiquadFilter(), gain = ctx.createGain();
                 src.buffer = sfxNoise; low.type = 'bandpass'; low.frequency.value = 500 + Math.random() * 1300; low.Q.value = 0.8;
                 gain.gain.setValueAtTime(level * (0.4 + Math.random() * 0.6) * (1 - at / time * 0.7), t); gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.025);
-                src.connect(low).connect(gain).connect(sfxBus); src.start(t, Math.random() * 0.9); src.stop(t + 0.03);
+                src.connect(low).connect(gain).connect(out); src.start(t, Math.random() * 0.9); src.stop(t + 0.03);
             }
         }
         function playStageSfx() { if (canPlaySfx('stage', 5)) ping(523, 0, 0.7, 0.022); }
@@ -5479,11 +5510,20 @@ function isEffectActive(effectName) {
             return [L, R];
         }
         let fireVoice = null;
-        function hushFire() { if (!fireVoice) return; const { src, gain } = fireVoice; fireVoice = null; gain.gain.setTargetAtTime(0, audioCtx.currentTime, 0.08); src.stop(audioCtx.currentTime + 0.5); }
-        function playFire(index) { // 每次重新算一段，所以同一種火每次聽起來也不完全一樣
+        function hushFire() { fireJob++; if (!fireVoice) return; const { src, gain } = fireVoice, now = gain.context.currentTime; fireVoice = null; gain.gain.setTargetAtTime(0, now, 0.08); src.stop(now + 0.5); }
+        // 火焰的聲音在背景算，連勝動畫才不會跟著頓一下
+        function makeFire(index, rate) {
+            const here = () => synthFire(FIRE_SOUNDS[index], rate);
+            return new Promise(ok => {
+                try {
+                    if (!fireWorker) fireWorker = new Worker(URL.createObjectURL(new Blob([synthFire.toString() + ';onmessage=(e)=>postMessage(synthFire(e.data[0],e.data[1]))'], { type: 'text/javascript' })));
+                    fireWorker.onmessage = (e) => ok(e.data); fireWorker.onerror = () => { fireWorker = null; ok(here()); }; fireWorker.postMessage([FIRE_SOUNDS[index], rate]);
+                } catch (e) { fireWorker = null; ok(here()); }
+            });
+        }
+        async function playFire(index) { // 每次重新算一段，所以同一種火每次聽起來也不完全一樣
             if (!isSfxOn || !ensureAudio()) return; hushFire(); if (!canPlaySfx('streak', 0.3)) return;
-            const [L, R] = synthFire(FIRE_SOUNDS[index], audioCtx.sampleRate), buffer = audioCtx.createBuffer(2, L.length, audioCtx.sampleRate), src = audioCtx.createBufferSource(), gain = audioCtx.createGain(); buffer.copyToChannel(L, 0); buffer.copyToChannel(R, 1);
-            src.buffer = buffer; src.connect(gain).connect(sfxBus); src.start(audioCtx.currentTime + 0.03); fireVoice = { src, gain }; src.onended = () => { if (fireVoice && fireVoice.src === src) fireVoice = null; };
+            const job = fireJob, voice = await playSteady(rate => makeFire(index, rate), () => job === fireJob); if (voice && job === fireJob) fireVoice = voice; else if (voice) voice.src.stop();
         }
 
         // ===== 滴水聲：水滴帶起的小氣泡，音高會往上滑。五種輪流，高低、大小每次都不同 =====
@@ -5734,6 +5774,7 @@ function isEffectActive(effectName) {
         document.addEventListener('visibilitychange', () => {
             if (document.hidden) return;
             if (audioCtx && audioCtx.state !== 'running') audioCtx.resume().catch(() => {});
+            if (isNoiseOn && musicCtx && musicCtx.state !== 'running') musicCtx.resume().catch(() => {});
             runTimer(); updateMediaNotification(); updateWakeLock();
         });
 
@@ -5855,7 +5896,7 @@ document.getElementById('claim-yes').addEventListener('click', () => settleOvert
 document.getElementById('uc-done').addEventListener('click', () => settleOvertime(true));
 document.getElementById('claim-no').addEventListener('click', () => settleOvertime(false));
 document.getElementById('claim-cancel').addEventListener('click', cancelClaim);
-if (!document.fullscreenEnabled) { document.getElementById('btn-fullscreen').style.display = 'none'; document.querySelector('[data-check=chk-fullscreen]').style.display = 'none'; document.getElementById('chk-fullscreen').closest('label').style.display = 'none'; } // iPhone 不支援
+if (!document.fullscreenEnabled) { document.getElementById('btn-fullscreen').style.display = 'none'; document.querySelector('[data-check=chk-fullscreen]').style.display = 'none'; } // iPhone 不支援
 // 點完開關就放掉焦點，空白鍵才會是暫停 / 繼續
 document.addEventListener('change', (e) => { if (e.target.type === 'checkbox') e.target.blur(); });
 setInterval(updateMiniClock, 1000);
@@ -5921,7 +5962,7 @@ document.querySelectorAll('.volume-music').forEach(el => {
     el.addEventListener('input', () => {
         noiseVolume = +el.value; localStorage.setItem('zenNoiseVolume', noiseVolume);
         document.querySelectorAll('.volume-music').forEach(o => { if (o !== el) o.value = noiseVolume; });
-        if (noiseSource) noiseGain.gain.setTargetAtTime(noiseGainValue(), audioCtx.currentTime, 0.05);
+        if (noiseSource) noiseGain.gain.setTargetAtTime(noiseGainValue(), musicCtx.currentTime, 0.05);
     });
     el.addEventListener('change', () => el.blur()); // 放開後空白鍵仍可暫停
 });
