@@ -193,6 +193,11 @@
     .bottle-water.b { margin-top: calc(var(--bh) * 0.022); }
     @keyframes bottleWave { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
     @keyframes bottleBob { 0% { transform: translateY(calc(var(--bh) * -0.018)); } 100% { transform: translateY(calc(var(--bh) * 0.018)); } }
+    .test-drip { position: fixed; z-index: 1200; pointer-events: none; } .test-drip > * { position: absolute; opacity: 0; }
+    .test-drip i { left: -4px; top: 0; width: 8px; height: 11px; border-radius: 50% 50% 50% 50% / 64% 64% 36% 36%; background: #4a4a4a; transform-origin: 50% 0; }
+    .test-drip u { left: -34px; top: 49px; width: 68px; height: 2px; border-radius: 2px; background: rgba(255,255,255,0.18); }
+    .test-drip b { left: -30px; top: 47px; width: 60px; height: 6px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,255,255,0.75), rgba(255,255,255,0.2) 55%, transparent); }
+    .sfx-tests { align-items: center; } .sfx-tests .panel-btn { padding-left: 0; padding-right: 0; font-size: 12px; white-space: nowrap; }
     /* 刻在瓶身上的剩餘時間：上緣暗、下緣受光，看起來是凹進去的 */
     #bottle-carve { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity 0.8s ease; } .resting #bottle-carve { opacity: 0.55; }
     #bottle-carve .lit { fill: rgba(255,255,255,0.18); transform: translate(2.4px, 3.4px); } #bottle-carve .cut { fill: #0c0b0a; stroke: #0c0b0a; stroke-width: 4; stroke-linejoin: miter; } #bottle-carve .bed { fill: #8d867b; transform: translate(1px, 1.4px); }
@@ -650,7 +655,7 @@
         font-family: 'Noto Serif JP', serif; color: #b5b5b5; font-size: 14px; line-height: 1.7; overflow-wrap: anywhere;
     }
     .claim-title { color: #8B7355; font-size: 15px; font-weight: 700; letter-spacing: 1px; }
-    #claim-time { font-family: 'Oswald', sans-serif; font-size: 40px; line-height: 1.3; color: #fff; }
+    #claim-time { font-family: 'Oswald', sans-serif; font-size: 40px; line-height: 1.3; color: #fff; } #claim-time small { font: 400 16px 'Noto Serif JP', serif; color: #c9c4bb; }
     #claim-text { margin-bottom: 14px; }
     .claim-box .panel-btn { min-height: 42px; }
     #claim-yes { background: rgba(139,115,85,0.6); border-color: #8B7355; color: #fff; }
@@ -1107,12 +1112,13 @@
                     <div class="ctl-line"><span>特效音</span><button class="ctl-switch" data-sfx-toggle="">開</button></div>
                     <div id="sfx-controls">
                         <label class="ctl-volume"><span>特效音量</span><input type="range" id="sfx-volume" min="0" max="100"></label>
-                        <div class="panel-row" style="align-items: center;">
+                        <div class="panel-row sfx-tests">
                             <span style="flex: none; margin-right: 4px; font-size: 13px; color: #aaa;">試聽</span>
                             <button class="panel-btn" data-sfx-test="超亮">流星</button>
                             <button class="panel-btn" data-sfx-test="火流星">火流星</button>
                             <button class="panel-btn" data-sfx-test="晨金螢火蟲">金粉</button>
                             <button class="panel-btn" data-sfx-test="滴水">滴水</button>
+                            <button class="panel-btn" data-sfx-test="石門">石門</button>
                         </div>
                     </div>
                 </div>
@@ -2683,11 +2689,15 @@ function isEffectActive(effectName) {
         function isClaimOpen() { return document.getElementById('claim-overlay').classList.contains('show'); }
         function formatDuration(sec) { const m = Math.floor(sec / 60), r = sec % 60; return (m ? `${m} 分 ` : '') + `${r} 秒`; }
 
+        function showClaimTime(sec) { // 一律寫出「小時、分鐘」，才不會把 8:12 看成八小時
+            const m = Math.floor(sec / 60), h = Math.floor(m / 60), html = !m ? '<small>不到</small> 1 <small>分鐘</small>' : (h ? `${h} <small>小時</small> ` : '') + (m % 60 || !h ? `${m % 60} <small>分鐘</small>` : ''), el = document.getElementById('claim-time');
+            if (el.dataset.text !== html) { el.dataset.text = html; el.innerHTML = html; }
+        }
         function openClaim() {
             overtimeWasRunning = !isPaused; isPaused = true;
             const sub = subjects.find(s => s.id == activeSubjectId);
             document.getElementById('claim-title').innerText = '這一輪超出了'; document.getElementById('claim-cancel').style.display = ''; document.getElementById('claim-cancel').innerText = '取消，先不重置';
-            document.getElementById('claim-time').innerText = `${Math.floor(overtimeSeconds / 60)}:${String(overtimeSeconds % 60).padStart(2, '0')}`;
+            showClaimTime(overtimeSeconds);
             document.getElementById('claim-text').innerText = `倒數的 ${Math.round(countdownTotal / 60)} 分鐘已經計入。\n超出的時間也要加入「${sub ? sub.name : ''}」的今日總時數嗎？`;
             toggleModePanel(false); document.getElementById('claim-overlay').classList.add('show');
             if (document.activeElement) document.activeElement.blur();
@@ -2813,8 +2823,8 @@ function isEffectActive(effectName) {
             5: [[1, -1, 0, -1, 0, 0, 1, 0, 1, 1, 0, 1]], 6: [[1, -1, 0, -1, 0, 1, 1, 1, 1, 0, 0, 0]], 7: [[0, -1, 1, -1, 0.4, 1]], 8: [[0, -1, 1, -1, 1, 1, 0, 1, 0, -1], [0, 0, 1, 0]], 9: [[1, 0, 0, 0, 0, -1, 1, -1, 1, 1, 0, 1]], ':': [[-0.07, -0.42, 0.07, -0.16], [-0.07, 0.16, 0.07, 0.42]]
         };
         function carvePath(text) {
-            const gap = 0.56, size = c => c === ':' ? 0 : 1, chars = [...text], total = chars.reduce((sum, c) => sum + size(c) + gap, -gap), half = Math.min(total * 35, 172), scale = half / (total * 35), tall = 94 * scale; // 十小時以上會縮小一點，不碰到瓶邊
-            const put = (x, y) => { const u = x / total * 2 - 1; return [354 + half * Math.sin(u * 1.05) / Math.sin(1.05), 500 + tall * y * Math.sqrt(1 - 0.56 * u * u) - 16 * (1 - u * u)]; };
+            const chars = [...text], gap = 0.56, size = c => c === ':' ? 0 : 1, total = chars.reduce((sum, c) => sum + size(c) + gap, -gap), scale = total < 3 ? 1.55 : Math.min(1, 172 / (total * 35)), half = total * 35 * scale, tall = 94 * scale; // 只有分鐘時寬高一起放大，字形比例不變；十小時以上縮小一點，不貼到瓶邊
+            const put = (x, y) => { const u = x / total * 2 - 1; return [354 + half * Math.sin(u * 1.05) / Math.sin(1.05), 562 + tall * y * Math.sqrt(1 - 0.56 * u * u) - 16 * scale * (1 - u * u)]; };
             let x0 = 0, d = '';
             const chip = (a, b, wa, wb, freeA, freeB, join = 5 * scale) => { // 一鑿：兩端粗細不同的楔形，接角的地方多鑿一點，筆尾斜切
                 const dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy) || 1, ux = dx / len, uy = dy / len, ea = freeA ? 0 : join, eb = freeB ? 0 : join, sa = freeA ? wa * 0.3 : 0, sb = freeB ? wb * 0.3 : 0;
@@ -2837,9 +2847,10 @@ function isEffectActive(effectName) {
             }
             return d;
         }
+        let carvedMinutes = -1;
         function carveTime(seconds) { // 有小時就是「時:分」，不到一小時只剩兩位數的分鐘
             const box = document.getElementById('bottle-carve'), minutes = Math.ceil(seconds / 60), text = seconds === null ? '' : minutes >= 60 ? `${Math.floor(minutes / 60)}:${pad2(minutes % 60)}` : pad2(minutes);
-            if (box.dataset.text === text) return; box.dataset.text = text; const d = text && carvePath(text); box.querySelectorAll('path').forEach(p => p.setAttribute('d', d));
+            if (box.dataset.text === text) return; if (until && !until.done && carvedMinutes - minutes === 1 && viewMode === 'until' && !isClaimOpen()) playStone(minutes % 5 === 0); carvedMinutes = minutes; box.dataset.text = text; const d = text && carvePath(text); box.querySelectorAll('path').forEach(p => p.setAttribute('d', d));
         }
         function renderUntil() {
             const v = untilView(), box = document.getElementById('bottle'), face = box.parentElement, note = document.getElementById('bottle-note'), resting = until && isPaused && !until.done;
@@ -2937,8 +2948,8 @@ function isEffectActive(effectName) {
         }
         function fillUntilClaim() {
             const all = timerSeconds + until.over, stop = until.done ? until.end : Math.min(Date.now(), until.end), rest = Math.max(0, Math.floor((stop - until.start) / 1000) - timerSeconds), sub = subjects.find(s => s.id == activeSubjectId), put = (id, text) => { const el = document.getElementById(id); if (el.innerText !== text) el.innerText = text; };
-            put('claim-time', `${all >= 3600 ? Math.floor(all / 3600) + ':' : ''}${pad2(Math.floor(all % 3600 / 60))}:${pad2(all % 60)}`);
-            put('claim-text', `專注 ${spanText(timerSeconds)}${until.over ? `，加上超時 ${spanText(until.over)}` : ''}\n已扣掉休息 ${spanText(rest)}\n要加入「${sub ? sub.name : ''}」的今日總時數嗎？`);
+            showClaimTime(all); const span = s => s < 60 ? (s ? '不到 1 分鐘' : '0 分鐘') : spanText(s);
+            put('claim-text', `專注 ${span(timerSeconds)}${until.over ? `，加上超時 ${span(until.over)}` : ''}\n已扣掉休息 ${span(rest)}\n要加入「${sub ? sub.name : ''}」的今日總時數嗎？`);
         }
         function cancelUntilClaim() {
             closeClaim(); if (untilWasRunning && isPaused) { isPaused = false; until.rest = 0; lastTickTime = Date.now(); applySoundPrefs(); ensureAudio(); startNoise(); updateBacklightAndNorthStar(getCurrentCycle(), isTimerMode, false); } syncModeUI();
@@ -4642,12 +4653,23 @@ function isEffectActive(effectName) {
             document.getElementById('sfx-controls').classList.toggle('off', !isSfxOn);
             document.getElementById('sfx-volume').value = sfxVolume;
         }
+        // 試聽滴水：從按鈕下緣凝出一滴，落到一條小細線上才出聲，跟截止線畫面同一個樣子，只是凝得快一點
+        function showTestDrip() {
+            document.querySelectorAll('.test-drip').forEach(e => e.remove()); const b = document.querySelector('[data-sfx-test="滴水"]').getBoundingClientRect(), box = document.createElement('div'); box.className = 'test-drip'; box.innerHTML = '<i></i><u></u><b></b>';
+            box.style.left = b.left + b.width / 2 + 'px'; box.style.top = b.bottom + 'px'; document.body.appendChild(box); const [drop, line, glow] = box.children;
+            line.animate([{ opacity: 0 }, { opacity: 1, offset: 0.12 }, { opacity: 1, offset: 0.8 }, { opacity: 0 }], { duration: 4200 }).onfinish = () => box.remove();
+            drop.animate([{ transform: 'translateY(-70%) scale(0.2)', opacity: 0 }, { transform: 'translateY(-25%) scale(0.85)', opacity: 1, offset: 0.55 }, { transform: 'translateY(-10%) scale(0.92, 1.18)', opacity: 1, offset: 0.88 }, { transform: 'translateY(0)', opacity: 1 }], { duration: 1500 }).onfinish = () => {
+                if (box.isConnected) drop.animate([{ transform: 'translateY(0)', opacity: 1 }, { transform: 'translateY(37px) scale(0.92, 1.12)', opacity: 1 }], { duration: 420, easing: 'cubic-bezier(0.5, 0, 1, 0.6)' }).onfinish = () => {
+                    if (!box.isConnected) return; sfxLastPlayed.drip = 0; playDrip(); glow.animate([{ opacity: 0, transform: 'scaleX(0.25)' }, { opacity: 0.55, transform: 'scaleX(0.7)', offset: 0.18 }, { opacity: 0, transform: 'scaleX(1.25)' }], { duration: 1800, easing: 'ease-out' });
+                };
+            };
+        }
         // 試聽：不受「幾分鐘最多一次」的限制
         function previewSfx(type) {
             if (!isSfxOn || !ensureAudio()) return;
             Promise.resolve(audioCtx.state === 'running' ? 0 : audioCtx.resume()).then(() => {
-                ['meteor', 'fire', 'green', 'gold', 'drip'].forEach(k => { sfxLastPlayed[k] = 0; });
-                if (type === '晨金螢火蟲') playGoldDustSfx(); else if (type === '滴水') playDrip(); else playMeteorSfx(type);
+                ['meteor', 'fire', 'green', 'gold', 'drip', 'stone'].forEach(k => { sfxLastPlayed[k] = 0; });
+                if (type === '晨金螢火蟲') playGoldDustSfx(); else if (type === '滴水') showTestDrip(); else if (type === '石門') playStone(true); else playMeteorSfx(type);
             });
         }
 
@@ -4761,6 +4783,23 @@ function isEffectActive(effectName) {
         let lastDrip = -1;
         function playDrip(out = null) {
             if (!out && !canPlaySfx('drip', 5)) return; let kind; do kind = Math.floor(Math.random() * DRIPS.length); while (kind === lastDrip); lastDrip = kind; dripVoice(kind, out || sfxBus, audioCtx, audioCtx.currentTime + 0.005);
+        }
+        // 瓶身的分鐘換了：石塊沉沉地磨過去，再「鏘、鏘」卡進定位。平常磨一小段、鏘一下，每 5 分鐘重一點、鏘兩下
+        // 用一顆顆碎粒去敲石頭的幾個共鳴音，而不是連續的沙沙聲，才不會像風
+        const STONE = [[92, 0.075, 1], [205, 0.05, 0.9], [385, 0.036, 0.6], [670, 0.026, 0.36], [1120, 0.015, 0.16], [1850, 0.007, 0.06]]; // 音高、餘音長度、大小
+        function stoneBuffer(ctx, heavy) {
+            const rate = ctx.sampleRate, scrape = heavy ? 0.62 : 0.34, knocks = heavy ? [[0.66, 1], [0.83, 0.75]] : [[0.37, 0.8]], n = Math.round(rate * (heavy ? 1.25 : 0.75)), hit = new Float32Array(n), out = ctx.createBuffer(1, n, rate), d = out.getChannelData(0), tune = 0.94 + Math.random() * 0.12;
+            const grain = (at, power, long) => { const from = Math.round(at * rate), len = Math.round(long * rate); for (let i = 0; i < len && from + i < n; i++) hit[from + i] += (Math.random() * 2 - 1) * power * (1 - i / len) ** 2; };
+            for (let t = 0.01; t < scrape; t += 0.012 + Math.random() * 0.034) grain(t, (0.1 + 0.3 * Math.random() ** 2) * Math.min(1, 0.4 + t * 5), 0.003 + Math.random() * 0.005); // 磨：一頓一頓、間隔不齊
+            knocks.forEach(([at, power]) => { grain(at, power * 1.5, 0.004); grain(at + 0.011, power * 0.5, 0.006); });
+            STONE.forEach(([freq, tail, loud], k) => {
+                const w = 2 * Math.PI * freq * tune * (1 + (Math.random() - 0.5) * 0.04) / rate, decay = Math.exp(-1 / (tail * rate)), a = 2 * decay * Math.cos(w), b = decay * decay, g = Math.sin(w) * loud * (k < 2 ? 1.5 : 1); let y1 = 0, y2 = 0;
+                for (let i = 0; i < n; i++) { const y = a * y1 - b * y2 + g * hit[i]; y2 = y1; y1 = y; d[i] += y; }
+            });
+            let top = 0; for (let i = 0; i < n; i++) top = Math.max(top, Math.abs(d[i])); const fade = rate * 0.05; for (let i = 0; i < n; i++) d[i] *= Math.min(1, (n - i) / fade) / top; return out;
+        }
+        function playStone(heavy) {
+            if (!canPlaySfx('stone', 5)) return; const src = audioCtx.createBufferSource(), gain = audioCtx.createGain(); src.buffer = stoneBuffer(audioCtx, heavy); gain.gain.value = heavy ? 0.24 : 0.13; src.connect(gain).connect(sfxBus); src.start();
         }
         function dripVoice(kind, out, ctx, at) {
             const tune = 0.85 + Math.random() * 0.32, loud = 0.35 + Math.random() * 0.65;
