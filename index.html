@@ -194,18 +194,18 @@
     @keyframes bottleWave { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
     @keyframes bottleBob { 0% { transform: translateY(calc(var(--bh) * -0.018)); } 100% { transform: translateY(calc(var(--bh) * 0.018)); } }
     .test-drip { position: fixed; z-index: 1200; pointer-events: none; } .test-drip > * { position: absolute; opacity: 0; }
-    .test-drip i { left: -4px; top: 0; width: 8px; height: 11px; border-radius: 50% 50% 50% 50% / 64% 64% 36% 36%; background: #4a4a4a; transform-origin: 50% 0; }
+    .test-drip i { left: -4px; top: 0; width: 8px; height: 11px; border-radius: 50% 50% 50% 50% / 64% 64% 36% 36%; background: var(--drop-color, rgba(255,255,255,0.7)); transform-origin: 50% 0; }
     .test-drip u { left: -34px; top: 49px; width: 68px; height: 2px; border-radius: 2px; background: rgba(255,255,255,0.18); }
     .test-drip b { left: -30px; top: 47px; width: 60px; height: 6px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,255,255,0.75), rgba(255,255,255,0.2) 55%, transparent); }
     .sfx-tests { align-items: center; } .sfx-tests .panel-btn { padding-left: 0; padding-right: 0; font-size: 12px; white-space: nowrap; }
     /* 刻在瓶身上的剩餘時間：上緣暗、下緣受光，看起來是凹進去的 */
     #bottle-carve { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity 0.8s ease; } .resting #bottle-carve { opacity: 0.55; }
-    #bottle-carve .lit { fill: rgba(255,255,255,0.18); transform: translate(2.4px, 3.4px); } #bottle-carve .cut { fill: #0c0b0a; stroke: #0c0b0a; stroke-width: 4; stroke-linejoin: miter; } #bottle-carve .bed { fill: #8d867b; transform: translate(1px, 1.4px); }
+    svg:is(#bottle-carve, .carve) .lit { fill: rgba(255,255,255,0.18); transform: translate(2.4px, 3.4px); } svg:is(#bottle-carve, .carve) .cut { fill: #0c0b0a; stroke: #0c0b0a; stroke-width: 4; stroke-linejoin: miter; } svg:is(#bottle-carve, .carve) .bed { fill: #8d867b; transform: translate(1px, 1.4px); }
     /* 上面漏下來的時間，在這條細線由左往右累積；寬度是瓶底的兩倍 */
     #bottle-line { position: absolute; left: 50%; top: calc(100% + 5vh); width: calc(var(--bh) * 0.425); height: 2px; margin-left: calc(var(--bh) * -0.2125); border-radius: 2px; background: rgba(255,255,255,0.1); overflow: hidden; }
     #bottle-line i { position: absolute; inset: 0; background: rgba(220,220,220,0.5); transform-origin: 0 50%; transform: scaleX(0); }
     /* 偶爾從瓶底的角落漏一滴，碰到線的地方微微亮一下 */
-    #bottle-drop { position: absolute; top: 100%; width: calc(var(--bh) * 0.016); height: calc(var(--bh) * 0.022); margin-left: calc(var(--bh) * -0.008); border-radius: 50% 50% 50% 50% / 64% 64% 36% 36%; background: #3c3c3c; opacity: 0; transform-origin: 50% 0; }
+    #bottle-drop { position: absolute; top: 100%; width: calc(var(--bh) * 0.016); height: calc(var(--bh) * 0.022); margin-left: calc(var(--bh) * -0.008); border-radius: 50% 50% 50% 50% / 64% 64% 36% 36%; background: var(--drop-color, rgba(255,255,255,0.7)); opacity: 0; transform-origin: 50% 0; }
     #bottle-glow { position: absolute; top: calc(100% + 5vh - 2px); width: calc(var(--bh) * 0.3); height: 6px; margin-left: calc(var(--bh) * -0.15); border-radius: 50%; background: radial-gradient(closest-side, rgba(255,255,255,0.75), rgba(255,255,255,0.2) 55%, transparent); opacity: 0; pointer-events: none; }
     #bottle-note { position: absolute; left: 50%; top: calc(100% + 5vh + 14px); transform: translateX(-50%); white-space: nowrap; font-family: 'Noto Serif JP', serif; font-size: 13px; letter-spacing: 2px; color: #666; font-variant-numeric: tabular-nums; }
     @media (max-height: 440px) { #until-face { top: 47%; } #bottle-note { top: calc(100% + 5vh + 8px); } }
@@ -659,6 +659,14 @@
     #claim-text { margin-bottom: 14px; }
     .claim-box .panel-btn { min-height: 42px; }
     #claim-yes { background: rgba(139,115,85,0.6); border-color: #8B7355; color: #fff; }
+    /* 截止線結束時的小卡片：瓶裡的水就是專注比例 */
+    #until-card, #uc-done { display: none; } .claim-overlay.review :is(#claim-time, #claim-text, #claim-no, #claim-yes) { display: none; } .claim-overlay.review #until-card { display: block; } .claim-overlay.review #uc-done { display: block; }
+    #uc-bottle { position: relative; width: 134px; height: 190px; margin: 14px auto 12px; } #uc-bottle::before { content: ''; position: absolute; inset: -14% -34%; border-radius: 50%; background: radial-gradient(closest-side, var(--drop-color, rgba(255,255,255,0.7)), transparent); opacity: 0.45; }
+    .claim-overlay.review .claim-box { max-height: calc(100vh - 16px); overflow-y: auto; } @media (max-height: 520px) { #uc-bottle { width: 78px; height: 110px; margin: 6px auto; } .uc-pair { margin: 4px 0; } #uc-note { margin-bottom: 6px; } .claim-overlay.review .claim-box { padding: 10px 20px; width: 340px; } }
+    #uc-body { position: absolute; inset: 0; overflow: hidden; background: #1a1a1a; clip-path: url(#flask-mask); -webkit-clip-path: url(#flask-mask); } #uc-water { position: absolute; inset: 0; background: #4a4a4a; border-top: 2px solid #858585; }
+    #uc-body svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    #uc-when { color: #d9c3a0; font-size: 15px; letter-spacing: 1px; } .uc-pair { display: flex; margin: 10px 0 8px; } .uc-pair > div { flex: 1; } .uc-pair > div + div { border-left: 1px solid rgba(255,255,255,0.1); } .uc-pair b { display: block; color: #fff; font-size: 15px; font-weight: 400; } .uc-pair span { font-size: 12px; color: #888; }
+    #uc-note { font-size: 12px; color: #777; margin-bottom: 14px; } #uc-done { background: rgba(139,115,85,0.6); border-color: #8B7355; color: #fff; }
     #claim-cancel { background: none; border: none; width: 100%; margin-top: 6px; min-height: 36px; color: #888; }
     .ampm.overtime { color: #8B7355; opacity: 1 !important; }
 
@@ -800,7 +808,7 @@
     .tour-bar { position: absolute; left: 14px; right: 14px; top: 0; height: 2px; background: rgba(255,255,255,0.06); } .tour-bar i { display: block; height: 100%; background: #8B7355; border-radius: 2px; }
     .tour-skip { -webkit-appearance: none; appearance: none; position: absolute; right: 6px; top: 8px; padding: 10px 12px; background: none; border: none; color: #857d70; font-family: inherit; font-size: 12px; letter-spacing: 1px; cursor: pointer; } .tour-skip:hover { color: #d9c3a0; }
     .tour-bottle { display: flex; align-items: center; gap: 16px; margin: 4px 0 10px; } .tour-bottle > div { flex: none; width: 62px; } .tour-bottle u { display: block; height: 2px; width: 40px; margin: 8px auto 0; border-radius: 2px; background: linear-gradient(90deg, rgba(220,220,220,0.6) 45%, rgba(255,255,255,0.12) 45%); }
-    .tour-flask { position: relative; width: 62px; height: 88px; background: #2b2724; overflow: hidden; clip-path: url(#flask-mask); -webkit-clip-path: url(#flask-mask); } .tour-flask i { position: absolute; left: -10%; width: 120%; top: 52%; bottom: 0; background: #6d6862; border-top: 2px solid #a8a298; transform: rotate(-3deg); transform-origin: 50% 0; }
+    .tour-flask { position: relative; width: 62px; height: 88px; background: #2b2724; overflow: hidden; clip-path: url(#flask-mask); -webkit-clip-path: url(#flask-mask); } .tour-flask svg { position: absolute; inset: 0; width: 100%; height: 100%; } .tour-flask svg path { fill: #d9c3a0; } .tour-flask i { position: absolute; left: -10%; width: 120%; top: 72%; bottom: 0; background: #6d6862; border-top: 2px solid #a8a298; transform: rotate(-3deg); transform-origin: 50% 0; }
     #tour-card h4 { padding-right: 44px; margin: 0 0 6px; color: #d9c3a0; font-size: 17px; letter-spacing: 1px; }
     #tour-card p { margin: 0; } #tour-card > div { text-wrap: pretty; }
     .tour-sky { display: grid; grid-template-columns: repeat(5, 1fr); margin: 10px 0; text-align: center; font-size: 11px; line-height: 1.5; color: #a8a298; }
@@ -1177,7 +1185,7 @@
         <div id="until-face">
             <div id="bottle"><div id="bottle-sway">
                 <div class="bottle-water a"><svg viewBox="0 0 400 20" preserveAspectRatio="none"><path fill="#dcdcdc" d="M0 20 V10 C16 2 34 0 50 0 S84 2 100 10 S134 20 150 20 S184 18 200 10 C216 2 234 0 250 0 S284 2 300 10 S334 20 350 20 S384 18 400 10 V20 Z"/></svg></div><div class="bottle-water b"><svg viewBox="0 0 400 20" preserveAspectRatio="none"><path fill="#3c3c3c" d="M0 20 V10 C16 2 34 0 50 0 S84 2 100 10 S134 20 150 20 S184 18 200 10 C216 2 234 0 250 0 S284 2 300 10 S334 20 350 20 S384 18 400 10 V20 Z"/></svg></div>
-            </div><svg id="bottle-carve" viewBox="0 0 708 1000" aria-hidden="true"><path class="lit"/><path class="cut"/><path class="bed"/></svg></div>
+            </div><svg id="bottle-carve" viewBox="0 0 708 1000" aria-hidden="true"></svg></div>
             <i id="bottle-drop"></i>
             <div id="bottle-line"><i></i></div><i id="bottle-glow"></i>
             <div id="bottle-note"></div>
@@ -1218,9 +1226,15 @@
             <div class="claim-title" id="claim-title">這一輪超出了</div>
             <div id="claim-time"></div>
             <div id="claim-text"></div>
+            <div id="until-card">
+                <div id="uc-bottle"><div id="uc-body"><i id="uc-water"></i><svg class="carve" viewBox="0 0 708 1000" aria-hidden="true"><path class="lit"/><path class="cut"/><path class="bed"/></svg></div></div>
+                <div id="uc-when"></div>
+                <div class="uc-pair"><div><b id="uc-focus"></b><span id="uc-over">專注</span></div><div><b id="uc-rest"></b><span>休息</span></div></div>
+                <div id="uc-note"></div>
+            </div>
             <div class="panel-row">
                 <button class="panel-btn" id="claim-no">不加入</button>
-                <button class="panel-btn" id="claim-yes">加入</button>
+                <button class="panel-btn" id="claim-yes">加入</button><button class="panel-btn" id="uc-done">完成</button>
             </div>
             <button class="panel-btn" id="claim-cancel">取消，先不重置</button>
         </div>
@@ -1331,8 +1345,7 @@ if (savedTimerMode) {
         function isPeeking() { return viewMode !== 'clock' && viewMode !== engineMode(); }
         function saveTimerSeconds() { localStorage.setItem(isUntil ? 'zenUntilFocus' : isCountdown ? 'zenCountdownElapsed' : 'zenTimerSeconds', timerSeconds); }
         // 目前階段：正計時看這次的秒數；倒數每輪都從 0 開始，所以接續今日總時數往上長
-        function getCurrentCycle() { return Math.floor((isUntil ? skyTotal() : isCountdown ? totalDailySecondsGlobal : timerSeconds) / SECONDS_PER_CYCLE); }
-        function skyTotal() { return totalDailySecondsGlobal + (until ? timerSeconds : 0); } // 夜空看的總時數：截止線模式還沒結算的專注也先算進去
+        function getCurrentCycle() { return Math.floor((isUntil || isCountdown ? totalDailySecondsGlobal : timerSeconds) / SECONDS_PER_CYCLE); }
         let overtimeSeconds = parseInt(localStorage.getItem('zenOvertime')) || 0; // 倒數結束後多做的秒數，重置時才決定要不要計入
         function isCountdownDone() { return isCountdown && timerSeconds >= countdownTotal; }
         let clockInterval, timerInterval;
@@ -1443,12 +1456,12 @@ if (savedTimerMode) {
         // 記住這台裝置最後一次和雲端一致是哪一份，才看得出另一台是不是更新過
         function lastSync() { return parseInt(localStorage.getItem('zenSync')) || 0; }
         function markSync(stamp) { localStorage.setItem('zenSync', stamp); showSyncNote(); }
-        function showSyncNote() { document.getElementById('sync-note').innerText = lastSync() ? `這台上次與雲端同步：${shortTime(lastSync())}` : '時數、收藏、獎勵與設定，都存進你自己的雲端硬碟'; }
+        function showSyncNote() { document.getElementById('sync-note').innerText = lastSync() ? `這台上次與雲端同步：${shortTime(lastSync())}` : '時數、收藏、獎勵、四季與設定，都存進你的雲端硬碟'; }
 
         // 雲端備份主函式
         function backupToGoogleDrive() {
             // 這個程式存的資料名稱都以 zen 開頭，整包帶走，以後新增的項目也不會漏
-            saveSubjects(); saveRewards();
+            saveSubjects(); saveRewards(); if (until) saveUntil(); else saveTimerSeconds(); // 正在跑的也先存好，備份到的才是這一秒的進度
             const storage = {};
             for (let i = 0; i < localStorage.length; i++) { const key = localStorage.key(i); if (key.startsWith('zen') && !BACKUP_SKIP.includes(key)) storage[key] = localStorage.getItem(key); }
             const backupData = { version: 2, timestamp: Date.now(), storage, summary: backupSummary() };
@@ -2009,7 +2022,7 @@ if (savedTimerMode) {
     ff.style.left = x + '%'; ff.style.top = y + '%';
 
     // 🎯 專注時間超過 60 分鐘 (3600 秒)
-    if (skyTotal() >= 3600) {
+    if (totalDailySecondsGlobal >= 3600) {
         // 觸發特殊螢火蟲的機率為 5% (0.05)
         if (Math.random() < 0.05) {
             // 5% 裡面的 80% (0.8) 是新藍螢火蟲，20% 是沉金螢火蟲
@@ -2039,7 +2052,7 @@ if (isFirstTime) {
             localStorage.setItem('zenMeteorCollection', JSON.stringify(meteorCollection));
             renderMeteorCollection();
         }
-    } else if (skyTotal() >= 1800) {
+    } else if (totalDailySecondsGlobal >= 1800) {
         // 30分鐘到60分鐘之間，一般螢火蟲收集
         if (Math.random() < 0.08) {
             meteorCollection['螢火蟲'] = (meteorCollection['螢火蟲'] || 0) + 1;
@@ -2239,16 +2252,16 @@ function isEffectActive(effectName) {
     const isUnlocked = isRightDrawerUnlockedToday(); // 檢查是否達到 240 分鐘解鎖條件
 
     if (effectName === 'fireflies') {
-        return isUnlocked ? document.getElementById('chk-fireflies').checked : (skyTotal() >= THRESHOLD_FIREFLIES);
+        return isUnlocked ? document.getElementById('chk-fireflies').checked : (totalDailySecondsGlobal >= THRESHOLD_FIREFLIES);
     }
     if (effectName === 'stars') {
-        return isUnlocked ? document.getElementById('chk-stars').checked : (skyTotal() >= THRESHOLD_STARS);
+        return isUnlocked ? document.getElementById('chk-stars').checked : (totalDailySecondsGlobal >= THRESHOLD_STARS);
     }
     if (effectName === 'shooting') {
-        return isUnlocked ? document.getElementById('chk-shooting').checked : (skyTotal() >= THRESHOLD_SHOOTING);
+        return isUnlocked ? document.getElementById('chk-shooting').checked : (totalDailySecondsGlobal >= THRESHOLD_SHOOTING);
     }
     if (effectName === 'whale') {
-        return isUnlocked ? document.getElementById('chk-whale').checked : (skyTotal() >= THRESHOLD_WHALE);
+        return isUnlocked ? document.getElementById('chk-whale').checked : (totalDailySecondsGlobal >= THRESHOLD_WHALE);
     }
     return false;
 }
@@ -2458,7 +2471,7 @@ function isEffectActive(effectName) {
                 stageColor = '#9fd0ff'; 
             }
 
-            root.style.setProperty('--current-stage-color', stageColor); backlight.style.setProperty('--backlight-color', glowColor); backlight.style.opacity = 0.8;
+            root.style.setProperty('--current-stage-color', stageColor); root.style.setProperty('--drop-color', glowColor); backlight.style.setProperty('--backlight-color', glowColor); backlight.style.opacity = 0.8;
             if (isPausedLocal) backlight.style.animationPlayState = 'paused'; else backlight.style.animationPlayState = 'running';
         }
 
@@ -2696,7 +2709,7 @@ function isEffectActive(effectName) {
         function openClaim() {
             overtimeWasRunning = !isPaused; isPaused = true;
             const sub = subjects.find(s => s.id == activeSubjectId);
-            document.getElementById('claim-title').innerText = '這一輪超出了'; document.getElementById('claim-cancel').style.display = ''; document.getElementById('claim-cancel').innerText = '取消，先不重置';
+            document.getElementById('claim-overlay').classList.remove('review'); document.getElementById('claim-title').innerText = '這一輪超出了'; document.getElementById('claim-cancel').style.display = ''; document.getElementById('claim-cancel').innerText = '取消，先不重置';
             showClaimTime(overtimeSeconds);
             document.getElementById('claim-text').innerText = `倒數的 ${Math.round(countdownTotal / 60)} 分鐘已經計入。\n超出的時間也要加入「${sub ? sub.name : ''}」的今日總時數嗎？`;
             toggleModePanel(false); document.getElementById('claim-overlay').classList.add('show');
@@ -2705,7 +2718,7 @@ function isEffectActive(effectName) {
         function closeClaim() { document.getElementById('claim-overlay').classList.remove('show'); if (document.activeElement) document.activeElement.blur(); }
         function cancelClaim() { if (until) { cancelUntilClaim(); return; } closeClaim(); if (overtimeWasRunning) { isPaused = false; lastTickTime = Date.now(); } syncModeUI(); }
         function settleOvertime(accept) {
-            if (!isClaimOpen()) return; if (until) { settleUntil(accept); return; }
+            if (!isClaimOpen()) return; if (until) { settleUntil(); return; }
             const seconds = overtimeSeconds; closeClaim();
             const prevTotal = totalDailySecondsGlobal;
             if (accept) addFocusSeconds(seconds);
@@ -2820,12 +2833,12 @@ function isEffectActive(effectName) {
         // 整串框在扁橢圓裡：左邊的字左窄右寬，右邊相反，中間的字上下折出尖角
         const CARVED = {
             0: [[0, -1, 1, -1, 1, 1, 0, 1, 0, -1]], 1: [[0.05, -0.55, 0.6, -1, 0.6, 1]], 2: [[0, -1, 1, -1, 1, -0.05, 0, 0.08, 0, 1, 1, 1]], 3: [[0, -1, 1, -1, 1, 1, 0, 1], [0.2, 0, 1, 0]], 4: [[0.1, -1, 0, 0.2, 1, 0.2], [0.85, -0.75, 0.85, 1]],
-            5: [[1, -1, 0, -1, 0, 0, 1, 0, 1, 1, 0, 1]], 6: [[1, -1, 0, -1, 0, 1, 1, 1, 1, 0, 0, 0]], 7: [[0, -1, 1, -1, 0.4, 1]], 8: [[0, -1, 1, -1, 1, 1, 0, 1, 0, -1], [0, 0, 1, 0]], 9: [[1, 0, 0, 0, 0, -1, 1, -1, 1, 1, 0, 1]], ':': [[-0.07, -0.42, 0.07, -0.16], [-0.07, 0.16, 0.07, 0.42]]
+            5: [[1, -1, 0, -1, 0, 0, 1, 0, 1, 1, 0, 1]], 6: [[1, -1, 0, -1, 0, 1, 1, 1, 1, 0, 0, 0]], 7: [[0, -1, 1, -1, 0.4, 1]], 8: [[0, -1, 1, -1, 1, 1, 0, 1, 0, -1], [0, 0, 1, 0]], 9: [[1, 0, 0, 0, 0, -1, 1, -1, 1, 1, 0, 1]], '%': [[0.08, -0.95, 0.2, -0.42], [0.95, -1, 0.05, 1], [0.8, 0.42, 0.92, 0.95]], ':': [[-0.07, -0.42, 0.07, -0.16], [-0.07, 0.16, 0.07, 0.42]]
         };
-        function carvePath(text) {
-            const chars = [...text], gap = 0.56, size = c => c === ':' ? 0 : 1, total = chars.reduce((sum, c) => sum + size(c) + gap, -gap), scale = total < 3 ? 1.55 : Math.min(1, 172 / (total * 35)), half = total * 35 * scale, tall = 94 * scale; // 只有分鐘時寬高一起放大，字形比例不變；十小時以上縮小一點，不貼到瓶邊
+        function carvePath(text) { // 每個字各一段路徑
+            const chars = [...text], gap = 0.56, size = c => c === ':' ? 0 : 1, total = chars.reduce((sum, c) => sum + size(c) + gap, -gap), scale = text.includes('%') ? Math.min(1.35, 190 / (total * 35)) : total < 3 ? 1.55 : Math.min(1, 172 / (total * 35)), half = total * 35 * scale, tall = 94 * scale; // 只有分鐘時寬高一起放大，字形比例不變；十小時以上縮小一點，不貼到瓶邊
             const put = (x, y) => { const u = x / total * 2 - 1; return [354 + half * Math.sin(u * 1.05) / Math.sin(1.05), 562 + tall * y * Math.sqrt(1 - 0.56 * u * u) - 16 * scale * (1 - u * u)]; };
-            let x0 = 0, d = '';
+            let x0 = 0, d = ''; const parts = [];
             const chip = (a, b, wa, wb, freeA, freeB, join = 5 * scale) => { // 一鑿：兩端粗細不同的楔形，接角的地方多鑿一點，筆尾斜切
                 const dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy) || 1, ux = dx / len, uy = dy / len, ea = freeA ? 0 : join, eb = freeB ? 0 : join, sa = freeA ? wa * 0.3 : 0, sb = freeB ? wb * 0.3 : 0;
                 const at = (p, along, side) => `${(p[0] + ux * along - uy * side).toFixed(1)} ${(p[1] + uy * along + ux * side).toFixed(1)}`;
@@ -2843,14 +2856,33 @@ function isEffectActive(effectName) {
                         else chip(a, b, w(freeA ? 16 : 9), w(freeB ? 16 : 9), freeA, freeB); // 橫的細，筆尾才張開
                     }
                 }
-                x0 += size(c) + gap;
+                x0 += size(c) + gap; parts.push(d); d = '';
             }
-            return d;
+            return { parts, travel: tall * 2 + 60, top: 562 - tall - 45 * scale, bottom: 562 + tall + 30 * scale };
         }
         let carvedMinutes = -1;
+        // 換數字的節奏，動畫和石門聲共用這一份，才會同時開始、落定那一下剛好「鏘」、同時結束
+        function stonePlan(heavy) {
+            const fall = heavy ? 0.86 : 0.54, steps = heavy ? 7 : 5, knocks = heavy ? [[fall, 0.8], [fall + 0.2, 1]] : [[fall, 0.85]], long = heavy ? 1.3 : 0.76, stop = heavy ? 0.93 : 1, path = [[0, 0]]; // path：[秒, 落下多少]
+            for (let i = 0; i < steps; i++) { path.push([(i + 0.35) / steps * fall, (i / steps) ** 1.35 * stop]); path.push([(i + 1) / steps * fall, ((i + 1) / steps) ** 1.35 * stop]); } // 卡一下、滑一段，越落越快
+            if (heavy) path.push([fall + 0.13, stop], [fall + 0.2, 1]); // 先卡住，再落進定位
+            path.push([knocks[knocks.length - 1][0] + 0.05, 1.014], [long, 1]); return { fall, steps, knocks, long, path };
+        }
         function carveTime(seconds) { // 有小時就是「時:分」，不到一小時只剩兩位數的分鐘
-            const box = document.getElementById('bottle-carve'), minutes = Math.ceil(seconds / 60), text = seconds === null ? '' : minutes >= 60 ? `${Math.floor(minutes / 60)}:${pad2(minutes % 60)}` : pad2(minutes);
-            if (box.dataset.text === text) return; if (until && !until.done && carvedMinutes - minutes === 1 && viewMode === 'until' && !isClaimOpen()) playStone(minutes % 5 === 0); carvedMinutes = minutes; box.dataset.text = text; const d = text && carvePath(text); box.querySelectorAll('path').forEach(p => p.setAttribute('d', d));
+            const box = document.getElementById('bottle-carve'), minutes = Math.ceil(seconds / 60), text = seconds === null ? '' : minutes >= 60 ? `${Math.floor(minutes / 60)}:${pad2(minutes % 60)}` : pad2(minutes), before = box.dataset.text || '';
+            if (before === text) return;
+            const roll = until && !until.done && carvedMinutes - minutes === 1 && viewMode === 'until' && !document.hidden && !isClaimOpen(), old = roll ? [...box.children].filter(g => !g.dataset.gone) : []; carvedMinutes = minutes; box.dataset.text = text;
+            const cut = text ? carvePath(text) : { parts: [] }; box.innerHTML = cut.parts.map(d => '<g>' + ['lit', 'cut', 'bed'].map(c => `<path class="${c}" d="${d}"/>`).join('') + '</g>').join('');
+            box.style.clipPath = ''; if (!roll) return;
+            const plan = stonePlan(minutes % 5 === 0), same = before.length === text.length, time = plan.long * 1000, move = (g, from, fade) => g.animate(plan.path.map(([t, p]) => ({ offset: t / plan.long, transform: `translateY(${((from + p) * cut.travel).toFixed(1)}px)`, opacity: fade(Math.min(1, p)) })), { duration: time, fill: 'both' });
+            box.style.clipPath = `inset(${cut.top / 10}% 0 ${100 - cut.bottom / 10}% 0)`; // 只在刻字的那一格裡看得到，像從石縫裡落下來
+            let last; [...box.children].forEach((g, i) => {
+                if (same && before[i] === text[i]) return; // 沒變的字不動
+                last = move(g, -1, p => Math.min(1, 0.25 + p * 1.5)); if (same) { old[i].dataset.gone = 1; box.appendChild(old[i]); move(old[i], 0, p => 1 - p * 0.8); }
+            });
+            if (!same) old.forEach(g => { g.dataset.gone = 1; box.appendChild(g); move(g, 0, p => 1 - p * 0.8); });
+            last.onfinish = () => { if (box.dataset.text !== text) return; box.style.clipPath = ''; box.querySelectorAll('[data-gone]').forEach(g => g.remove()); [...box.children].forEach(g => g.getAnimations().forEach(a => a.cancel())); };
+            playStone(plan);
         }
         function renderUntil() {
             const v = untilView(), box = document.getElementById('bottle'), face = box.parentElement, note = document.getElementById('bottle-note'), resting = until && isPaused && !until.done;
@@ -2869,8 +2901,8 @@ function isEffectActive(effectName) {
         function dropWater() {
             const drop = document.getElementById('bottle-drop'), glow = document.getElementById('bottle-glow'), side = Math.random() < 0.5 ? 37 : 63, size = 0.8 + Math.random() * 0.4, line = document.getElementById('bottle-line'), fall = line.offsetTop - drop.offsetTop - drop.offsetHeight * size;
             drop.style.left = glow.style.left = side + '%';
-            drop.animate([{ transform: 'translateY(-70%) scale(0.2)', opacity: 0 }, { transform: `translateY(-45%) scale(${size * 0.6})`, opacity: 0.8, offset: 0.35 }, { transform: `translateY(-22%) scale(${size * 0.9}, ${size * 0.95})`, opacity: 0.9, offset: 0.7 }, { transform: `translateY(-12%) scale(${size * 0.92}, ${size * 1.18})`, opacity: 0.9, offset: 0.9 }, { transform: `translateY(0) scale(${size})`, opacity: 0.9 }], { duration: 3600, easing: 'linear' }).onfinish = () => {
-                drop.animate([{ transform: `translateY(0) scale(${size})`, opacity: 0.9 }, { transform: `translateY(${fall}px) scale(${size * 0.92}, ${size * 1.12})`, opacity: 0.9 }], { duration: 520, easing: 'cubic-bezier(0.5, 0, 1, 0.6)' }).onfinish = () => {
+            drop.animate([{ transform: 'translateY(-70%) scale(0.2)', opacity: 0 }, { transform: `translateY(-45%) scale(${size * 0.6})`, opacity: 0.5, offset: 0.35 }, { transform: `translateY(-22%) scale(${size * 0.9}, ${size * 0.95})`, opacity: 0.6, offset: 0.7 }, { transform: `translateY(-12%) scale(${size * 0.92}, ${size * 1.18})`, opacity: 0.6, offset: 0.9 }, { transform: `translateY(0) scale(${size})`, opacity: 0.6 }], { duration: 3600, easing: 'linear' }).onfinish = () => {
+                drop.animate([{ transform: `translateY(0) scale(${size})`, opacity: 0.6 }, { transform: `translateY(${fall}px) scale(${size * 0.92}, ${size * 1.12})`, opacity: 0.6 }], { duration: 520, easing: 'cubic-bezier(0.5, 0, 1, 0.6)' }).onfinish = () => {
                     playDrip(); glow.animate([{ opacity: 0, transform: 'scaleX(0.25)' }, { opacity: 0.55, transform: 'scaleX(0.7)', offset: 0.18 }, { opacity: 0, transform: 'scaleX(1.25)' }], { duration: 2000, easing: 'ease-out' });
                 };
             };
@@ -2899,30 +2931,32 @@ function isEffectActive(effectName) {
         if (window.DeviceMotionEvent && !DeviceMotionEvent.requestPermission) listenMotion();
 
         // 每 0.25 秒：專注中就記秒數，到點時分成「到點前」和「超時」
+        let restTick = 0;
         function runUntil() {
             if (!until) { if (viewMode === 'until') renderUntil(); return; }
             const now = Date.now();
             if (!isPaused) {
                 const delta = Math.floor((now - lastTickTime) / 1000);
                 if (delta >= 1) {
-                    const before = Math.max(0, Math.min(delta, Math.round((until.end - lastTickTime) / 1000))), extra = delta - before, from = skyTotal(); lastTickTime += delta * 1000;
-                    const oldMinute = Math.floor((timerSeconds + until.over) / 60); timerSeconds += before; until.over += extra; until.seen = now; saveUntil();
-                    if (before) {
-                        const to = skyTotal(), cycle = getCurrentCycle(); rollHidden(from, to); if (document.hidden || delta > 3) earnUnseen(from, to); cheerSky(from, to);
-                        if (lastCycle !== null && cycle === lastCycle + 1) playStageSfx(); lastCycle = cycle; updateEmojiBtn(cycle); if (isTimerMode) updateBacklightAndNorthStar(cycle, true, false); if (!until.done) followSoundStage();
-                    }
+                    const before = Math.max(0, Math.min(delta, Math.round((until.end - lastTickTime) / 1000))), extra = delta - before, oldMinute = Math.floor((timerSeconds + until.over) / 60); lastTickTime += delta * 1000;
+                    if (until.sub !== activeSubjectId) { const sub = subjects.find(s => s.id == activeSubjectId); if (sub) sub.sessions = (sub.sessions || 0) + 1; until.sub = activeSubjectId; }
+                    timerSeconds += before; until.over += extra; until.seen = now; saveUntil();
+                    const unlocked = addFocusSeconds(delta), to = totalDailySecondsGlobal, from = to - delta, cycle = getCurrentCycle(), minuteChanged = oldMinute !== Math.floor((timerSeconds + until.over) / 60); // 專注和超時都即時計入今天
+                    rollHidden(from, to); if (document.hidden || delta > 3) earnUnseen(from, to); if (!unlocked && minuteChanged) renderDrawer();
+                    if (lastCycle !== null && cycle === lastCycle + 1) playStageSfx(); lastCycle = cycle; updateEmojiBtn(cycle); if (isTimerMode) updateBacklightAndNorthStar(cycle, true, false); if (!until.done) followSoundStage();
                     if (extra) playTick(until.over);
-                    if (oldMinute !== Math.floor((timerSeconds + until.over) / 60)) updateMediaNotification();
+                    if (minuteChanged) updateMediaNotification();
                 }
             }
             if (!until.done && now >= until.end) finishUntil(); else if (!until.done) leak(now);
+            if (until && isPaused && !until.done && until.rest && !isClaimOpen()) { const second = Math.floor((now - until.rest) / 1000); if (second !== restTick) { if (second > 0) playTick(second); restTick = second; } } // 休息時也滴答，和超時同一種聲音
             if (viewMode === 'until') renderUntil(); updatePeekNote();
         }
 
         function toggleUntil() {
             if (!until) { // 開始
                 const end = goalNow(), now = Date.now(); if (end - now < 60000) return;
-                until = { start: now, end, over: 0, done: false }; timerSeconds = 0; currentSessionSubjectId = null; lastCycle = null; isPaused = false;
+                until = { start: now, end, over: 0, done: false, live: true }; timerSeconds = 0; currentSessionSubjectId = null; lastCycle = null; isPaused = false;
             } else { runUntil(); if (!until || isClaimOpen()) return; if (until.done) { openUntilClaim(); return; } isPaused = !isPaused; }
             listenMotion(); until.rest = isPaused ? Date.now() : 0; lastTickTime = Date.now(); cancelReset(); saveUntil(); const cycle = getCurrentCycle();
             if (isPaused) stopNoise(); else { applySoundPrefs(); ensureAudio(); startNoise(); }
@@ -2938,27 +2972,24 @@ function isEffectActive(effectName) {
             openUntilClaim(true);
         }
 
-        // 結算：到點自己跳出來時，專注中的超時會繼續往上記；自己按出來的就先停住
-        let untilWasRunning = false;
+        // 結束的小卡片：這次的專注比例。時間早就即時計入了，這裡只是回顧。到點自己跳出來時，專注中的超時會繼續往上記；自己按出來的就先停住
+        let untilWasRunning = false, untilStop = 0;
         function openUntilClaim(auto) {
             if (!until || isClaimOpen()) return; untilWasRunning = !isPaused; if (!auto && !isPaused) { isPaused = true; until.rest = Date.now(); saveUntil(); stopNoise(); updateBacklightAndNorthStar(getCurrentCycle(), isTimerMode, true); }
-            document.getElementById('claim-title').innerText = until.done ? '時間到了' : '提早結束';
-            const later = document.getElementById('claim-cancel'); later.style.display = until.done && !untilWasRunning && !until.over ? 'none' : ''; later.innerText = until.done ? '繼續專注，晚點再結算' : '取消，還沒結束';
-            fillUntilClaim(); toggleModePanel(false); document.getElementById('claim-overlay').classList.add('show'); if (document.activeElement) document.activeElement.blur(); syncModeUI();
+            untilStop = until.done ? until.end : Math.min(Date.now(), until.end); document.getElementById('claim-title').innerText = '這次的專注';
+            const later = document.getElementById('claim-cancel'); later.style.display = until.done && !untilWasRunning && !until.over ? 'none' : ''; later.innerText = until.done ? '繼續專注' : '還沒結束，回去';
+            document.getElementById('uc-body').dataset.rate = ''; fillUntilClaim(); toggleModePanel(false); const box = document.getElementById('claim-overlay'); box.classList.add('review', 'show'); if (document.activeElement) document.activeElement.blur(); syncModeUI();
         }
         function fillUntilClaim() {
-            const all = timerSeconds + until.over, stop = until.done ? until.end : Math.min(Date.now(), until.end), rest = Math.max(0, Math.floor((stop - until.start) / 1000) - timerSeconds), sub = subjects.find(s => s.id == activeSubjectId), put = (id, text) => { const el = document.getElementById(id); if (el.innerText !== text) el.innerText = text; };
-            showClaimTime(all); const span = s => s < 60 ? (s ? '不到 1 分鐘' : '0 分鐘') : spanText(s);
-            put('claim-text', `專注 ${span(timerSeconds)}${until.over ? `，加上超時 ${span(until.over)}` : ''}\n已扣掉休息 ${span(rest)}\n要加入「${sub ? sub.name : ''}」的今日總時數嗎？`);
+            const all = timerSeconds + until.over, rest = Math.max(0, Math.round((untilStop - until.start) / 1000) - timerSeconds), rate = !all ? 0 : rest < 60 ? 100 : Math.max(1, Math.min(99, Math.round(all / (all + rest) * 100))), body = document.getElementById('uc-body');
+            const span = s => s < 60 ? (s ? '不到 1 分鐘' : '0 分鐘') : spanText(s), put = (id, text) => { const el = document.getElementById(id); if (el.innerText !== text) el.innerText = text; }, sub = subjects.find(s => s.id == activeSubjectId);
+            put('uc-when', `${clockText(until.start)} – ${clockText(until.over ? Math.max(until.end, until.seen) : untilStop)}`); put('uc-focus', span(all)); put('uc-rest', span(rest)); put('uc-over', until.over ? `專注（含超時 ${span(until.over)}）` : '專注'); put('uc-note', all ? `已計入「${sub ? sub.name : ''}」` : '這次沒有專注到');
+            if (body.dataset.rate !== String(rate)) { const first = !body.dataset.rate; body.dataset.rate = rate; const d = carvePath(rate + '%').parts.join(''); body.querySelectorAll('path').forEach(p => p.setAttribute('d', d)); const water = document.getElementById('uc-water'), y = `translateY(${105 - rate * 0.91}%)`; if (first) water.animate([{ transform: 'translateY(105%)' }, { transform: y }], { duration: 1400, easing: 'cubic-bezier(0.2, 0.7, 0.3, 1)' }); water.style.transform = y; }
         }
         function cancelUntilClaim() {
             closeClaim(); if (untilWasRunning && isPaused) { isPaused = false; until.rest = 0; lastTickTime = Date.now(); applySoundPrefs(); ensureAudio(); startNoise(); updateBacklightAndNorthStar(getCurrentCycle(), isTimerMode, false); } syncModeUI();
         }
-        function settleUntil(accept) {
-            if (!until) return; if (!isPaused) runUntil(); const focus = timerSeconds, over = until.over, all = focus + over, prev = totalDailySecondsGlobal; closeClaim();
-            if (accept && all) { const sub = subjects.find(s => s.id == activeSubjectId); if (sub) sub.sessions = (sub.sessions || 0) + 1; until = null; if (focus) addFocusSeconds(focus, true); if (over) addFocusSeconds(over); }
-            endUntil(); const cheered = accept && over && [THRESHOLD_FIREFLIES, THRESHOLD_STARS, THRESHOLD_SHOOTING, THRESHOLD_WHALE].some(t => prev + focus < t && totalDailySecondsGlobal >= t); if (!cheered) showTextToast(accept ? `已加入 ${spanText(all)}` : '這段時間沒有計入', 3500);
-        }
+        function settleUntil() { if (!until) return; if (!isPaused) runUntil(); closeClaim(); endUntil(); }
         function endUntil() { // 收掉這一段，回到可以重新設定的樣子
             until = null; untilGoal = 0; isPaused = true; stopNoise(); timerSeconds = 0; saveUntil(); lastCycle = null; clearBubbles(); hideQuote();
             if (isPeeking()) loadEngine(viewMode, false); const cycle = getCurrentCycle(); if (isTimerMode) renderTime(); updateEmojiBtn(cycle); updateBacklightAndNorthStar(cycle, isTimerMode, true); updateUniverseBackground(); renderDrawer(); syncModeUI(); celebrateStreak();
@@ -3925,17 +3956,17 @@ function isEffectActive(effectName) {
         const TOUR = [
             { title: '歡迎來到你的專注夜空', text: '讀得越久，夜空越熱鬧。花一分鐘認識一下？' },
             { title: '從右下角選模式', open: 'panel', at: ['#mode-panel'], text: '<div class="tour-modes"><b>時鐘</b><span>只看現在幾點</span><b>正計時</b><span>選了就開始，讀多久算多久</span><b>倒數</b><span>先挑幾分鐘，時間到會提醒</span><b>截止線</b><span>設一個時刻，看還剩多少時間</span></div>音樂也在這裡選，不開就不影響其他 App。' },
-            { title: '截止線：看見剩下的時間', open: 'panel', at: ['[data-mode=until]'], text: '<div class="tour-bottle"><div><div class="tour-flask"><i></i></div><u></u></div><span>瓶身的數字和水都是剩下的時間，會慢慢漏到下面的線上。<br>水不會停，點一下畫面是切換專注和休息。</span></div>時間到再決定要不要加進今天的時數。' },
+            { title: '截止線：看見剩下的時間', open: 'panel', at: ['[data-mode=until]'], text: '<div class="tour-bottle"><div><div class="tour-flask"><i></i><svg viewBox="0 0 708 1000"><path d="' + carvePath('1:20').parts.join('') + '"/></svg></div><u></u></div><span>瓶身刻的是剩餘時間，每分鐘像石門一樣落下一格。<br>時間不會停，點一下畫面是切換專注和休息。</span></div>專注會即時計入今天，結束時看看這次的專注比例。' },
             { title: '點一下時鐘就暫停', at: ['.main-cards'], text: '再點一下繼續，電腦可以按空白鍵。暫停後右下角會出現「重置」，讀過的時間都會留著。' },
-            { title: '夜空會跟著你長大', text: '<div class="tour-sky"><div><i>✨</i><b>30</b>流螢</div><div><i>🔵</i><b>60</b>稀有<br>螢火蟲</div><div><i>🌌</i><b>90</b>星空與<br>織星座</div><div><i>🌠</i><b>155</b>流星雨</div><div><i>🐋</i><b>240</b>星鯨</div></div>數字是今天累積的分鐘數，每天早上 6 點重新開始。' },
+            { title: '夜空會跟著你長大', text: '<div class="tour-sky"><div><i>✨</i><b>30</b>流螢</div><div><i>🔵</i><b>60</b>稀有<br>螢火蟲</div><div><i>🌌</i><b>90</b>星空與<br>織星座</div><div><i>🌠</i><b>155</b>流星雨</div><div><i>🐋</i><b>240</b>星鯨</div></div>數字是今天累積的分鐘，早上 6 點歸零。' },
             { title: '左上角：任務', open: 'records', at: ['#subject-list > *'], text: '把時間記在不同科目上。點科目就能切換，長按可以拖曳排序，最下面可以新增。' },
             { title: '每天 1 小時，火焰不熄', open: 'records', at: ['.reward-head'], text: '當天滿 1 小時，連勝就多 1 天。點這個火焰可以重看動畫，每 10 天還有一份獎勵。' },
             { title: '讀書換獎勵', open: 'rewards', at: ['#rewards-body .rw-tabs'], text: '專注時遇見的螢火蟲和流星，可以換飲料、電影，或 App 裡的小東西。' },
             { title: '依習慣調整', open: 'settings', at: ['.set-chips', '.remind-row'], text: '手機會卡就打開「簡化星空」。怕忘記的話，可以設定每天幾點提醒你。' },
             ...(window.documentPictureInPicture ? [{ title: '放一個小時鐘在桌面', open: 'settings', at: ['#widget-entry'], text: '打開後會浮在其他視窗上面，看得到時間、今日時數和連勝。拉扁變細條，拉窄變水瓶。這個網頁可以縮小，但不要關掉。' }] : []),
-            { title: '備份到自己的帳號', open: 'settings', at: ['#cloud-row', '#sync-note'], text: '登入你自己的 Google 帳號，資料會存進你的雲端硬碟。換手機或電腦時，先備份，再到另一台還原。' },
-            { title: '右上角：控制台', open: 'right', at: ['#theme-drawer .ctl-card'], text: '調整音量和特效音，看你的收藏。當天讀滿 240 分鐘，還能自己搭配夜空和背光。' },
-            { title: '其他的，留給你發現', text: '有些東西只在專注時悄悄出現，圖鑑裡只留下影子。<br>節日快到的時候，記得來坐滿一小時。換季的那一天，也回來看看。<br>一口氣走到底的人，和離開後又回來的人，遇見的也不一樣。<p style="margin-top:10px; font-size:12px; color:#857d70;">想再看一次：左上角 → 設定 → 重看導覽</p>' }
+            { title: '備份到自己的帳號', open: 'settings', at: ['#cloud-row', '#sync-note'], text: '時數、收藏、獎勵和設定，全部存進你自己的 Google 雲端硬碟。換裝置時先備份，再到另一台還原。' },
+            { title: '右上角：控制台', open: 'right', at: ['#theme-drawer .ctl-card'], text: '調整音量、試聽特效音，看你的收藏。當天讀滿 240 分鐘，還能自己搭配夜空、背光和遇見過的季節。' },
+            { title: '其他的，留給你發現', text: '有些東西只在專注時出現，圖鑑只留影子。<br>節日快到的時候，記得來坐滿一小時。換季的那一天，也回來看看。<br>一口氣走到底的人，和離開後又回來的人，遇見的也不一樣。<p style="margin-top:10px; font-size:12px; color:#857d70;">想再看一次：左上角 → 設定 → 重看導覽</p>' }
         ];
         let tourStep = -1, tourTimer;
         function isTourOpen() { return tourStep >= 0; }
@@ -4658,8 +4689,8 @@ function isEffectActive(effectName) {
             document.querySelectorAll('.test-drip').forEach(e => e.remove()); const b = document.querySelector('[data-sfx-test="滴水"]').getBoundingClientRect(), box = document.createElement('div'); box.className = 'test-drip'; box.innerHTML = '<i></i><u></u><b></b>';
             box.style.left = b.left + b.width / 2 + 'px'; box.style.top = b.bottom + 'px'; document.body.appendChild(box); const [drop, line, glow] = box.children;
             line.animate([{ opacity: 0 }, { opacity: 1, offset: 0.12 }, { opacity: 1, offset: 0.8 }, { opacity: 0 }], { duration: 4200 }).onfinish = () => box.remove();
-            drop.animate([{ transform: 'translateY(-70%) scale(0.2)', opacity: 0 }, { transform: 'translateY(-25%) scale(0.85)', opacity: 1, offset: 0.55 }, { transform: 'translateY(-10%) scale(0.92, 1.18)', opacity: 1, offset: 0.88 }, { transform: 'translateY(0)', opacity: 1 }], { duration: 1500 }).onfinish = () => {
-                if (box.isConnected) drop.animate([{ transform: 'translateY(0)', opacity: 1 }, { transform: 'translateY(37px) scale(0.92, 1.12)', opacity: 1 }], { duration: 420, easing: 'cubic-bezier(0.5, 0, 1, 0.6)' }).onfinish = () => {
+            drop.animate([{ transform: 'translateY(-70%) scale(0.2)', opacity: 0 }, { transform: 'translateY(-25%) scale(0.85)', opacity: 0.6, offset: 0.55 }, { transform: 'translateY(-10%) scale(0.92, 1.18)', opacity: 0.6, offset: 0.88 }, { transform: 'translateY(0)', opacity: 0.6 }], { duration: 1500 }).onfinish = () => {
+                if (box.isConnected) drop.animate([{ transform: 'translateY(0)', opacity: 0.6 }, { transform: 'translateY(37px) scale(0.92, 1.12)', opacity: 0.6 }], { duration: 420, easing: 'cubic-bezier(0.5, 0, 1, 0.6)' }).onfinish = () => {
                     if (!box.isConnected) return; sfxLastPlayed.drip = 0; playDrip(); glow.animate([{ opacity: 0, transform: 'scaleX(0.25)' }, { opacity: 0.55, transform: 'scaleX(0.7)', offset: 0.18 }, { opacity: 0, transform: 'scaleX(1.25)' }], { duration: 1800, easing: 'ease-out' });
                 };
             };
@@ -4669,7 +4700,7 @@ function isEffectActive(effectName) {
             if (!isSfxOn || !ensureAudio()) return;
             Promise.resolve(audioCtx.state === 'running' ? 0 : audioCtx.resume()).then(() => {
                 ['meteor', 'fire', 'green', 'gold', 'drip', 'stone'].forEach(k => { sfxLastPlayed[k] = 0; });
-                if (type === '晨金螢火蟲') playGoldDustSfx(); else if (type === '滴水') showTestDrip(); else if (type === '石門') playStone(true); else playMeteorSfx(type);
+                if (type === '晨金螢火蟲') playGoldDustSfx(); else if (type === '滴水') showTestDrip(); else if (type === '石門') playStone(stonePlan(true)); else playMeteorSfx(type);
             });
         }
 
@@ -4784,22 +4815,22 @@ function isEffectActive(effectName) {
         function playDrip(out = null) {
             if (!out && !canPlaySfx('drip', 5)) return; let kind; do kind = Math.floor(Math.random() * DRIPS.length); while (kind === lastDrip); lastDrip = kind; dripVoice(kind, out || sfxBus, audioCtx, audioCtx.currentTime + 0.005);
         }
-        // 瓶身的分鐘換了：石塊沉沉地磨過去，再「鏘、鏘」卡進定位。平常磨一小段、鏘一下，每 5 分鐘重一點、鏘兩下
+        // 瓶身的分鐘換了：石塊沉沉地磨過去，再「鏘、鏘」卡進定位。平常鏘一下，每 5 分鐘重一點、鏘兩下
         // 用一顆顆碎粒去敲石頭的幾個共鳴音，而不是連續的沙沙聲，才不會像風
         const STONE = [[92, 0.075, 1], [205, 0.05, 0.9], [385, 0.036, 0.6], [670, 0.026, 0.36], [1120, 0.015, 0.16], [1850, 0.007, 0.06]]; // 音高、餘音長度、大小
-        function stoneBuffer(ctx, heavy) {
-            const rate = ctx.sampleRate, scrape = heavy ? 0.62 : 0.34, knocks = heavy ? [[0.66, 1], [0.83, 0.75]] : [[0.37, 0.8]], n = Math.round(rate * (heavy ? 1.25 : 0.75)), hit = new Float32Array(n), out = ctx.createBuffer(1, n, rate), d = out.getChannelData(0), tune = 0.94 + Math.random() * 0.12;
+        function stoneBuffer(ctx, plan) {
+            const rate = ctx.sampleRate, { fall, steps, knocks, long } = plan, n = Math.round(rate * long), hit = new Float32Array(n), out = ctx.createBuffer(1, n, rate), d = out.getChannelData(0), tune = 0.94 + Math.random() * 0.12;
             const grain = (at, power, long) => { const from = Math.round(at * rate), len = Math.round(long * rate); for (let i = 0; i < len && from + i < n; i++) hit[from + i] += (Math.random() * 2 - 1) * power * (1 - i / len) ** 2; };
-            for (let t = 0.01; t < scrape; t += 0.012 + Math.random() * 0.034) grain(t, (0.1 + 0.3 * Math.random() ** 2) * Math.min(1, 0.4 + t * 5), 0.003 + Math.random() * 0.005); // 磨：一頓一頓、間隔不齊
-            knocks.forEach(([at, power]) => { grain(at, power * 1.5, 0.004); grain(at + 0.011, power * 0.5, 0.006); });
+            for (let t = 0.01; t < fall - 0.02; t += 0.012 + Math.random() * 0.034) grain(t, (0.1 + 0.3 * Math.random() ** 2) * (t / fall * steps % 1 < 0.35 ? 0.2 : 1), 0.003 + Math.random() * 0.005); // 磨：數字往下滑的時候才響，卡住時幾乎沒聲音
+            knocks.forEach(([at, power]) => { for (let i = 0; i < 30; i++) hit[Math.round(at * rate) + i] += power * 0.32 * (1 - i / 30); grain(at, power, 0.004); grain(at + 0.011, power * 0.5, 0.006); });
             STONE.forEach(([freq, tail, loud], k) => {
                 const w = 2 * Math.PI * freq * tune * (1 + (Math.random() - 0.5) * 0.04) / rate, decay = Math.exp(-1 / (tail * rate)), a = 2 * decay * Math.cos(w), b = decay * decay, g = Math.sin(w) * loud * (k < 2 ? 1.5 : 1); let y1 = 0, y2 = 0;
                 for (let i = 0; i < n; i++) { const y = a * y1 - b * y2 + g * hit[i]; y2 = y1; y1 = y; d[i] += y; }
             });
-            let top = 0; for (let i = 0; i < n; i++) top = Math.max(top, Math.abs(d[i])); const fade = rate * 0.05; for (let i = 0; i < n; i++) d[i] *= Math.min(1, (n - i) / fade) / top; return out;
+            let top = 0; for (let i = 0; i < n; i++) top = Math.max(top, Math.abs(d[i])); const fade = rate * 0.12; for (let i = 0; i < n; i++) d[i] *= Math.min(1, (n - i) / fade) / top; return out;
         }
-        function playStone(heavy) {
-            if (!canPlaySfx('stone', 5)) return; const src = audioCtx.createBufferSource(), gain = audioCtx.createGain(); src.buffer = stoneBuffer(audioCtx, heavy); gain.gain.value = heavy ? 0.24 : 0.13; src.connect(gain).connect(sfxBus); src.start();
+        function playStone(plan) {
+            if (!canPlaySfx('stone', 5)) return; const src = audioCtx.createBufferSource(), gain = audioCtx.createGain(); src.buffer = stoneBuffer(audioCtx, plan); gain.gain.value = plan.knocks.length > 1 ? 0.24 : 0.13; src.connect(gain).connect(sfxBus); src.start();
         }
         function dripVoice(kind, out, ctx, at) {
             const tune = 0.85 + Math.random() * 0.32, loud = 0.35 + Math.random() * 0.65;
@@ -4810,11 +4841,11 @@ function isEffectActive(effectName) {
             });
         }
 
-        // 晨金：像小鑽石輕輕碰一下，一聲或兩聲，很短
+        // 晨金：像小鑽石輕輕碰一下，固定一聲，很短
         function playGoldDustSfx() {
             if (!canPlaySfx('gold', 30)) return; const f = [2093, 2349, 2637][Math.floor(Math.random() * 3)];
             const gem = (pitch, late, level) => { ping(pitch, late, 0.22, level); ping(pitch * 2.41, late, 0.07, level * 0.3); };
-            gem(f, 0, 0.05); if (Math.random() < 0.6) gem(f * 1.335, 0.11, 0.032);
+            gem(f, 0, 0.05);
         }
 
         // 超時指針聲：滴、答交替，像翻牌鐘裡的小齒輪（屬於計時提醒，不受特效音開關影響）
@@ -5098,6 +5129,7 @@ document.addEventListener('click', (e) => { if (!wasOverlayOpen && isArmed() && 
 
 syncSfxUI();
 document.getElementById('claim-yes').addEventListener('click', () => settleOvertime(true));
+document.getElementById('uc-done').addEventListener('click', () => settleOvertime(true));
 document.getElementById('claim-no').addEventListener('click', () => settleOvertime(false));
 document.getElementById('claim-cancel').addEventListener('click', cancelClaim);
 if (!document.fullscreenEnabled) { document.getElementById('btn-fullscreen').style.display = 'none'; document.querySelector('[data-check=chk-fullscreen]').style.display = 'none'; document.getElementById('chk-fullscreen').closest('label').style.display = 'none'; } // iPhone 不支援
@@ -5201,6 +5233,11 @@ if (isTimerMode) {
     clockInterval = setInterval(runClock, 1000);
 }
 timerInterval = setInterval(runTimer, 250);
+// 上一版截止線還沒結算的專注：補進今日總時數一次，之後都是即時計入
+if (until && !until.live) {
+    const owed = timerSeconds + (until.over || 0), sub = subjects.find(s => s.id == activeSubjectId); until.live = true; if (owed && sub) { sub.sessions = (sub.sessions || 0) + 1; until.sub = activeSubjectId; } saveUntil();
+    if (owed) { addFocusSeconds(owed); renderDrawer(); }
+}
 // 上一版還沒結算的那一輪倒數：直接補進今日總時數
 if (localStorage.getItem('zenCountdownClaim')) {
     localStorage.removeItem('zenCountdownClaim');
