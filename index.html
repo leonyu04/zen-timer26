@@ -1469,8 +1469,8 @@ if (savedTimerMode) {
         // 🔑 你的 Google API Client ID
         const CLIENT_ID = '410377047861-quaoeeams1i8oqr1dfsikn8u0hb8tvvp.apps.googleusercontent.com';
         const SCOPES = 'https://www.googleapis.com/auth/drive.file';
-        // 排行榜的共用資料庫（Firebase）。把設定步驟裡拿到的兩個值貼在引號中間；空著的時候排行榜只顯示自己
-        const BOARD = { key: '', db: '' };
+        // 排行榜的共用資料庫（Firebase）。空著的時候排行榜只顯示自己
+        const BOARD = { key: 'AIzaSyCpU0VpK_MT2RO86RNjDj8HSAuVBZda67E', db: 'https://moneysaver-5ccc5-default-rtdb.firebaseio.com' };
 
         const BACKUP_SKIP = ['zenRestore', 'zenSync', 'zenBoardAuth']; // 只跟這台裝置有關，不進備份
         function backupSummary() { return `連勝 ${getStreak()} 天、今天 ${Math.floor(totalDailySecondsGlobal / 60)} 分鐘、收藏 ${Object.values(meteorCollection).reduce((sum, n) => sum + n, 0)} 個`; }
@@ -5328,7 +5328,7 @@ function boardMine() {
     const use = JSON.parse(localStorage.getItem('zenModeUse') || '{}'), top = Object.keys(MODE_NAMES).sort((a, b) => (use[b] || 0) - (use[a] || 0))[0], sub = subjects.find(s => s.id == activeSubjectId), mine = { n: (board.nick || board.name || '我').slice(0, 20), d: rewardDay(), t: Math.min(86400, Math.floor(totalDailySecondsGlobal)), s: isPaused ? 'rest' : 'focus' };
     if (use[top]) mine.m = top; if (boardPhoto(board.photo)) mine.p = board.photo; if (board.task && sub) mine.w = sub.name.slice(0, 30); return mine;
 }
-async function boardJson(url, options) { const res = await fetch(url, options), data = await res.json().catch(() => null); if (!res.ok) throw Object.assign(new Error('board ' + res.status), { status: res.status }); return data; }
+async function boardJson(url, options) { const res = await fetch(url, options), data = await res.json().catch(() => null); if (!res.ok) throw Object.assign(new Error('board ' + res.status), { status: res.status, why: String(data && data.error && (data.error.message || data.error) || res.status).slice(0, 60) }); return data; }
 async function boardLogin() { // 一小時換一次通行證；登入過期就請他重新按一次
     if (boardToken && boardToken.until > Date.now()) return boardToken.id;
     try {
@@ -5347,7 +5347,7 @@ async function syncBoard() {
         const other = old && old.s === 'focus' && fresh && mine.s === 'rest' && old.v !== boardAuth.dev; // 另一台正在專注，這台只是開著：只更新暱稱和隱藏設定，其他留給那一台
         await boardJson(boardUrl('/' + uid, id), other ? { method: 'PATCH', body: JSON.stringify({ n: mine.n, ...(board.task ? {} : { w: null }) }) } : { method: 'PUT', body: JSON.stringify({ ...mine, v: boardAuth.dev, u: { '.sv': 'timestamp' } }) }); boardSent = { ...mine, s: other ? 'other' : mine.s };
         boardRows = await boardJson(boardUrl('', id)) || {}; boardNote = '';
-    } catch (err) { console.error(err); boardNote = boardAuth ? '現在連不上，10 分鐘內會自動再試' : '登入過期了，請重新登入'; }
+    } catch (err) { console.error(err); boardNote = boardAuth ? err.status === 401 ? '資料庫不讓這筆資料寫入，請確認規則已經貼上並發布' : '現在連不上，10 分鐘內會自動再試' : '登入過期了，請重新登入'; }
     boardBusy = false; renderBoard();
 }
 function joinBoard() {
@@ -5358,7 +5358,7 @@ function joinBoard() {
             const me = await boardJson('https://www.googleapis.com/oauth2/v3/userinfo', { headers: { Authorization: `Bearer ${response.access_token}` } });
             if (boardReady()) { const d = await boardJson(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithIdp?key=${BOARD.key}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ postBody: `access_token=${encodeURIComponent(response.access_token)}&providerId=google.com`, requestUri: location.origin, returnSecureToken: true }) }); keepBoardLogin(d.localId, d.refreshToken, d.idToken, d.expiresIn); }
             board = { ...board, on: true, name: me.name || '', photo: boardPhoto(me.picture), nick: board.nick || (me.name || '').slice(0, 20) }; saveBoard(); boardNote = ''; renderBoard(); syncBoard();
-        } catch (err) { console.error(err); showTextToast('登入沒有成功，請再試一次', 3000); }
+        } catch (err) { console.error(err); showTextToast(/OPERATION_NOT_ALLOWED/.test(err.why) ? 'Firebase 還沒啟用 Google 登入' : `登入沒有成功，請再試一次${err.why ? `（${boardSafe(err.why)}）` : ''}`, 6000); }
     } }).requestAccessToken({ prompt: '' });
 }
 async function leaveBoard() {
