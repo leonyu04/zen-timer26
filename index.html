@@ -763,7 +763,7 @@
     .task-list { margin-top: 12px; border-top: 1px solid rgba(255,255,255,0.06); } .task-list > div { display: flex; align-items: center; gap: 9px; min-height: 40px; padding: 5px 0; font-size: 13px; color: #ccc; border-bottom: 1px solid rgba(255,255,255,0.05); } .task-list > div:last-child { border-bottom: 0; } .task-list > [hidden] { display: none; }
     .task-list i { flex: none; width: 20px; font-style: normal; font-size: 16px; text-align: center; } .task-list span { flex: 1; min-width: 0; } .task-list small { display: block; margin-top: 2px; font-size: 10.5px; color: #777; } .task-list b { flex: none; font-weight: 400; font-size: 12px; color: #d9c3a0; }
     .task-dots { display: flex !important; gap: 5px; margin-top: 5px !important; } .task-dots u { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,0.12); } .task-dots u.on { background: #d9c3a0; }
-    .task-list > #task-box { gap: 8px; padding: 9px 0; } .task-list > #task-box[hidden] { display: none; } #task-box button { flex: 1; max-width: 118px; min-width: 0; padding: 8px 4px 7px; border: 1px solid rgba(217,195,160,0.28); border-radius: 12px; background: rgba(217,195,160,0.06); color: #d9c3a0; font: inherit; font-size: 11.5px; cursor: pointer; } #task-box button .chest { width: 58px; margin: 0 auto 5px; animation: chestNudge 4.5s ease-in-out infinite; transform-origin: 50% 90%; } #task-next .chest { width: 30px; margin-left: -5px; }
+    .task-list > #task-box { gap: 8px; padding: 9px 0; } .task-list > #task-box[hidden] { display: none; } #task-box button { flex: 1; max-width: 118px; min-width: 0; padding: 8px 4px 7px; border: 1px solid rgba(217,195,160,0.28); border-radius: 12px; background: rgba(217,195,160,0.06); color: #d9c3a0; font: inherit; font-size: 11.5px; cursor: pointer; } #task-box button .chest { width: 58px; margin: 0 auto 5px; animation: chestNudge 4.5s ease-in-out infinite; transform-origin: 50% 90%; } #task-next .chest, #task-week .chest { width: 30px; margin-left: -5px; } .task-list b small { text-align: right; } .task-list > #task-box { flex-wrap: wrap; align-items: stretch; } #task-box button { flex: 1 1 74px !important; } #task-box [data-weekly] { border-color: rgba(110,178,255,0.55); background: radial-gradient(circle at 50% 38%, rgba(110,178,255,0.22), transparent 70%); }
     @keyframes chestNudge { 0%, 82%, 100% { transform: none; } 86% { transform: rotate(-5deg); } 90% { transform: rotate(5deg); } 94% { transform: rotate(-3deg); } }
     .chest { display: block; width: 100%; height: auto; overflow: visible; } .chest .c-back, .chest .c-in { opacity: 0; } .chest .c-back, .chest .c-lid { transform-box: fill-box; transform-origin: 50% 100%; } .chest .c-in, .chest .c-lock { transform-box: fill-box; transform-origin: 50% 50%; }
     #chest-show { position: fixed; inset: 0; z-index: 1250; display: flex; flex-direction: column; align-items: center; justify-content: center; background: radial-gradient(circle at 50% 46%, rgba(20,18,16,0.985), rgba(4,4,6,0.99) 70%); font-family: 'Noto Serif JP', serif; cursor: pointer; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
@@ -771,16 +771,16 @@
     .cs-halo, .cs-rays, .cs-ring { position: absolute; left: 50%; top: 38%; width: 190%; aspect-ratio: 1; margin: -95% 0 0 -95%; opacity: 0; pointer-events: none; } .cs-halo i { position: absolute; inset: 0; opacity: 0; transition: opacity 0.3s; background: radial-gradient(circle, var(--c), transparent 62%); } .cs-halo i.on { opacity: 1; } .cs-ring { border-radius: 50%; border: 5px solid var(--glow); box-sizing: border-box; }
     .cs-rays i { position: absolute; left: 50%; top: 50%; width: 15%; height: 50%; margin-left: -7.5%; transform-origin: 50% 0; clip-path: polygon(50% 0, 100% 100%, 0 100%); background: linear-gradient(var(--glow), transparent 88%); opacity: 0.45; }
     .cs-sparks { position: absolute; left: 50%; top: 40%; pointer-events: none; } .cs-sparks i { position: absolute; border-radius: 50%; background: var(--glow); }
-    .cs-card { position: absolute; left: 50%; bottom: 95%; width: 200px; margin-left: -100px; display: flex; flex-direction: column; align-items: center; gap: 3px; opacity: 0; pointer-events: none; } .s0 { --rim: #6eb2ff; } .s1 { --rim: #ee8cf5; } .s2 { --rim: #ffcb4d; } .cs-card em { font-style: normal; font-size: 12px; letter-spacing: 3px; color: var(--rim); }
+    .cs-card { position: absolute; left: 50%; bottom: 95%; width: 200px; margin-left: -100px; display: flex; flex-direction: column; align-items: center; gap: 3px; opacity: 0; pointer-events: none; } .s0 { --rim: #b9b3a6; } .s1 { --rim: #6eb2ff; } .s2 { --rim: #ee8cf5; } .s3 { --rim: #ffcb4d; } .cs-card em { font-style: normal; font-size: 12px; letter-spacing: 3px; color: var(--rim); }
     .cs-disc { width: 92px; height: 92px; border-radius: 50%; display: grid; place-items: center; font-size: 46px; background: radial-gradient(circle at 50% 35%, #37302a, #15120f 75%); border: 2.5px solid var(--rim); box-shadow: 0 0 0 5px rgba(255,255,255,0.05), 0 0 26px var(--rim); } .cs-card b { margin-top: 10px; font-size: 16px; font-weight: 500; color: #f0e6d2; text-shadow: 0 1px 6px #000; } .cs-card strong { font-size: 24px; color: var(--rim); text-shadow: 0 1px 6px #000; }
     .cs-text { height: 112px; margin-top: 16px; display: flex; flex-direction: column; align-items: center; gap: 7px; text-align: center; color: #d9c3a0; opacity: 0; transition: opacity 0.25s; } #chest-show.ready .cs-text, #chest-show.end .cs-text { opacity: 1; } .cs-text b { font-size: 19px; font-weight: 500; letter-spacing: 3px; } .cs-text small { font-size: 12px; color: #8d8577; } .cs-text em { font-style: normal; font-size: 12px; color: #b5a588; animation: csPulse 1.8s ease-in-out infinite; } .cs-text .rw-btn { margin-top: 14px; padding: 10px 34px; font-size: 14px; }
     @keyframes csLamp { 50% { opacity: 0.7; } } @keyframes csPulse { 50% { opacity: 0.35; } }
     #chest-show.ready .c-lamp { animation: csLamp 1.6s ease-in-out infinite; } #chest-show.ready.charge .c-lamp { animation-duration: 0.22s; }
     .cs-all { position: absolute; left: 0; right: 0; bottom: max(26px, env(safe-area-inset-bottom)); display: flex; justify-content: center; align-items: flex-end; gap: 7px; padding: 0 10px; } .cs-mini { flex: 0 1 76px; min-width: 0; box-sizing: border-box; padding: 7px 3px; border-radius: 12px; border: 1px solid var(--rim); background: rgba(20,17,14,0.85); color: #f0e6d2; font-size: 13px; text-align: center; } .cs-mini span { display: block; font-size: 21px; } .cs-mini small { display: block; margin-top: 2px; font-size: 10px; color: #9b907c; white-space: nowrap; } .cs-mini em { display: block; margin-top: 3px; font-style: normal; font-size: 10px; letter-spacing: 1px; color: var(--rim); }
-    .cs-mini.s1 { padding: 10px 3px; border-width: 1.5px; } .cs-mini.s2 { padding: 15px 3px; border-width: 2px; background: linear-gradient(#4b3812, #1d160b); box-shadow: 0 0 18px rgba(255,203,77,0.45); } .cs-mini.s2 span { font-size: 27px; } .cs-card.s0 .cs-disc { transform: scale(0.82); box-shadow: none; } .cs-card.s2 .cs-disc { transform: scale(1.12); background: radial-gradient(circle at 50% 35%, #6d5118, #1d160b 78%); box-shadow: 0 0 0 6px rgba(255,203,77,0.18), 0 0 44px var(--rim); }
+    .cs-mini.s2 { padding: 10px 3px; border-width: 1.5px; } .cs-mini.s3 { padding: 15px 3px; border-width: 2px; background: linear-gradient(#4b3812, #1d160b); box-shadow: 0 0 18px rgba(255,203,77,0.45); } .cs-mini.s3 span { font-size: 27px; } .cs-card.s0 .cs-disc { transform: scale(0.76); box-shadow: none; } .cs-card.s1 .cs-disc { transform: scale(0.88); } .cs-card.s3 .cs-disc { transform: scale(1.12); background: radial-gradient(circle at 50% 35%, #6d5118, #1d160b 78%); box-shadow: 0 0 0 6px rgba(255,203,77,0.18), 0 0 44px var(--rim); }
     @media (max-height: 480px) { .cs-stage { margin-top: 30vh; width: 44vh; } .cs-text { height: 84px; margin-top: 2px; gap: 4px; } .cs-disc { width: 48px; height: 48px; font-size: 24px; } .cs-card b { margin-top: 2px; font-size: 13px; } .cs-card strong { font-size: 16px; line-height: 1.1; } .cs-all { left: auto; right: 24px; bottom: 50%; } }
     .cs-whale .cs-card { bottom: 104%; }
-    .cs-text u { display: flex; gap: 9px; margin-top: 3px; text-decoration: none; } .cs-text u i { width: 9px; height: 9px; border-radius: 50%; border: 1px solid #7d705a; transition: background 0.2s; } .cs-text u .g0 { background: #6eb2ff; border-color: #6eb2ff; } .cs-text u .g1 { background: #ee8cf5; border-color: #ee8cf5; } .cs-text u .g2 { background: #ffcb4d; border-color: #ffcb4d; }
+    .cs-text u { display: flex; gap: 9px; margin-top: 3px; text-decoration: none; } .cs-text u i { width: 9px; height: 9px; border-radius: 50%; border: 1px solid #7d705a; transition: background 0.2s; } .cs-text u .g0 { background: #e6e1d6; border-color: #e6e1d6; } .cs-text u .g1 { background: #6eb2ff; border-color: #6eb2ff; } .cs-text u .g2 { background: #ee8cf5; border-color: #ee8cf5; } .cs-text u .g3 { background: #ffcb4d; border-color: #ffcb4d; }
     .reward-stats { display: flex; margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.06); text-align: center; }
     .reward-stats div { flex: 1; font-size: 11px; color: #777; }
     .reward-stats [data-stat] { padding: 4px 2px; border-radius: 8px; cursor: pointer; } .reward-stats [data-stat].on { background: rgba(217,195,160,0.08); } #stat-note { margin: 10px 2px 0; font-size: 12px; line-height: 1.7; color: #a89a80; }
@@ -1123,7 +1123,7 @@
                         <li><strong>隱藏圖鑑：</strong>有 8 種隱藏款只在專注計時中出現，在獎勵頁的「圖鑑」看線索。</li>
                         <li><strong>節日：</strong>台灣的節日前兩天到當天，讀滿 1 小時會有螢火蟲排成節日圖案，連勝火焰也會應景。</li>
                         <li><strong>連勝：</strong>每天專注滿 1 小時就算 1 天，早上 6 點換日。點左側的天數可重看火焰動畫。獎勵看累積達標的天數，每 5 天一份，漏掉也不歸零。</li>
-                        <li><strong>任務：</strong>今天每進入一個階段送一個寶箱：流螢、稀有螢火蟲是叢林寶箱，星空、流星雨是星空寶箱，星鯨是星鯨寶箱，在左側「任務」打開。寶箱先泛藍光，點 3 下，每一下都可能升成粉紫、再到金色，第 4 下打開。顏色就是裡面最好的獎：藍色是小獎，粉紫有中獎，金色有大獎。每週另有任務，星期一早上 6 點重新開始。</li>
+                        <li><strong>任務：</strong>今天每進入一個階段送一個寶箱：流螢、稀有螢火蟲是叢林寶箱，星空、流星雨是星空寶箱，星鯨是星鯨寶箱，在左側「任務」打開。寶箱先泛白光，點 3 下，每一下都可能往上升一級：藍、粉紫、金，第 4 下打開。每箱都有白色的基本獎，光的顏色是裡面最好的獎：藍色稀有、粉紫史詩、金色傳奇。每週任務送每週寶箱，光直接從藍色開始，星期一早上 6 點重新開始。</li>
                         <li><strong>任務管理：</strong>左側可新增專注科目，長按即可拖曳排序。</li>
                         <li><strong>系統防護：</strong>重整不漏秒，圖鑑與時數皆可備份至雲端。</li>
                         <li><strong>多台裝置：</strong>每台先備份或還原過一次，之後打開會先看雲端有沒有更新的，暫停或結束時傳上去。兩台都有新紀錄時會合在一起，合不起來才問你。沒網路時照常使用。</li>
@@ -1612,9 +1612,8 @@ if (savedTimerMode) {
         function dropTwice(r, base, mine, cloud) {
             const back = (gift) => { for (const type in gift) r.items[type] = (r.items[type] || 0) - gift[type]; };
             const both = (key, id) => { const a = mine[key], b = cloud[key], o = base[key]; if (!a || !b || a[id] !== b[id]) { const last = !a || b && b[id] > a[id] ? b : a; if (last) r[key] = last; return []; } r[key] = { [id]: a[id], got: { ...b.got, ...a.got } }; return Object.keys(a.got).filter(k => b.got[k] && !(o && o[id] === a[id] && o.got[k])); };
-            both('gifts', 'day'); const weeks = both('week', 'id'), a = mine.chest || {}, b = cloud.chest || {}, o = base.chest || {}; r.chest = {}; delete r.box; r.chestDry = Math.max(mine.chestDry || 0, cloud.chestDry || 0);
+            both('gifts', 'day'); both('week', 'id'); const a = mine.chest || {}, b = cloud.chest || {}, o = base.chest || {}; r.chest = {}; delete r.box; r.chestDry = Math.max(mine.chestDry || 0, cloud.chestDry || 0);
             for (const key of new Set([...Object.keys(a), ...Object.keys(b)])) { if (key in o && !(key in a && key in b)) continue; r.chest[key] = b[key] || a[key] || 0; if (a[key] && b[key] && !o[key]) for (const [type, n] of a[key]) if (type === '小物券') r.pass.small = Math.max(0, ((r.pass || {}).small || 0) - n); else back({ [type]: n }); } // 兩台都開了同一個寶箱：留雲端開的那份
-            for (const w of WEEK_GIFTS) if (weeks.includes(w.id)) back(w.gift);
         }
         function mergeStorage(base, mine, cloudRaw) {
             const today = studyDate(), cloud = cloudRaw && rollStorage(cloudRaw); if (!base || !cloud || mine.zenLastDate !== today || !cloud.zenLastDate) return null;
@@ -4337,7 +4336,7 @@ function isEffectActive(effectName) {
             { title: '從右下角選模式', open: 'panel', at: ['#mode-panel'], text: '<div class="tour-modes"><b>時鐘</b><span>只看現在幾點</span><b>正計時</b><span>選了就開始，讀多久算多久</span><b>倒數</b><span>先挑幾分鐘，時間到會提醒</span><b>截止線</b><span>設一個時刻，看還剩多少時間</span></div>在畫面上左右滑也能換模式。音樂也在這裡選，不開就不影響其他 App。' },
             { title: '截止線：看見剩下的時間', open: 'panel', at: ['[data-mode=until]'], text: '<div class="tour-bottle"><div><div class="tour-flask"><i></i><svg viewBox="0 0 708 1000"><path d="' + carvePath('1:20').parts.join('') + '"/></svg></div><u></u></div><span>瓶身刻的是剩餘時間，每分鐘像石門一樣落下一格。<br>時間不會停，點一下畫面是切換專注和休息。</span></div>專注會即時計入今天，結束時看看這次的專注比例。' },
             { title: '點一下時鐘就暫停', at: ['.main-cards'], text: '再點一下繼續，電腦可以按空白鍵。暫停後右下角會出現「重置」，讀過的時間都會留著。<br>不小心按到的話，15 秒內按「取消」就不會計入。' },
-            { title: '夜空會跟著你長大', text: '<div class="tour-sky"><div><i>✨</i><b>30</b>流螢</div><div><i>🔵</i><b>60</b>稀有<br>螢火蟲</div><div><i>🌌</i><b>90</b>星空與<br>織星座</div><div><i>🌠</i><b>155</b>流星雨</div><div><i>🐋</i><b>240</b>星鯨</div></div>數字是今天累積的分鐘，早上 6 點歸零。星空亮起後，每 10 分鐘會織成一個星座。每進入一個階段送一個寶箱，在左側「任務」打開：點 3 下看光會不會從藍色升成粉紫、金色，第 4 下就開。' },
+            { title: '夜空會跟著你長大', text: '<div class="tour-sky"><div><i>✨</i><b>30</b>流螢</div><div><i>🔵</i><b>60</b>稀有<br>螢火蟲</div><div><i>🌌</i><b>90</b>星空與<br>織星座</div><div><i>🌠</i><b>155</b>流星雨</div><div><i>🐋</i><b>240</b>星鯨</div></div>數字是今天累積的分鐘，早上 6 點歸零。星空亮起後，每 10 分鐘會織成一個星座。每進入一個階段送一個寶箱，在左側「任務」打開：點 3 下看光會不會從白色升成藍、粉紫、金色，第 4 下就開。' },
             { title: '左上角：任務', open: 'records', at: ['#subject-list > *'], text: '把時間記在不同科目上。點科目就能切換，長按可以拖曳排序，最下面可以新增。' },
             { title: '每天 1 小時，火焰不熄', open: 'records', at: ['.reward-head'], text: '當天滿 1 小時，連勝就多 1 天。點這個火焰可以重看動畫。累積每 5 天還有一份獎勵，漏掉幾天也不會歸零。想保住連勝，可以先換一顆守護星。' },
             { title: '讀書換獎勵', open: 'rewards', at: ['#rewards-body .rw-tabs'], text: '專注時遇見的螢火蟲、流星和星座，可以換主題、季節和時鐘的小物。換到的永久都是你的。' },
@@ -4960,15 +4959,15 @@ function isEffectActive(effectName) {
         const CHESTS = {
             jungle: { name: '叢林寶箱', rank: 1, light: '#ffe08a', size: 0.88 }, star: { name: '星空寶箱', rank: 2, light: '#a9c0ff', size: 0.96 }, whale: { name: '星鯨寶箱', rank: 3, light: '#ffe9b0', size: 1.08 }
         };
-        // 泛光顏色＝這一箱裡最好的獎，一律從藍色開始往上升；箱子本身的造型是另外一回事
-        const GLOWS = [{ color: '#6eb2ff' }, { color: '#ee8cf5' }, { color: '#ffcb4d' }], SIZES = ['小獎', '中獎', '大獎'];
-        // ===== 開箱：落下，先泛藍光 → 點 3 下，每一下都可能升一階 → 第 4 下打開噴光 → 獎勵一個個跳出來 → 收下 =====
-        // gifts：[{ icon, name, n, size }]，size 是 0 小獎、1 中獎、2 大獎，由小到大排好。path：點完第 1、2、3 下各是哪一階。
+        // 泛光顏色＝這一箱裡最好的獎，從白色開始往上升：白、藍、粉紫、金（每週寶箱從藍色開始）；箱子本身的造型是另外一回事
+        const GLOWS = [{ color: '#e6e1d6' }, { color: '#6eb2ff' }, { color: '#ee8cf5' }, { color: '#ffcb4d' }], SIZES = ['基本', '稀有', '史詩', '傳奇'];
+        // ===== 開箱：落下，先泛白光 → 點 3 下，每一下都可能升一階 → 第 4 下打開噴光 → 獎勵一個個跳出來 → 收下 =====
+        // gifts：[{ icon, name, n, size }]，size 是 0 基本、1 稀有、2 史詩、3 傳奇，由小到大排好。path：點完第 1、2、3 下各是哪一階。
         // 結果在呼叫之前就決定而且存好了，中途離開不會不見，也不能重來
         function isChestOpen() { return !!document.getElementById('chest-show'); }
-        function showChest(kind, gifts, path, hint, done) {
-            if (isChestOpen()) return; const { name, rank, size } = CHESTS[kind], tier = path[2], el = document.createElement('div'); el.id = 'chest-show'; el.className = 'cs-' + kind; el.style.setProperty('--glow', GLOWS[0].color);
-            el.innerHTML = `<div class="cs-stage"><div class="cs-rays">${Array.from({ length: 10 }, (_, i) => `<i style="transform:rotate(${i * 36 + (i % 2) * 9}deg) scaleX(${i % 2 ? 0.6 : 1})"></i>`).join('')}</div><div class="cs-halo">${GLOWS.map((g, i) => `<i class="${i ? '' : 'on'}" style="--c:${g.color}"></i>`).join('')}</div><div class="cs-ring"></div><div class="cs-box" style="--size:${size}">${chestSvg(kind)}</div><div class="cs-sparks"></div><div class="cs-card"></div></div><div class="cs-text"><b>${name}</b><small>${hint}</small><u><i></i><i></i><i></i></u><em>點一下，看會不會升級</em></div><div class="cs-all"></div>`;
+        function showChest(kind, gifts, path, hint, done, start = 0) { // start：一開始是哪一階的光
+            if (isChestOpen()) return; const { name, rank, size } = CHESTS[kind], tier = path[2], el = document.createElement('div'); el.id = 'chest-show'; el.className = 'cs-' + kind; el.style.setProperty('--glow', GLOWS[start].color);
+            el.innerHTML = `<div class="cs-stage"><div class="cs-rays">${Array.from({ length: 10 }, (_, i) => `<i style="transform:rotate(${i * 36 + (i % 2) * 9}deg) scaleX(${i % 2 ? 0.6 : 1})"></i>`).join('')}</div><div class="cs-halo">${GLOWS.map((g, i) => `<i class="${i === start ? 'on' : ''}" style="--c:${g.color}"></i>`).join('')}</div><div class="cs-ring"></div><div class="cs-box" style="--size:${size}">${chestSvg(kind)}</div><div class="cs-sparks"></div><div class="cs-card"></div></div><div class="cs-text"><b>${name}</b><small>${hint}</small><u><i></i><i></i><i></i></u><em>點一下，看會不會升級</em></div><div class="cs-all"></div>`;
             document.body.appendChild(el);
             const $ = (s) => el.querySelector(s), box = $('.cs-box'), card = $('.cs-card'), svg = $('svg'), ease = 'cubic-bezier(.2,.9,.3,1)'; let step = 'drop', shown = 0, timer = 0, hits = 0, more = 0; // more：動畫還沒演完就先點的
             const move = (node, frames, duration, opt = {}) => node.animate(frames, { duration, fill: 'both', easing: ease, ...opt }), after = (ms, fn) => { clearTimeout(timer); timer = setTimeout(() => el.isConnected && fn(), ms); };
@@ -4978,9 +4977,9 @@ function isEffectActive(effectName) {
             setTimeout(() => el.isConnected && chestSfx(kind, 'land'), 370);
             const rest = () => { step = 'wait'; if (more) { more--; hit(); } };
             const glowUp = (level) => { el.style.setProperty('--glow', GLOWS[level].color); el.querySelectorAll('.cs-halo i').forEach((g, i) => g.classList.toggle('on', i === level)); chestSfx(kind, 'up', level); sparks(8 + level * 5, 120 + level * 30); move($('.cs-ring'), [{ opacity: 0.9, transform: 'scale(.35)' }, { opacity: 0, transform: 'scale(1.5)' }], 620); };
-            const glowAt = (level, big) => ({ opacity: 0.48 + level * 0.1 + (big ? 0.2 : 0), transform: `scale(${0.62 + level * 0.12 + (big ? 0.18 : 0)})` });
+            const glowAt = (level, big) => ({ opacity: 0.42 + level * 0.09 + (big ? 0.2 : 0), transform: `scale(${0.58 + level * 0.1 + (big ? 0.18 : 0)})` });
             const hit = () => {
-                if (hits === 3) return open(); const was = hits ? path[hits - 1] : 0, now = path[hits]; hits++; step = 'busy'; el.classList.add('charge'); chestSfx(kind, 'shake', hits); // 會不會升級，搖的時候看不出來
+                if (hits === 3) return open(); const was = hits ? path[hits - 1] : start, now = path[hits]; hits++; step = 'busy'; el.classList.add('charge'); chestSfx(kind, 'shake', hits); // 會不會升級，搖的時候看不出來
                 move(box, Array.from({ length: 8 }, (_, i) => { const a = i === 7 ? 0 : (i % 2 ? 1 : -1) * (2.5 + hits * 1.3 + was) * (0.6 + i / 12); return { transform: `rotate(${a}deg) translateY(${i && i < 7 ? -4 : 0}px) scale(${i && i < 7 ? '1.05,.95' : '1,1'})` }; }), 380, { easing: 'linear' }); move($('.cs-halo'), [glowAt(was), glowAt(was, true)], 380);
                 after(380, () => {
                     el.classList.remove('charge'); el.querySelectorAll('.cs-text u i')[hits - 1].className = 'g' + now; if (hits === 3) $('.cs-text em').textContent = '點一下打開';
@@ -4991,20 +4990,20 @@ function isEffectActive(effectName) {
             const open = () => {
                 step = 'busy'; el.classList.remove('ready'); move(box, [{ transform: 'none' }, { transform: 'scale(1.12,.8)' }], 200);
                 after(200, () => {
-                    step = 'burst'; el.classList.remove('charge'); el.classList.add('open'); chestSfx(kind, 'open', tier); sparks(12 + rank * 4 + tier * 9, 130 + rank * 25 + tier * 25);
+                    step = 'burst'; el.classList.remove('charge'); el.classList.add('open'); chestSfx(kind, 'open', tier); sparks(12 + rank * 4 + tier * 7, 125 + rank * 25 + tier * 18);
                     move(svg.querySelector('.c-lid'), [{ transform: 'none', opacity: 1 }, { transform: 'translateY(-26px) scale(1.03,.5)', opacity: 1, offset: 0.55 }, { transform: 'translateY(-34px) scale(1.02,.05)', opacity: 0 }], 260, { easing: 'ease-in' }); move(svg.querySelector('.c-lock'), [{ transform: 'none', opacity: 1 }, { transform: 'translateY(-46px) scale(.7)', opacity: 0 }], 200);
                     move(svg.querySelector('.c-back'), [{ transform: 'scale(1,0)', opacity: 1 }, { transform: 'scale(1.02,1.12)', opacity: 1, offset: 0.6 }, { transform: 'none', opacity: 1 }], 420, { delay: 150 }); move(svg.querySelector('.c-in'), [{ opacity: 0, transform: 'scale(.6)' }, { opacity: 1, transform: 'scale(1.15)', offset: 0.4 }, { opacity: 0.85, transform: 'none' }], 700, { delay: 60 });
                     move(box, [{ transform: 'scale(1.1,.84)' }, { transform: 'translateY(-22px) scale(.95,1.08)', offset: 0.35 }, { transform: 'translateY(0) scale(1.05,.95)', offset: 0.7 }, { transform: 'none' }], 620);
-                    move($('.cs-halo'), [{ opacity: 1, transform: 'scale(.8)' }, { opacity: 0.9, transform: 'scale(1.7)', offset: 0.3 }, { opacity: 0.44 + tier * 0.08, transform: 'scale(1.25)' }], 900); move($('.cs-rays'), [{ opacity: 0, transform: 'scale(.3)' }, { opacity: 0.35 + tier * 0.25, transform: 'scale(1)' }], 700);
+                    move($('.cs-halo'), [{ opacity: 1, transform: 'scale(.8)' }, { opacity: 0.9, transform: 'scale(1.7)', offset: 0.3 }, { opacity: 0.36 + tier * 0.08, transform: 'scale(1.25)' }], 900); move($('.cs-rays'), [{ opacity: 0, transform: 'scale(.3)' }, { opacity: 0.28 + tier * 0.22, transform: 'scale(1)' }], 700);
                     after(520, next);
                 });
             };
             const next = () => {
                 if (shown >= gifts.length) return finish(); const gift = gifts[shown++], last = shown === gifts.length; step = 'card'; const mark = ' s' + gift.size; card.className = 'cs-card' + mark;
-                card.innerHTML = `<div class="cs-disc"><span>${gift.icon}</span></div><b>${gift.name}</b><strong>×${gift.n}</strong><em>${SIZES[gift.size]}</em>`; chestSfx(kind, 'pop', gift.size * 2); if (gift.size) sparks([0, 6, 26][gift.size], [0, 110, 190][gift.size]); if (gift.size === 2) move($('.cs-halo'), [{ opacity: 1, transform: 'scale(1.7)' }, { opacity: 0.44 + tier * 0.08, transform: 'scale(1.25)' }], 700);
+                card.innerHTML = `<div class="cs-disc"><span>${gift.icon}</span></div><b>${gift.name}</b><strong>×${gift.n}</strong><em>${SIZES[gift.size]}</em>`; chestSfx(kind, 'pop', [0, 1, 2, 4][gift.size]); if (gift.size) sparks([0, 4, 9, 26][gift.size], [0, 90, 120, 190][gift.size]); if (gift.size === 3) move($('.cs-halo'), [{ opacity: 1, transform: 'scale(1.7)' }, { opacity: 0.36 + tier * 0.08, transform: 'scale(1.25)' }], 700);
                 move(card, [{ opacity: 0, transform: 'translateY(150px) scale(.15) rotate(-14deg)' }, { opacity: 1, transform: 'translateY(-14px) scale(1.12) rotate(3deg)', offset: 0.6 }, { opacity: 1, transform: 'none' }], 520); move(box, [{ transform: 'none' }, { transform: 'scale(1.06,.93)', offset: 0.3 }, { transform: 'none' }], 320);
                 const mini = document.createElement('div'); mini.className = 'cs-mini' + mark; mini.innerHTML = `<span>${gift.icon}</span>×${gift.n}<small>${gift.name}</small><em>${SIZES[gift.size]}</em>`; mini.style.opacity = 0; $('.cs-all').appendChild(mini); el.dataset.left = gifts.length - shown || '';
-                const hold = () => { step = 'hold'; after([420, 700, 1400][gift.size] + (last ? 300 : 0), away); }, away = () => { step = 'away'; move(card, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(190px) scale(.3)' }], 230, { easing: 'ease-in' }); move(mini, [{ opacity: 0, transform: 'scale(.6)' }, { opacity: 1, transform: 'none' }], 260, { delay: 130 }); after(270, next); };
+                const hold = () => { step = 'hold'; after([260, 420, 700, 1400][gift.size] + (last ? 300 : 0), away); }, away = () => { step = 'away'; move(card, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(190px) scale(.3)' }], 230, { easing: 'ease-in' }); move(mini, [{ opacity: 0, transform: 'scale(.6)' }, { opacity: 1, transform: 'none' }], 260, { delay: 130 }); after(270, next); };
                 el.skip = away; after(420, hold);
             };
             const finish = () => { step = 'end'; el.classList.add('end'); $('.cs-text').innerHTML = '<button class="rw-btn">收下</button>'; };
@@ -5018,7 +5017,7 @@ function isEffectActive(effectName) {
             if (!canPlaySfx('chest-' + what, 0.1)) return; const rank = CHESTS[kind].rank;
             const knock = (at, f, level) => { const t = audioCtx.currentTime + 0.03 + at, o = audioCtx.createOscillator(), g = audioCtx.createGain(); o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f * 0.55, t + 0.09); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(level, t + 0.006); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.14); o.connect(g).connect(sfxBus); o.start(t); o.stop(t + 0.16); };
             if (what === 'land') { knock(0, 170, 0.12); knock(0.012, 330, 0.03); }
-            else if (what === 'up') { knock(0, 190 + n * 40, 0.07); [440, 659.25, ...(n > 1 ? [880] : [])].forEach((f, i) => { ping(f * (n > 1 ? 1.335 : 1), i * 0.07, 0.55 + n * 0.15, 0.024); ping(f * (n > 1 ? 2.67 : 2), i * 0.07, 0.25, 0.006); }); }
+            else if (what === 'up') { knock(0, 190 + n * 40, 0.07); const high = [1, 1, 1.189, 1.335][n]; [440, 659.25, ...(n > 2 ? [880] : [])].forEach((f, i) => { ping(f * high, i * 0.07, 0.5 + n * 0.12, 0.024); ping(f * high * 2, i * 0.07, 0.25, 0.006); }); } // 越高階音越高
             else if (what === 'shake') { for (let i = 0; i < 3 + (n > 2); i++) knock(i * (n > 2 ? 0.09 : 0.115), 200 + n * 14 + i * 12, 0.05 + n * 0.012); }
             else if (what === 'dull') knock(0, 150, 0.05);
             else if (what === 'open') {
@@ -5045,28 +5044,29 @@ function isEffectActive(effectName) {
             { id: 'fly', at: THRESHOLD_FIREFLIES, name: '流螢', chest: 'jungle' }, { id: 'rare', at: 3600, name: '稀有螢火蟲', chest: 'jungle' }, { id: 'star', at: THRESHOLD_STARS, name: '星空', chest: 'star' },
             { id: 'rain', at: THRESHOLD_SHOOTING, name: '流星雨', chest: 'star' }, { id: 'whale', at: THRESHOLD_WHALE, name: '星鯨', chest: 'whale' }
         ];
-        const WEEK_GIFTS = [{ id: 'fly', days: 5, at: THRESHOLD_FIREFLIES, name: '流螢', gift: { '晨金螢火蟲': 20 } }, { id: 'rain', days: 3, at: THRESHOLD_SHOOTING, name: '流星雨', gift: { '綠色': 3 } }];
-        // 寶箱內容：每箱開出 count 樣，光的顏色就是這一箱最好的獎：藍＝小獎、粉紫＝中獎、金＝大獎，保證一樣，其餘照 SIZE_ODDS 抽，再從那一格隨便抽一種 [種類, 最少, 最多, 比重]
-        // up 是點每一下 [藍升紫, 紫升金] 的機率，點 3 下的結果大約是叢林、星空 42／42／16%，星鯨 27／47／25%。同一格的東西平常要讀多久才收集得到都差不多
-        const SIZE_ODDS = [[1, 0, 0], [0.7, 0.3, 0], [0.6, 0.35, 0.05]]; // 藍、粉紫、金
+        // 每週任務的寶箱比較好：光直接從藍色開始，所以一定有稀有以上
+        const WEEK_GIFTS = [{ id: 'fly', days: 5, at: THRESHOLD_FIREFLIES, name: '流螢', chest: 'star' }, { id: 'rain', days: 3, at: THRESHOLD_SHOOTING, name: '流星雨', chest: 'whale' }];
+        // 寶箱內容：每箱開出 count 樣，其中 base 樣是每箱都有的基本獎（白）。光的顏色就是這一箱最好的獎：白＝只有基本獎、藍＝稀有、粉紫＝史詩、金＝傳奇，保證一樣
+        // 其餘照 SIZE_ODDS 抽，再從那一格隨便抽一種 [種類, 最少, 最多, 比重]。同一格的東西平常要讀多久才收集得到都差不多
+        // up 是點每一下 [白升藍, 藍升紫, 紫升金] 的機率，點 3 下的結果大約是叢林、星空 13／41／36／10%，星鯨 4／31／46／18%
+        const SIZE_ODDS = [[1, 0, 0, 0], [0.6, 0.4, 0, 0], [0.45, 0.4, 0.15, 0], [0.35, 0.4, 0.2, 0.05]];
         const CHEST_GIFTS = {
-            jungle: { hint: '螢火蟲、星藍、晨金', count: 3, up: [0.25, 0.25], pool: [[['螢火蟲', 7, 11], ['星藍螢火蟲', 3, 3], ['晨金螢火蟲', 1, 1]], [['螢火蟲', 19, 27], ['星藍螢火蟲', 7, 9], ['晨金螢火蟲', 2, 2]], [['螢火蟲', 48, 62], ['星藍螢火蟲', 17, 23], ['晨金螢火蟲', 4, 6]]] },
-            star: { hint: '流星、衛星、星座、晨金', count: 4, up: [0.25, 0.25], pool: [[['超長', 1, 1], ['超亮', 1, 1], ['晨金螢火蟲', 3, 3]], [['人造衛星', 1, 1], ['火流星', 1, 1], ['超長', 2, 2]], [['星座', 1, 1], ['綠色', 1, 1], ['火流星', 3, 3]]] },
-            whale: { hint: '晨金、星藍、星座、稀有流星、小物券', count: 5, up: [0.35, 0.3], pool: [[['晨金螢火蟲', 3, 5], ['星藍螢火蟲', 13, 19], ['超長', 1, 1], ['超亮', 1, 1]], [['晨金螢火蟲', 9, 11], ['星藍螢火蟲', 34, 46], ['火流星', 2, 2]], [['小物券', 1, 1, 0.6], ['星座', 2, 2], ['綠色', 2, 2], ['人造衛星', 4, 4]]] }
+            jungle: { hint: '螢火蟲、星藍、晨金', count: 3, base: 1, up: [0.5, 0.45, 0.45], pool: [[['螢火蟲', 4, 6], ['星藍螢火蟲', 1, 2]], [['螢火蟲', 9, 13], ['星藍螢火蟲', 3, 5], ['晨金螢火蟲', 1, 1]], [['螢火蟲', 22, 30], ['星藍螢火蟲', 8, 11], ['晨金螢火蟲', 2, 3]], [['螢火蟲', 57, 73], ['星藍螢火蟲', 21, 27], ['晨金螢火蟲', 5, 7]]] },
+            star: { hint: '流星、衛星、星座、晨金', count: 4, base: 1, up: [0.5, 0.45, 0.45], pool: [[['螢火蟲', 20, 28], ['星藍螢火蟲', 7, 11], ['晨金螢火蟲', 2, 2]], [['超長', 1, 1], ['超亮', 1, 1], ['晨金螢火蟲', 4, 5]], [['人造衛星', 2, 2], ['火流星', 2, 2], ['超長', 3, 3], ['晨金螢火蟲', 9, 12]], [['星座', 2, 2], ['綠色', 2, 2], ['火流星', 5, 5]]] },
+            whale: { hint: '晨金、星藍、星座、稀有流星、小物券', count: 5, base: 2, up: [0.65, 0.55, 0.5], pool: [[['螢火蟲', 20, 28], ['星藍螢火蟲', 7, 11], ['晨金螢火蟲', 2, 3]], [['晨金螢火蟲', 4, 6], ['星藍螢火蟲', 17, 23], ['超長', 1, 1], ['超亮', 1, 1]], [['晨金螢火蟲', 10, 13], ['星藍螢火蟲', 40, 52], ['火流星', 2, 3]], [['小物券', 1, 1, 1], ['星座', 3, 3], ['綠色', 3, 3], ['人造衛星', 6, 6]]] }
         }, CHEST_SURE = 14; // 連開 13 個星鯨寶箱沒有小物券，第 14 個一定有
-        // 寶箱運氣：今日幸運值每 10 點，每一下藍升紫的機率 +1%，最多算 40 點
+        // 寶箱運氣：今日幸運值每 10 點，每一下升級的機率 +1%，最多算 40 點
         const chestLuck = (luck) => Math.min(luck, LUCK_CAP) * 0.001;
-        function rollChest(kind, dry = 0, luck = 0) {
-            const { count, up, pool } = CHEST_GIFTS[kind], must = kind === 'whale' && dry >= CHEST_SURE - 1, any = (list, weight) => { let at = Math.random() * list.reduce((sum, x) => sum + weight(x), 0); return list.find(x => (at -= weight(x)) < 0) || list[0]; }; let tier, path;
-            do { tier = 0; path = [0, 1, 2].map(() => { if (tier < 2 && Math.random() < up[tier] + (tier ? 0 : chestLuck(luck))) tier++; return tier; }); } while (must && tier < 2); // 保底那一箱也要在 3 下內升到金色
+        function rollChest(kind, dry = 0, luck = 0, start = 0) {
+            const { count, base, up, pool } = CHEST_GIFTS[kind], must = kind === 'whale' && dry >= CHEST_SURE - 1, any = (list, weight) => { let at = Math.random() * list.reduce((sum, x) => sum + weight(x), 0); return list.find(x => (at -= weight(x)) < 0) || list[0]; }; let tier, path;
+            do { tier = start; path = [0, 1, 2].map(() => { if (tier < 3 && Math.random() < up[tier] + chestLuck(luck)) tier++; return tier; }); } while (must && tier < 3); // 保底那一箱也要在 3 下內升到金色
             const got = [], odds = SIZE_ODDS[tier];
             for (let i = 0; i < count; i++) {
-                const size = !i ? tier : any([0, 1, 2], x => odds[x]), fresh = pool[size].filter(x => !got.some(g => g[0] === x[0] && g[2] === size)); // 同一箱盡量不要出現一模一樣的
-                const [type, min, max] = must && !i ? pool[2][0] : any(fresh.length ? fresh : pool[size], x => x[3] || 1); got.push([type, min + Math.floor(Math.random() * (max - min + 1)), size]);
+                const size = !i ? tier : i <= base ? 0 : any([0, 1, 2, 3], x => odds[x]), fresh = pool[size].filter(x => !got.some(g => g[0] === x[0] && g[2] === size)); // 同一箱盡量不要出現一模一樣的
+                const [type, min, max] = must && !i ? pool[3][0] : any(fresh.length ? fresh : pool[size], x => x[3] || 1); got.push([type, min + Math.floor(Math.random() * (max - min + 1)), size]);
             }
-            return { path, gifts: got.sort((a, b) => a[2] - b[2]) }; // 小獎先跳，大獎留到最後
+            return { path, gifts: got.sort((a, b) => a[2] - b[2]) }; // 基本的先跳，傳奇留到最後
         }
-        const giftText = (gift) => gift ? Object.entries(gift).map(([type, n]) => `${iconOf(type)} ${REWARD_NAMES[type] || type} +${n}`).join('、') : '';
         const weekOf = (day) => Math.floor((day + 3) / 7); // 星期一早上 6 點開始新的一週
         function weekCount(w) { const state = rewardState(), first = weekOf(rewardDay()) * 7 - 3; let n = 0; for (let d = first; d < first + 7; d++) if ((state.focus[d] || 0) >= w.at) n++; return n; }
         function giveItems(gift) { const { items } = rewardState(); for (const type in gift) items[type] = (items[type] || 0) + gift[type]; }
@@ -5075,22 +5075,23 @@ function isEffectActive(effectName) {
         // 寶箱用「哪一天：哪個階段」記，0 是還沒開，開了就記下開出什麼；兩台裝置同一天拿到的是同一個，不會多
         function chestState() { const state = rewardState(); if (state.box) oldBox(state); return state.chest = state.chest || {}; }
         function oldBox(state) { if (!state || !state.box) return state; state.chest = state.chest || {}; for (let i = 0; i < state.box.n; i++) state.chest['0:whale' + i] = 0; state.chestDry = Math.max(state.chestDry || 0, state.box.dry || 0); delete state.box; return state; } // v48 的星鯨寶箱
-        const chestKind = (key) => { const id = key.split(':')[1]; return id.startsWith('whale') ? 'whale' : STAGE_GIFTS.find(s => s.id === id).chest; };
-        const closedChests = (kind) => Object.keys(chestState()).filter(key => !chestState()[key] && chestKind(key) === kind);
+        const weekChest = (key) => key.includes(':week-');
+        const chestKind = (key) => { const id = key.split(':')[1]; if (weekChest(key)) return WEEK_GIFTS.find(w => 'week-' + w.id === id).chest; return id.startsWith('whale') ? 'whale' : STAGE_GIFTS.find(s => s.id === id).chest; };
+        const closedChests = (kind, weekly = false) => Object.keys(chestState()).filter(key => !chestState()[key] && chestKind(key) === kind && weekChest(key) === weekly);
         // 該送的還沒送就送，回傳要說的話
         function checkGifts() {
             const state = rewardState(), sec = state.focus[rewardDay()] || 0, got = dayGifts(), week = weekGifts(), notes = [];
             for (const s of STAGE_GIFTS) if (sec >= s.at && !got[s.id]) { got[s.id] = 1; chestState()[`${rewardDay()}:${s.id}`] = 0; notes.push(`🎁 得到一個${CHESTS[s.chest].name}，到「任務」打開`); }
-            for (const w of WEEK_GIFTS) if (!week[w.id] && weekCount(w) >= w.days) { week[w.id] = 1; giveItems(w.gift); notes.push(`🎁 本週任務完成：${giftText(w.gift)}`); }
+            for (const w of WEEK_GIFTS) if (!week[w.id] && weekCount(w) >= w.days) { week[w.id] = 1; chestState()[`${weekOf(rewardDay()) * 7 - 3}:week-${w.id}`] = 0; notes.push(`🎁 本週任務完成，得到每週${CHESTS[w.chest].name}`); }
             metDays(); if (notes.length) { saveRewards(); renderTasks(); } return notes;
         }
         function tellGifts(notes, wait) { if (notes.length > 2) notes = [`🎁 收到 ${notes.length} 份禮物，到「任務」看看`]; notes.forEach((note, i) => setTimeout(() => showTextToast(note, 3800), wait + i * 4000)); }
-        function openChest(kind) {
-            const all = chestState(), key = closedChests(kind)[0]; if (!key || isChestOpen()) return; const state = rewardState(), { gifts, path } = rollChest(kind, state.chestDry, luckValue), ticket = gifts.some(g => g[0] === '小物券');
+        function openChest(kind, weekly) {
+            const all = chestState(), key = closedChests(kind, weekly)[0]; if (!key || isChestOpen()) return; const state = rewardState(), { gifts, path } = rollChest(kind, state.chestDry, luckValue, weekly ? 1 : 0), ticket = gifts.some(g => g[0] === '小物券');
             for (const [type, n] of gifts) if (type === '小物券') givePass('small'); else giveItems({ [type]: n });
             if (kind === 'whale') state.chestDry = ticket ? 0 : (state.chestDry || 0) + 1; all[key] = gifts.map(g => g.slice(0, 2));
             for (const k in all) if (all[k] && rewardDay() - parseInt(k) > 14) delete all[k]; saveRewards(); // 先收好再演，中途關掉也不會不見
-            showChest(kind, gifts.map(([type, n, size]) => ({ icon: type === '小物券' ? '🎟️' : iconOf(type), name: REWARD_NAMES[type] || type, n, size })), path, `可能開出：${CHEST_GIFTS[kind].hint}`, (seen) => { renderTasks(); renderRewards(); if (!seen) showTextToast(`🎁 寶箱已收下：${gifts.map(([type, n]) => `${REWARD_NAMES[type] || type} ×${n}`).join('、')}`, 3800); });
+            showChest(kind, gifts.map(([type, n, size]) => ({ icon: type === '小物券' ? '🎟️' : iconOf(type), name: REWARD_NAMES[type] || type, n, size })), path, `可能開出：${CHEST_GIFTS[kind].hint}`, (seen) => { renderTasks(); renderRewards(); if (!seen) showTextToast(`🎁 寶箱已收下：${gifts.map(([type, n]) => `${REWARD_NAMES[type] || type} ×${n}`).join('、')}`, 3800); }, weekly ? 1 : 0);
         }
         // 任務卡：只顯示下一份禮物和一個本週任務，不列出一長串
         var tasksReady = false;
@@ -5098,10 +5099,10 @@ function isEffectActive(effectName) {
             if (!tasksReady) return; const got = dayGifts(), week = weekGifts(), next = STAGE_GIFTS.find(s => !got[s.id]), row = (icon, main, side) => `<i>${icon}</i><span>${main}</span>${side}`, put = (id, mark, html) => { const el = document.getElementById(id); if (el.dataset.mark !== mark) { el.dataset.mark = mark; el.innerHTML = html(); } return el; }; // 內容沒變就不重畫
             put('task-next', next ? next.id : 'all', () => next ? row(chestSvg(next.chest), `進入${next.name}<small>下一份禮物</small>`, `<b>${CHESTS[next.chest].name}</b>`) : row('🌙', '今天的寶箱都拿到了', ''));
             const w = WEEK_GIFTS.filter(x => !week[x.id]).sort((a, b) => a.days - weekCount(a) - (b.days - weekCount(b)))[0], done = w ? weekCount(w) : 0;
-            put('task-week', w ? w.id + done : 'all', () => w ? row('📅', `${w.days} 天進入${w.name}<small class="task-dots" title="本週">${Array.from({ length: w.days }, (_, i) => `<u class="${i < done ? 'on' : ''}"></u>`).join('')}</small>`, `<b>${giftText(w.gift)}</b>`) : row('📅', '本週任務完成了', ''));
-            const mine = Object.keys(CHESTS).map(kind => [kind, closedChests(kind).length]).filter(x => x[1]); put('task-box', mine.join(), () => mine.map(([kind, n]) => `<button data-chest="${kind}">${chestSvg(kind)}<span>${CHESTS[kind].name}${n > 1 ? ` ×${n}` : ''}</span></button>`).join('')).hidden = !mine.length;
+            put('task-week', w ? w.id + done : 'all', () => w ? row(chestSvg(w.chest), `${w.days} 天進入${w.name}<small class="task-dots" title="本週">${Array.from({ length: w.days }, (_, i) => `<u class="${i < done ? 'on' : ''}"></u>`).join('')}</small>`, `<b>每週${CHESTS[w.chest].name}<small>從藍光開始</small></b>`) : row('📅', '本週任務完成了', ''));
+            const mine = [true, false].flatMap(weekly => Object.keys(CHESTS).map(kind => [kind, closedChests(kind, weekly).length, weekly])).filter(x => x[1]); put('task-box', mine.join(), () => mine.map(([kind, n, weekly]) => `<button data-chest="${kind}" ${weekly ? 'data-weekly="1"' : ''}>${chestSvg(kind)}<span>${weekly ? '每週<br>' : ''}${CHESTS[kind].name}${n > 1 ? ` ×${n}` : ''}</span></button>`).join('')).hidden = !mine.length;
         }
-        document.getElementById('task-box').addEventListener('click', (e) => { e.stopPropagation(); const pick = e.target.closest('[data-chest]'); if (pick) { ensureAudio(); openChest(pick.dataset.chest); } });
+        document.getElementById('task-box').addEventListener('click', (e) => { e.stopPropagation(); const pick = e.target.closest('[data-chest]'); if (pick) { ensureAudio(); openChest(pick.dataset.chest, !!pick.dataset.weekly); } });
         tasksReady = true;
         // 三個數值各管一件事，點一下看說明
         const STAT_NOTES = {
