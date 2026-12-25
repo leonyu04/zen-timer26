@@ -652,6 +652,8 @@
     .pet { position: absolute; bottom: 0; width: calc(var(--pw) * var(--unit)); left: calc(var(--pw) * var(--unit) / -2); opacity: 0.84; transition: opacity 0.8s; pointer-events: none; } .pet svg { display: block; overflow: visible; } .pet.asleep { opacity: 0.42; } .pet-turn { position: relative; } #pet-home:not(.through) .pet-turn { pointer-events: auto; cursor: pointer; -webkit-tap-highlight-color: transparent; }
     .pet [data-p="deco"], .pet-grid [data-p="deco"] { display: none; } .pet [data-p="deco"].on { display: inline; } .pet-star { position: absolute; left: 4%; top: -34%; width: 9px; height: 9px; background: #e9fff0; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); }
     .pet.has .pet-turn::after { content: ''; position: absolute; left: 50%; top: -20px; width: 7px; height: 7px; margin-left: -3px; border-radius: 50%; background: #ffe3a0; box-shadow: 0 0 9px 3px rgba(255,214,130,0.5); animation: petBag 2.6s ease-in-out infinite; } @keyframes petBag { 50% { opacity: 0.35; transform: translateY(-3px); } }
+    .pet-turn::before { content: none; position: absolute; inset: -10px -14px -24px; } #pet-home.line { transition-duration: 1.6s; } #pet-home.line:not(.show) .pet-turn { pointer-events: none; } #pet-home.line .pet-turn::before { content: ''; } #pet-home.line .pet.has .pet-turn::after { top: -10px; } /* 截止線的寵物比較小，旁邊一點也算點到牠 */
+    .streak-how.two { display: grid; gap: 3px; } .streak-how.two b { margin-right: 8px; font-weight: 400; color: #d9c3a0; }
     .pet-lamp { position: absolute; bottom: 0; width: calc(var(--unit) * 0.24); transform: translateX(-50%); overflow: visible; filter: drop-shadow(0 0 7px rgba(255,205,120,0.5)); opacity: 0.8; }
     .pet-info .pet-steps li b { width: 20px; text-align: center; } .pet-info .pet-steps li.done { color: #8d8577; }
     #pet-bag { position: fixed; inset: 0; z-index: 95; cursor: pointer; font-family: 'Noto Serif JP', serif; -webkit-tap-highlight-color: transparent; } #pet-bag > div { position: absolute; min-width: 140px; max-width: calc(100vw - 16px); box-sizing: border-box; padding: 12px 16px 10px; border-radius: 14px; border: 1px solid rgba(217,195,160,0.35); background: #15120f; text-align: center; } #pet-bag b { font-weight: 500; font-size: 13px; letter-spacing: 2px; color: #f0e6d2; } #pet-bag p { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 14px; margin: 9px 0; font-size: 15px; color: #f0e6d2; } #pet-bag small { display: block; margin-top: 2px; font-size: 11px; color: #9b907c; } #pet-bag i { display: block; margin: 0 0 9px; font-style: normal; font-size: 12px; color: #c9b48d; } #pet-bag em { font-style: normal; font-size: 11px; color: #b5a588; }
@@ -1149,9 +1151,9 @@
                         <li><strong>獎勵：</strong>左側欄的「獎勵」用專注時收集到的螢火蟲、流星與星座來換，分成三頁：「領取」放寶箱、連勝獎勵和目標，「商店」換場景、寵物和時鐘小物，「收藏」選要帶哪隻寵物，也放火焰和圖鑑。左右滑也能換頁。不知道換什麼，照「我的建議」換就好，它會跟著你的收藏變。點一樣想要的就設成目標，「領取」只顯示它還差什麼，集滿會提醒。每種收集品可以換什麼，展開「全部收集品」再點一下就看得到。</li>
                         <li><strong>排行榜：</strong>左側欄的「排行榜」要自己按加入才會出現在上面。名字下面的「常在晚上出沒」是最近兩週專注最久的時段。每列也看得到本週累積。星期一早上 6 點結算上週，前三名會得到一個小木箱：上週要有兩個人以上讀書，自己要有 3 天各讀滿 30 分鐘，那一週內打開 App 就會送到「獎勵」的「領取」。光直接從藍色開始，點 3 下拼升級，第 4 下打開，名次越前面開出越多樣，不過每一樣比叢林寶箱少。第 1 名另外送一份目標還缺的東西。暱稱、是否顯示正在做的事、退出都在自己那一列調整。</li>
                         <li><strong>隱藏圖鑑：</strong>有 8 種隱藏款只在專注計時中出現，在「獎勵」的「收藏」看線索。</li>
-                        <li><strong>寵物：</strong>先換到主題，選著它讀書遇見住在那裡的寵物，遇見 5 次換牠的翻頁聲，牠就會跟著你。在「商店」的寵物點一隻，看得到牠會什麼、撿的東西能幫你換什麼、怎麼得到，也能設成目標；得到後在「收藏」選牠，看每一級的獎勵。每讀 10 分鐘撿一次東西，休息時不算。正計時和倒數時牠會在卡片上慢慢走，頭上有小光點就是撿到東西，點牠再點一下收下。帶著牠讀書會升級，2 級和 4 級各學會一個能力，3 級撿得更多，5 級是永久能力，每隻升級速度不同。想養得快，就先專心帶同一隻。升滿 5 級後，換帶別隻也還有一部分能力。藏起來也照樣有效。</li>
+                        <li><strong>寵物：</strong>先換到主題，選著它讀書遇見住在那裡的寵物，遇見 5 次換牠的翻頁聲，牠就會跟著你。在「商店」的寵物點一隻，看得到牠會什麼、撿的東西能幫你換什麼、怎麼得到，也能設成目標；得到後在「收藏」選牠，看每一級的獎勵。每讀 10 分鐘撿一次東西，休息時不算。正計時和倒數時牠會在卡片上慢慢走，截止線專注時維持全黑，按成休息牠才會慢慢出現在瓶子下面，看不到的時候也照樣撿東西、升級。頭上有小光點就是撿到東西，點牠再點一下收下。帶著牠讀書會升級，2 級和 4 級各學會一個能力，3 級撿得更多，5 級是永久能力，每隻升級速度不同。想養得快，就先專心帶同一隻。升滿 5 級後，換帶別隻也還有一部分能力。藏起來也照樣有效。</li>
                         <li><strong>節日：</strong>台灣的節日前兩天到當天，讀滿 1 小時會有螢火蟲排成節日圖案，連勝火焰也會應景。</li>
-                        <li><strong>連勝：</strong>每天專注滿 1 小時就算 1 天，早上 6 點換日。點左側的天數可重看火焰動畫。獎勵看累積達標的天數，每 5 天一份，漏掉也不歸零。</li>
+                        <li><strong>連勝：</strong>每天專注滿 1 小時就算 1 天，早上 6 點換日。點左側的天數可重看火焰動畫。獎勵看的是累積達標：總共達標幾天，漏掉不歸零，所以會比連勝多，每 5 天一份。</li>
                         <li><strong>任務：</strong>今天每進入一個階段送一個寶箱：流螢、稀有螢火蟲是叢林寶箱，星空、流星雨是星空寶箱，星鯨是星鯨寶箱，在左側「獎勵」的「領取」打開。寶箱先泛白光，點 3 下，每一下都可能往上升一級：藍、粉紫、金，第 4 下打開。每箱都有白色的基本獎，光的顏色是裡面最好的獎：藍色稀有、粉紫史詩、金色傳奇。每週任務送每週寶箱，光直接從藍色開始，星期一早上 6 點重新開始。</li>
                         <li><strong>任務管理：</strong>左側可新增專注科目，長按即可拖曳排序。</li>
                         <li><strong>系統防護：</strong>重整不漏秒，圖鑑與時數皆可備份至雲端。</li>
@@ -3137,8 +3139,9 @@ function isEffectActive(effectName) {
         let nextDrop = 0;
         function leak(now) { if (!nextDrop) nextDrop = now + (60 + Math.random() * 240) * 1000; if (now < nextDrop) return; nextDrop = 0; if (viewMode === 'until' && !document.hidden && !isClockHidden && !isViewingMode && !isClaimOpen()) dropWater(); }
         function dropWater() {
+            const at = petShown ? petShown.pet.stay(5000) : 0; if (at === null) { setTimeout(dropWater, 1000); return; } // 寵物還在走就等牠站好
             setTimeout(() => wakeSpeaker(true), 300);
-            const drop = document.getElementById('bottle-drop'), glow = document.getElementById('bottle-glow'), side = Math.random() < 0.5 ? 37 : 63, size = 0.8 + Math.random() * 0.4, line = document.getElementById('bottle-line'), fall = line.offsetTop - drop.offsetTop - drop.offsetHeight * size;
+            const drop = document.getElementById('bottle-drop'), glow = document.getElementById('bottle-glow'), side = (Math.abs(at) > 2 ? at > 0 : Math.random() < 0.5) ? 37 : 63, size = 0.8 + Math.random() * 0.4, line = document.getElementById('bottle-line'), fall = line.offsetTop - drop.offsetTop - drop.offsetHeight * size;
             drop.style.left = glow.style.left = side + '%';
             drop.animate([{ transform: 'translateY(-70%) scale(0.2)', opacity: 0 }, { transform: `translateY(-45%) scale(${size * 0.6})`, opacity: 0.5, offset: 0.35 }, { transform: `translateY(-22%) scale(${size * 0.9}, ${size * 0.95})`, opacity: 0.6, offset: 0.7 }, { transform: `translateY(-12%) scale(${size * 0.92}, ${size * 1.18})`, opacity: 0.6, offset: 0.9 }, { transform: `translateY(0) scale(${size})`, opacity: 0.6 }], { duration: 3600, easing: 'linear' }).onfinish = () => {
                 drop.animate([{ transform: `translateY(0) scale(${size})`, opacity: 0.6 }, { transform: `translateY(${fall}px) scale(${size * 0.92}, ${size * 1.12})`, opacity: 0.6 }], { duration: 520, easing: 'cubic-bezier(0.5, 0, 1, 0.6)' }).onfinish = () => {
@@ -3243,7 +3246,7 @@ function isEffectActive(effectName) {
             if (isPaused) stopNoise(); else { applySoundPrefs(); ensureAudio(); startNoise(); }
             updateBacklightAndNorthStar(cycle, isTimerMode, isPaused); updateUniverseBackground(); renderDrawer();
             if (isPaused) { showTextToast('休息一下，時間還是會往前走', 3500); if (isTimerMode && !isPeeking()) spawnBubbles(); } else { showTextToast(timerSeconds ? '繼續專注' : '開始專注', 2500); clearBubbles(); hideQuote(); }
-            if (isTimerMode) renderTime(); syncModeUI();
+            if (isTimerMode) renderTime(); syncModeUI(); syncPet();
         }
 
         function finishUntil() {
@@ -4374,7 +4377,7 @@ function isEffectActive(effectName) {
             { title: '讀書換獎勵', open: 'rewards', at: ['#rw-nav'], text: '<div class="tour-modes"><b>主題</b><span>背景、卡片和數字一起換</span><b>寵物</b><span>陪你讀書，幫你撿收集品</span><b>小物</b><span>換顏色、聲音和掛飾</span><b>寶箱</b><span>打開就有更多收集品</span><b>連勝</b><span>新火焰、專屬曲、守護星</span></div>寶箱和連勝獎勵在「領取」拿，想換東西到「商店」，換到的在「收藏」。' },
             { title: '不知道換什麼，就照建議', open: 'rewards', at: ['#rewards-body .goal-card'], text: '「我的建議」會看你現在有什麼，告訴你先換哪一樣、為什麼。照著換就好。<br>有自己想要的，就設成目標，這裡只顯示還差什麼，集滿會提醒你。<br>「深林」和「雪稜」要收集流星，流星雨開始後多讀一會兒，會多很多。' },
             { title: '換場景，遇見新寵物', open: 'rewards', fold: 'theme', at: ['#rewards-body .theme-grid'], text: '背景、卡片和數字會一起換，用在時鐘、正計時和倒數；截止線維持黑色。每個主題會記住自己的音樂。<br>每個主題住著一隻寵物，像聖甲蟲會來尼羅。選好主題，當天滿 1 小時後牠偶爾會來看你：平均約 40 分鐘一次，最久 75 分鐘，一天最多 2 次。切到截止線也遇得到。' },
-            { title: '帶一隻寵物陪讀', open: 'rewards', fold: 'pet', at: ['#rewards-body .pet-grid'], text: '先換一個主題，選著它讀書，會遇見住在那裡的寵物。遇見 5 次就能換牠的翻頁聲，牠也會跟你走，幫你撿東西。點一隻看牠會什麼、怎麼得到。得到後到「收藏」選牠，看每一級的獎勵。<br>專心帶同一隻升得最快，養滿後能力會一直留著，再換下一隻。' },
+            { title: '帶一隻寵物陪讀', open: 'rewards', fold: 'pet', at: ['#rewards-body .pet-grid'], text: '先換一個主題，選著它讀書，會遇見住在那裡的寵物。遇見 5 次就能換牠的翻頁聲，牠也會跟你走，幫你撿東西。點一隻看牠會什麼、怎麼得到。得到後到「收藏」選牠，看每一級的獎勵。截止線專注時是全黑的，按成休息牠才會出現。<br>專心帶同一隻升得最快，養滿後能力會一直留著，再換下一隻。' },
             { title: '和朋友一起讀', open: 'board', at: ['#drawer-nav [data-view=board]'], text: '排行榜看得到彼此今天專注多久、最常在什麼時段出沒、現在是專注還是休息。每週累積的前三名，星期一會得到一個小木箱。想加入再加入，正在做的事也可以隱藏。' },
             { title: '依習慣調整', open: 'settings', at: ['.set-chips', '.remind-row'], text: '手機會卡就打開「簡化星空」，聲音斷斷續續就打開「簡化音樂音效」。怕忘記的話，可以設定每天幾點提醒你。' },
             ...(window.documentPictureInPicture ? [{ title: '放一個小時鐘在桌面', open: 'settings', at: ['#widget-entry'], text: '打開後會浮在其他視窗上面，看得到時間、今日時數和連勝。拉扁變細條，拉窄變水瓶。這個網頁可以縮小，但不要關掉。' }] : []),
@@ -5089,13 +5092,18 @@ function isEffectActive(effectName) {
         // ===== 累積達標天數：當天滿 1 小時就加 1 天，中間漏掉不歸零。連勝獎勵看這個領 =====
         // met：from 那天（含）以後一天一天記，base 是更早以前的天數；用日期記，兩台裝置合起來也不會同一天算兩次
         function metDays() {
-            const state = rewardState(), today = rewardDay(), done = subjects.reduce((sum, s) => sum + s.totalSeconds, 0) >= STREAK_GOAL;
+            const state = rewardState(), today = rewardDay(), fresh = localStorage.getItem('zenLastDate') === studyDate(), done = fresh && subjects.reduce((sum, s) => sum + s.totalSeconds, 0) >= STREAK_GOAL, hit = (d) => state.focus[d] >= STREAK_GOAL; // fresh：過了早上 6 點還沒結算時，科目裡是昨天的時數，不能算成今天
+            const total = () => state.met.base + Object.keys(state.met.days).length; if (!fresh && state.met) return Math.max(total(), getStreak());
             if (!state.met) { // 第一次換成新規則：用連勝和最近兩週的紀錄補算
-                const run = parseInt(localStorage.getItem('zenMeteorStreak')) || 0, best = Math.max(0, (state.bestStreak || 0) - (done && state.bestStreak === run + 1 ? 1 : 0)), logged = Object.keys(state.focus).map(Number).filter(d => d < today && state.focus[d] >= STREAK_GOAL);
-                state.met = { from: today, base: Math.max(logged.length, best > run ? best + run : run + logged.filter(d => d < today - run).length), days: {} };
+                const run = parseInt(localStorage.getItem('zenMeteorStreak')) || 0, best = Math.max(0, (state.bestStreak || 0) - (done && state.bestStreak === run + 1 ? 1 : 0)), logged = Object.keys(state.focus).filter(d => d < today && hit(d)).length;
+                state.met = { from: today, base: Math.max(logged, best > run ? best + run : run), days: {} };
             }
-            const { days, from, base } = state.met; for (const d in state.focus) if (d >= from && state.focus[d] >= STREAK_GOAL) days[d] = 1; if (done) days[today] = 1;
-            return base + Object.keys(days).length;
+            const met = state.met, { days, from } = met, streak = getStreak(); for (const d in state.focus) if (d >= from && hit(d)) days[d] = 1; if (done) days[today] = 1;
+            for (const d in days) if (d > today - 14 && !hit(d) && !(d == today && done)) delete days[d]; // 以前過夜時多算的那天拿掉
+            // 剛補算完的一兩天內可以重新對一次：從來沒有斷過更長的連勝，累積就是連勝和最近兩週達標天數比較多的那個（以前把凍住的那天多算進來）
+            if (today - from <= 1 && (state.bestStreak || 0) <= streak && !(today > from && Object.keys(state.focus).some(d => d <= today - 14))) met.base = Math.min(met.base, Math.max(streak, Object.keys(state.focus).filter(d => d < today && hit(d)).length + (days[today] || 0)) - Object.keys(days).length);
+            if (total() < streak) met.base += streak - total(); // 累積一定不會比連勝少
+            return total();
         }
 
         // ===== 階段禮物：今天進入一個階段就送一個寶箱。禮物是額外的，不受每天收集的上限影響 =====
@@ -5244,7 +5252,7 @@ function isEffectActive(effectName) {
         // 放一隻寵物。lane：可以走動的左右範圍（px）；level 決定會哪些動作；回傳可以叫牠做事的把手
         function makePet(host, id, { lane = 0, level = 1, gear = '', x = 0 } = {}) {
             const el = document.createElement('div'); el.className = 'pet pet-' + id; el.style.setProperty('--pw', PETS[id].w); el.innerHTML = `<div class="pet-turn">${petSvg(id)}</div>`; host.appendChild(el);
-            dressPet(el, id, gear); const turn = el.firstChild, part = (n) => el.querySelectorAll(`[data-p="${n}"]`), ease = 'cubic-bezier(.45,.05,.4,1)'; let face = 1, busy = false, asleep = false, timer = 0, gone = false;
+            dressPet(el, id, gear); const turn = el.firstChild, part = (n) => el.querySelectorAll(`[data-p="${n}"]`), ease = 'cubic-bezier(.45,.05,.4,1)'; let face = 1, busy = false, asleep = false, timer = 0, gone = false, still = 0;
             const go = (n, frames, ms, opt = {}) => { const list = typeof n === 'string' ? part(n) : [n]; let last; list.forEach(node => { last = node.animate(frames.map(f => typeof f === 'string' ? { transform: f } : f), { duration: ms, easing: ease, fill: 'none', ...opt }); }); return last ? last.finished.catch(() => {}) : Promise.resolve(); };
             const hold = (n, frame, ms) => go(n, [frame], ms, { fill: 'forwards' }), wait = (ms) => new Promise(ok => setTimeout(ok, ms)), place = () => { turn.style.transform = `translateX(${x}px)`; turn.firstChild.style.transform = id === 'scarab' ? `rotate(${90 * face}deg)` : `scaleX(${face})`; };
             place(); part('deco').forEach(n => n.classList.toggle('on', level >= 5));
@@ -5281,7 +5289,7 @@ function isEffectActive(effectName) {
             const wings = (on, ms) => { part('shutw').forEach(n => n.animate([{ opacity: on ? 0 : 1 }], { duration: ms, fill: 'forwards' })); return Promise.all([...part('open')].map(n => n.animate([{ opacity: on ? 1 : 0 }], { duration: ms, fill: 'forwards' }).finished)); };
             const crawl = async () => { const to = somewhere(), n = Math.max(3, Math.round(Math.abs(to - x) / 12)), ms = n * 640; ['a', 'b', 'c'].forEach((l, i) => ['l', 'r'].forEach((s, j) => go('leg' + l + s, [r(0), r((i + j) % 2 ? 13 : -13), r(0)], 640, { iterations: n }))); go('ball', [r(0), r(360)], ms, { easing: 'linear' }); await travel(to, ms); };
             const star = () => { const s = document.createElement('i'); s.className = 'pet-star'; turn.appendChild(s); s.animate([{ opacity: 0, transform: 'scale(.3)' }, { opacity: 0.9, transform: 'scale(1)', offset: 0.3 }, { opacity: 0.9, transform: 'scale(.8) rotate(45deg)', offset: 0.7 }, { opacity: 0, transform: 'scale(.3)' }], { duration: 5200 }).onfinish = () => s.remove(); };
-            const act = async (i) => { if (busy || asleep || gone) return; busy = true; try { await ACTS[i](); } catch (e) {} busy = false; };
+            const act = async (i) => { if (busy || asleep || gone || performance.now() < still) return; busy = true; try { await ACTS[i](); } catch (e) {} busy = false; };
             const live = () => { clearTimeout(timer); timer = setTimeout(async () => { if (gone) return; if (!document.hidden && !asleep) { blink(); await act(Math.random() < 0.5 ? WALK[id] : Math.floor(Math.random() * (level >= 2 ? 5 : 4))); } live(); }, 1800 + Math.random() * 3200); };
             // 暫停時睡著：狐狸捲起來、鹿趴下、其他閉眼
             const sleep = async (on) => {
@@ -5292,7 +5300,9 @@ function isEffectActive(effectName) {
                 if (id === 'snowman') hold('head', { transform: on ? 'rotate(-7deg)' : 'none' }, T);
                 if (id === 'scarab') hold('ball', { transform: on ? 'translateY(4px)' : 'none' }, T);
             };
-            live(); return { el, act, sleep, hop, ball: (k) => part('size').forEach(n => { n.style.transform = `scale(${k})`; }), level: (n) => { level = n; part('deco').forEach(g => g.classList.toggle('on', n >= 5)); }, happy: () => id === 'fox' ? go(turn, [`translateX(${x}px)`, `translate(${x}px,-16px)`, `translateX(${x}px)`, `translate(${x}px,-9px)`, `translateX(${x}px)`], 760) : go(turn, [`translateX(${x}px)`, `translate(${x}px,-7px)`, `translateX(${x}px)`], 460), wag: () => go('tail', [r(0), r(14), r(-12), r(14), r(-12), r(0)], 900), remove: () => { gone = true; clearTimeout(timer); el.remove(); } };
+            const soon = async (i) => { for (let n = 0; n < 150 && !gone && (busy || asleep || performance.now() < still); n++) await wait(100); return act(i); }; // 正在忙就等牠忙完再做
+            const stay = (ms) => { if (busy) return null; still = performance.now() + ms; return x; }; // 站著不動一會兒，回傳站在哪裡
+            live(); return { el, act, soon, stay, sleep, hop, ball: (k) => part('size').forEach(n => { n.style.transform = `scale(${k})`; }), level: (n) => { level = n; part('deco').forEach(g => g.classList.toggle('on', n >= 5)); }, happy: () => id === 'fox' ? go(turn, [`translateX(${x}px)`, `translate(${x}px,-16px)`, `translateX(${x}px)`, `translate(${x}px,-9px)`, `translateX(${x}px)`], 760) : go(turn, [`translateX(${x}px)`, `translate(${x}px,-7px)`, `translateX(${x}px)`], 460), wag: () => go('tail', [r(0), r(14), r(-12), r(14), r(-12), r(0)], 900), remove: () => { gone = true; clearTimeout(timer); el.remove(); } };
         }
         // ===== 寵物陪讀：帶一隻在身邊，牠跟著累積時數升級，每 10 分鐘撿一次東西，點牠再點一下收下 =====
         // rewardState()：petSec 各隻累積幾秒、petBag 還沒收的東西、petNote 跟著東西說的一句話、petDay 今天做過什麼、petSnow 堆出過雪人、petIce 哪一週凍住過連勝。帶哪一隻、配件、顯不顯示記在 wear
@@ -5322,7 +5332,7 @@ function isEffectActive(effectName) {
             const id = myPet(); if (!id) return; const state = rewardState(), today = petDay(), was = petHours(id), read = state.focus[rewardDay()] || 0; state.petSec = { ...state.petSec, [id]: ((state.petSec || {})[id] || 0) + seconds };
             const now = petHours(id), level = petLevel(id, now), found = Math.min(Math.floor(now * 3600 / PET_EVERY + 1e-6) - Math.floor(was * 3600 / PET_EVERY + 1e-6), PET_FINDS - today.n);
             for (let i = 0; i < found; i++) { const big = id === 'scarab' && level >= 4 && Math.random() < SCARAB_TRIPLE ? 3 : 1; for (const [type, n] of petFind(id, level)) petPut(type, n * big); today.n++; }
-            if (read >= THRESHOLD_FIREFLIES && !today.luck) { const ball = id === 'snowman' && level >= 2, plus = ball ? 5 + Math.floor(Math.random() * 11) : id === 'snowman' ? 5 : level; today.luck = plus; luckValue += plus; if (ball) { petTell(`雪人丟來一顆雪球，幸運值 +${plus}`); if (petShown) petShown.pet.act(4); if (level >= 4 && Math.random() < SNOW_GIFT) petPut(...oneOf([['晨金螢火蟲', 2], ['星藍螢火蟲', 5], ['人造衛星', 1], ['超長', 1]])); } localStorage.setItem('zenLuckValue', luckValue); updateMeteorForecast(); }
+            if (read >= THRESHOLD_FIREFLIES && !today.luck) { const ball = id === 'snowman' && level >= 2, plus = ball ? 5 + Math.floor(Math.random() * 11) : id === 'snowman' ? 5 : level; today.luck = plus; luckValue += plus; if (ball) { petTell(`雪人丟來一顆雪球，幸運值 +${plus}`); if (petShown) petShown.pet.soon(4); else petOwe = id; if (level >= 4 && Math.random() < SNOW_GIFT) petPut(...oneOf([['晨金螢火蟲', 2], ['星藍螢火蟲', 5], ['人造衛星', 1], ['超長', 1]])); } localStorage.setItem('zenLuckValue', luckValue); updateMeteorForecast(); }
             for (const pet of Object.keys(PETS)) if (hasPet(pet)) petSurprise(pet, read, pet === id);
             if (level > petLevel(id, was)) { petTell(`${PETS[id].name}升到 ${level} 級了：${PETS[id]['skill' + level] || '撿到的東西變多了'}`); if (petShown) petShown.pet.level(level); }
             markBag();
@@ -5336,24 +5346,31 @@ function isEffectActive(effectName) {
         // 雪人 5 級：一週一次，漏掉一天時凍住連勝。先用這個，沒有才用守護星
         function snowSaves(rewards, missed) { const week = weekOf(rewardDay()); if (missed !== 1 || !rewards.petSnow || petLevel('snowman', ((rewards.petSec || {}).snowman || 0) / 3600) < 5 || rewards.petIce === week) return false; rewards.petIce = week; return true; }
         function useSnowman(missed) { if (!localStorage.getItem('zenRewards') || !snowSaves(rewardState(), missed)) return false; saveRewards(); setTimeout(() => showTextToast('⛄ 雪人幫你凍住了連勝', 5000), 3000); return true; }
-        // ---- 畫面上的那一隻：正計時和倒數時沿著整排卡片的上緣慢慢走；暫停就睡著 ----
-        let petShown = null, petBox = null;
+        // ---- 畫面上的那一隻：正計時和倒數時沿著整排卡片的上緣慢慢走，暫停就睡著。截止線相反：專注時全黑，休息時才出現在瓶子下面的橫線上 ----
+        let petShown = null, petBox = null, petLeave = 0, petOut = 0, petOwe = ''; // petOwe：雪人在看不到的時候丟了雪球，等出現再補丟給你看
         function markBag() { if (petShown) petShown.pet.el.classList.toggle('has', petBag().length > 0); }
+        function lineSpot(id) { // 截止線：站在瓶子下面的橫線上。直向和電腦在瓶底下面來回走；橫放的手機空間太矮，就待在橫線右端
+            const line = document.getElementById('bottle-line').getBoundingClientRect(), face = faceBox(), [, , bw, bh] = PETS[id].box.split(' '), high = PETS[id].w * bh / bw, room = line.top - face.bottom - 3, low = room < 30, unit = Math.min(68, line.width * 0.3 / PETS[id].w, (low ? 34 : room) / high), w = unit * PETS[id].w;
+            return { unit, x: line.left + line.width / 2 + (low ? line.width / 2 - w * 0.3 : 0), y: line.top + (id === 'scarab' ? unit * 0.06 : 1), lane: low ? 0 : line.width - w, half: line.width / 2 };
+        }
         function petSpot(id) { // 站在哪裡、可以走多寬
+            if (viewMode === 'until') return lineSpot(id);
             const face = faceBox(), [, , bw, bh] = PETS[id].box.split(' '), high = PETS[id].w * bh / bw, unit = Math.min(96, innerWidth * 0.15, Math.max(46, face.top - 80) / high), w = unit * PETS[id].w; // 高度不碰到上面的時刻
             return { unit, x: face.left + face.width / 2, y: face.top + (id === 'scarab' ? unit * 0.06 : 1), lane: Math.max(0, face.width - w - 36) };
         }
         function syncPet() {
-            const id = myPet(), gear = wear.gear && hasLook(wear.gear) ? wear.gear : '', show = !!id && !wear.petHide && (viewMode === 'timer' || viewMode === 'countdown') && !isClockHidden && !isViewingMode, home = document.getElementById('pet-home');
-            home.classList.toggle('show', show); if (!show) { closeBag(); if (petShown) { petShown.pet.remove(); home.innerHTML = ''; petShown = null; } return; }
+            const onLine = viewMode === 'until', id = myPet(), gear = wear.gear && hasLook(wear.gear) ? wear.gear : '', show = !!id && !wear.petHide && viewMode !== 'clock' && (!onLine || isPaused) && !isClockHidden && !isViewingMode, home = document.getElementById('pet-home');
+            home.classList.toggle('line', onLine); home.classList.toggle('show', show); clearTimeout(petLeave);
+            if (!show) { closeBag(); const leave = () => { if (petShown) { petShown.pet.remove(); home.innerHTML = ''; petShown = null; } }; if (onLine) petLeave = setTimeout(leave, Math.max(0, 1700 - (petOut ? Date.now() - petOut : 0))); else leave(); petOut = petOut || Date.now(); return; } // 截止線：慢慢淡出再拿掉
+            petOut = 0;
             const spot = petSpot(id), key = [id, gear, ...Object.values(spot).map(Math.round)].join(); if (spot.unit <= 0 || !faceBox().width) return;
             if (!petShown || petShown.key !== key) {
                 if (petShown) petShown.pet.remove(); home.innerHTML = ''; home.style.cssText = `left:${spot.x}px;top:${spot.y}px;--unit:${spot.unit}px`;
-                if (gear === 'g-lamp') { home.innerHTML = PET_LAMP; home.firstChild.style.left = `${-faceBox().width / 2 + 34}px`; }
-                petShown = { key, pet: makePet(home, id, { lane: spot.lane, x: spot.lane * (Math.random() < 0.5 ? -0.32 : 0.32), level: petLevel(id), gear }) }; markBag();
+                if (gear === 'g-lamp') { home.innerHTML = PET_LAMP; home.firstChild.style.left = `${spot.half ? spot.half - spot.x + faceBox().left + faceBox().width / 2 - spot.half * 2 : -faceBox().width / 2 + 34}px`; }
+                petShown = { key, pet: makePet(home, id, { lane: spot.lane, x: spot.lane * (Math.random() < 0.5 ? -0.32 : 0.32), level: petLevel(id), gear }) }; markBag(); if (petOwe === id) { const { pet } = petShown; petOwe = ''; setTimeout(() => pet.soon(4), 1800); }
             }
-            home.classList.toggle('through', seasonOn === 'winter' && !petBag().length);
-            const today = petDay(); if (id === 'scarab') petShown.pet.ball(petLevel(id) < 2 || today.scarab1 ? 0.8 : 0.8 + 0.8 * Math.min(1, (rewardState().focus[rewardDay()] || 0) / 7200)); petShown.pet.sleep(isPaused || isPeeking());
+            home.classList.toggle('through', !onLine && seasonOn === 'winter' && !petBag().length);
+            const today = petDay(); if (id === 'scarab') petShown.pet.ball(petLevel(id) < 2 || today.scarab1 ? 0.8 : 0.8 + 0.8 * Math.min(1, (rewardState().focus[rewardDay()] || 0) / 7200)); petShown.pet.sleep(!onLine && (isPaused || isPeeking())); // 截止線相反：專注時全黑，休息時才醒著出現
         }
         function closeBag() { if (petBox) petBox.remove(); petBox = null; }
         function openBag() {
@@ -5587,7 +5604,7 @@ function isEffectActive(effectName) {
             const giftIcon = (part, r) => /焰$/.test(part) && FLAMES[streaks.indexOf(r) + 1] ? flameSvg(FLAMES[streaks.indexOf(r) + 1], 'gift-' + r.id) : /守護星/.test(part) ? '🛡️' : /專屬曲/.test(part) ? '🎵' : /星鯨$/.test(part) ? '🐋' : /券/.test(part) ? '🎟️' : '✨';
             const streakCard = (r, ready) => {
                 const days = metDays(), from = Math.floor((days) / 5) * 5, goal = r.every && r.best <= days ? from + r.every - from % r.every : r.best, span = Math.max(5, goal - from), did = Math.max(0, days - (goal - span));
-                return `<div class="streak-card ${ready ? 'ready' : ''}">${ready ? `<div class="look-row"><div><small>連勝獎勵</small><b>累積第 ${r.best} 天，可以領了</b></div><button class="rw-btn" data-rw="redeem" data-id="${r.id}">${rewardConfirm === r.id ? '確定？' : '領取'}</button></div>` : `<div class="look-row"><div><small>連勝獎勵</small><b>累積達標 ${days} 天</b></div><span>目前連勝 ${getStreak()} 天</span></div><div class="streak-dots">${Array.from({ length: span }, (_, i) => `<i class="${i < did ? 'on' : ''}"></i>`).join('')}</div><p>再達標 <b>${goal - days}</b> 天，可以領到：</p>`}<ul>${r.name.split(' ＋ ').map(part => `<li><i>${giftIcon(part, r)}</i><span>${part}<small>${giftUse(part)}</small></span></li>`).join('')}</ul>${ready ? '' : '<p class="streak-how">當天專注滿 1 小時就算達標，漏掉幾天也不會歸零。</p>'}</div>`;
+                return `<div class="streak-card ${ready ? 'ready' : ''}">${ready ? `<div class="look-row"><div><small>連勝獎勵</small><b>累積第 ${r.best} 天，可以領了</b></div><button class="rw-btn" data-rw="redeem" data-id="${r.id}">${rewardConfirm === r.id ? '確定？' : '領取'}</button></div>` : `<div class="look-row"><div><small>連勝獎勵</small><b>累積達標 ${days} 天</b></div><span>目前連勝 ${getStreak()} 天</span></div><p class="streak-how two"><span><b>累積</b>總共達標幾天，漏掉不歸零，獎勵看這個</span><span><b>連勝</b>連續達標幾天，漏掉就重新算</span></p><div class="streak-dots">${Array.from({ length: span }, (_, i) => `<i class="${i < did ? 'on' : ''}"></i>`).join('')}</div><p>再達標 <b>${goal - days}</b> 天，可以領到：</p>`}<ul>${r.name.split(' ＋ ').map(part => `<li><i>${giftIcon(part, r)}</i><span>${part}<small>${giftUse(part)}</small></span></li>`).join('')}</ul>${ready ? '' : '<p class="streak-how">當天專注滿 1 小時就算達標。</p>'}</div>`;
             };
             const row = (g) => {
                 const left = g.items.filter(i => !hasLook(i.id)), own = g.items.filter(i => i.cost);
