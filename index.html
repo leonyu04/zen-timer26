@@ -1123,12 +1123,12 @@
                 </div>
                 <p class="env-note" id="remind-note" style="margin-top:8px;"></p>
 
-                <div class="set-label">雲端備份（用自己的 Google 帳號）</div>
+                <div class="set-label">自動備份（用自己的 Google 帳號）</div>
                 <div class="set-row" id="cloud-row">
-                    <button class="panel-btn" onclick="backupToGoogleDrive()">↑ 備份到雲端</button>
-                    <button class="panel-btn" onclick="restoreFromGoogleDrive()">↓ 從雲端還原</button>
+                    <button class="panel-btn" id="cloud-main">用 Google 登入</button>
+                    <button class="panel-btn" id="cloud-side">還原舊的硬碟備份</button>
                 </div>
-                <div class="ctl-line first" style="margin-top:12px;"><span>自動同步</span><button class="ctl-switch" id="auto-backup">關</button></div>
+                <div class="ctl-line first" id="cloud-line" style="margin-top:12px;"><span>自動備份</span><button class="ctl-switch" id="auto-backup">關</button></div>
                 <p class="env-note" id="sync-note" style="margin-top:8px;"></p>
 
                 <div class="set-label">禮包碼</div>
@@ -1159,8 +1159,8 @@
                         <li><strong>連勝：</strong>每天專注滿 1 小時就算 1 天，早上 6 點換日。點左側的天數可重看火焰動畫。獎勵看的是累積達標：總共達標幾天，漏掉不歸零，所以會比連勝多，每 5 天一份。</li>
                         <li><strong>任務：</strong>今天每進入一個階段送一個寶箱：流螢、稀有螢火蟲是叢林寶箱，星空、流星雨是星空寶箱，星鯨是星鯨寶箱，在左側「獎勵」的「領取」打開。寶箱先泛白光，點 3 下，每一下都可能往上升一級：藍、粉紫、金，第 4 下打開。每箱都有白色的基本獎，光的顏色是裡面最好的獎：藍色稀有、粉紫史詩、金色傳奇。每週任務送每週寶箱，光直接從藍色開始，星期一早上 6 點重新開始。</li>
                         <li><strong>任務管理：</strong>左側可新增專注科目，長按即可拖曳排序。</li>
-                        <li><strong>系統防護：</strong>重整不漏秒，圖鑑與時數皆可備份至雲端。</li>
-                        <li><strong>多台裝置：</strong>每台先備份或還原過一次，之後打開會先看雲端有沒有更新的，暫停或結束時傳上去。兩台都有新紀錄時會合在一起，合不起來才問你。沒網路時照常使用。</li>
+                        <li><strong>自動備份：</strong>在上方「自動備份」用 Google 登入一次就好，之後會自己備份。打開或回到畫面時先拿最新的，暫停和離開時馬上存，一直開著也會每幾分鐘存一次。只有你自己讀得到。</li>
+                        <li><strong>多台裝置：</strong>每台用同一個 Google 帳號登入一次，之後就會接著用。兩台都有新紀錄時會合在一起，合不起來才問你。沒網路時照常使用。</li>
                     </ul>
                     
                     <!-- 垂直時間軸 (Timeline) -->
@@ -1211,7 +1211,7 @@
                     </ul>
                     </div>
                 </details>
-                <div id="app-version">版本 v79・2026/12/25</div>
+                <div id="app-version">版本 v80・2026/12/25</div>
             </div>
         </div>
         <div class="rw-nav" id="rw-nav" hidden><button data-id="get">領取<i hidden></i></button><button data-id="shop">商店<i hidden></i></button><button data-id="mine">收藏<i hidden></i></button></div>
@@ -1412,7 +1412,7 @@
         const restoredFromCloud = (() => {
             let data; try { data = JSON.parse(localStorage.getItem('zenRestore')); } catch (e) {}
             localStorage.removeItem('zenRestore'); if (!data) return false;
-            const keepLocal = ['zenLiteSky', 'zenLiteMusic', 'zenReminder', 'zenNotif', 'zenTour', 'zenBoardAuth', 'zenAutoBackup', 'zenAutoMark', 'zenSyncBase', 'zenSyncSent', 'zenCloudPass', ...(localStorage.getItem('zenBoardAuth') ? ['zenBoard'] : [])].filter(key => localStorage.getItem(key) !== null); // 和裝置有關的設定，這台設過就保留
+            const keepLocal = ['zenLiteSky', 'zenLiteMusic', 'zenReminder', 'zenNotif', 'zenTour', 'zenBoardAuth', 'zenAutoBackup', 'zenAutoMark', 'zenSyncBase', 'zenSyncSent', 'zenCloudPass', 'zenCloud', 'zenCloudMemo', 'zenCloudDev', 'zenCloudOld', 'zenCloudLast', 'zenBoardIn', ...(localStorage.getItem('zenBoardAuth') ? ['zenBoard'] : [])].filter(key => localStorage.getItem(key) !== null); // 和裝置有關的設定，這台設過就保留
             let next = data.storage;
             if (next) Object.keys(localStorage).filter(key => key.startsWith('zen') && !keepLocal.includes(key)).forEach(key => localStorage.removeItem(key));
             else { // 舊版備份只有部分欄位：有的換上，沒有的保留這台原本的
@@ -1588,15 +1588,16 @@ if (savedTimerMode) {
         // 排行榜的共用資料庫（Firebase）。空著的時候排行榜只顯示自己
         const BOARD = { key: 'AIzaSyCpU0VpK_MT2RO86RNjDj8HSAuVBZda67E', db: 'https://moneysaver-5ccc5-default-rtdb.firebaseio.com' };
 
-        const BACKUP_SKIP = ['zenRestore', 'zenSync', 'zenBoardAuth', 'zenAutoBackup', 'zenAutoMark', 'zenSyncBase', 'zenSyncSent', 'zenCloudPass']; // 只跟這台裝置有關，不進備份
+        const BACKUP_SKIP = ['zenRestore', 'zenSync', 'zenBoardAuth', 'zenAutoBackup', 'zenAutoMark', 'zenSyncBase', 'zenSyncSent', 'zenCloudPass', 'zenCloud', 'zenCloudMemo', 'zenCloudDev', 'zenCloudOld', 'zenCloudLast', 'zenBoardIn']; // 只跟這台裝置有關，不進備份
         function backupSummary() { return `連勝 ${getStreak()} 天、今天 ${Math.floor(totalDailySecondsGlobal / 60)} 分鐘、收藏 ${Object.values(meteorCollection).reduce((sum, n) => sum + n, 0)} 個`; }
         function shortTime(stamp) { const d = new Date(stamp); return `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; }
         // 記住這台裝置最後一次和雲端一致是哪一份，才看得出另一台是不是更新過
         function lastSync() { return parseInt(localStorage.getItem('zenSync')) || 0; }
         function markSync(stamp) { localStorage.setItem('zenSync', stamp); showSyncNote(); }
         function showSyncNote() {
-            const on = autoBackupOn(), note = autoAsk === 'conflict' ? '\n兩台都有新紀錄，自動同步先停著，等你選要用哪一份' : autoAsk === 'login' ? '\n按一下「同步」，就會拿到其他裝置的最新進度' : '';
-            document.getElementById('sync-note').innerText = lastSync() ? `這台上次與雲端同步：${shortTime(lastSync())}${on ? note : ''}` : '時數、收藏、獎勵、四季與設定，都存進你的雲端硬碟。備份過一次之後，就會自動同步';
+            const on = autoBackupOn(), note = autoAsk === 'conflict' ? '\n兩台都有新紀錄，自動同步先停著，等你選要用哪一份' : autoAsk === 'login' && fireOn() ? '\n登入過期了，再登入一次就會繼續' : '';
+            document.getElementById('sync-note').innerText = fireOn() ? `${lastSync() ? `上次備份：${shortTime(lastSync())}` : '還沒備份過'}${on ? note || '\n打開時先拿最新的，暫停和離開時馬上存，不用自己按' : '\n自動備份關著'}` : '登入一次就好，之後時數、收藏、獎勵和設定都會自動備份，換裝置也會接著用。備份只有你自己讀得到，也不會因此加入排行榜。' + (lastSync() ? '\n以前存在雲端硬碟的備份會自動搬過來，原本那份也會留著。' : '');
+            document.getElementById('cloud-main').innerText = !fireOn() ? '用 Google 登入' : autoAsk === 'login' ? '重新登入' : '立即備份'; document.getElementById('cloud-side').innerText = fireOn() ? '登出' : '還原舊的硬碟備份'; document.getElementById('cloud-line').style.display = fireOn() ? '' : 'none';
             const button = document.getElementById('auto-backup'); button.innerText = on ? '開' : '關'; button.classList.toggle('active', on);
         }
         // 這個程式存的資料名稱都以 zen 開頭，整包帶走，以後新增的項目也不會漏
@@ -1605,15 +1606,15 @@ if (savedTimerMode) {
             const storage = {}; for (const key of Object.keys(localStorage).sort()) if (key.startsWith('zen') && !BACKUP_SKIP.includes(key)) storage[key] = localStorage.getItem(key);
             return { version: 2, timestamp: Date.now(), storage, summary: backupSummary() };
         }
-        async function sendBackup(token, data) { localStorage.setItem('zenSyncSent', JSON.stringify({ timestamp: data.timestamp, storage: data.storage })); await uploadFileToDrive(token, new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' })); autoAsk = ''; rememberSync(data.timestamp, data.storage); hideCloudAsk(); }
+        async function sendBackup(token, data, expect = lastSync()) { if (fireOn()) { await fireSend(token, data, expect); return; } localStorage.setItem('zenSyncSent', JSON.stringify({ timestamp: data.timestamp, storage: data.storage })); await uploadFileToDrive(token, new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' })); autoAsk = ''; rememberSync(data.timestamp, data.storage); hideCloudAsk(); }
         // 登入 Google。通行證約 1 小時，記在這台裝置，1 小時內重開不用再按；過期後 Google 規定要由使用者按一下才能換新的
         let cloudPass = null; try { cloudPass = JSON.parse(localStorage.getItem('zenCloudPass')); } catch (e) {}
         function setPass(pass) { cloudPass = pass; if (pass) localStorage.setItem('zenCloudPass', JSON.stringify(pass)); else localStorage.removeItem('zenCloudPass'); }
-        function cloudLogin(then) {
+        function cloudLogin(then, scope = SCOPES) {
             if (!window.google) { showTextToast('Google 登入還沒載入，請確認網路後再試', 3000); return; }
-            google.accounts.oauth2.initTokenClient({ client_id: CLIENT_ID, scope: SCOPES, error_callback: () => showTextToast('沒有完成登入，這台的資料沒有變動', 3000), callback: (response) => {
+            google.accounts.oauth2.initTokenClient({ client_id: CLIENT_ID, scope, error_callback: () => showTextToast('沒有完成登入，這台的資料沒有變動', 3000), callback: (response) => {
                 if (response.error !== undefined) { showTextToast('❌ 授權失敗', 2500); return; }
-                setPass({ token: response.access_token, until: Date.now() + ((parseInt(response.expires_in) || 3600) - 120) * 1000 }); then(cloudPass.token);
+                setPass({ token: response.access_token, until: Date.now() + ((parseInt(response.expires_in) || 3600) - 120) * 1000 }); then(cloudPass.token, response.scope || scope);
             } }).requestAccessToken({ prompt: '' });
         }
 
@@ -1719,12 +1720,90 @@ if (savedTimerMode) {
             return { storage: out, work };
         }
 
+        // ===== 備份存在 Firebase =====
+        // backup/自己的 uid：{ t 這一份的時間戳記, b 上一份的時間戳記, d 整包資料 }。規則只讓 b 等於雲端現在的 t 時寫入，所以兩台同時存也不會互相蓋掉
+        // 只需要登入一次：通行證由 boardLogin 自己續期，和排行榜共用登入，但不會因此出現在排行榜上。zenCloud 記著用的是哪個帳號
+        // d 裡的 seen：每台裝置最後存成功的是哪一份。關掉網頁那一刻存的常常等不到回覆，下次靠這個知道其實存進去了，才不會重複加
+        // d 裡的 seed：從雲端硬碟搬過來的是哪一份
+        const fireOn = () => !!BOARD.db && !!localStorage.getItem('zenCloud');
+        const fireUrl = (id, path = '') => `${BOARD.db.replace(/\/+$/, '')}/backup/${localStorage.getItem('zenCloud') || boardAuth.uid}${path}.json?auth=${id}`;
+        const fireMemo = () => { try { return { seen: {}, seed: 0, ...JSON.parse(localStorage.getItem('zenCloudMemo')) }; } catch (e) { return { seen: {}, seed: 0 }; } };
+        function fireDev() { let dev = localStorage.getItem('zenCloudDev'); if (!dev) localStorage.setItem('zenCloudDev', dev = Math.random().toString(36).slice(2, 10)); return dev; }
+        let fireLast = null; // 上次抓下來的那一份，沒變就不用再抓一次
+        async function fireGet(id, known) { // 先只看時間戳記，不一樣才抓整包
+            const t = await boardJson(fireUrl(id, '/t')); if (!t) return null; if (t === known) return { timestamp: t, same: true };
+            if (!fireLast || fireLast.timestamp !== t) { const row = await boardJson(fireUrl(id)); if (!row) return null; fireLast = { ...JSON.parse(row.d), timestamp: row.t }; }
+            localStorage.setItem('zenCloudMemo', JSON.stringify({ seen: fireLast.seen || {}, seed: fireLast.seed || 0 })); return fireLast;
+        }
+        async function firePut(id, data, expect) {
+            const body = JSON.stringify({ t: data.timestamp, b: expect || 0, d: JSON.stringify(data) }), keepalive = new Blob([body]).size < 60000; // keepalive：關掉網頁也會送完，瀏覽器限制 64 KB
+            try { await boardJson(fireUrl(id) + '&print=silent', { method: 'PUT', keepalive, body }); }
+            catch (err) { if (err.status === 401 && (await boardJson(fireUrl(id, '/t')) || 0) !== (expect || 0)) err.moved = true; throw err; } // 別台剛剛先存了
+        }
+        // half：這台正在忙、還不能換上合好的資料，先把合好的那份存上去，別台才拿得到這台的新紀錄；這台下次再從 mine 接著合
+        async function fireSend(id, data, expect, mine) {
+            const memo = fireMemo(), dev = fireDev(), stamp = Math.max(Date.now(), (memo.seen[dev] || 0) + 1, (expect || 0) + 1), next = { seen: { ...memo.seen, [dev]: stamp }, seed: memo.seed };
+            localStorage.setItem('zenSyncSent', JSON.stringify({ timestamp: stamp, storage: mine || data.storage, half: !!mine })); data = { ...data, timestamp: stamp, ...next }; await firePut(id, data, expect);
+            localStorage.setItem('zenCloudMemo', JSON.stringify(next)); fireLast = data; if (mine) { localStorage.setItem('zenSyncBase', JSON.stringify(mine)); localStorage.removeItem('zenSyncSent'); return; } autoAsk = ''; rememberSync(stamp, data.storage); hideCloudAsk();
+        }
+        function fireRecover(cloud) { // 上次存到一半被關掉：看雲端有沒有收到
+            let sent = null; try { sent = JSON.parse(localStorage.getItem('zenSyncSent')); } catch (e) {} localStorage.removeItem('zenSyncSent'); if (!sent || !cloud || cloud.same || !((cloud.seen || {})[fireDev()] >= sent.timestamp)) return;
+            if (!sent.half && cloud.timestamp === sent.timestamp) rememberSync(sent.timestamp, sent.storage); else localStorage.setItem('zenSyncBase', JSON.stringify(sent.storage));
+        }
+        // 用 Google 的通行證換 Firebase 的登入；已經有登入時，確認是同一個帳號
+        async function fireSignIn(token) {
+            const d = await boardJson(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithIdp?key=${BOARD.key}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ postBody: `access_token=${encodeURIComponent(token)}&providerId=google.com`, requestUri: location.origin, returnSecureToken: true }) });
+            const now = localStorage.getItem('zenCloud') || boardAuth && boardAuth.uid; if (now && now !== d.localId) throw Object.assign(new Error('other account'), { other: true }); keepBoardLogin(d.localId, d.refreshToken, d.idToken, d.expiresIn);
+        }
+        const signInTrouble = (err) => err.other ? '這台已經用另一個 Google 帳號登入了，請選同一個' : /OPERATION_NOT_ALLOWED/.test(err.why) ? 'Firebase 還沒啟用 Google 登入' : `登入沒有成功，請再試一次${err.why ? `（${err.why}）` : ''}`;
+        // 按「用 Google 登入」。以前存過雲端硬碟的，第一次順便把那份搬過來，這時才需要硬碟的權限
+        let cloudStarting = false;
+        function startCloud() {
+            if (cloudStarting) return; const last = localStorage.getItem('zenCloudLast'), move = !fireOn() && !last && lastSync() > 0;
+            if (boardAuth && !move) { joinCloud(null, '', false); return; } cloudLogin((token, scope) => joinCloud(token, scope, move), 'openid profile' + (move ? ' ' + SCOPES : ''));
+        }
+        async function joinCloud(token, scope, move) {
+            if (cloudStarting) return; cloudStarting = true;
+            try {
+                if (token) await fireSignIn(token); const id = await boardLogin(), uid = boardAuth.uid;
+                if (fireOn()) { setPass(null); autoAsk = ''; cloudStarting = false; showSyncNote(); syncNow('tap'); return; } // 只是登入過期
+                let cloud; try { cloud = await fireGet(id); } catch (err) { if (err.status === 401) err.rules = true; throw err; }
+                if (!cloud && move) {
+                    if (!scope.includes('drive.file')) { showTextToast('請勾選雲端硬碟的權限，才能把以前的備份搬過來', 5000); cloudStarting = false; setPass(null); return; }
+                    const old = await downloadFileFromDrive(token); if (old && old.storage) { cloud = { ...old, seen: {}, seed: old.timestamp }; try { await firePut(id, cloud, 0); } catch (err) { if (err.status === 401 && !err.moved) err.rules = true; throw err; } fireLast = cloud; localStorage.setItem('zenCloudMemo', JSON.stringify({ seen: {}, seed: old.timestamp })); }
+                }
+                const known = lastSync() > 0 && !!cloud && (localStorage.getItem('zenCloudLast') === uid || lastSync() <= (cloud.seed || 0)); // 雲端那份是不是從這台認得的那份接下來的
+                localStorage.setItem('zenCloud', uid); localStorage.removeItem('zenCloudOld'); localStorage.removeItem('zenCloudLast'); localStorage.removeItem('zenAutoBackup'); setPass(null); autoAsk = '';
+                if (!known) { localStorage.removeItem('zenSyncBase'); localStorage.removeItem('zenSyncSent'); localStorage.setItem('zenSync', 0); }
+                if (!cloud) { try { await sendBackup(id, packBackup(), 0); } catch (err) { if (err.status === 401 && !err.moved) { localStorage.removeItem('zenCloud'); err.rules = true; } throw err; } showTextToast('☁️ 備份好了，之後都會自動備份', 3500); }
+                else if (known) syncNow('tap'); else if (isBlank()) { takeCloud(cloud); return; } else { autoAsk = 'conflict'; document.getElementById('drawer').classList.remove('open'); showCloudAsk(); }
+            } catch (err) {
+                console.error(err); if (err.rules) localStorage.setItem('zenCloudOld', '1'); const drive = err.rules && token && scope.includes('drive.file'); if (!drive) setPass(null);
+                showTextToast(err.rules ? `Firebase 規則還沒更新，貼好之後再登入一次${drive ? '。這次先照舊存到雲端硬碟' : ''}` : err.moved ? '別台裝置剛剛也在備份，請再按一次' : err instanceof TypeError ? '現在連不上，請確認網路後再試' : signInTrouble(err), 6000); if (drive) { autoAsk = ''; setTimeout(() => syncNow('auto'), 0); }
+            }
+            cloudStarting = false; showSyncNote();
+        }
+        const isBlank = () => !Object.values(rewardState().focus || {}).some(n => n > 0) && !subjects.some(s => s.totalSeconds > 0) && !Object.keys(rewardState().owned || {}).length; // 還沒用過的裝置，直接換上雲端那份
+        function takeCloud(cloud) { rememberSync(cloud.timestamp, cloud.storage); localStorage.setItem('zenRestore', JSON.stringify(cloud)); location.reload(); }
+        // 合不起來時由他選：用雲端的，或用這台的
+        async function chooseCloud(up) {
+            try {
+                const id = await boardLogin(), cloud = await fireGet(id), data = packBackup(); if (!cloud) { await sendBackup(id, data, 0); return; }
+                if (!confirm(`${up ? '要用這台的資料蓋掉雲端嗎？' : '要用雲端的備份取代這台裝置的資料嗎？'}\n\n雲端（${shortTime(cloud.timestamp)}）：${cloud.summary || '備份'}\n這台：${data.summary}`)) { showTextToast('已取消，兩邊的資料都沒有變動', 3000); return; }
+                if (up) { await sendBackup(id, data, cloud.timestamp); showTextToast('☁️ 已改用這台的資料', 3000); } else takeCloud(cloud);
+            } catch (err) { console.error(err); showTextToast(err.moved ? '別台裝置剛剛又更新了，請再選一次' : '連不上雲端，請稍後再試', 3500); }
+        }
+        function stopCloud() {
+            if (!confirm('要登出自動備份嗎？\n\n雲端的備份會留著，這台的資料也不受影響，只是不會再自動更新。')) return;
+            localStorage.setItem('zenCloudLast', localStorage.getItem('zenCloud')); localStorage.removeItem('zenCloud'); localStorage.setItem('zenAutoBackup', 'off'); if (!board.on) { boardAuth = boardToken = null; localStorage.removeItem('zenBoardAuth'); } autoAsk = ''; hideCloudAsk(); showSyncNote(); showTextToast('已登出，這台不會再自動備份', 3000);
+        }
+
         // ===== 自動同步 =====
-        // 手動備份或還原過一次之後才開始。打開、回到畫面時先看雲端有沒有更新的；暫停、結束、離開時把新紀錄傳上去；一直開著就每 30 分鐘看一次。
+        // 登入之後就開始。打開、回到畫面時先看雲端有沒有更新的；暫停、結束、離開時把新紀錄傳上去；一直開著就每 5 分鐘看一次，有變動才傳。
         // 絕不默默蓋掉任何一邊：只有一邊有新紀錄就用那一邊，兩邊都有就合起來，合不起來才停下來問。計時進行中不換資料
-        const AUTO_EVERY = 30 * 60 * 1000, CLOUD_WAIT = 8000;
+        const AUTO_EVERY = 5 * 60 * 1000, ASK_AGAIN = 30 * 60 * 1000, CLOUD_WAIT = 8000;
         let syncBusy = false, syncAgain = '', syncSeen = 0, syncPending = false, autoAskHidden = 0, wasFocusing = false, focusedHere = false;
-        function autoBackupOn() { return lastSync() > 0 && localStorage.getItem('zenAutoBackup') !== 'off'; }
+        function autoBackupOn() { return (fireOn() || lastSync() > 0) && localStorage.getItem('zenAutoBackup') !== 'off'; }
         function backupMark(data, all) { // 只看真正的紀錄和設定；計時到一半的進度、和裝置有關的設定不算，兩台才不會一直互傳。圖鑑累計光開著也會多幾隻，跟著下次一起傳就好（all 時才算進去）
             const text = JSON.stringify(Object.keys(data.storage).filter(k => !TIMER_KEYS.includes(k) && !DEVICE_KEYS.includes(k) && (all || k !== 'zenMeteorCollection')).sort().map(k => { try { return [k, sortKeys(JSON.parse(data.storage[k]))]; } catch (e) { return [k, data.storage[k]]; } })); let h = 0; for (let i = 0; i < text.length; i++) h = (h * 31 + text.charCodeAt(i)) | 0; return `${text.length}.${h}`;
         }
@@ -1733,46 +1812,49 @@ if (savedTimerMode) {
         function showCloudAsk() {
             const box = document.getElementById('cloud-ask');
             if (!autoAsk || !autoBackupOn() || !isCalm() || Date.now() < autoAskHidden) { hideCloudAsk(); return; } if (box.classList.contains('show') && box.dataset.why === autoAsk) return;
-            box.dataset.why = autoAsk; box.innerHTML = autoAsk === 'login' ? '<span>☁️ 和其他裝置同步進度</span><button data-cloud="sync">同步</button><button data-cloud="later" aria-label="晚點再說">×</button>'
+            box.dataset.why = autoAsk; box.innerHTML = autoAsk === 'login' ? '<span>☁️ 登入一次，之後自動備份</span><button data-cloud="sync">登入</button><button data-cloud="later" aria-label="晚點再說">×</button>'
                 : '<span>兩台都有新紀錄，要用哪一份？</span><button data-cloud="restore">用雲端的</button><button data-cloud="backup">用這台的</button><button data-cloud="later" aria-label="晚點再說">×</button>'; box.classList.add('show');
         }
         // 現在可不可以換上新資料（會重新整理一次）：沒在計時、沒打開任何面板，也不是專注到一半的暫停
         function canSwap() { return isCalm() && !until && !(focusedHere && (timerSeconds > 0 || overtimeSeconds > 0)) && !/^(INPUT|TEXTAREA)$/.test((document.activeElement || {}).tagName); }
-        function rememberSync(stamp, storage) { localStorage.setItem('zenSyncBase', JSON.stringify(storage)); localStorage.setItem('zenAutoMark', backupMark({ storage })); markSync(stamp); }
+        function rememberSync(stamp, storage) { localStorage.removeItem('zenSyncSent'); localStorage.setItem('zenSyncBase', JSON.stringify(storage)); localStorage.setItem('zenAutoMark', backupMark({ storage })); markSync(stamp); }
         const within = (job) => Promise.race([job, new Promise((ok, no) => setTimeout(() => no(new Error('timeout')), CLOUD_WAIT))]);
         async function syncNow(why) {
             if (!autoBackupOn() || autoAsk === 'conflict') return; if (syncBusy) { syncAgain = why; return; }
             const tapped = why === 'tap', leaving = why === 'leave'; if (!leaving) rollDayIfNeeded(); let data = packBackup();
             const changed = backupMark(data) !== localStorage.getItem('zenAutoMark'); if ((leaving || why === 'pause') && !changed && !syncPending) return;
-            if (!cloudPass || cloudPass.until < Date.now()) { autoAsk = 'login'; showSyncNote(); showCloudAsk(); return; }
+            const fire = fireOn(); if (fire && (leaving || why === 'pause') && !syncPending && lastSync() && boardToken && Date.now() < boardToken.until + 240000 && !localStorage.getItem('zenSyncSent')) { // 正要離開：不先看雲端，直接送。別台要是先存過，規則會擋下來，下次打開再合
+                syncBusy = true; try { await sendBackup(boardToken.id, data); } catch (err) { console.error(err); if (err.moved && !leaving) syncAgain = 'auto'; } syncBusy = false; showSyncNote(); if (syncAgain) { const next = syncAgain; syncAgain = ''; syncNow(next); } return;
+            }
+            if (fire ? !boardAuth : !localStorage.getItem('zenCloudOld') || !cloudPass || cloudPass.until < Date.now()) { autoAsk = 'login'; showSyncNote(); showCloudAsk(); return; }
             syncBusy = true;
             try {
-                const cloud = await within(downloadFileFromDrive(cloudPass.token)); syncSeen = Date.now(); autoAsk = ''; hideCloudAsk(); syncPending = false; data = packBackup();
-                if (cloud && cloud.timestamp !== lastSync()) { let sent = null; try { sent = JSON.parse(localStorage.getItem('zenSyncSent')); } catch (e) {} if (sent && sent.timestamp === cloud.timestamp) rememberSync(sent.timestamp, sent.storage); } // 上次傳到一半被關掉，但其實傳成功了
+                const pass = fire ? await within(boardLogin()) : cloudPass.token, cloud = await within(fire ? fireGet(pass, lastSync()) : downloadFileFromDrive(pass)); syncSeen = Date.now(); autoAsk = ''; hideCloudAsk(); syncPending = false; data = packBackup();
+                if (fire) fireRecover(cloud); else if (cloud && cloud.timestamp !== lastSync()) { let sent = null; try { sent = JSON.parse(localStorage.getItem('zenSyncSent')); } catch (e) {} if (sent && sent.timestamp === cloud.timestamp) rememberSync(sent.timestamp, sent.storage); } // 上次傳到一半被關掉，但其實傳成功了
                 if (!cloud || cloud.timestamp === lastSync()) {
-                    if (backupMark(data) !== localStorage.getItem('zenAutoMark')) await sendBackup(cloudPass.token, data); else if (cloud && cloud.storage && !localStorage.getItem('zenSyncBase')) localStorage.setItem('zenSyncBase', JSON.stringify(cloud.storage));
+                    if (backupMark(data) !== localStorage.getItem('zenAutoMark')) await sendBackup(pass, data); else if (cloud && cloud.storage && !localStorage.getItem('zenSyncBase')) localStorage.setItem('zenSyncBase', JSON.stringify(cloud.storage));
                     if (tapped) showTextToast('☁️ 已經是最新的了', 2500);
                 } else {
                     let base = null; try { base = JSON.parse(localStorage.getItem('zenSyncBase')); } catch (e) {}
                     const plan = mergeStorage(base, data.storage, cloud.storage);
                     if (!plan) { if (!isPaused) syncPending = true; else autoAsk = 'conflict'; }
-                    else if (backupMark(plan, true) === backupMark(data, true)) { rememberSync(cloud.timestamp, cloud.storage); if (backupMark(data) !== backupMark(cloud)) await sendBackup(cloudPass.token, data); }
+                    else if (backupMark(plan, true) === backupMark(data, true)) { rememberSync(cloud.timestamp, cloud.storage); if (backupMark(data) !== backupMark(cloud)) await sendBackup(pass, data); }
                     else if (canSwap()) {
                         rememberSync(cloud.timestamp, cloud.storage); localStorage.setItem('zenRestore', JSON.stringify({ version: 2, timestamp: cloud.timestamp, storage: plan.storage }));
                         sessionStorage.setItem('zenSyncTold', plan.work ? '☁️ 兩台的紀錄合在一起了' : '☁️ 已換成最新的進度'); location.reload(); return;
-                    } else syncPending = true; // 正在忙：等計時結束、面板關上再換
+                    } else { syncPending = true; if (fire && plan.work) await fireSend(pass, { version: 2, storage: plan.storage, summary: data.summary }, cloud.timestamp, data.storage); } // 正在忙：等計時結束、面板關上再換；這台的新紀錄先存上去
                 }
-            } catch (err) { console.error(err); if (err.status === 401 || err.status === 403) { setPass(null); autoAsk = 'login'; } else if (tapped) showTextToast('連不上雲端，先用這台的資料', 3000); } // 沒網路就用這台的，下次再試
+            } catch (err) { console.error(err); if (fire) { if (!boardAuth) autoAsk = 'login'; else if (err.moved) syncAgain = syncAgain || 'auto'; else if (tapped) showTextToast(err.status === 401 ? '資料庫不讓備份寫入，請確認規則已經貼上並發布' : '連不上雲端，先用這台的資料', 4000); } else if (err.status === 401 || err.status === 403) { setPass(null); autoAsk = 'login'; } else if (tapped) showTextToast('連不上雲端，先用這台的資料', 3000); } // 沒網路就用這台的，下次再試
             syncBusy = false; showSyncNote(); showCloudAsk(); if (syncAgain) { const next = syncAgain; syncAgain = ''; syncNow(next); }
         }
         setInterval(() => {
             if (!isPaused) wasFocusing = focusedHere = true; else if (wasFocusing) { wasFocusing = false; syncNow('pause'); }
-            if (syncPending && canSwap() && Date.now() - syncSeen > 15000 || Date.now() - Math.max(syncSeen, syncOpened) > AUTO_EVERY && !document.hidden) { syncOpened = Date.now(); syncNow('auto'); }
+            if (syncPending && canSwap() && Date.now() - syncSeen > 15000 || Date.now() - Math.max(syncSeen, syncOpened) > AUTO_EVERY && (!document.hidden || !isPaused)) { syncOpened = Date.now(); syncNow('auto'); }
             showCloudAsk();
         }, 5000);
         let syncOpened = Date.now();
         setTimeout(() => { const told = sessionStorage.getItem('zenSyncTold'); if (told) { sessionStorage.removeItem('zenSyncTold'); showTextToast(told, 3500); } syncNow('open'); }, 0);
-        document.addEventListener('visibilitychange', () => { if (document.hidden) syncNow('leave'); else if (Date.now() - syncSeen > 60000) syncNow('back'); });
+        document.addEventListener('visibilitychange', () => { if (document.hidden) syncNow('leave'); else if (Date.now() - syncSeen > (fireOn() ? 3000 : 60000)) syncNow('back'); });
         window.addEventListener('online', () => syncNow('back'));
 
         // 上傳檔案至 Google 雲端硬碟
@@ -1857,13 +1939,16 @@ if (savedTimerMode) {
         }
 
         document.getElementById('auto-backup').addEventListener('click', () => {
-            if (!lastSync()) { showTextToast('先按一次「備份到雲端」，之後就會自動同步', 3500); return; }
             localStorage.setItem('zenAutoBackup', autoBackupOn() ? 'off' : 'on'); showSyncNote(); if (autoBackupOn()) syncNow('open'); else hideCloudAsk();
         });
         document.getElementById('cloud-ask').addEventListener('click', (e) => {
-            e.stopPropagation(); const what = (e.target.closest('button') || { dataset: {} }).dataset.cloud; if (!what) return; hideCloudAsk(); autoAskHidden = Date.now() + (what === 'later' ? AUTO_EVERY : what === 'sync' ? 5000 : 60000);
-            if (what === 'sync') cloudLogin(() => syncNow('tap')); else if (what === 'backup') backupToGoogleDrive(); else if (what === 'restore') restoreFromGoogleDrive();
+            e.stopPropagation(); const what = (e.target.closest('button') || { dataset: {} }).dataset.cloud; if (!what) return; hideCloudAsk(); autoAskHidden = Date.now() + (what === 'later' ? ASK_AGAIN : what === 'sync' ? 5000 : 60000);
+            if (what === 'sync') startCloud(); else if (what === 'backup') fireOn() ? chooseCloud(true) : backupToGoogleDrive(); else if (what === 'restore') fireOn() ? chooseCloud(false) : restoreFromGoogleDrive();
         });
+        document.getElementById('cloud-main').addEventListener('click', () => {
+            if (!fireOn() || !boardAuth || autoAsk === 'login') startCloud(); else if (autoAsk === 'conflict') showTextToast('兩台都有新紀錄，關上這一欄就能選要用哪一份', 4000); else if (!autoBackupOn()) { localStorage.removeItem('zenAutoBackup'); showSyncNote(); syncNow('tap'); } else syncNow('tap');
+        });
+        document.getElementById('cloud-side').addEventListener('click', () => { if (fireOn()) stopCloud(); else restoreFromGoogleDrive(); });
 
         // 🎁 兌換碼處理邏輯（含 ZEN666 每日限領 3 次限制）
         function redeemCode() {
@@ -4445,7 +4530,7 @@ function isEffectActive(effectName) {
             { title: '和朋友一起讀', open: 'board', at: ['#drawer-nav [data-view=board]'], text: '排行榜看得到彼此本週和今天專注多久、最常在什麼時段出沒、現在是專注還是休息。名次看本週累積，前三名星期一會得到一個小木箱。想加入再加入，正在做的事也可以隱藏。' },
             { title: '依習慣調整', open: 'settings', at: ['.set-chips', '.remind-row'], text: '手機會卡就打開「簡化星空」，聲音斷斷續續就打開「簡化音樂音效」。怕忘記的話，可以設定每天幾點提醒你。' },
             ...(window.documentPictureInPicture ? [{ title: '放一個小時鐘在桌面', open: 'settings', at: ['#widget-entry'], text: '打開後會浮在其他視窗上面，看得到時間、今日時數和連勝。拉扁變細條，拉窄變水瓶。這個網頁可以縮小，但不要關掉。' }] : []),
-            { title: '備份到自己的帳號', open: 'settings', at: ['#cloud-row', '#sync-note'], text: '時數、收藏、獎勵和設定，全部存進你自己的 Google 雲端硬碟。另一台按一次還原，之後兩台會自動同步：打開時先拿最新的，暫停或結束時傳上去。隔一陣子再打開，要點一下「同步」。' },
+            { title: '登入一次，自動備份', open: 'settings', at: ['#cloud-row', '#sync-note'], text: '用 Google 登入一次，時數、收藏、獎勵和設定就會自動備份，只有你自己讀得到。另一台也用同一個帳號登入，就會接著用：打開時先拿最新的，暫停或離開時馬上存。' },
             { title: '右上角：控制台', open: 'right', at: ['#theme-drawer .ctl-card'], text: '調整音量、試聽特效音。當天讀滿 240 分鐘，還能自己搭配夜空、背光和遇見過的季節。' },
             { title: '其他的，留給你發現', text: '有些東西只在專注時出現，圖鑑只留影子。第一次遇見會送寶箱，越稀有越好。<br>節日快到的時候，記得來坐滿一小時。換季的那一天，也回來看看。<br>一口氣走到底的人，和離開後又回來的人，遇見的也不一樣。<p style="margin-top:10px; font-size:12px; color:#857d70;">想再看一次：左上角 → 設定 → 重看導覽</p>' }
         ];
@@ -7032,7 +7117,7 @@ function boardMine() {
 }
 async function boardJson(url, options) { const res = await fetch(url, options), data = await res.json().catch(() => null); if (!res.ok) throw Object.assign(new Error('board ' + res.status), { status: res.status, why: String(data && data.error && (data.error.message || data.error) || res.status).slice(0, 60) }); return data; }
 async function boardLogin() { // 一小時換一次通行證；登入過期就請他重新按一次
-    if (boardToken && boardToken.until > Date.now()) return boardToken.id;
+    if (boardToken && boardToken.until > Date.now() + 360000) return boardToken.id; // 提早 6 分鐘換，離開時才來得及直接送
     try {
         const d = await boardJson(`https://securetoken.googleapis.com/v1/token?key=${BOARD.key}`, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: `grant_type=refresh_token&refresh_token=${encodeURIComponent(boardAuth.refresh)}` });
         keepBoardLogin(d.user_id, d.refresh_token, d.id_token, d.expires_in);
@@ -7055,6 +7140,7 @@ async function syncBoard() {
     if (!board.on || !boardLinked() || boardBusy) return; boardBusy = true; boardLast = Date.now();
     try {
         const id = await boardLogin(), uid = boardAuth.uid, mine = boardMine(), old = await boardJson(boardUrl('/' + uid, id)), fresh = old && Date.now() - old.u < BOARD_STALE;
+        if (!old && localStorage.getItem('zenBoardIn') === uid) { boardBusy = false; dropBoard(); return; } // 在別台退出了，這台也跟著退出
         const real = boardTrue(old); if (real && old.d === mine.d && old.t > mine.t) { mine.x.w += old.t - mine.t; mine.t = old.t; } // 手機和電腦各記各的，取比較多的那台
         const week = weekOf(mine.d); if (real) mine.x = { w: Math.max(mine.x.w, boardWeek(old, week) || 0), l: Math.max(mine.x.l, boardWeek(old, week - 1) || 0) };
         const other = old && old.s === 'focus' && fresh && mine.s === 'rest' && String(old.v || '').replace(BOARD_HOURS, '').replace(BOARD_REAL, '') !== boardAuth.dev; // 另一台正在專注，這台只是開著：只更新暱稱和隱藏設定，其他留給那一台
@@ -7065,7 +7151,7 @@ async function syncBoard() {
             const forms = [mine, some, plain]; if (Date.now() >= boardPlain) boardForm = 0;
             for (;;) { try { await put(forms[boardForm]); break; } catch (err) { if (err.status !== 401 || boardForm === 2) throw err; boardForm++; boardPlain = Date.now() + 3600e3; } }
         }
-        boardSent = { ...mine, s: other ? 'other' : mine.s };
+        localStorage.setItem('zenBoardIn', uid); boardSent = { ...mine, s: other ? 'other' : mine.s };
         boardRows = await boardJson(boardUrl('', id)) || {}; boardNote = ''; settleBoard(uid);
     } catch (err) { console.error(err); boardNote = boardAuth ? err.status === 401 ? '資料庫不讓這筆資料寫入，請確認規則已經貼上並發布' : '現在連不上，10 分鐘內會自動再試' : '登入過期了，請重新登入'; }
     boardBusy = false; renderBoard();
@@ -7076,18 +7162,21 @@ function joinBoard() {
         if (response.error) { showTextToast('沒有加入排行榜', 2500); return; }
         try {
             const me = await boardJson('https://www.googleapis.com/oauth2/v3/userinfo', { headers: { Authorization: `Bearer ${response.access_token}` } });
-            if (boardReady()) { const d = await boardJson(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithIdp?key=${BOARD.key}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ postBody: `access_token=${encodeURIComponent(response.access_token)}&providerId=google.com`, requestUri: location.origin, returnSecureToken: true }) }); keepBoardLogin(d.localId, d.refreshToken, d.idToken, d.expiresIn); }
+            if (boardReady()) await fireSignIn(response.access_token); localStorage.removeItem('zenBoardIn');
             board = { ...board, on: true, name: me.name || '', photo: boardPhoto(me.picture), nick: board.nick || (me.name || '').slice(0, 20) }; saveBoard(); boardNote = ''; renderBoard(); syncBoard();
-        } catch (err) { console.error(err); showTextToast(/OPERATION_NOT_ALLOWED/.test(err.why) ? 'Firebase 還沒啟用 Google 登入' : `登入沒有成功，請再試一次${err.why ? `（${boardSafe(err.why)}）` : ''}`, 6000); }
+        } catch (err) { console.error(err); showTextToast(signInTrouble(err), 6000); }
     } }).requestAccessToken({ prompt: '' });
+}
+function dropBoard() { // 備份還在用同一個登入，就留著登入
+    board = { on: false, name: '', photo: '', nick: '', task: false }; boardSent = null; boardRows = {}; boardEditing = false; if (!fireOn()) { boardAuth = boardToken = null; localStorage.removeItem('zenBoardAuth'); } localStorage.removeItem('zenBoard'); localStorage.removeItem('zenBoardIn'); renderBoard();
 }
 async function leaveBoard() {
     if (!confirm('要退出排行榜嗎？\n\n你在排行榜上的資料會刪除，這台的時數和收藏不受影響。')) return;
     if (boardLinked()) {
-        try { const id = await boardLogin(); await boardJson(boardUrl('/' + boardAuth.uid, id), { method: 'DELETE' }); await boardJson(`https://identitytoolkit.googleapis.com/v1/accounts:delete?key=${BOARD.key}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ idToken: id }) }).catch(() => {}); }
+        try { const id = await boardLogin(); await boardJson(boardUrl('/' + boardAuth.uid, id), { method: 'DELETE' }); if (!fireOn()) await boardJson(`https://identitytoolkit.googleapis.com/v1/accounts:delete?key=${BOARD.key}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ idToken: id }) }).catch(() => {}); }
         catch (err) { console.error(err); showTextToast('現在連不上，資料還沒刪除，請稍後再試', 3500); return; }
     }
-    board = { on: false, name: '', photo: '', nick: '', task: false }; boardAuth = boardToken = boardSent = null; boardRows = {}; boardEditing = false; localStorage.removeItem('zenBoardAuth'); localStorage.removeItem('zenBoard'); renderBoard(); showTextToast('已退出，排行榜上的資料刪除了', 3000);
+    dropBoard(); showTextToast('已退出，排行榜上的資料刪除了', 3000);
 }
 function boardTime(sec) { const m = Math.floor(sec / 60), h = Math.floor(m / 60); return h ? `${h}<small>小時</small>${m % 60 ? ` ${m % 60}<small>分</small>` : ''}` : `${m}<small>分鐘</small>`; }
 function boardToday(row) { return row.d === rewardDay() ? Math.max(0, Math.min(86400, +row.t || 0)) : 0; }
