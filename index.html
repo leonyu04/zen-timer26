@@ -1150,7 +1150,7 @@
                         <li><strong>手機會卡：</strong>在上方「畫面」打開簡化星空，星星不再旋轉，但仍會閃爍。聲音斷斷續續的話，再打開簡化音樂音效。</li>
                         <li><strong>全螢幕：</strong>按右下角按鈕旁的方框，或鍵盤 F。</li>
                         <li><strong>超時：</strong>倒數結束後會有小小的指針聲，按重置可把超出的時間加入總時數。</li>
-                        <li><strong>聲音：</strong>在右下角面板選音樂，正計時與倒數各記各的，每個主題也分開記；音量與特效在右側控制台。成長曲依今天的總時長解鎖，讀書情境隨時可選。</li>
+                        <li><strong>聲音：</strong>在右下角面板選音樂，正計時與倒數各記各的，每個主題也分開記；音量與特效在右側控制台。截止線的石門聲和滴水聲，切到別的分頁或縮小視窗也會照常響。成長曲依今天的總時長解鎖，讀書情境隨時可選。</li>
                         <li><strong>獎勵：</strong>左側欄的「獎勵」用專注時收集到的螢火蟲、流星與星座來換，分成三頁：「領取」放寶箱、連勝獎勵和目標，「商店」換場景、寵物和時鐘小物，「收藏」選要帶哪隻寵物，也放火焰和圖鑑。左右滑也能換頁。不知道換什麼，照「我的建議」換就好，它會跟著你的收藏變。點一樣想要的就設成目標，「領取」只顯示它還差什麼，集滿會提醒。每種收集品可以換什麼，展開「全部收集品」再點一下就看得到。</li>
                         <li><strong>排行榜：</strong>左側欄的「排行榜」要自己按加入才會出現在上面。名字下面的「常在晚上出沒」是最近兩週專注最久的時段。名次看本週累積，下面的小字是今天的時數。朋友的 App 還沒更新時沒有本週資料，會先用今天的時數排，也會標出來。星期一早上 6 點重新開始並結算上週，前三名會得到一個小木箱：上週要有兩個人以上讀書，自己要有 3 天各讀滿 30 分鐘，那一週內打開 App 就會送到「獎勵」的「領取」。光直接從藍色開始，點 3 下拼升級，第 4 下打開，名次越前面開出越多樣，不過每一樣比叢林寶箱少。第 1 名另外送一份目標還缺的東西。暱稱、是否顯示正在做的事、退出都在自己那一列調整。</li>
                         <li><strong>隱藏圖鑑：</strong>有 8 種隱藏款只在專注計時中出現，在「獎勵」的「收藏」看線索。第一次遇見會送寶箱，越稀有送得越好；之後每再遇見 1～3 次又送一個，點圖鑑看還差幾次。寶箱在「領取」打開。</li>
@@ -1211,7 +1211,7 @@
                     </ul>
                     </div>
                 </details>
-                <div id="app-version">版本 v77・2026/12/25</div>
+                <div id="app-version">版本 v78・2026/12/25</div>
             </div>
         </div>
         <div class="rw-nav" id="rw-nav" hidden><button data-id="get">領取<i hidden></i></button><button data-id="shop">商店<i hidden></i></button><button data-id="mine">收藏<i hidden></i></button></div>
@@ -2863,6 +2863,7 @@ function isEffectActive(effectName) {
 
         let lastCycle = null; // 用來偵測剛好進到下一個階段
         function runTimer() {
+            backstage();
             if (isUntil) { runUntil(); return; }
             if (isPaused) return;
             let delta = Math.floor((Date.now() - lastTickTime) / 1000);
@@ -3139,7 +3140,7 @@ function isEffectActive(effectName) {
             });
             if (!same) old.forEach(g => { g.dataset.gone = 1; box.appendChild(g); move(g, 0, p => 1 - p * 0.8); });
             last.onfinish = () => { if (box.dataset.text !== text) return; box.style.clipPath = ''; box.querySelectorAll('[data-gone]').forEach(g => g.remove()); [...box.children].forEach(g => g.getAnimations().forEach(a => a.cancel())); };
-            playStone(plan);
+            const at = until.end - minutes * 60e3; if (at > stoneRung) { stoneRung = at; playStone(plan); } // 剛剛在背景響過的就不再響
         }
         function renderUntil() {
             const v = untilView(), face = document.getElementById('until-face'), note = document.getElementById('bottle-note'), resting = until && isPaused && !until.done;
@@ -3154,7 +3155,39 @@ function isEffectActive(effectName) {
 
         // 每 1～5 分鐘漏一滴：在瓶底左或右角慢慢鼓起來，掉到線上，線微微亮一下
         let nextDrop = 0;
-        function leak(now) { if (!nextDrop) nextDrop = now + (60 + Math.random() * 240) * 1000; if (now < nextDrop) return; nextDrop = 0; if (viewMode === 'until' && !document.hidden && !isClockHidden && !isViewingMode && !isClaimOpen()) dropWater(); }
+        const dropGap = () => (60 + Math.random() * 240) * 1000;
+        function leak(now) { if (!nextDrop) nextDrop = now + dropGap(); if (now < nextDrop || queued.length) return; nextDrop = 0; if (viewMode === 'until' && !document.hidden && !isClockHidden && !isViewingMode && !isClaimOpen()) dropWater(); }
+        // ===== 看不到瓶子的時候（切到別的分頁、App、縮小，或在看別的模式），石門和滴水照常響 =====
+        // 瀏覽器會把背景網頁的計時放慢，所以先把接下來幾分鐘的聲音排進音訊時間軸，由音訊自己準時播；回到瓶子前就取消還沒響的，交回給動畫
+        const AHEAD = 5 * 60e3; let queued = [], queueEnd = 0, queueGap = 0, stoneRung = 0, beat = null; // queueGap：排的時候，現實時間和音訊時間差多少；stoneRung：上一次石門是哪一刻的
+        function dropQueue() {
+            const now = Date.now(); for (const x of queued) if (x.at > now) { x.nodes.forEach(n => { try { n.stop(); } catch (e) {} }); if (x.kind === 'drip') nextDrop = Math.min(nextDrop || Infinity, x.at); } else if (x.kind === 'stone') stoneRung = x.at;
+            queued = [];
+        }
+        function backstage() {
+            const away = !!until && !until.done && isSfxOn && !isClaimOpen() && (document.hidden || viewMode !== 'until'), want = away && document.hidden;
+            if (want && !beat) { try { beat = new Worker(URL.createObjectURL(new Blob(['setInterval(() => postMessage(0), 1000)']))); beat.onmessage = () => runTimer(); } catch (e) { beat = null; } } else if (!want && beat) { beat.terminate(); beat = null; } // 時間到的鐘聲、超時的滴答也才會準時
+            if (!away) { if (queued.length) dropQueue(); return; }
+            if (!ensureAudio() || audioCtx.state !== 'running') return; // 還在叫醒，下一次再排
+            const now = Date.now(), gap = now - audioCtx.currentTime * 1000; if (queued.length && (queueEnd !== until.end || Math.abs(gap - queueGap) > 250)) dropQueue(); // 改了時刻，或音訊被系統停過：重排
+            if (!queued.length) { queueGap = gap; queueEnd = until.end; } getSfxBus().gain.value = sfxGainValue(); sfxDelay.delayTime.value = 0;
+            for (const x of queued.filter(x => x.at <= now)) if (x.kind === 'stone') stoneRung = x.at; queued = queued.filter(x => x.at > now - 3000);
+            const when = (at) => Math.max(audioCtx.currentTime + 0.03, audioCtx.currentTime + (at - now) / 1000), has = (at) => queued.some(x => x.at === at);
+            for (let left = Math.ceil((until.end - now) / 60e3); left > 0; left--) { // 剛好在換分鐘那一下切走的，馬上補
+                const at = until.end - left * 60e3; if (at > now + AHEAD) break; if (at < now - 1500 || at <= stoneRung || has(at)) continue;
+                queued.push({ at, kind: 'stone', long: DIPS.stone, nodes: [...rouse(when(at)), stoneAt(stonePlan(left % 5 === 0), when(at))] });
+            }
+            if (!nextDrop) nextDrop = now + dropGap();
+            for (; nextDrop < now + AHEAD; nextDrop += dropGap()) {
+                if (nextDrop < now) nextDrop = now + 1000; const near = ((until.end - nextDrop) % 60e3 + 60e3) % 60e3; if (near < 3000 || near > 57e3) nextDrop += 6000; // 不和石門疊在一起
+                if (nextDrop < until.end) queued.push({ at: nextDrop, kind: 'drip', long: DIPS.drip, nodes: [...rouse(when(nextDrop)), ...dripVoice(nextDripKind(), sfxBus, audioCtx, when(nextDrop))] });
+            }
+            for (const x of queued) if (!x.dipped && x.at < now + 2500) { x.dipped = true; dipMusic(x.long, Math.max(0, (x.at - now) / 1000 - 0.15)); } // 背景音樂先讓開
+        }
+        function rouse(at) { // 沒有背景音樂時，喇叭會休眠：響之前先送一段聽不到的極小聲叫醒它
+            const from = Math.max(audioCtx.currentTime, at - 1.5), src = audioCtx.createBufferSource(), gain = audioCtx.createGain(); src.buffer = sfxNoise; src.loop = true; gain.gain.value = 0.00012; src.connect(gain).connect(audioCtx.destination); src.start(from); src.stop(at + 1.5); return [src];
+        }
+        document.addEventListener('visibilitychange', () => { runTimer(); backstage(); });
         function dropWater() {
             const at = petShown ? petShown.pet.stay(5000) : 0; if (at === null) { setTimeout(dropWater, 1000); return; } // 寵物還在走就等牠站好
             setTimeout(() => wakeSpeaker(true), 300);
@@ -6054,8 +6087,8 @@ function isEffectActive(effectName) {
         // 有音效時，背景音樂先小聲一點，響完再慢慢回來，兩邊都開著也不會把音效蓋掉。計時的滴答、翻頁這種常常響的不算
         let doorNode = null, doorOpen = 0;
         function musicDoor(ctx) { if (!doorNode || doorNode.context !== ctx) { doorNode = ctx.createGain(); doorNode.connect(ctx.destination); doorOpen = 0; } return doorNode; }
-        function dipMusic(seconds) {
-            if (!isNoiseOn || !doorNode || doorNode.context !== musicCtx) return; const now = musicCtx.currentTime, gain = doorNode.gain; doorOpen = Math.max(doorOpen, now + seconds);
+        function dipMusic(seconds, wait = 0) {
+            if (!isNoiseOn || !doorNode || doorNode.context !== musicCtx) return; const now = musicCtx.currentTime + wait, gain = doorNode.gain; doorOpen = Math.max(doorOpen, now + seconds);
             gain.cancelScheduledValues(now); gain.setTargetAtTime(0.5, now, 0.07); gain.setTargetAtTime(1, doorOpen, 0.5);
         }
         const DIPS = { stone: 1.4, gold: 0.5, drip: 0.9, whale: 1.3, streak: 3, stage: 0.8, reward: 1, meteor: 0.6 };
@@ -6512,8 +6545,9 @@ function isEffectActive(effectName) {
             [[0, 300, 430, 0.16, 1.3], [0.05, 620, 760, 0.05, 0.3]] // 空空的，像滴進深瓶子
         ];
         let lastDrip = -1;
+        function nextDripKind() { let kind; do kind = Math.floor(Math.random() * DRIPS.length); while (kind === lastDrip); return lastDrip = kind; }
         function playDrip(out = null) {
-            if (!out && !canPlaySfx('drip', 5)) return; let kind; do kind = Math.floor(Math.random() * DRIPS.length); while (kind === lastDrip); lastDrip = kind; dripVoice(kind, out || sfxBus, audioCtx, audioCtx.currentTime + 0.005);
+            if (!out && !canPlaySfx('drip', 5)) return; dripVoice(nextDripKind(), out || sfxBus, audioCtx, audioCtx.currentTime + 0.005);
         }
         // 瓶身的分鐘換了：石塊沉沉地磨過去，再「鏘、鏘」卡進定位。平常鏘一下，每 5 分鐘重一點、鏘兩下
         // 用一顆顆碎粒去敲石頭的幾個共鳴音，而不是連續的沙沙聲，才不會像風
@@ -6532,14 +6566,15 @@ function isEffectActive(effectName) {
         async function playStone(plan) {
             if (!isSfxOn || document.hidden || !ensureAudio()) return; const began = performance.now();
             if (audioCtx.state !== 'running') { await Promise.race([audioCtx.resume().catch(() => {}), new Promise(done => setTimeout(done, 700))]); if (audioCtx.state !== 'running') return; }
-            const late = (performance.now() - began) / 1000; if (!canPlaySfx('stone', 0.2)) return; const src = audioCtx.createBufferSource(), gain = audioCtx.createGain(); src.buffer = stoneBuffer(audioCtx, plan); gain.gain.value = plan.knocks.length > 1 ? 0.24 : 0.13; src.connect(gain).connect(sfxBus); src.start(0, late);
+            const late = (performance.now() - began) / 1000; if (!canPlaySfx('stone', 0.2)) return; stoneAt(plan, 0, late);
         }
+        function stoneAt(plan, at, late = 0) { const src = audioCtx.createBufferSource(), gain = audioCtx.createGain(); src.buffer = stoneBuffer(audioCtx, plan); gain.gain.value = plan.knocks.length > 1 ? 0.24 : 0.13; src.connect(gain).connect(sfxBus); src.start(at, late); return src; }
         function dripVoice(kind, out, ctx, at) {
             const tune = 0.85 + Math.random() * 0.32, loud = 0.35 + Math.random() * 0.65;
-            DRIPS[kind].forEach(([late, from, to, decay, level]) => {
+            return DRIPS[kind].map(([late, from, to, decay, level]) => {
                 const t = at + late * (0.8 + Math.random() * 0.5), osc = ctx.createOscillator(), gain = ctx.createGain(), long = decay * (0.85 + Math.random() * 0.3), peak = 0.075 * level * loud;
                 osc.frequency.setValueAtTime(from * tune, t); osc.frequency.exponentialRampToValueAtTime(to * tune, t + long * 1.6); gain.gain.setValueAtTime(0, t); gain.gain.linearRampToValueAtTime(peak, t + 0.004); gain.gain.setTargetAtTime(0, t + 0.006, long / 2.2);
-                osc.connect(gain).connect(out); osc.start(t); osc.stop(t + long * 5);
+                osc.connect(gain).connect(out); osc.start(t); osc.stop(t + long * 5); return osc;
             });
         }
 
