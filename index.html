@@ -1147,7 +1147,7 @@
                         <li><strong>超時：</strong>倒數結束後會有小小的指針聲，按重置可把超出的時間加入總時數。</li>
                         <li><strong>聲音：</strong>在右下角面板選音樂，正計時與倒數各記各的，每個主題也分開記；音量與特效在右側控制台。成長曲依今天的總時長解鎖，讀書情境隨時可選。</li>
                         <li><strong>獎勵：</strong>左側欄的「獎勵」用專注時收集到的螢火蟲、流星與星座來換，分成三頁：「領取」放寶箱、連勝獎勵和目標，「商店」換場景、寵物和時鐘小物，「收藏」選要帶哪隻寵物，也放火焰和圖鑑。左右滑也能換頁。不知道換什麼，照「我的建議」換就好，它會跟著你的收藏變。點一樣想要的就設成目標，「領取」只顯示它還差什麼，集滿會提醒。每種收集品可以換什麼，展開「全部收集品」再點一下就看得到。</li>
-                        <li><strong>排行榜：</strong>左側欄的「排行榜」要自己按加入才會出現在上面。名字下面的「常在晚上出沒」是最近兩週專注最久的時段。暱稱、是否顯示正在做的事、退出都在自己那一列調整。</li>
+                        <li><strong>排行榜：</strong>左側欄的「排行榜」要自己按加入才會出現在上面。名字下面的「常在晚上出沒」是最近兩週專注最久的時段。昨天有兩個人以上讀書時，前三名會得到一個小木箱，自己要讀滿 30 分鐘，當天打開 App 就會送到「獎勵」的「領取」，和其他寶箱一樣點 3 下拼升級，第 4 下打開，名次越前面開出越多樣，不過東西比叢林寶箱少。第 1 名另外送一份目標還缺的東西。暱稱、是否顯示正在做的事、退出都在自己那一列調整。</li>
                         <li><strong>隱藏圖鑑：</strong>有 8 種隱藏款只在專注計時中出現，在「獎勵」的「收藏」看線索。</li>
                         <li><strong>寵物：</strong>先換到主題，選著它讀書遇見住在那裡的寵物，遇見 5 次換牠的翻頁聲，牠就會跟著你。在「商店」的寵物點一隻，看得到牠會什麼、撿的東西能幫你換什麼、怎麼得到，也能設成目標；得到後在「收藏」選牠，看每一級的獎勵。每讀 10 分鐘撿一次東西，休息時不算。正計時和倒數時牠會在卡片上慢慢走，頭上有小光點就是撿到東西，點牠再點一下收下。帶著牠讀書會升級，2 級和 4 級各學會一個能力，3 級撿得更多，5 級是永久能力，每隻升級速度不同。想養得快，就先專心帶同一隻。升滿 5 級後，換帶別隻也還有一部分能力。藏起來也照樣有效。</li>
                         <li><strong>節日：</strong>台灣的節日前兩天到當天，讀滿 1 小時會有螢火蟲排成節日圖案，連勝火焰也會應景。</li>
@@ -1674,6 +1674,7 @@ if (savedTimerMode) {
                 later('today', (a, b) => ({ day: a.day, items: mergeValue((baseR.today || {}).day === a.day ? baseR.today.items : {}, a.items, b.items, true) })); later('relic', (a, b) => a.met >= b.met ? a : b); later('weave', (a, b) => a.n >= b.n ? a : b); later('boost', (a) => a);
                 for (const key of ['bestStreak', 'streakShown']) if (mineR[key] || raw[key]) r[key] = Math.max(mineR[key] || 0, raw[key] || 0); r.flame = mergeValue(baseR.flame, mineR.flame, raw.flame); if (r.flame === undefined) delete r.flame;
                 r.met = mergeMet(mineR.met, raw.met); if (!r.met) delete r.met; [baseR, mineR, raw].forEach(oldBox); dropTwice(r, baseR, mineR, raw);
+                if (mineR.medal || raw.medal) { r.medal = {}; const a = mineR.medal || {}, b = raw.medal || {}, o = baseR.medal || {}; for (const d of new Set([...Object.keys(a), ...Object.keys(b)])) { if (d in o && !(d in a && d in b)) continue; r.medal[d] = b[d] && b[d].g ? b[d] : a[d] && a[d].g ? a[d] : b[d] || a[d]; if (a[d] && b[d] && a[d].g && b[d].g && !(o[d] && o[d].g)) for (const [type, n] of a[d].g) r.items[type] = (r.items[type] || 0) - n; } }
                 later('petDay', (a, b) => ({ ...b, ...a, n: Math.max(a.n, b.n) })); for (const key of ['petIce', 'petSnow']) if (mineR[key] || raw[key]) r[key] = Math.max(mineR[key] || 0, raw[key] || 0);
                 const sack = (x) => x.petBag || {}, kinds = Object.keys({ ...sack(baseR), ...sack(mineR), ...sack(raw) }); if (kinds.length) r.petBag = {};
                 for (const type of kinds) { const n = (sack(mineR)[type] || 0) + (sack(raw)[type] || 0) - (sack(baseR)[type] || 0); if (n > 0) r.petBag[type] = n; else if (n) r.items[type] = (r.items[type] || 0) + n; }
@@ -4374,7 +4375,7 @@ function isEffectActive(effectName) {
             { title: '不知道換什麼，就照建議', open: 'rewards', at: ['#rewards-body .goal-card'], text: '「我的建議」會看你現在有什麼，告訴你先換哪一樣、為什麼。照著換就好。<br>有自己想要的，就設成目標，這裡只顯示還差什麼，集滿會提醒你。<br>「深林」和「雪稜」要收集流星，流星雨開始後多讀一會兒，會多很多。' },
             { title: '換場景，遇見新寵物', open: 'rewards', fold: 'theme', at: ['#rewards-body .theme-grid'], text: '背景、卡片和數字會一起換，用在時鐘、正計時和倒數；截止線維持黑色。每個主題會記住自己的音樂。<br>每個主題住著一隻寵物，像聖甲蟲會來尼羅。選好主題，當天滿 1 小時後牠偶爾會來看你：平均約 40 分鐘一次，最久 75 分鐘，一天最多 2 次。切到截止線也遇得到。' },
             { title: '帶一隻寵物陪讀', open: 'rewards', fold: 'pet', at: ['#rewards-body .pet-grid'], text: '先換一個主題，選著它讀書，會遇見住在那裡的寵物。遇見 5 次就能換牠的翻頁聲，牠也會跟你走，幫你撿東西。點一隻看牠會什麼、怎麼得到。得到後到「收藏」選牠，看每一級的獎勵。<br>專心帶同一隻升得最快，養滿後能力會一直留著，再換下一隻。' },
-            { title: '和朋友一起讀', open: 'board', at: ['#drawer-nav [data-view=board]'], text: '排行榜看得到彼此今天專注多久、最常在什麼時段出沒、現在是專注還是休息。想加入再加入，正在做的事也可以隱藏。' },
+            { title: '和朋友一起讀', open: 'board', at: ['#drawer-nav [data-view=board]'], text: '排行榜看得到彼此今天專注多久、最常在什麼時段出沒、現在是專注還是休息。前三名隔天會得到一個小木箱。想加入再加入，正在做的事也可以隱藏。' },
             { title: '依習慣調整', open: 'settings', at: ['.set-chips', '.remind-row'], text: '手機會卡就打開「簡化星空」，聲音斷斷續續就打開「簡化音樂音效」。怕忘記的話，可以設定每天幾點提醒你。' },
             ...(window.documentPictureInPicture ? [{ title: '放一個小時鐘在桌面', open: 'settings', at: ['#widget-entry'], text: '打開後會浮在其他視窗上面，看得到時間、今日時數和連勝。拉扁變細條，拉窄變水瓶。這個網頁可以縮小，但不要關掉。' }] : []),
             { title: '備份到自己的帳號', open: 'settings', at: ['#cloud-row', '#sync-note'], text: '時數、收藏、獎勵和設定，全部存進你自己的 Google 雲端硬碟。另一台按一次還原，之後兩台會自動同步：打開時先拿最新的，暫停或結束時傳上去。隔一陣子再打開，要點一下「同步」。' },
@@ -4967,6 +4968,14 @@ function isEffectActive(effectName) {
             const leaf = (x, y, s, rot, c = 'L') => `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})"><path ${f(c)} d="M0 0C5-9 17-12 28-7 21 3 10 7 0 0Z"/><path d="M1 0C9-3 17-6 25-6.5M9-2.6L12-8M15-4.6L19-8.6M10-2.8L15 1M16-5L21-2" stroke="#26371a" stroke-width=".8" fill="none" opacity=".7"/></g>`;
             const BASE = 'M36 98H204L198 178Q197 188 187 188H53Q43 188 42 178Z', LID = 'M32 98V84Q32 38 78 36H162Q208 38 208 84V98Z', BACK = 'M38 100V62Q38 22 80 20H160Q202 22 202 62V100Z';
             const parts = {
+                wood: () => ({
+                    defs: g('B', [[0, '#ece1cc'], [.55, '#d3c3a6'], [1, '#a08c6c']]) + g('T', [[0, '#faf3e4'], [.5, '#e2d4b9'], [1, '#b7a381']]) + g('M', [[0, '#c9c6bf'], [.5, '#918d85'], [1, '#5c5852']]) + g('I', [[0, '#2a2118'], [1, '#6d5b43']]) + orb('O', '#ffffff', '#f1e9d8', '#b3a68c'),
+                    back: `<path ${f('I')} d="M40 100V56Q40 44 52 44H188Q200 44 200 56V100Z" stroke="#c7b594" stroke-width="6"/>`,
+                    base: `<path ${f('B')} d="${BASE}"/><path d="M38 127H202M40 157H200" stroke="#7d6a4d" stroke-width="2.4"/><path d="M38 129.500H202M40 159.500H200" stroke="#fff8e8" stroke-width="1" opacity=".6"/><path d="M82 111q20 4 38 0M96 119q10-3 22 0M150 112q9 3 20 0M58 140q14 5 34 0M112 144q22-4 44 1M70 149q8-2 18 0M88 171q18-4 38 0M138 175q14 3 28-1M60 170q8 3 14 0" stroke="#8d7857" stroke-width="1.200" fill="none" opacity=".65"/><g fill="none" stroke="#8d7857" stroke-width="1.100" opacity=".7"><ellipse cx="172" cy="143" rx="5" ry="3"/><ellipse cx="172" cy="143" rx="2" ry="1.200"/><ellipse cx="66" cy="117" rx="4" ry="2.400"/></g>
+                        <path ${f('M')} d="M36 98H52L55 188H53Q43 188 42 178ZM204 98H188L185 188H187Q197 188 198 178Z"/><g fill="#efece4">${[112, 142, 172].map(y => `<circle cx="${45 + (y - 98) * 0.04}" cy="${y}" r="2.200"/><circle cx="${195 - (y - 98) * 0.04}" cy="${y}" r="2.200"/>`).join('')}</g><path d="M35 98H205V105H35.500Z" fill="#8a7657"/><path d="M35 99H205" stroke="#fff8e8" stroke-width="1.200" opacity=".7"/>`,
+                    lid: `<path ${f('T')} d="M32 98V68Q32 54 46 54H194Q208 54 208 68V98Z"/><path d="M34 76H206" stroke="#8d7857" stroke-width="2.200"/><path d="M34 78.400H206" stroke="#fffaf0" stroke-width="1" opacity=".7"/><path d="M70 63q18 4 40 0M132 66q16-3 34 0M62 88q16 4 34 0M146 86q16 4 30 0" stroke="#a08c6c" stroke-width="1.200" fill="none" opacity=".7"/><path ${f('M')} d="M32 98V68Q32 54 46 54H52V98ZM208 98V68Q208 54 194 54H188V98Z"/><g fill="#efece4"><circle cx="43" cy="66" r="2.200"/><circle cx="43" cy="88" r="2.200"/><circle cx="197" cy="66" r="2.200"/><circle cx="197" cy="88" r="2.200"/></g><path d="M48 56.500H192" stroke="#fffdf6" stroke-width="2" opacity=".7" stroke-linecap="round"/>`,
+                    lock: `<path d="M107 86L98 58H113L120 74 127 58H142L133 86Z" fill="#a8763f"/><path d="M103 58L112 82M137 58L128 82" stroke="#e6c79a" stroke-width="1.600"/><circle cx="120" cy="101" r="17" ${f('M')}/><circle class="c-lamp" cx="120" cy="101" r="13.500" ${f('O')}/>${star(120, 101, 8.500, '#a98754', .36)}`
+                }),
                 jungle: () => ({
                     defs: g('B', [[0, '#7a5836'], [.5, '#5c3f26'], [1, '#33210f']]) + g('T', [[0, '#96714a'], [.45, '#6d4c2e'], [1, '#412b17']]) + g('M', [[0, '#d2a968'], [.5, '#94703c'], [1, '#5b4120']]) + g('L', [[0, '#9dbb62'], [1, '#48672e']]) + g('D', [[0, '#6c8c42'], [1, '#2f4721']]) + g('I', [[0, '#120b05'], [1, '#3b2714']]) + orb('O', '#fffbe0', '#ffd966', '#8a5a14'),
                     back: `<path ${f('I')} d="${BACK}" stroke="#7a5836" stroke-width="6"/><path d="M80 23V98M160 23V98" stroke="#5b4120" stroke-width="7"/>`,
@@ -5004,10 +5013,10 @@ function isEffectActive(effectName) {
                     lock: `<path ${f('M')} d="M120 78L132 86 147 86 143 101 150 114 135 118 120 131 105 118 90 114 97 101 93 86 108 86Z"/><path d="M120 84L130 90.500 140 91 137 101 142 110 131 113.500 120 123 109 113.500 98 110 103 101 100 91 110 90.500Z" fill="#2c2f6b"/><circle class="c-lamp" cx="120" cy="102" r="13" ${f('O')}/><path d="M113 96Q117 91 123 92" stroke="#fff" stroke-width="2.200" fill="none" stroke-linecap="round"/>`
                 })
             }[kind]();
-            return `<svg class="chest chest-${kind}" viewBox="-8 -14 264 226" aria-hidden="true"><defs>${parts.defs}<radialGradient id="${u}G"><stop offset="0" stop-color="#fff"/><stop offset=".35" style="stop-color:var(--glow,${CHESTS[kind].light})"/><stop offset="1" style="stop-color:var(--glow,${CHESTS[kind].light})" stop-opacity="0"/></radialGradient></defs><ellipse class="c-shadow" cx="120" cy="${kind === 'jungle' ? 189 : 197}" rx="98" ry="9" fill="#000" opacity=".45"/>${parts.behind || ''}<g class="c-back">${parts.back}</g><ellipse class="c-in" cx="120" cy="96" rx="96" ry="46" fill="url(#${u}G)"/><g>${parts.base}</g><g class="c-lid">${parts.lid}</g><g class="c-lock">${parts.lock}</g></svg>`;
+            return `<svg class="chest chest-${kind}" viewBox="-8 -14 264 226" aria-hidden="true"><defs>${parts.defs}<radialGradient id="${u}G"><stop offset="0" stop-color="#fff"/><stop offset=".35" style="stop-color:var(--glow,${CHESTS[kind].light})"/><stop offset="1" style="stop-color:var(--glow,${CHESTS[kind].light})" stop-opacity="0"/></radialGradient></defs><ellipse class="c-shadow" cx="120" cy="${kind === 'jungle' || kind === 'wood' ? 189 : 197}" rx="98" ry="9" fill="#000" opacity=".45"/>${parts.behind || ''}<g class="c-back">${parts.back}</g><ellipse class="c-in" cx="120" cy="96" rx="96" ry="46" fill="url(#${u}G)"/><g>${parts.base}</g><g class="c-lid">${parts.lid}</g><g class="c-lock">${parts.lock}</g></svg>`;
         }
         const CHESTS = {
-            jungle: { name: '叢林寶箱', rank: 1, light: '#ffe08a', size: 0.88 }, star: { name: '星空寶箱', rank: 2, light: '#a9c0ff', size: 0.96 }, whale: { name: '星鯨寶箱', rank: 3, light: '#ffe9b0', size: 1.08 }
+            wood: { name: '小木箱', rank: 0, light: '#f3ead6', size: 0.72 }, jungle: { name: '叢林寶箱', rank: 1, light: '#ffe08a', size: 0.88 }, star: { name: '星空寶箱', rank: 2, light: '#a9c0ff', size: 0.96 }, whale: { name: '星鯨寶箱', rank: 3, light: '#ffe9b0', size: 1.08 }
         };
         // 泛光顏色＝這一箱裡最好的獎，從白色開始往上升：白、藍、粉紫、金（每週寶箱從藍色開始）；箱子本身的造型是另外一回事
         const GLOWS = [{ color: '#e6e1d6' }, { color: '#6eb2ff' }, { color: '#ee8cf5' }, { color: '#ffcb4d' }], SIZES = ['基本', '稀有', '史詩', '傳奇'];
@@ -5050,9 +5059,9 @@ function isEffectActive(effectName) {
             };
             const next = () => {
                 if (shown >= gifts.length) return finish(); const gift = gifts[shown++], last = shown === gifts.length; step = 'card'; const mark = ' s' + gift.size; card.className = 'cs-card' + mark;
-                card.innerHTML = `<div class="cs-disc"><span>${gift.icon}</span></div><b>${gift.name}</b><strong>×${gift.n}</strong><em>${SIZES[gift.size]}</em>`; chestSfx(kind, 'pop', [0, 1, 2, 4][gift.size]); if (gift.size) sparks([0, 4, 9, 26][gift.size], [0, 90, 120, 190][gift.size]); if (gift.size === 3) move($('.cs-halo'), [{ opacity: 1, transform: 'scale(1.7)' }, { opacity: 0.36 + tier * 0.08, transform: 'scale(1.25)' }], 700);
+                card.innerHTML = `<div class="cs-disc"><span>${gift.icon}</span></div><b>${gift.name}</b><strong>×${gift.n}</strong><em>${gift.tag || SIZES[gift.size]}</em>`; chestSfx(kind, 'pop', [0, 1, 2, 4][gift.size]); if (gift.size) sparks([0, 4, 9, 26][gift.size], [0, 90, 120, 190][gift.size]); if (gift.size === 3) move($('.cs-halo'), [{ opacity: 1, transform: 'scale(1.7)' }, { opacity: 0.36 + tier * 0.08, transform: 'scale(1.25)' }], 700);
                 move(card, [{ opacity: 0, transform: 'translateY(150px) scale(.15) rotate(-14deg)' }, { opacity: 1, transform: 'translateY(-14px) scale(1.12) rotate(3deg)', offset: 0.6 }, { opacity: 1, transform: 'none' }], 520); move(box, [{ transform: 'none' }, { transform: 'scale(1.06,.93)', offset: 0.3 }, { transform: 'none' }], 320);
-                const mini = document.createElement('div'); mini.className = 'cs-mini' + mark; mini.innerHTML = `<span>${gift.icon}</span>×${gift.n}<small>${gift.name}</small><em>${SIZES[gift.size]}</em>`; mini.style.opacity = 0; $('.cs-all').appendChild(mini); el.dataset.left = gifts.length - shown || '';
+                const mini = document.createElement('div'); mini.className = 'cs-mini' + mark; mini.innerHTML = `<span>${gift.icon}</span>×${gift.n}<small>${gift.name}</small><em>${gift.tag ? '目標' : SIZES[gift.size]}</em>`; mini.style.opacity = 0; $('.cs-all').appendChild(mini); el.dataset.left = gifts.length - shown || '';
                 const hold = () => { step = 'hold'; after([260, 420, 700, 1400][gift.size] + (last ? 300 : 0), away); }, away = () => { step = 'away'; move(card, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(190px) scale(.3)' }], 230, { easing: 'ease-in' }); move(mini, [{ opacity: 0, transform: 'scale(.6)' }, { opacity: 1, transform: 'none' }], 260, { delay: 130 }); after(270, next); };
                 el.skip = away; after(420, hold);
             };
@@ -5071,8 +5080,8 @@ function isEffectActive(effectName) {
             else if (what === 'shake') { for (let i = 0; i < 3 + (n > 2); i++) knock(i * (n > 2 ? 0.09 : 0.115), 200 + n * 14 + i * 12, 0.05 + n * 0.012); }
             else if (what === 'dull') knock(0, 150, 0.05);
             else if (what === 'open') {
-                knock(0, 150, 0.11); whoosh(500, kind === 'jungle' ? 1500 : 2600, 0.6, 0.035);
-                const chord = { jungle: [293.66, 440, 587.33], star: [440, 659.25, 880, 987.77], whale: [293.66, 440, 659.25, 880, 1174.66] }[kind]; chord.forEach((f, i) => { ping(f, 0.05 + i * 0.075, 1.1 + rank * 0.25, 0.026); ping(f * 1.004, 0.06 + i * 0.075, 0.9, 0.01); ping(f / 2, 0.05 + i * 0.075, 0.7, 0.012); });
+                knock(0, 150, 0.11); whoosh(500, kind === 'jungle' || kind === 'wood' ? 1500 : 2600, 0.6, 0.035);
+                const chord = { wood: [349.23, 523.25], jungle: [293.66, 440, 587.33], star: [440, 659.25, 880, 987.77], whale: [293.66, 440, 659.25, 880, 1174.66] }[kind]; chord.forEach((f, i) => { ping(f, 0.05 + i * 0.075, 1.1 + rank * 0.25, 0.026); ping(f * 1.004, 0.06 + i * 0.075, 0.9, 0.01); ping(f / 2, 0.05 + i * 0.075, 0.7, 0.012); });
                 if (kind === 'whale') { const t = audioCtx.currentTime + 0.35, o = audioCtx.createOscillator(), g = audioCtx.createGain(); o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(235, t + 0.7); o.frequency.exponentialRampToValueAtTime(196, t + 1.4); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.04, t + 0.5); g.gain.linearRampToValueAtTime(0, t + 1.4); o.connect(g).connect(sfxBus); o.start(t); o.stop(t + 1.45); }
             } else { const f = [523.25, 587.33, 659.25, 783.99, 880][Math.min(4, n)]; knock(0, 260, 0.035); ping(f, 0.02, 0.6, 0.03); ping(f * 2, 0.03, 0.25, 0.007); if (n > 3) ping(f * 1.5, 0.14, 0.8, 0.022); }
         }
@@ -5101,17 +5110,18 @@ function isEffectActive(effectName) {
         // up 是點每一下 [白升藍, 藍升紫, 紫升金] 的機率，點 3 下的結果大約是叢林、星空 13／41／36／10%，星鯨 4／31／46／18%
         const SIZE_ODDS = [[1, 0, 0, 0], [0.6, 0.4, 0, 0], [0.45, 0.4, 0.15, 0], [0.35, 0.4, 0.2, 0.05]];
         const CHEST_GIFTS = {
+            wood: { hint: '螢火蟲、星藍、晨金', count: 3, base: 1, up: [0.4, 0.3, 0.25], pool: [[['螢火蟲', 3, 3], ['星藍螢火蟲', 1, 1]], [['螢火蟲', 6, 6], ['星藍螢火蟲', 2, 2]], [['螢火蟲', 13, 13], ['星藍螢火蟲', 5, 5], ['晨金螢火蟲', 1, 1]], [['螢火蟲', 30, 30], ['星藍螢火蟲', 11, 11], ['晨金螢火蟲', 3, 3]]] }, // 排行榜的小木箱：點完約 22／51／25／3%
             jungle: { hint: '螢火蟲、星藍、晨金', count: 3, base: 1, up: [0.5, 0.45, 0.45], pool: [[['螢火蟲', 4, 6], ['星藍螢火蟲', 1, 2]], [['螢火蟲', 9, 13], ['星藍螢火蟲', 3, 5], ['晨金螢火蟲', 1, 1]], [['螢火蟲', 22, 30], ['星藍螢火蟲', 8, 11], ['晨金螢火蟲', 2, 3]], [['螢火蟲', 57, 73], ['星藍螢火蟲', 21, 27], ['晨金螢火蟲', 5, 7]]] },
             star: { hint: '流星、衛星、星座、晨金', count: 4, base: 1, up: [0.5, 0.45, 0.45], pool: [[['螢火蟲', 20, 28], ['星藍螢火蟲', 7, 11], ['晨金螢火蟲', 2, 2]], [['超長', 1, 1], ['超亮', 1, 1], ['晨金螢火蟲', 4, 5]], [['人造衛星', 2, 2], ['火流星', 2, 2], ['超長', 3, 3], ['晨金螢火蟲', 9, 12]], [['星座', 2, 2], ['綠色', 2, 2], ['火流星', 5, 5]]] },
             whale: { hint: '晨金、星藍、星座、稀有流星、小物券', count: 5, base: 2, up: [0.65, 0.55, 0.5], pool: [[['螢火蟲', 20, 28], ['星藍螢火蟲', 7, 11], ['晨金螢火蟲', 2, 3]], [['晨金螢火蟲', 4, 6], ['星藍螢火蟲', 17, 23], ['超長', 1, 1], ['超亮', 1, 1]], [['晨金螢火蟲', 10, 13], ['星藍螢火蟲', 40, 52], ['火流星', 2, 3]], [['小物券', 1, 1, 0.4], ['星座', 3, 3], ['綠色', 3, 3], ['人造衛星', 6, 6]]] }
         }, CHEST_SURE = 20; // 連開 19 個星鯨寶箱沒有小物券，第 20 個一定有
         // 寶箱運氣：今日幸運值每 10 點，每一下升級的機率 +1%，最多算 40 點
         const chestLuck = (luck) => Math.min(luck, LUCK_CAP) * 0.001;
-        function rollChest(kind, dry = 0, luck = 0, start = 0) {
+        function rollChest(kind, dry = 0, luck = 0, start = 0, most = 9) { // most：最多開幾樣
             const { count, base, up, pool } = CHEST_GIFTS[kind], must = kind === 'whale' && dry >= CHEST_SURE - 1, any = (list, weight) => { let at = Math.random() * list.reduce((sum, x) => sum + weight(x), 0); return list.find(x => (at -= weight(x)) < 0) || list[0]; }; let tier, path;
             do { tier = start; path = [0, 1, 2].map(() => { if (tier < 3 && Math.random() < up[tier] + chestLuck(luck)) tier++; return tier; }); } while (must && tier < 3); // 保底那一箱也要在 3 下內升到金色
             const got = [], odds = SIZE_ODDS[tier];
-            for (let i = 0; i < count; i++) {
+            for (let i = 0; i < Math.min(count, most); i++) {
                 const size = !i ? tier : i <= base ? 0 : any([0, 1, 2, 3], x => odds[x]), fresh = pool[size].filter(x => !got.some(g => g[0] === x[0] && g[2] === size)); // 同一箱盡量不要出現一模一樣的
                 const [type, min, max] = must && !i ? pool[3][0] : any(fresh.length ? fresh : pool[size], x => x[3] || 1); got.push([type, min + Math.floor(Math.random() * (max - min + 1)), size]);
             }
@@ -5142,6 +5152,25 @@ function isEffectActive(effectName) {
             if (kind === 'whale') state.chestDry = ticket ? 0 : (state.chestDry || 0) + 1; all[key] = gifts.map(g => g.slice(0, 2)); const extra = foxGift(); let gone; const redraw = () => { renderTasks(); renderRewards(); checkGoal(); };
             for (const k in all) if (all[k] && rewardDay() - parseInt(k) > 14) delete all[k]; saveRewards(); // 先收好再演，中途關掉也不會不見
             showChest(kind, chestCards(gifts), path, `可能開出：${CHEST_GIFTS[kind].hint}`, (seen) => { if (gone) gone(); redraw(); if (extra) foxBrings(extra, redraw); else if (!seen) showTextToast(`🎁 寶箱已收下：${gifts.map(([type, n]) => `${REWARD_NAMES[type] || type} ×${n}`).join('、')}`, 3800); }, weekly ? 1 : 0); gone = foxWatches();
+        }
+        // ===== 排行榜前三名的小木箱：早上 6 點之後看昨天的名次，第 1、2、3 名開出 3、2、1 樣 =====
+        // medal：哪一天 → { r: 第幾名, g: 開出什麼（還沒開就沒有）}，留 14 天；兩台裝置同一天只算一個（合併在 mergeStorage）
+        const MEDAL_FLOOR = 1800;
+        const closedMedals = () => Object.entries(rewardState().medal || {}).filter(([, m]) => m && !m.g).sort(([a], [b]) => a - b);
+        function giveMedal(day, place) {
+            const state = rewardState(); if (place > 3 || (state.medal || {})[day]) return; state.medal = { ...state.medal, [day]: { r: place } }; for (const d in state.medal) if (day - d > 14) delete state.medal[d];
+            saveRewards(); renderTasks(); renderRewards(); tellGifts([`🏅 昨天排行第 ${place} 名，得到小木箱，到「獎勵」打開`], 600);
+        }
+        // 第 1 名另外送一份目標還缺的東西，挑差最多的那種；綠色、星座、星鯨和寵物不送，改送晨金
+        const TOP_GIFT = { '螢火蟲': 20, '星藍螢火蟲': 8, '晨金螢火蟲': 2, '超長': 1, '超亮': 1, '火流星': 1, '人造衛星': 1 };
+        function topGift() {
+            const { goal } = wishNow(), need = !goal || goal.pass ? [] : missing(goal.cost).filter(([type]) => TOP_GIFT[type]).sort(([a, x], [b, y]) => held(a) / x - held(b) / y), type = need.length ? need[0][0] : '晨金螢火蟲';
+            return [type, TOP_GIFT[type], 0, '第 1 名的目標小禮'];
+        }
+        function openMedal() {
+            const [day, medal] = closedMedals()[0] || []; if (!medal || isChestOpen()) return; const place = Math.min(3, Math.max(1, medal.r)), { gifts, path } = rollChest('wood', 0, luckValue, 0, 4 - place); if (place === 1) gifts.push(topGift());
+            for (const [type, n] of gifts) giveItems({ [type]: n }); medal.g = gifts.map(g => g.slice(0, 2)); saveRewards(); // 先收好再演。沙狐不會在這裡叼寶箱
+            showChest('wood', chestCards(gifts), path, `排行第 ${place} 名・可能開出：${CHEST_GIFTS.wood.hint}`, (seen) => { renderTasks(); renderRewards(); checkGoal(); if (!seen) showTextToast(`🎁 寶箱已收下：${gifts.map(([type, n]) => `${REWARD_NAMES[type] || type} ×${n}`).join('、')}`, 3800); });
         }
         // ===== 寵物：四隻稀客和雪人，用同一套造型，拆成幾個會動的部位。動作都慢，偶爾才動一下，其餘時間不耗電 =====
         const PETS = {
@@ -5346,7 +5375,7 @@ function isEffectActive(effectName) {
             const level = petLevel('fox'); if (!hasPet('fox') || Math.random() >= (myPet() === 'fox' ? FOX_ODDS[level] : level >= 5 ? FOX_AWAY : 0)) return null; const kind = Math.random() < 0.5 ? 'jungle' : 'star'; let got = rollChest(kind, 0, luckValue);
             if (level >= 5) { while (got.path[2] < 3) got = rollChest(kind, 0, luckValue); got.path = [1, 2, 3]; } for (const [type, n] of got.gifts) giveItems({ [type]: n }); return { kind, ...got }; // 先收好再演
         }
-        const chestCards = (gifts) => gifts.map(([type, n, size]) => ({ icon: type === '小物券' ? '🎟️' : iconOf(type), name: REWARD_NAMES[type] || type, n, size }));
+        const chestCards = (gifts) => gifts.map(([type, n, size, tag]) => ({ tag, icon: type === '小物券' ? '🎟️' : iconOf(type), name: REWARD_NAMES[type] || type, n, size }));
         function foxWatches() {
             const el = document.getElementById('chest-show'); if (!el || myPet() !== 'fox') return; const spot = document.createElement('div'); spot.className = 'fox-spot'; el.querySelector('.cs-stage').appendChild(spot);
             const fox = makePet(spot, 'fox', { level: petLevel('fox'), gear: wear.gear && hasLook(wear.gear) ? wear.gear : '' }); let glow = el.style.getPropertyValue('--glow'), open = false;
@@ -5474,9 +5503,9 @@ function isEffectActive(effectName) {
             put('task-next', next ? next.id : 'all', () => next ? row(chestSvg(next.chest), `進入${next.name}<small>下一份禮物</small>`, `<b>${CHESTS[next.chest].name}</b>`) : row('🌙', '今天的寶箱都拿到了', ''));
             const w = WEEK_GIFTS.filter(x => !week[x.id]).sort((a, b) => a.days - weekCount(a) - (b.days - weekCount(b)))[0], done = w ? weekCount(w) : 0;
             put('task-week', w ? w.id + done : 'all', () => w ? row(chestSvg(w.chest), `${w.days} 天進入${w.name}<small class="task-dots" title="本週">${Array.from({ length: w.days }, (_, i) => `<u class="${i < done ? 'on' : ''}"></u>`).join('')}</small>`, `<b>每週${CHESTS[w.chest].name}<small>從藍光開始</small></b>`) : row('📅', '本週任務完成了', ''));
-            const mine = [true, false].flatMap(weekly => Object.keys(CHESTS).map(kind => [kind, closedChests(kind, weekly).length, weekly])).filter(x => x[1]); put('task-box', mine.join(), () => mine.map(([kind, n, weekly]) => `<button data-chest="${kind}" ${weekly ? 'data-weekly="1"' : ''}>${chestSvg(kind)}<span>${weekly ? '每週<br>' : ''}${CHESTS[kind].name}${n > 1 ? ` ×${n}` : ''}</span></button>`).join('')).hidden = !mine.length || rewardTab !== 'get';
+            const mine = [true, false].flatMap(weekly => Object.keys(CHESTS).map(kind => [kind, closedChests(kind, weekly).length, weekly])).filter(x => x[1]), medals = closedMedals(); put('task-box', mine.join() + '|' + medals.map(([d, m]) => d + m.r), () => (medals.length ? `<button data-medal>${chestSvg('wood')}<span>排行第 ${medals[0][1].r} 名<br>${CHESTS.wood.name}${medals.length > 1 ? ` ×${medals.length}` : ''}</span></button>` : '') + mine.map(([kind, n, weekly]) => `<button data-chest="${kind}" ${weekly ? 'data-weekly="1"' : ''}>${chestSvg(kind)}<span>${weekly ? '每週<br>' : ''}${CHESTS[kind].name}${n > 1 ? ` ×${n}` : ''}</span></button>`).join('')).hidden = !mine.length && !medals.length || rewardTab !== 'get';
         }
-        document.getElementById('task-box').addEventListener('click', (e) => { e.stopPropagation(); const pick = e.target.closest('[data-chest]'); if (pick) { ensureAudio(); openChest(pick.dataset.chest, !!pick.dataset.weekly); } });
+        document.getElementById('task-box').addEventListener('click', (e) => { e.stopPropagation(); const pick = e.target.closest('[data-chest]'); if (e.target.closest('[data-medal]')) { ensureAudio(); openMedal(); } if (pick) { ensureAudio(); openChest(pick.dataset.chest, !!pick.dataset.weekly); } });
         tasksReady = true;
         // 三個數值各管一件事，點一下看說明
         const STAT_NOTES = {
@@ -5529,7 +5558,7 @@ function isEffectActive(effectName) {
 
         function renderRewards() {
             const state = rewardState(); if (getStreak() > (state.bestStreak || 0)) { state.bestStreak = getStreak(); saveRewards(); }
-            const claims = REWARDS.filter(r => !r.cost && !rewardBlock(r)).length + Object.keys(CHESTS).reduce((n, kind) => n + closedChests(kind, true).length + closedChests(kind, false).length, 0);
+            const claims = REWARDS.filter(r => !r.cost && !rewardBlock(r)).length + Object.keys(CHESTS).reduce((n, kind) => n + closedChests(kind, true).length + closedChests(kind, false).length, 0) + closedMedals().length;
             const themeReady = SHOP[0].items.some(i => !hasLook(i.id) && (passFor(SHOP[0]) || canPay(i.cost))), petReady = Object.keys(PETS).some(id => PETS[id].sound && !hasPet(id) && held(PETS[id].name) >= RELIC_NEED), aim = wear.goal && goalPick(), levels = Object.fromEntries(Object.keys(PETS).filter(hasPet).map(id => [id, petLevel(id)]));
             const looking = rewardTab === 'mine' && foldOpen.mine && document.getElementById('view-rewards').classList.contains('active') && document.getElementById('drawer').classList.contains('open') && !isTourOpen();
             if (!rwPlace.seen || looking && JSON.stringify(levels) !== JSON.stringify(rwPlace.seen)) { rwPlace.seen = levels; localStorage.setItem('rwPlace', JSON.stringify(rwPlace)); }
@@ -6672,7 +6701,7 @@ timerInterval = setInterval(runTimer, 250);
 // 自己按「加入」才會上傳；上傳的只有下面 boardMine() 裡那幾項。資料庫沒填好之前，只顯示自己這一列
 const BOARD_EVERY = 10 * 60000, BOARD_STALE = 25 * 60000; // 每 10 分鐘更新；25 分鐘沒消息就算離線
 let board = { on: false, name: '', photo: '', nick: '', task: false, ...JSON.parse(localStorage.getItem('zenBoard') || '{}') };
-let boardAuth = JSON.parse(localStorage.getItem('zenBoardAuth') || 'null'), boardToken = null, boardRows = {}, boardEditing = false, boardNote = '', boardSent = null, boardLast = 0, boardBusy = false, boardPlain = 0;
+let boardAuth = JSON.parse(localStorage.getItem('zenBoardAuth') || 'null'), boardToken = null, boardRows = {}, boardEditing = false, boardNote = '', boardSent = null, boardLast = 0, boardBusy = false, boardPlain = 0, boardForm = 0;
 const boardReady = () => !!(BOARD.key && BOARD.db), boardLinked = () => boardReady() && !!boardAuth;
 const boardSafe = (text) => String(text ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const boardPhoto = (url) => /^https:\/\/lh\d\.googleusercontent\.com\/[\w\-./=]+$/.test(url || '') ? url : '';
@@ -6681,7 +6710,7 @@ const BOARD_HOURS = 'h:', boardSlot = (row) => String(row.v || '').startsWith(BO
 function slotText(row) { const k = boardSlot(row); return k === null ? '👀 還在觀察中' : `${SLOTS[k][0]} 常在${SLOTS[k][1]}出沒`; }
 function saveBoard() { localStorage.setItem('zenBoard', JSON.stringify(board)); }
 function boardMine() {
-    const use = JSON.parse(localStorage.getItem('zenModeUse') || '{}'), top = Object.keys(MODE_NAMES).sort((a, b) => (use[b] || 0) - (use[a] || 0))[0], sub = subjects.find(s => s.id == activeSubjectId), mine = { n: (board.nick || board.name || '我').slice(0, 20), d: rewardDay(), t: Math.min(86400, Math.floor(totalDailySecondsGlobal)), s: isPaused ? 'rest' : 'focus' };
+    const use = JSON.parse(localStorage.getItem('zenModeUse') || '{}'), top = Object.keys(MODE_NAMES).sort((a, b) => (use[b] || 0) - (use[a] || 0))[0], sub = subjects.find(s => s.id == activeSubjectId), mine = { n: (board.nick || board.name || '我').slice(0, 20), d: rewardDay(), t: Math.min(86400, Math.floor(totalDailySecondsGlobal)), y: Math.min(86400, Math.floor(rewardState().focus[rewardDay() - 1] || 0)), s: isPaused ? 'rest' : 'focus' };
     const slot = usualSlot(); if (slot !== null) mine.a = slot; if (use[top]) mine.m = top; if (boardPhoto(board.photo)) mine.p = board.photo; if (board.task && sub) mine.w = sub.name.slice(0, 30); return mine;
 }
 async function boardJson(url, options) { const res = await fetch(url, options), data = await res.json().catch(() => null); if (!res.ok) throw Object.assign(new Error('board ' + res.status), { status: res.status, why: String(data && data.error && (data.error.message || data.error) || res.status).slice(0, 60) }); return data; }
@@ -6695,18 +6724,29 @@ async function boardLogin() { // 一小時換一次通行證；登入過期就�
 }
 function keepBoardLogin(uid, refresh, id, seconds) { boardAuth = { uid, refresh, dev: boardAuth && boardAuth.dev || Math.random().toString(36).slice(2, 10) }; localStorage.setItem('zenBoardAuth', JSON.stringify(boardAuth)); boardToken = { id, until: Date.now() + (parseInt(seconds) - 300) * 1000 }; }
 const boardUrl = (path, id) => `${BOARD.db.replace(/\/+$/, '')}/board${path}.json?auth=${id}`;
+// 某一天讀了幾秒：那一筆還停在那天就看 t，已經換到隔天就看 y，看不出來就是 null
+function boardDay(row, day) { const n = !row || typeof row !== 'object' ? NaN : row.d === day ? row.t : row.d === day + 1 ? row.y : NaN; return Number.isFinite(n) ? Math.max(0, Math.min(86400, n)) : null; }
+// 剛拿到最新的排行榜：算昨天的名次。只算昨天，隔好幾天才打開不會補發；至少要有另一個人昨天也有讀，自己要滿 30 分鐘，分鐘數一樣就同名次
+function settleBoard(uid) {
+    const day = rewardDay() - 1, row = boardRows[uid], mine = boardDay(row, day); if (!row || !('y' in row) || row.d !== day + 1 || mine === null || mine < MEDAL_FLOOR) return;
+    const min = (sec) => Math.floor((sec || 0) / 60), rest = Object.entries(boardRows).filter(([id]) => id !== uid).map(([, x]) => min(boardDay(x, day))).filter(n => n > 0);
+    if (rest.length) giveMedal(day, 1 + rest.filter(n => n > min(mine)).length);
+}
 async function syncBoard() {
     if (!board.on || !boardLinked() || boardBusy) return; boardBusy = true; boardLast = Date.now();
     try {
         const id = await boardLogin(), uid = boardAuth.uid, mine = boardMine(), old = await boardJson(boardUrl('/' + uid, id)), fresh = old && Date.now() - old.u < BOARD_STALE;
-        if (old && old.d === mine.d) mine.t = Math.max(mine.t, old.t); // 手機和電腦各記各的，取比較多的那台
+        mine.y = Math.max(mine.y, boardDay(old, mine.d - 1) || 0); if (old && old.d === mine.d) mine.t = Math.max(mine.t, old.t); // 手機和電腦各記各的，取比較多的那台
         const other = old && old.s === 'focus' && fresh && mine.s === 'rest' && String(old.v || '').replace(BOARD_HOURS, '') !== boardAuth.dev; // 另一台正在專注，這台只是開著：只更新暱稱和隱藏設定，其他留給那一台
         if (!('a' in mine) && old && boardSlot(old) !== null) mine.a = old.a; // 這台還沒有紀錄，沿用另一台算好的
-        const put = (row) => boardJson(boardUrl('/' + uid, id), { method: 'PUT', body: JSON.stringify({ ...row, v: BOARD_HOURS + boardAuth.dev, u: { '.sv': 'timestamp' } }) }), { a, ...plain } = mine;
+        const put = (row) => boardJson(boardUrl('/' + uid, id), { method: 'PUT', body: JSON.stringify({ ...row, v: BOARD_HOURS + boardAuth.dev, u: { '.sv': 'timestamp' } }) }), { y, ...some } = mine, { a, ...plain } = some;
         if (other) await boardJson(boardUrl('/' + uid, id), { method: 'PATCH', body: JSON.stringify({ n: mine.n, ...(board.task ? {} : { w: null }) }) });
-        else if (a === undefined || Date.now() < boardPlain) await put(plain);
-        else try { await put(mine); } catch (err) { if (err.status !== 401) throw err; await put(plain); boardPlain = Date.now() + 3600e3; } boardSent = { ...mine, s: other ? 'other' : mine.s };
-        boardRows = await boardJson(boardUrl('', id)) || {}; boardNote = '';
+        else { // 規則還沒更新時資料庫會拒絕新欄位：一層一層拿掉再送，一小時後再試完整的
+            const forms = [mine, some, plain]; if (Date.now() >= boardPlain) boardForm = 0;
+            for (;;) { try { await put(forms[boardForm]); break; } catch (err) { if (err.status !== 401 || boardForm === 2) throw err; boardForm++; boardPlain = Date.now() + 3600e3; } }
+        }
+        boardSent = { ...mine, s: other ? 'other' : mine.s };
+        boardRows = await boardJson(boardUrl('', id)) || {}; boardNote = ''; settleBoard(uid);
     } catch (err) { console.error(err); boardNote = boardAuth ? err.status === 401 ? '資料庫不讓這筆資料寫入，請確認規則已經貼上並發布' : '現在連不上，10 分鐘內會自動再試' : '登入過期了，請重新登入'; }
     boardBusy = false; renderBoard();
 }
@@ -6740,12 +6780,12 @@ function renderBoard() {
     const body = document.getElementById('board-body'); if (!document.getElementById('view-board').classList.contains('active') || body.contains(document.activeElement) && document.activeElement.id === 'bd-nick') return;
     const taskSwitch = `<div class="bd-line"><span>顯示正在做的事<small>${board.task ? '別人看得到你目前的科目名稱' : '只看得到你在專注，看不到科目'}</small></span><button class="ctl-switch${board.task ? ' active' : ''}" id="bd-task">${board.task ? '顯示' : '隱藏'}</button></div>`;
     if (!board.on || boardReady() && !boardAuth) {
-        putBoard(`<div class="bd-card"><p>和朋友看看彼此今天專注了多久。</p><p class="env-note">加入後，其他也加入的人會看到你的 Google 頭像、暱稱、今天的專注時間、最常出沒的時段、常用模式，以及你是專注中、休息中還是離線。不會有你的信箱，也隨時可以退出並刪除。</p>${taskSwitch}<button class="panel-btn bd-join" id="bd-join">${board.on ? '重新登入 Google' : '用 Google 加入'}</button></div>${boardNote ? `<p class="env-note">${boardNote}</p>` : ''}`); return;
+        putBoard(`<div class="bd-card"><p>和朋友看看彼此今天專注了多久。</p><p class="env-note">加入後，其他也加入的人會看到你的 Google 頭像、暱稱、今天和昨天的專注時間、最常出沒的時段、常用模式，以及你是專注中、休息中還是離線。不會有你的信箱，也隨時可以退出並刪除。</p>${taskSwitch}<button class="panel-btn bd-join" id="bd-join">${board.on ? '重新登入 Google' : '用 Google 加入'}</button></div>${boardNote ? `<p class="env-note">${boardNote}</p>` : ''}`); return;
     }
     const uid = boardAuth && boardAuth.uid, own = boardMine(), cloud = boardRows[uid]; own.v = BOARD_HOURS; if (cloud && !('a' in own) && boardSlot(cloud) !== null) own.a = cloud.a; if (cloud && cloud.d === own.d) own.t = Math.max(own.t, +cloud.t || 0);
     const rows = [...Object.entries(boardRows).filter(([id, row]) => id !== uid && row && typeof row === 'object').map(([, row]) => ({ row })), { row: own, me: true }], sec = ({ row }) => row.d === rewardDay() ? +row.t || 0 : 0; rows.sort((a, b) => sec(b) - sec(a) || (b.me ? 1 : 0) - (a.me ? 1 : 0));
     const settings = boardEditing ? `<div class="bd-card bd-edit"><div class="bd-line"><label for="bd-nick">暱稱</label><input id="bd-nick" maxlength="20" value="${boardSafe(board.nick)}" placeholder="${boardSafe(board.name)}"></div>${taskSwitch}<button id="bd-leave">退出排行榜並刪除我的資料</button></div>` : '';
-    putBoard(rows.map(({ row, me }, i) => boardRow(row, i + 1, me) + (me ? settings : '')).join('') + `<p class="env-note bd-foot">${boardNote || (boardLinked() ? `大約每 10 分鐘更新一次${boardLast ? `・上次 ${clockText(boardLast)}` : ''}<br>每天早上 6 點重新開始` : '共用資料庫還沒接上，目前只有你自己看得到')}</p>`);
+    putBoard(rows.map(({ row, me }, i) => boardRow(row, i + 1, me) + (me ? settings : '')).join('') + `<p class="env-note bd-foot">${boardNote || (boardLinked() ? `大約每 10 分鐘更新一次${boardLast ? `・上次 ${clockText(boardLast)}` : ''}<br>每天早上 6 點重新開始${boardForm ? '' : '，前三名隔天有小木箱'}` : '共用資料庫還沒接上，目前只有你自己看得到')}</p>`);
 }
 document.getElementById('board-body').addEventListener('click', (e) => {
     const id = (e.target.closest('button') || {}).id;
@@ -6759,7 +6799,8 @@ function openBoard() { renderBoard(); if (Date.now() - boardLast > 60000) syncBo
 setInterval(() => { const wait = Date.now() - boardLast; if (wait >= BOARD_EVERY || boardSent && wait > 30000 && boardSent.s !== 'other' && boardSent.s !== (isPaused ? 'rest' : 'focus') || boardSent && boardSent.s === 'other' && !isPaused && wait > 30000) syncBoard(); renderBoard(); }, 20000);
 window.addEventListener('pagehide', () => { // 關掉網頁就顯示離線
     if (!boardLinked() || !boardToken || !boardSent || boardSent.s === 'other') return;
-    fetch(boardUrl('/' + boardAuth.uid, boardToken.id), { method: 'PATCH', keepalive: true, body: JSON.stringify({ s: 'off', u: { '.sv': 'timestamp' } }) }).catch(() => {});
+    const now = boardMine(); // 順便把最後的時數帶上去，昨天的名次才準
+    fetch(boardUrl('/' + boardAuth.uid, boardToken.id), { method: 'PATCH', keepalive: true, body: JSON.stringify({ s: 'off', ...(now.d === boardSent.d ? { t: Math.max(now.t, boardSent.t) } : {}), u: { '.sv': 'timestamp' } }) }).catch(() => {});
 });
 window.addEventListener('pageshow', (e) => { if (e.persisted) syncBoard(); });
 if (board.on) setTimeout(syncBoard, 3000);
