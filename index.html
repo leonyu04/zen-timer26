@@ -1150,7 +1150,7 @@
                         <li><strong>手機會卡：</strong>在上方「畫面」打開簡化星空，星星不再旋轉，但仍會閃爍。聲音斷斷續續的話，再打開簡化音樂音效。</li>
                         <li><strong>全螢幕：</strong>按右下角按鈕旁的方框，或鍵盤 F。</li>
                         <li><strong>超時：</strong>倒數結束後會有小小的指針聲，按重置可把超出的時間加入總時數。</li>
-                        <li><strong>聲音：</strong>在右下角面板選音樂，正計時與倒數各記各的，每個主題也分開記；音量與特效在右側控制台。截止線的石門聲和滴水聲，切到別的分頁或縮小視窗也會照常響。成長曲依今天的總時長解鎖，讀書情境隨時可選。</li>
+                        <li><strong>聲音：</strong>在右下角面板選音樂，正計時與倒數各記各的，每個主題也分開記；音量與特效在右側控制台。計時的時候切到別的分頁或縮小視窗，石門、滴水、流星、隱藏款這些會自己出現的聲音也會照常響。成長曲依今天的總時長解鎖，讀書情境隨時可選。</li>
                         <li><strong>獎勵：</strong>左側欄的「獎勵」用專注時收集到的螢火蟲、流星與星座來換，分成三頁：「領取」放寶箱、連勝獎勵和目標，「商店」換場景、寵物和時鐘小物，「收藏」選要帶哪隻寵物，也放火焰和圖鑑。左右滑也能換頁。不知道換什麼，照「我的建議」換就好，它會跟著你的收藏變。點一樣想要的就設成目標，「領取」只顯示它還差什麼，集滿會提醒。每種收集品可以換什麼，展開「全部收集品」再點一下就看得到。</li>
                         <li><strong>排行榜：</strong>左側欄的「排行榜」要自己按加入才會出現在上面。名字下面的「常在晚上出沒」是最近兩週專注最久的時段。名次看本週累積，下面的小字是今天的時數。朋友的 App 還沒更新時沒有本週資料，會先用今天的時數排，也會標出來。星期一早上 6 點重新開始並結算上週，前三名會得到一個小木箱：上週要有兩個人以上讀書，自己要有 3 天各讀滿 30 分鐘，那一週內打開 App 就會送到「獎勵」的「領取」。光直接從藍色開始，點 3 下拼升級，第 4 下打開，名次越前面開出越多樣，不過每一樣比叢林寶箱少。第 1 名另外送一份目標還缺的東西。暱稱、是否顯示正在做的事、退出都在自己那一列調整。</li>
                         <li><strong>隱藏圖鑑：</strong>有 8 種隱藏款只在專注計時中出現，在「獎勵」的「收藏」看線索。第一次遇見會送寶箱，越稀有送得越好；之後每再遇見 1～3 次又送一個，點圖鑑看還差幾次。寶箱在「領取」打開。</li>
@@ -1211,7 +1211,7 @@
                     </ul>
                     </div>
                 </details>
-                <div id="app-version">版本 v78・2026/12/25</div>
+                <div id="app-version">版本 v79・2026/12/25</div>
             </div>
         </div>
         <div class="rw-nav" id="rw-nav" hidden><button data-id="get">領取<i hidden></i></button><button data-id="shop">商店<i hidden></i></button><button data-id="mine">收藏<i hidden></i></button></div>
@@ -2247,6 +2247,7 @@ if (savedTimerMode) {
 
         function spawnWhale() {
             const layer = document.getElementById('whale-layer');
+            if (document.hidden && isEffectActive('whale') && !(isTimerMode && isPaused)) playWhaleSfx(true); // 看不到牠，但聽得到牠經過
             if (!isEffectActive('whale') || layer.childElementCount || document.hidden || (isTimerMode && isPaused && !isViewingMode)) return;
             const dot = (x, y, r) => `<circle class="whale-star" cx="${x}" cy="${y}" r="${r}" fill="#eaf5ff" style="animation-delay:${-Math.random() * 3}s"/>`;
             let dust = '';
@@ -3165,12 +3166,12 @@ function isEffectActive(effectName) {
             queued = [];
         }
         function backstage() {
-            const away = !!until && !until.done && isSfxOn && !isClaimOpen() && (document.hidden || viewMode !== 'until'), want = away && document.hidden;
+            const away = !!until && !until.done && isSfxOn && !isClaimOpen() && (document.hidden || viewMode !== 'until'), want = document.hidden && isSfxOn && (!isPaused || !!until && !until.done);
             if (want && !beat) { try { beat = new Worker(URL.createObjectURL(new Blob(['setInterval(() => postMessage(0), 1000)']))); beat.onmessage = () => runTimer(); } catch (e) { beat = null; } } else if (!want && beat) { beat.terminate(); beat = null; } // 時間到的鐘聲、超時的滴答也才會準時
             if (!away) { if (queued.length) dropQueue(); return; }
             if (!ensureAudio() || audioCtx.state !== 'running') return; // 還在叫醒，下一次再排
             const now = Date.now(), gap = now - audioCtx.currentTime * 1000; if (queued.length && (queueEnd !== until.end || Math.abs(gap - queueGap) > 250)) dropQueue(); // 改了時刻，或音訊被系統停過：重排
-            if (!queued.length) { queueGap = gap; queueEnd = until.end; } getSfxBus().gain.value = sfxGainValue(); sfxDelay.delayTime.value = 0;
+            if (!queued.length) { queueGap = gap; queueEnd = until.end; } getSfxBus().gain.value = sfxGainValue();
             for (const x of queued.filter(x => x.at <= now)) if (x.kind === 'stone') stoneRung = x.at; queued = queued.filter(x => x.at > now - 3000);
             const when = (at) => Math.max(audioCtx.currentTime + 0.03, audioCtx.currentTime + (at - now) / 1000), has = (at) => queued.some(x => x.at === at);
             for (let left = Math.ceil((until.end - now) / 60e3); left > 0; left--) { // 剛好在換分鐘那一下切走的，馬上補
@@ -3416,15 +3417,15 @@ function isEffectActive(effectName) {
         const missedHidden = []; // 螢幕關著時遇到的，等回來再演一次給他看
         function meetHidden(h, delay = 0) {
             const count = hiddenState().count; count[h.id] = (count[h.id] || 0) + 1; const note = boxNote(hiddenBoxes(h)); saveRewards(); if (note) { renderTasks(); renderRewards(); }
-            if (document.hidden) missedHidden.push([h, note]); else setTimeout(() => presentHidden(h, note), delay);
+            if (document.hidden) { playVoice(h.id); missedHidden.push([h, note]); } else setTimeout(() => presentHidden(h, note), delay);
         }
-        function presentHidden(h, note) {
-            if (document.hidden) { missedHidden.push([h, note]); return; }
+        function presentHidden(h, note, heard) { // heard：在背景已經響過了
+            if (document.hidden) { playVoice(h.id); missedHidden.push([h, note]); return; }
             h.show(); showTextToast(`❔ 隱藏款出現：${h.name}！${note ? '\n' + note : ''}`, 5000);
-            playVoice(h.id);
+            if (!heard) playVoice(h.id);
             if (callBuddy(h.id)) setTimeout(() => { if (document.hidden) return; h.show(); hiddenState().count[h.id]++; const more = boxNote(hiddenBoxes(h)); saveRewards(); if (more) { renderTasks(); renderRewards(); tellGifts([more], 5200); } }, between(900, 1800));
         }
-        document.addEventListener('visibilitychange', () => { if (!document.hidden) missedHidden.splice(0).forEach(([h, note], i) => setTimeout(() => presentHidden(h, note), 2500 + i * 6000)); });
+        document.addEventListener('visibilitychange', () => { if (!document.hidden) missedHidden.splice(0).forEach(([h, note], i) => setTimeout(() => presentHidden(h, note, true), 2500 + i * 6000)); });
 
         // 掉屑：延伸晨金螢火蟲沿路掉金粉的做法，可以指定顏色、飄落方向與停留時間
         function dropDust(x, y, color, { size = 2.5, dx = 0, dy = 0, life = 1400 } = {}) {
@@ -4946,9 +4947,9 @@ function isEffectActive(effectName) {
         }
         // 螢幕關著時動畫不會跑，改用同樣的機率補上這段時間該遇到的數量
         function earnUnseen(from, to) {
-            const expected = expectedItems(from, to, getMeteorRate(), luckValue, yesterdayLuck);
-            for (const type in expected) { const mean = expected[type] * (from >= THRESHOLD_STARS ? 1 + buddyChance(type) : 1), n = Math.floor(mean) + (Math.random() < mean % 1 ? 1 : 0); if (n) earnItem(type, n, true); }
-            saveRewards();
+            const expected = expectedItems(from, to, getMeteorRate(), luckValue, yesterdayLuck), got = [];
+            for (const type in expected) { const mean = expected[type] * (from >= THRESHOLD_STARS ? 1 + buddyChance(type) : 1), n = Math.floor(mean) + (Math.random() < mean % 1 ? 1 : 0); if (n) { earnItem(type, n, true); got.push(type); } }
+            saveRewards(); awaySfx(got);
         }
         // ===== 結伴：連勝拿到的星座亮著時，稀有的流星、螢火蟲有機會再跟一顆一模一樣的 =====
         // 原本的生成函式和機率都不動，只在牠出現之後另外抽一次；跟來的照樣算進收集，但不會再引出下一顆
@@ -6239,13 +6240,18 @@ function isEffectActive(effectName) {
         // 所以閒置過後先送一段聽不到的極小聲叫醒它，音效晚一點點再出；知道等一下會響的，就提早叫醒，才不會慢半拍
         let speakerOn = 0, sfxDelay = null;
         function wakeSpeaker(early) {
-            if (!isSfxOn || !audioCtx || audioCtx.state !== 'running' || document.hidden) return; getSfxBus();
+            if (!isSfxOn || !audioCtx || audioCtx.state !== 'running') return; getSfxBus();
             const now = audioCtx.currentTime, asleep = now > speakerOn && !isNoiseOn; if (isNoiseOn || early) sfxDelay.delayTime.value = 0; else if (asleep) sfxDelay.delayTime.value = 0.35; speakerOn = now + 2.5;
             if (!asleep) return; const src = audioCtx.createBufferSource(), gain = audioCtx.createGain(); src.buffer = sfxNoise; src.loop = true; gain.gain.value = 0.00012; src.connect(gain).connect(audioCtx.destination); src.start(); src.stop(now + 2.4);
         }
-        // key 相同的音效在 gap 秒內只播一次；畫面看不到時也不播
+        // key 相同的音效在 gap 秒內只播一次。畫面看不到時，計時還在走就照樣響；流星和晨金例外，那時不是畫面上的那顆在響，是真的收集到才響（awaySfx）
+        let fromAway = false;
+        function awaySfx(got) { // got：看不到的時候剛收集到哪些；一次只響最稀有的那個
+            if (!document.hidden) return; const best = ['綠色', '火流星', '晨金螢火蟲', '超長', '超亮'].find(type => got.includes(type)); if (!best) return;
+            fromAway = true; try { if (best === '晨金螢火蟲') playGoldDustSfx(); else playMeteorSfx(best, { '綠色': 4.5, '火流星': 4.5 }[best]); } finally { fromAway = false; }
+        }
         function canPlaySfx(key, gap) {
-            if (!isSfxOn || document.hidden || !audioCtx) return false;
+            if (!isSfxOn || !audioCtx || document.hidden && (isPaused && !until || !fromAway && ['meteor', 'fire', 'green', 'gold'].includes(key))) return false;
             if (audioCtx.state !== 'running') { audioCtx.resume().catch(() => {}); return false; } // 被系統暫停過（例如來電）：先叫醒，下一聲就有
             const now = Date.now(); if (now - (sfxLastPlayed[key] || 0) < gap * 1000) return false;
             sfxLastPlayed[key] = now; getSfxBus().gain.value = sfxGainValue(); wakeSpeaker(); if (DIPS[key]) dipMusic(DIPS[key]); else if (key.startsWith('voice-')) dipMusic(1.8); return true;
@@ -6357,7 +6363,7 @@ function isEffectActive(effectName) {
             const long = Math.max(1.2, time); playDrawn(long + 0.7, out => burnMeteor(kind, long, out));
         }
         // 先算好的那一條播不出來時，改用平常的那一條直接播，才不會沒有聲音；隔太久就算了，免得和畫面對不上
-        function playPlain(play, started) { if (isSfxOn && !document.hidden && audioCtx && audioCtx.state === 'running' && performance.now() - started < 1500) { try { play(); } catch (e) { console.error(e); } } }
+        function playPlain(play, started) { if (isSfxOn && audioCtx && audioCtx.state === 'running' && performance.now() - started < 1500) { try { play(); } catch (e) { console.error(e); } } }
         function playDrawn(long, draw) {
             dipMusic(long * 0.8);
             const started = performance.now(); return playSteady(async (rate) => { const Offline = window.OfflineAudioContext || window.webkitOfflineAudioContext, ctx = new Offline(2, Math.round(rate * long), rate); draw(ctx.destination); const out = await ctx.startRendering(); return [out.getChannelData(0), out.getChannelData(1)]; })
@@ -6374,8 +6380,8 @@ function isEffectActive(effectName) {
         function playStageSfx() { if (canPlaySfx('stage', 5)) ping(523, 0, 0.7, 0.022); }
         function playRewardSfx() { if (canPlaySfx('reward', 5)) ping(659, 0, 0.9, 0.028); }
         // 星鯨：一聲很短、很遠的低鳴
-        function playWhaleSfx() {
-            if (!document.querySelector('.whale') || !canPlaySfx('whale', 60)) return;
+        function playWhaleSfx(away) {
+            if (away !== true && !document.querySelector('.whale') || !canPlaySfx('whale', 60)) return;
             const t = audioCtx.currentTime + 0.05, osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
             osc.frequency.setValueAtTime(190, t); osc.frequency.exponentialRampToValueAtTime(265, t + 0.6); osc.frequency.exponentialRampToValueAtTime(225, t + 1.2);
             gain.gain.setValueAtTime(0.0001, t); gain.gain.linearRampToValueAtTime(0.035, t + 0.45); gain.gain.linearRampToValueAtTime(0, t + 1.2);
