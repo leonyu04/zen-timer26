@@ -646,6 +646,7 @@
     #cloud-ask.show { opacity: 1; visibility: visible; transform: translate(-50%, 0); } #cloud-ask button { -webkit-appearance: none; appearance: none; flex: none; min-height: 32px; padding: 0 12px; border-radius: 16px; border: none; background: rgba(139,115,85,0.45); color: #eee; font: inherit; cursor: pointer; } #cloud-ask button[data-cloud=later] { background: none; color: #888; padding: 0 8px; }
     @media (max-width: 520px) { #cloud-ask { width: calc(100vw - 24px); bottom: calc(76px + env(safe-area-inset-bottom)); justify-content: flex-end; flex-wrap: wrap; } #cloud-ask span { flex: 1 1 auto; } }
     .purse p { grid-column: 1 / -1; margin: 0; padding-top: 9px; border-top: 1px solid rgba(255,255,255,0.06); font-size: 13px; color: #c9b594; } .purse p b { display: inline; } .purse p small { display: inline; margin-left: 8px; }
+    .had-list { margin-top: 16px; } .had-list summary { padding: 8px 2px; font-size: 12px; color: #888; cursor: pointer; }
     .streak-now { display: block; margin-bottom: 4px; font-size: 17px; color: #d9c3a0; }
     .rw-tabs { display: flex; gap: 5px; margin-bottom: 10px; }
     .rw-intro { font-size: 12px; line-height: 1.7; color: #a5a5a5; margin: 0 2px 4px; }
@@ -759,6 +760,12 @@
     .reward-stop.reached { background: #d9c3a0; border-color: #d9c3a0; }
     .reward-stop.reached span { filter: none; opacity: 1; }
     #meteor-forecast-text { font-size: 13px; line-height: 1.6; color: #b5b5b5; }
+    .task-list { margin-top: 12px; border-top: 1px solid rgba(255,255,255,0.06); } .task-list > div { display: flex; align-items: center; gap: 9px; min-height: 40px; padding: 5px 0; font-size: 13px; color: #ccc; border-bottom: 1px solid rgba(255,255,255,0.05); } .task-list > div:last-child { border-bottom: 0; } .task-list > [hidden] { display: none; }
+    .task-list i { flex: none; width: 20px; font-style: normal; font-size: 16px; text-align: center; } .task-list span { flex: 1; min-width: 0; } .task-list small { display: block; margin-top: 2px; font-size: 10.5px; color: #777; } .task-list b { flex: none; font-weight: 400; font-size: 12px; color: #d9c3a0; }
+    .task-dots { display: flex !important; gap: 5px; margin-top: 5px !important; } .task-dots u { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,0.12); } .task-dots u.on { background: #d9c3a0; }
+    #task-box.opening i { animation: boxShake 0.9s ease-in-out; } #task-box.opened { color: #f0dcb4; } #task-box.opened i, #task-box.opened span { animation: boxPop 0.5s ease-out both; }
+    @keyframes boxShake { 0%, 100% { transform: none; } 20% { transform: rotate(-10deg); } 40% { transform: rotate(10deg) scale(1.05); } 60% { transform: rotate(-13deg) scale(1.1); } 80% { transform: rotate(13deg) scale(1.2); } }
+    @keyframes boxPop { 0% { opacity: 0; transform: scale(0.8); } 100% { opacity: 1; transform: none; } }
     .reward-stats { display: flex; margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.06); text-align: center; }
     .reward-stats div { flex: 1; font-size: 11px; color: #777; }
     .reward-stats small { display: block; font-size: 10px; color: #666; line-height: 1.5; margin-top: 2px; }
@@ -1003,11 +1010,13 @@
                     <div class="reward-track">
                         <div id="reward-fill"></div>
                         <div class="reward-stop" data-at="1800" title="30 分鐘：流螢"><span>✨</span></div>
+                        <div class="reward-stop" data-at="3600" title="60 分鐘：稀有螢火蟲"><span>🔵</span></div>
                         <div class="reward-stop" data-at="5400" title="90 分鐘：星空"><span>🌌</span></div>
                         <div class="reward-stop" data-at="9300" title="155 分鐘：流星雨"><span>🌠</span></div>
                         <div class="reward-stop" data-at="14400" title="240 分鐘：星鯨"><span>🐋</span></div>
                     </div>
                     <div id="meteor-forecast-text"></div>
+                    <div class="task-list"><div id="task-box" hidden></div><div id="task-next"></div><div id="task-week"></div></div>
                     <div class="reward-stats">
                         <div title="今日流星雨的密度，連續達標會增加"><span id="meteor-rate" class="playfair-num">750</span>顆 / 小時<small>今日流星雨</small></div>
                         <div title="由昨天的幸運值加成"><span class="playfair-num"><span id="rare-chance">7.5</span>%</span>稀有機率<small>昨日幸運 <span id="yesterday-luck-val">0</span> 點<br>加成 +<span id="yesterday-luck-bonus">0.0</span>%</small></div>
@@ -1096,7 +1105,8 @@
                         <li><strong>排行榜：</strong>左側欄的「排行榜」要自己按加入才會出現在上面，暱稱、是否顯示正在做的事、退出都在自己那一列調整。</li>
                         <li><strong>隱藏圖鑑：</strong>有 8 種隱藏款只在專注計時中出現，在獎勵頁的「圖鑑」看線索。</li>
                         <li><strong>節日：</strong>台灣的節日前兩天到當天，讀滿 1 小時會有螢火蟲排成節日圖案，連勝火焰也會應景。</li>
-                        <li><strong>連勝：</strong>每天專注滿 1 小時就算 1 天，早上 6 點換日。點左側的天數可重看火焰動畫。</li>
+                        <li><strong>連勝：</strong>每天專注滿 1 小時就算 1 天，早上 6 點換日。點左側的天數可重看火焰動畫。獎勵看累積達標的天數，每 5 天一份，漏掉也不歸零。</li>
+                        <li><strong>任務：</strong>今天每進入一個階段送一份禮物，讀到星鯨送寶箱，在左側「任務」打開。每週另有任務，星期一早上 6 點重新開始。</li>
                         <li><strong>任務管理：</strong>左側可新增專注科目，長按即可拖曳排序。</li>
                         <li><strong>系統防護：</strong>重整不漏秒，圖鑑與時數皆可備份至雲端。</li>
                         <li><strong>多台裝置：</strong>每台先備份或還原過一次，之後打開會先看雲端有沒有更新的，暫停或結束時傳上去。兩台都有新紀錄時會合在一起，合不起來才問你。沒網路時照常使用。</li>
@@ -1577,6 +1587,20 @@ if (savedTimerMode) {
             if (base.zenLastDate === mine.zenLastDate && (+mine.zenLuckValue || 0) !== (+base.zenLuckValue || 0)) return true;
             return ['items', 'used', 'owned', 'vouchers', 'pass', 'relics', 'fest', 'season', 'hidden'].some(k => !sameValue(a[k] || {}, b[k] || {}));
         }
+        // 達標天數：同一天只算一次；兩台各自補算過就用算得比較多的那份
+        function mergeMet(a, b) {
+            if (!a || !b) return a || b; const all = { ...a.days, ...b.days }, from = (m) => ({ from: m.from, base: m.base, days: Object.fromEntries(Object.keys(all).filter(d => d >= m.from).map(d => [d, 1])) }), sum = (m) => m.base + Object.keys(m.days).length, x = from(a), y = from(b); return sum(x) >= sum(y) ? x : y;
+        }
+        // 同一份禮物兩台都領了：只留一份
+        function dropTwice(r, base, mine, cloud) {
+            const back = (gift) => { for (const type in gift) r.items[type] = (r.items[type] || 0) - gift[type]; };
+            const both = (key, id) => { const a = mine[key], b = cloud[key], o = base[key]; if (!a || !b || a[id] !== b[id]) { const last = !a || b && b[id] > a[id] ? b : a; if (last) r[key] = last; return []; } r[key] = { [id]: a[id], got: { ...b.got, ...a.got } }; return Object.keys(a.got).filter(k => b.got[k] && !(o && o[id] === a[id] && o.got[k])); };
+            const days = both('gifts', 'day'), weeks = both('week', 'id');
+            const box = r.box; if (box) { box.dry = Math.max((mine.box || {}).dry || 0, (cloud.box || {}).dry || 0); if (mine.box) box.last = mine.box.last; if (box.last === undefined) delete box.last; }
+            for (const s of STAGE_GIFTS) if (days.includes(s.id)) { if (!s.box) back(s.gift); else box.n--; }
+            if (box && box.n < 0) { box.n = 0; const kind = BOX_GIFTS[(mine.box || {}).last]; if (kind && kind[1]) back(kind[1]); else if (kind && r.pass) r.pass.small = Math.max(0, (r.pass.small || 0) - 1); } // 兩台都開了同一個寶箱，留雲端開的那份
+            for (const w of WEEK_GIFTS) if (weeks.includes(w.id)) back(w.gift);
+        }
         function mergeStorage(base, mine, cloudRaw) {
             const today = studyDate(), cloud = cloudRaw && rollStorage(cloudRaw); if (!base || !cloud || mine.zenLastDate !== today || !cloud.zenLastDate) return null;
             const work = hasNewWork(base, mine), sameDay = base.zenLastDate === today, out = {};
@@ -1597,6 +1621,7 @@ if (savedTimerMode) {
                 const r = mergeValue(baseR, mineR, raw, true), later = (key, pick) => { const a = mineR[key], b = raw[key]; r[key] = !a || !b ? a || b : a.day === b.day ? pick(a, b) : a.day > b.day ? a : b; if (r[key] === undefined) delete r[key]; };
                 later('today', (a, b) => ({ day: a.day, items: mergeValue((baseR.today || {}).day === a.day ? baseR.today.items : {}, a.items, b.items, true) })); later('relic', (a, b) => a.met >= b.met ? a : b); later('weave', (a, b) => a.n >= b.n ? a : b); later('boost', (a) => a);
                 for (const key of ['bestStreak', 'streakShown']) if (mineR[key] || raw[key]) r[key] = Math.max(mineR[key] || 0, raw[key] || 0); r.flame = mergeValue(baseR.flame, mineR.flame, raw.flame); if (r.flame === undefined) delete r.flame;
+                r.met = mergeMet(mineR.met, raw.met); if (!r.met) delete r.met; dropTwice(r, baseR, mineR, raw);
                 for (const box of ['season', 'owned']) if (mineR[box] || raw[box]) r[box] = Object.fromEntries([...new Set([...Object.keys(mineR[box] || {}), ...Object.keys(raw[box] || {})])].map(id => [id, Math.max((mineR[box] || {})[id] || 0, (raw[box] || {})[id] || 0)]));
                 r.guard = Math.min((r.used && (r.used.t40 || []).length) ? 2 : 1, (cloudWins ? cloudR.guard || 0 : raw.guard || 0) + Math.max(0, (mineR.guard || 0) - (baseR.guard || 0)));
                 const low = (v) => typeof v === 'number' ? v < 0 : !!v && typeof v === 'object' && Object.values(v).some(low); if (low(r.items) || low(r.pass) || low(r.vouchers) || low(parseKey(out, 'zenMeteorCollection', {}))) return null; // 兩台加起來花得比有的還多
@@ -2453,6 +2478,7 @@ function isEffectActive(effectName) {
             const streak = getStreak(), streakBadge = document.getElementById('meteor-streak-badge');
             streakBadge.classList.toggle('done', total >= STREAK_GOAL); streakBadge.innerText = `🔥 ${streak} 天連勝 ›`;
             document.getElementById('meteor-rate').innerText = Math.round(getMeteorRate());
+            renderTasks();
             const percent = (v) => (v % 1 === 0 ? v : v.toFixed(1));
             document.getElementById('yesterday-luck-val').innerText = yesterdayLuck;
             document.getElementById('yesterday-luck-bonus').innerText = percent(yesterdayLuck * 0.07);
@@ -3407,7 +3433,7 @@ function isEffectActive(effectName) {
         // ===== 連勝 =====
         // zenMeteorStreak 存到昨天為止的天數，今天讀滿 1 小時就先加上
         function getStreak() { return (parseInt(localStorage.getItem('zenMeteorStreak')) || 0) + (totalDailySecondsGlobal >= STREAK_GOAL ? 1 : 0); }
-        // 每 10 天一種火焰，越後面細節越多：sides 兩側多兩道小火，stars 火裡有星星，whale 有鯨魚繞著游
+        // 累積每 5 天一種火焰，越後面細節越多：sides 兩側多兩道小火，stars 火裡有星星，whale 有鯨魚繞著游
         const FLAMES = [
             { name: '初焰', c: ['#ffb02e', '#ff5a1f', '#fff0a8', '#ffb830'], glow: '255,120,30' },
             { id: 't10', name: '藍焰', c: ['#7fd6ff', '#1f6bff', '#eafaff', '#86d9ff'], glow: '60,150,255', sparks: 1 },
@@ -3444,7 +3470,7 @@ function isEffectActive(effectName) {
         function showStreak() {
             const overlay = document.getElementById('streak-overlay'), number = document.getElementById('streak-number');
             const streak = getStreak(), done = totalDailySecondsGlobal >= STREAK_GOAL, state = rewardState(), today = rewardDay();
-            const next = REWARDS.find(r => r.best && streakGoal(r) > Math.max(streak, state.bestStreak || 0)), gifts = REWARDS.filter(r => r.best && !rewardBlock(r)).length;
+            const next = REWARDS.find(r => r.best && streakGoal(r) > metDays()), gifts = REWARDS.filter(r => r.best && !rewardBlock(r)).length;
             toggleModePanel(false); paintFlame(); paintFestival(); overlay.classList.toggle('cold', streak === 0);
             // 最近 7 天，今天在最右邊
             document.getElementById('streak-week').innerHTML = [6, 5, 4, 3, 2, 1, 0].map(ago => {
@@ -3452,7 +3478,7 @@ function isEffectActive(effectName) {
                 return `<span class="${on ? 'on' : ''} ${ago ? '' : 'today'}"><i></i>${'日一二三四五六'[new Date((today - ago) * 86400000).getUTCDay()]}</span>`;
             }).join('');
             const left = Math.ceil((STREAK_GOAL - totalDailySecondsGlobal) / 60);
-            document.getElementById('streak-note').innerText = !done ? `今天再專注 ${left} 分鐘，就是第 ${streak + 1} 天` : next ? `再 ${streakGoal(next) - streak} 天有新獎勵` : '繼續保持';
+            document.getElementById('streak-note').innerText = !done ? `今天再專注 ${left} 分鐘，就是第 ${streak + 1} 天` : next ? `下一份：${next.name}` : '繼續保持';
             const gift = document.getElementById('streak-gift'); gift.classList.toggle('show', gifts > 0); gift.innerText = `🎁 有 ${gifts} 份連勝獎勵可以領`;
             // 重播：火焰彈出來，數字再從前一天跳到今天
             clearTimeout(streakTimer); overlay.classList.remove('play'); number.classList.remove('pop'); void overlay.offsetWidth;
@@ -3478,8 +3504,7 @@ function isEffectActive(effectName) {
         // 解鎖的星座畫在星空裡，跟著星空一起出現
         const CONSTELLATIONS = { dipper: ['con-dipper', '0 0 200 90', [[8,22],[52,10],[84,26],[118,40],[126,74],[176,80],[190,44]], 'M8 22 L52 10 L84 26 L118 40 L126 74 L176 80 L190 44 L118 40'], orion: ['con-orion', '0 0 120 180', [[28,24],[92,34],[60,8],[50,88],[62,84],[74,80],[36,158],[98,148]], 'M28 24 L60 8 L92 34 L74 80 L98 148 L36 158 L50 88 L28 24 M50 88 L74 80'] };
         function renderConstellations() {
-            const owned = { dipper: 't30', orion: 't80' };
-            document.getElementById('constellations').innerHTML = Object.entries(CONSTELLATIONS).filter(([key]) => (rewardState().used[owned[key]] || []).length).map(([, [id, box, stars, line]]) =>
+            document.getElementById('constellations').innerHTML = Object.entries(CONSTELLATIONS).filter(([key]) => hasStars(key)).map(([, [id, box, stars, line]]) =>
                 `<div class="constellation" id="${id}"><svg viewBox="${box}"><path d="${line}" fill="none" stroke="#bfe0ff" stroke-width="0.7" opacity="0.45"/>${stars.map(([x, y], i) => `<circle class="whale-star" cx="${x}" cy="${y}" r="${i % 2 ? 1.7 : 2.3}" fill="#eaf5ff" style="animation-delay:${-i * 0.4}s"/>`).join('')}</svg></div>`).join('');
         }
 
@@ -4296,9 +4321,9 @@ function isEffectActive(effectName) {
             { title: '從右下角選模式', open: 'panel', at: ['#mode-panel'], text: '<div class="tour-modes"><b>時鐘</b><span>只看現在幾點</span><b>正計時</b><span>選了就開始，讀多久算多久</span><b>倒數</b><span>先挑幾分鐘，時間到會提醒</span><b>截止線</b><span>設一個時刻，看還剩多少時間</span></div>在畫面上左右滑也能換模式。音樂也在這裡選，不開就不影響其他 App。' },
             { title: '截止線：看見剩下的時間', open: 'panel', at: ['[data-mode=until]'], text: '<div class="tour-bottle"><div><div class="tour-flask"><i></i><svg viewBox="0 0 708 1000"><path d="' + carvePath('1:20').parts.join('') + '"/></svg></div><u></u></div><span>瓶身刻的是剩餘時間，每分鐘像石門一樣落下一格。<br>時間不會停，點一下畫面是切換專注和休息。</span></div>專注會即時計入今天，結束時看看這次的專注比例。' },
             { title: '點一下時鐘就暫停', at: ['.main-cards'], text: '再點一下繼續，電腦可以按空白鍵。暫停後右下角會出現「重置」，讀過的時間都會留著。<br>不小心按到的話，15 秒內按「取消」就不會計入。' },
-            { title: '夜空會跟著你長大', text: '<div class="tour-sky"><div><i>✨</i><b>30</b>流螢</div><div><i>🔵</i><b>60</b>稀有<br>螢火蟲</div><div><i>🌌</i><b>90</b>星空與<br>織星座</div><div><i>🌠</i><b>155</b>流星雨</div><div><i>🐋</i><b>240</b>星鯨</div></div>數字是今天累積的分鐘，早上 6 點歸零。星空亮起後，每 10 分鐘會織成一個星座。' },
+            { title: '夜空會跟著你長大', text: '<div class="tour-sky"><div><i>✨</i><b>30</b>流螢</div><div><i>🔵</i><b>60</b>稀有<br>螢火蟲</div><div><i>🌌</i><b>90</b>星空與<br>織星座</div><div><i>🌠</i><b>155</b>流星雨</div><div><i>🐋</i><b>240</b>星鯨</div></div>數字是今天累積的分鐘，早上 6 點歸零。星空亮起後，每 10 分鐘會織成一個星座。每進入一個階段送一份禮物，讀到星鯨送寶箱。' },
             { title: '左上角：任務', open: 'records', at: ['#subject-list > *'], text: '把時間記在不同科目上。點科目就能切換，長按可以拖曳排序，最下面可以新增。' },
-            { title: '每天 1 小時，火焰不熄', open: 'records', at: ['.reward-head'], text: '當天滿 1 小時，連勝就多 1 天。點這個火焰可以重看動畫，每 10 天還有一份獎勵。怕漏掉一天，可以先換一顆守護星，它會自動保住連勝。' },
+            { title: '每天 1 小時，火焰不熄', open: 'records', at: ['.reward-head'], text: '當天滿 1 小時，連勝就多 1 天。點這個火焰可以重看動畫。累積每 5 天還有一份獎勵，漏掉幾天也不會歸零。想保住連勝，可以先換一顆守護星。' },
             { title: '讀書換獎勵', open: 'rewards', at: ['#rewards-body .rw-tabs'], text: '專注時遇見的螢火蟲、流星和星座，可以換主題、季節和時鐘的小物。換到的永久都是你的。' },
             { title: '換一個主題', open: 'rewards', at: ['#rewards-body .look-card'], text: '背景、卡片和數字會一起換，用在時鐘、正計時和倒數；截止線維持黑色。每個主題會記住自己的音樂。<br>選好主題，當天滿 1 小時後，那裡的稀客偶爾會來看你：平均約 40 分鐘一次，最久 75 分鐘，一天最多 2 次。切到截止線也遇得到。' },
             { title: '和朋友一起讀', open: 'board', at: ['#drawer-nav [data-view=board]'], text: '排行榜看得到彼此今天專注多久、現在是專注還是休息。想加入再加入，正在做的事也可以隱藏。' },
@@ -4719,23 +4744,27 @@ function isEffectActive(effectName) {
             { id: 'name', tab: 'small', icon: '🐋', name: '替星鯨取名字', desc: '牠游過夜空時會帶著名字，之後可再改', cost: { '星鯨': 1 }, once: true, run: renameWhale },
             { id: 'calf', tab: 'small', icon: '🐳', name: '小鯨魚', desc: '從此跟著星鯨一起游', cost: { '星鯨': 7 }, once: true, run: () => '小鯨魚加入了，下次星鯨出現時就看得到' },
 
-            { id: 't10', icon: '🔵', name: '藍焰 ＋ 守護星', desc: '火焰變成藍色，並送 1 顆守護星', best: 10, run: () => { giveGuard(); return lightFlame(1, '藍焰點燃了'); } },
-            { id: 't20', icon: '🎵', name: '翠焰 ＋ 專屬曲「星海」', desc: '「讀書情境」多一首新曲', best: 20, run: () => lightFlame(2, '「星海」已加入讀書情境') },
-            { id: 't30', icon: '🌌', name: '紫焰 ＋ 北斗七星', desc: '星空左上角永久多一個星座，偶爾讓稀有流星結伴出現', best: 30, run: () => lightFlame(3, '北斗七星升起了') },
-            { id: 't40', icon: '🛡️', name: '櫻焰 ＋ 守護星上限 2 顆', desc: '從此可以多存 1 顆，並馬上送 1 顆', best: 40, also: giveGuard, run: () => lightFlame(4, '守護星可以存 2 顆了') },
-            { id: 't50', icon: '🎶', name: '霜焰 ＋ 專屬曲「黎明」', desc: '「讀書情境」再多一首新曲', best: 50, run: () => lightFlame(5, '「黎明」已加入讀書情境') },
-            { id: 't60', icon: '🐋', name: '金焰 ＋ 金色星鯨', desc: '星鯨游過夜空時永久變成金色', best: 60, run: () => lightFlame(6, '金色星鯨誕生了') },
-            { id: 't70', icon: '🎟️', name: '赤蓮焰 ＋ 小物券', desc: '任選一件小物，不扣收集品', best: 70, run: () => { givePass('small'); return lightFlame(7, '赤蓮點燃了，小物券已收好'); } },
-            { id: 't80', icon: '✴️', name: '極光焰 ＋ 獵戶座', desc: '星空右側再多一個星座，偶爾讓稀有螢火蟲結伴出現', best: 80, run: () => lightFlame(8, '獵戶座升起了') },
-            { id: 't90', icon: '🛡️', name: '星夜焰 ＋ 守護星 ＋ 小物券', desc: '任選一件小物，再送 1 顆守護星', best: 90, run: () => { giveGuard(); givePass('small'); return lightFlame(9, '星夜焰點燃了，小物券已收好'); } },
-            { id: 't100', icon: '👑', name: '星鯨之焰 ＋ 大獎券', desc: '任選一個主題、季節或夜空，不扣收集品', best: 100, run: () => { givePass('big'); return lightFlame(10, '星鯨之焰點燃了，大獎券已收好'); } },
-            { id: 't110', icon: '🎟️', name: '小物券', desc: '100 天以後，每再 10 天領 1 張', best: 110, every: 10, run: () => { givePass('small'); return '小物券已收好'; } },
+            { id: 't10', icon: '🔵', name: '藍焰 ＋ 守護星', desc: '火焰變成藍色，並送 1 顆守護星', best: 5, run: () => { giveGuard(); return lightFlame(1, '藍焰點燃了'); } },
+            { id: 't20', icon: '🎵', name: '翠焰 ＋ 專屬曲「星海」', desc: '「讀書情境」多一首新曲', best: 10, run: () => lightFlame(2, '「星海」已加入讀書情境') },
+            { id: 't30', icon: '🌌', get name() { return `紫焰 ＋ ${STAR_GIFTS[starFor('t30')][0]}`; }, get desc() { return STAR_GIFTS[starFor('t30')][1]; }, best: 15, run: () => takeStars('t30', 3) },
+            { id: 't40', icon: '🛡️', name: '櫻焰 ＋ 守護星上限 2 顆', desc: '從此可以多存 1 顆，並馬上送 1 顆', best: 20, also: giveGuard, run: () => lightFlame(4, '守護星可以存 2 顆了') },
+            { id: 't50', icon: '🎶', name: '霜焰 ＋ 專屬曲「黎明」', desc: '「讀書情境」再多一首新曲', best: 25, run: () => lightFlame(5, '「黎明」已加入讀書情境') },
+            { id: 't60', icon: '🐋', name: '金焰 ＋ 金色星鯨', desc: '星鯨游過夜空時永久變成金色', best: 30, run: () => lightFlame(6, '金色星鯨誕生了') },
+            { id: 't70', icon: '🎟️', name: '赤蓮焰 ＋ 小物券', desc: '任選一件小物，不扣收集品', best: 35, run: () => { givePass('small'); return lightFlame(7, '赤蓮點燃了，小物券已收好'); } },
+            { id: 't80', icon: '✴️', get name() { return `極光焰 ＋ ${STAR_GIFTS[starFor('t80')][0]}`; }, get desc() { return STAR_GIFTS[starFor('t80')][1]; }, best: 40, run: () => takeStars('t80', 8) },
+            { id: 't90', icon: '🛡️', name: '星夜焰 ＋ 守護星 ＋ 小物券', desc: '任選一件小物，再送 1 顆守護星', best: 45, run: () => { giveGuard(); givePass('small'); return lightFlame(9, '星夜焰點燃了，小物券已收好'); } },
+            { id: 't100', icon: '👑', name: '星鯨之焰 ＋ 大獎券', desc: '任選一個主題、季節或夜空，不扣收集品', best: 50, run: () => { givePass('big'); return lightFlame(10, '星鯨之焰點燃了，大獎券已收好'); } },
+            { id: 't110', icon: '🎟️', name: '小物券', desc: '從這裡開始，每再 10 天領 1 張', best: 60, every: 10, run: () => { givePass('small'); return '小物券已收好'; } },
 
             { id: 'found3', icon: '🎟️', name: '小物券', desc: '遇見 3 種隱藏款', found: 3, once: true, run: () => { givePass('small'); return '小物券已收好'; } },
             { id: 'found8', icon: '🗝️', name: '大獎券', desc: '八種隱藏款全部遇見的人才有', found: 8, once: true, run: () => { givePass('big'); return '大獎券已收好'; } }
         ];
         // 以前換到的現實生活券，還沒用的都留著
         const OLD_VOUCHERS = { rest: '📱 15 分鐘自由時間', drink: '🧋 買一杯喜歡的飲料', sleep: '😴 多睡 30 分鐘', movie: '🎞️ 看一部電影', episode: '🎬 看一集影集或玩一局遊戲', dessert: '🍰 吃一份甜點', stars: '🌃 去看一次夜景', meal: '🍜 好好吃一頓', buy: '🛍️ 買一樣想要的小東西', half: '🌤️ 放半天假', t70: '🍽️ 約朋友吃一頓大餐', t90: '🏖️ 放一整天假', t100: '👑 送自己一份大禮', t110: '🎁 自己挑一個獎勵', found3: '🔎 半天的自由探索', found8: '🗝️ 實現一個大願望', s20: '🏖️ 放一整天假', s40: '🍽️ 約朋友吃一頓大餐', s60: '👑 送自己一份大禮', s70: '🎁 自己挑一個獎勵' };
+        // 紫焰送獵戶座、極光焰送北斗七星（北斗加成的稀有流星比較少見，放後面）。以前已經領到的星座保留，另一份就換成還沒有的那個
+        const STAR_GIFTS = { orion: ['獵戶座', '星空右側永久多一個星座，偶爾讓稀有螢火蟲結伴出現'], dipper: ['北斗七星', '星空左上角永久多一個星座，偶爾讓稀有流星結伴出現'] };
+        function starFor(id) { const mine = rewardState().starOf, first = id === 't30' ? 'orion' : 'dipper'; return mine[id] || (hasStars(first) ? first === 'orion' ? 'dipper' : 'orion' : first); }
+        function takeStars(id, flame) { const key = starFor(id); rewardState().starOf[id] = key; return lightFlame(flame, `${STAR_GIFTS[key][0]}升起了`); }
         REWARDS.forEach(r => { if (r.best && !r.every) r.once = true; });
         function streakGoal(r) { return r.best + (r.every || 0) * (rewardState().used[r.id] || []).length; }
         function guardMax() { return (rewardState().used.t40 || []).length ? 2 : 1; }
@@ -4750,9 +4779,11 @@ function isEffectActive(effectName) {
             let saved = {}; try { saved = JSON.parse(localStorage.getItem('zenRewards')) || {}; } catch (e) {}
             const isNew = !saved.focus;
             rewardState.data = { items: {}, today: { day: 0, items: {} }, focus: {}, used: {}, vouchers: {}, names: {}, guard: 0, whaleName: '', ...saved };
+            if (!saved.starOf) { const { used } = rewardState.data; rewardState.data.starOf = { ...((used.t30 || []).length && { t30: 'dipper' }), ...((used.t80 || []).length && { t80: 'orion' }) }; } // 對調以前領到的
             if (isNew) rewardState.data.focus[rewardDay()] = subjects.reduce((sum, s) => sum + s.totalSeconds, 0); // 今天已經讀的時間也算進三天挑戰
             return rewardState.data;
         }
+        function hasStars(key) { return Object.values(rewardState().starOf).includes(key); }
         function saveRewards() { localStorage.setItem('zenRewards', JSON.stringify(rewardState())); }
         // 和每日結算一樣，早上 6 點換日
         function rewardDay() { const d = new Date(Date.now() - 6 * 3600 * 1000); return Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000); }
@@ -4787,10 +4818,10 @@ function isEffectActive(effectName) {
         // ===== 結伴：連勝拿到的星座亮著時，稀有的流星、螢火蟲有機會再跟一顆一模一樣的 =====
         // 原本的生成函式和機率都不動，只在牠出現之後另外抽一次；跟來的照樣算進收集，但不會再引出下一顆
         const BUDDY = {
-            dipper: { id: 't30', chance: 0.15, types: ['超亮', '超長', '火流星', '綠色'], hidden: ['violet', 'rainbow'] },
-            orion: { id: 't80', chance: 0.05, types: ['星藍螢火蟲', '晨金螢火蟲'], hidden: ['crimson', 'moon'] } // 稀有螢火蟲很多，機會要低，星座才不會一直閃
+            dipper: { chance: 0.15, types: ['超亮', '超長', '火流星', '綠色'], hidden: ['violet', 'rainbow'] },
+            orion: { chance: 0.05, types: ['星藍螢火蟲', '晨金螢火蟲'], hidden: ['crimson', 'moon'] } // 稀有螢火蟲很多，機會要低，星座才不會一直閃
         }, BUDDY_HIDDEN = 0.2;
-        const buddyOf = (type) => Object.keys(BUDDY).find(k => (BUDDY[k].types.includes(type) || BUDDY[k].hidden.includes(type)) && (rewardState().used[BUDDY[k].id] || []).length);
+        const buddyOf = (type) => Object.keys(BUDDY).find(k => (BUDDY[k].types.includes(type) || BUDDY[k].hidden.includes(type)) && hasStars(k));
         function buddyChance(type) { const k = buddyOf(type); return !k ? 0 : BUDDY[k].hidden.includes(type) ? BUDDY_HIDDEN : BUDDY[k].chance; }
         function callBuddy(type) { return isEffectActive('stars') && Math.random() < buddyChance(type) && !!glowStars(buddyOf(type)); }
         // 星座呼吸一次，變成柔和的金色再退回來
@@ -4841,7 +4872,7 @@ function isEffectActive(effectName) {
             const wasAway = (state.focus[day - 1] || 0) < STREAK_GOAL && Object.keys(state.focus).some(d => d < day - 1 && state.focus[d] >= STREAK_GOAL);
             if (before < STREAK_GOAL && state.focus[day] >= STREAK_GOAL) { if (wasAway) rollEvent('comeback'); saveReminder(); }
             for (const d in state.focus) if (day - d > 14) delete state.focus[d];
-            saveRewards();
+            const notes = checkGifts(); saveRewards(); if (notes.length) { const before = state.focus[day] - seconds; tellGifts(notes, STAGE_GIFTS.some(s => s.id !== 'rare' && before < s.at && state.focus[day] >= s.at) ? 5200 : 0); } // 先讓「星空亮起來了」那句說完
         }
         function useGuardStar(days) {
             if (!localStorage.getItem('zenRewards')) return false;
@@ -4853,7 +4884,7 @@ function isEffectActive(effectName) {
         // 每個條件回傳 { label, now, goal }
         function costNeeds(cost) { return Object.entries(cost).map(([type, goal]) => ({ label: `${iconOf(type)} ${REWARD_NAMES[type] || type}`, now: held(type), goal })); }
         function rewardNeeds(r) {
-            if (r.best) return [{ label: '最長連勝', now: Math.min(streakGoal(r), rewardState().bestStreak || 0), goal: streakGoal(r) }];
+            if (r.best) return [{ label: '累積達標', now: Math.min(streakGoal(r), metDays()), goal: streakGoal(r) }];
             return r.found ? [{ label: '遇見過的隱藏款', now: hiddenFound(), goal: r.found }] : costNeeds(r.cost);
         }
         // 換不了的原因；空字串代表可以換
@@ -4861,6 +4892,61 @@ function isEffectActive(effectName) {
             if (r.once && (rewardState().used[r.id] || []).length) return '已擁有';
             return r.blocked && r.blocked() || (rewardNeeds(r).every(n => n.now >= n.goal) ? '' : '還不夠');
         }
+
+        // ===== 累積達標天數：當天滿 1 小時就加 1 天，中間漏掉不歸零。連勝獎勵看這個領 =====
+        // met：from 那天（含）以後一天一天記，base 是更早以前的天數；用日期記，兩台裝置合起來也不會同一天算兩次
+        function metDays() {
+            const state = rewardState(), today = rewardDay(), done = subjects.reduce((sum, s) => sum + s.totalSeconds, 0) >= STREAK_GOAL;
+            if (!state.met) { // 第一次換成新規則：用連勝和最近兩週的紀錄補算
+                const run = parseInt(localStorage.getItem('zenMeteorStreak')) || 0, best = Math.max(0, (state.bestStreak || 0) - (done && state.bestStreak === run + 1 ? 1 : 0)), logged = Object.keys(state.focus).map(Number).filter(d => d < today && state.focus[d] >= STREAK_GOAL);
+                state.met = { from: today, base: Math.max(logged.length, best > run ? best + run : run + logged.filter(d => d < today - run).length), days: {} };
+            }
+            const { days, from, base } = state.met; for (const d in state.focus) if (d >= from && state.focus[d] >= STREAK_GOAL) days[d] = 1; if (done) days[today] = 1;
+            return base + Object.keys(days).length;
+        }
+
+        // ===== 階段禮物：今天進入一個階段就送一份；讀到星鯨送寶箱。禮物是額外的，不受每天收集的上限影響 =====
+        const STAGE_GIFTS = [
+            { id: 'fly', at: THRESHOLD_FIREFLIES, name: '流螢', gift: { '螢火蟲': 20 } }, { id: 'rare', at: 3600, name: '稀有螢火蟲', gift: { '晨金螢火蟲': 5 } }, { id: 'star', at: THRESHOLD_STARS, name: '星空', gift: { '星座': 1 } },
+            { id: 'rain', at: THRESHOLD_SHOOTING, name: '流星雨', gift: { '超長': 3 } }, { id: 'whale', at: THRESHOLD_WHALE, name: '星鯨', box: true }
+        ];
+        const WEEK_GIFTS = [{ id: 'fly', days: 5, at: THRESHOLD_FIREFLIES, name: '流螢', gift: { '晨金螢火蟲': 20 } }, { id: 'rain', days: 3, at: THRESHOLD_SHOOTING, name: '流星雨', gift: { '綠色': 3 } }];
+        // 星鯨寶箱：[機率, 內容]；連開 13 箱沒有小物券，第 14 箱一定是
+        const BOX_GIFTS = { gold: [0.6, { '晨金螢火蟲': 20 }], star: [0.25, { '星座': 2 }], green: [0.1, { '綠色': 3 }], pass: [0.05, null] }, BOX_SURE = 14;
+        const giftText = (gift) => gift ? Object.entries(gift).map(([type, n]) => `${iconOf(type)} ${REWARD_NAMES[type] || type} +${n}`).join('、') : '🎟️ 小物券 1 張';
+        const weekOf = (day) => Math.floor((day + 3) / 7); // 星期一早上 6 點開始新的一週
+        function weekCount(w) { const state = rewardState(), first = weekOf(rewardDay()) * 7 - 3; let n = 0; for (let d = first; d < first + 7; d++) if ((state.focus[d] || 0) >= w.at) n++; return n; }
+        function giveItems(gift) { const { items } = rewardState(); for (const type in gift) items[type] = (items[type] || 0) + gift[type]; }
+        function dayGifts() { const state = rewardState(), day = rewardDay(); if (!state.gifts || state.gifts.day !== day) state.gifts = { day, got: {} }; return state.gifts.got; }
+        function weekGifts() { const state = rewardState(), id = weekOf(rewardDay()); if (!state.week || state.week.id !== id) state.week = { id, got: {} }; return state.week.got; }
+        function boxState() { const state = rewardState(); return state.box = state.box || { n: 0, dry: 0 }; }
+        // 該送的還沒送就送，回傳要說的話
+        function checkGifts() {
+            const state = rewardState(), sec = state.focus[rewardDay()] || 0, got = dayGifts(), week = weekGifts(), notes = [];
+            for (const s of STAGE_GIFTS) if (sec >= s.at && !got[s.id]) { got[s.id] = 1; if (s.box) { boxState().n++; notes.push('🎁 得到一個星鯨寶箱，到「任務」打開'); } else { giveItems(s.gift); notes.push(`🎁 進入${s.name}：${giftText(s.gift)}`); } }
+            for (const w of WEEK_GIFTS) if (!week[w.id] && weekCount(w) >= w.days) { week[w.id] = 1; giveItems(w.gift); notes.push(`🎁 本週任務完成：${giftText(w.gift)}`); }
+            metDays(); if (notes.length) { saveRewards(); renderTasks(); } return notes;
+        }
+        function tellGifts(notes, wait) { if (notes.length > 2) notes = [`🎁 收到 ${notes.length} 份禮物，都收進獎勵了`]; notes.forEach((note, i) => setTimeout(() => showTextToast(note, 3800), wait + i * 4000)); }
+        let boxOpening = false;
+        function openBox() {
+            const box = boxState(); if (boxOpening || box.n < 1) return; let pick = Math.random(), kind = Object.keys(BOX_GIFTS).find(k => (pick -= BOX_GIFTS[k][0]) < 0) || 'gold'; if (box.dry >= BOX_SURE - 1) kind = 'pass';
+            const gift = BOX_GIFTS[kind][1]; box.n--; box.dry = kind === 'pass' ? 0 : box.dry + 1; box.last = kind; if (gift) giveItems(gift); else givePass('small'); saveRewards(); // 先收好再演，中途關掉也不會不見
+            boxOpening = true; const row = document.getElementById('task-box'); row.classList.add('opening');
+            setTimeout(() => { playRewardSfx(); row.classList.remove('opening'); row.classList.add('opened'); row.innerHTML = `<i>✨</i><span>${giftText(gift).replace(' +', ' ×')}</span>`; }, 900);
+            setTimeout(() => { boxOpening = false; row.classList.remove('opened'); renderTasks(); renderRewards(); }, 4200);
+        }
+        // 任務卡：只顯示下一份禮物和一個本週任務，不列出一長串
+        var tasksReady = false;
+        function renderTasks() {
+            if (!tasksReady || boxOpening) return; const got = dayGifts(), week = weekGifts(), n = boxState().n, next = STAGE_GIFTS.find(s => !got[s.id]), row = (icon, main, side) => `<i>${icon}</i><span>${main}</span>${side}`;
+            document.getElementById('task-next').innerHTML = next ? row('🎁', `進入${next.name}<small>下一份禮物</small>`, `<b>${next.box ? '星鯨寶箱' : giftText(next.gift)}</b>`) : row('🌙', '今天的禮物都拿到了', '');
+            const w = WEEK_GIFTS.filter(x => !week[x.id]).sort((a, b) => a.days - weekCount(a) - (b.days - weekCount(b)))[0], done = w ? weekCount(w) : 0;
+            document.getElementById('task-week').innerHTML = w ? row('📅', `${w.days} 天進入${w.name}<small class="task-dots" title="本週">${Array.from({ length: w.days }, (_, i) => `<u class="${i < done ? 'on' : ''}"></u>`).join('')}</small>`, `<b>${giftText(w.gift)}</b>`) : row('📅', '本週任務完成了', '');
+            const box = document.getElementById('task-box'); box.hidden = !n; box.innerHTML = n ? row('🎁', `星鯨寶箱${n > 1 ? ` ×${n}` : ''}`, '<button class="rw-btn">打開</button>') : '';
+        }
+        document.getElementById('task-box').addEventListener('click', (e) => { e.stopPropagation(); if (e.target.closest('button')) { ensureAudio(); openBox(); } });
+        tasksReady = true;
 
         let rewardConfirm = '', rewardConfirmTimer;
         function askConfirm(id) { rewardConfirm = id; clearTimeout(rewardConfirmTimer); rewardConfirmTimer = setTimeout(() => { rewardConfirm = ''; renderRewards(); }, 3500); renderRewards(); } // 第一下先確認，避免手滑
@@ -4899,8 +4985,9 @@ function isEffectActive(effectName) {
             const needs = (list) => `<div class="rw-needs">${list.map(n => `<div class="rw-need ${n.now >= n.goal ? 'met' : ''}"><span>${n.label}</span><b>${num(n.now)} / ${num(n.goal)}</b><i style="--p:${Math.min(100, n.now / n.goal * 100)}%"></i></div>`).join('')}</div>`;
             const card = (r) => {
                 const block = rewardBlock(r), owned = block === '已擁有', named = r.id === 'name' && owned;
-                return `<div class="rw-item ${block ? '' : 'ready'}"><span class="rw-icon">${r.icon}</span><div><div class="rw-name">${esc(named ? `星鯨叫「${state.whaleName}」` : r.name)}${named ? '<button data-rw="rename" title="改名" aria-label="改名">✎</button>' : ''}</div><div class="rw-desc">${r.best ? `連續 ${streakGoal(r)} 天・` : ''}${r.desc}</div></div><button class="rw-btn" data-rw="redeem" data-id="${r.id}" ${block ? 'disabled' : ''}>${block || (rewardConfirm === r.id ? '確定？' : r.cost ? '兌換' : '領取')}</button>${owned || r.best ? '' : needs(rewardNeeds(r))}</div>`;
+                return `<div class="rw-item ${block ? '' : 'ready'}"><span class="rw-icon">${r.icon}</span><div><div class="rw-name">${esc(named ? `星鯨叫「${state.whaleName}」` : r.name)}${named ? '<button data-rw="rename" title="改名" aria-label="改名">✎</button>' : ''}</div><div class="rw-desc">${r.desc}</div>${r.best && block === '還不夠' ? stepDots(r) : ''}</div><button class="rw-btn" data-rw="redeem" data-id="${r.id}" ${block ? 'disabled' : ''}>${block || (rewardConfirm === r.id ? '確定？' : r.cost ? '兌換' : '領取')}</button>${owned || r.best ? '' : needs(rewardNeeds(r))}</div>`;
             };
+            const stepDots = (r) => { const long = r.every || 5, on = Math.max(0, long - (streakGoal(r) - metDays())); return `<div class="task-dots">${Array.from({ length: long }, (_, i) => `<u class="${i < on ? 'on' : ''}"></u>`).join('')}</div>`; }; // 離下一份還有幾格
             const using = (g, id) => g.slot === 'season' ? localStorage.getItem('zenSeasonPick') === id : g.slot === 'key' || wear[g.slot] === id;
             const priced = (g, cost) => passFor(g) ? '<div class="rw-pass">🎟️ 可以用券換，不扣收集品</div>' : needs(costNeeds(cost));
             const themeCards = (g) => `<button class="look-plain ${wear.theme && hasLook(wear.theme) ? '' : 'on'}" data-rw="base" data-id="theme"><b>原本的黑色</b><span>${wear.theme && hasLook(wear.theme) ? '換回來' : '使用中'}</span></button>` + g.items.map(i => {
@@ -4920,12 +5007,15 @@ function isEffectActive(effectName) {
             const pages = {
                 theme: () => purse + label('主題', '截止線維持黑色') + themeCards(groups[0]) + label('夜空與季節') + groups.slice(1).map(row).join(''),
                 small: () => purse + label('今日加成', '一天選一種') + REWARDS.filter(r => r.tab === 'boost').map(card).join('') + label('時鐘小物', '點一下使用') + groups.map(row).join('') + label('永久擁有') + REWARDS.filter(r => r.tab === 'small').map(card).join('') + (vouchers ? label('以前換到的券') + vouchers : ''),
-                streak: () => `<p class="rw-intro"><b class="streak-now">目前連勝 ${getStreak()} 天</b>每天專注滿 1 小時就算 1 天，領到的獎勵斷掉也不會收回。</p><div class="flame-row">${FLAMES.map((f, i) => { const has = ownedFlames().includes(i); return `<button class="${has ? '' : 'no'} ${has && i === (state.flame || 0) ? 'on' : ''}" ${has ? `data-rw="flame" data-id="${i}"` : 'disabled'}>${flameSvg(f, 'mini-flame-' + i)}${has ? f.name : (i * 10) + ' 天'}</button>`; }).join('')}</div>` + REWARDS.filter(r => r.best).map(card).join(''),
+                streak: () => {
+                    const all = REWARDS.filter(r => r.best), ready = all.filter(r => !rewardBlock(r)), next = all.find(r => rewardBlock(r) === '還不夠'), had = all.filter(r => rewardBlock(r) === '已擁有'), flames = ownedFlames(), coming = FLAMES.findIndex((f, i) => !flames.includes(i)); // 只看得到下一份，後面的先不列
+                    return `<p class="rw-intro"><b class="streak-now">目前連勝 ${getStreak()} 天</b>累積達標 ${metDays()} 天。當天專注滿 1 小時就加 1 天，中間漏掉也不會歸零，領到的永久是你的。</p><div class="flame-row">${FLAMES.map((f, i) => { const has = flames.includes(i); return has || i === coming ? `<button class="${has ? '' : 'no'} ${has && i === (state.flame || 0) ? 'on' : ''}" ${has ? `data-rw="flame" data-id="${i}"` : 'disabled'}>${flameSvg(f, 'mini-flame-' + i)}${has ? f.name : '下一個'}</button>` : ''; }).join('')}</div>` + (ready.length ? label('可以領了') + ready.map(card).join('') : '') + (next ? label('下一份') + card(next) : '') + (had.length ? `<details class="had-list"><summary>已經領到 ${had.length} 份</summary>${had.map(card).join('')}</details>` : '');
+                },
                 hidden: () => '<p class="rw-intro">有些東西只在專注時悄悄出現。點輪廓看線索。</p>' + relicCard() + label('隱藏款', `${hiddenFound()} / ${HIDDEN.length}`) + `<div class="hid-grid">${HIDDEN.map(hiddenCard).join('')}</div>` + REWARDS.filter(r => r.found).map(card).join('') + festivalCard() + seasonCard()
             };
             body.innerHTML = `<div class="rw-tabs">${Object.entries(REWARD_TABS).map(([key, name]) => `<button class="panel-btn ${key === rewardTab ? 'active' : ''}" data-rw="tab" data-id="${key}">${name}</button>`).join('')}</div>` + pages[rewardTab]();
         }
-        lookReady = true; applyWear();
+        tellGifts(checkGifts(), 2500); renderTasks(); lookReady = true; applyWear();
         // 兌換碼 TESTTHEME：任務頁多一張 10 分鐘的體驗卡，四個主題各一個開關，連翻頁聲一起試，也能叫稀客出來看看。不算擁有、不算遇見，時數照常
         let themeTestTimer = null;
         function themeTestLeft() { return (parseInt(sessionStorage.getItem('zenThemeTest')) || 0) - Date.now(); }
