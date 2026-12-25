@@ -649,7 +649,7 @@
     .had-list { margin-top: 16px; } .had-list summary { padding: 8px 2px; font-size: 12px; color: #888; cursor: pointer; }
     .pet-grid { grid-template-columns: repeat(5, 1fr); } .hid-card.on { border-color: #d9c3a0; background: rgba(217,195,160,0.12); }
     #pet-home { position: fixed; width: 0; height: 0; z-index: 14; opacity: 0; transition: opacity 0.8s; } #pet-home.show { opacity: 1; }
-    .pet { position: absolute; bottom: 0; width: calc(var(--pw) * var(--unit)); left: calc(var(--pw) * var(--unit) / -2); opacity: 0.84; transition: opacity 0.8s; pointer-events: none; } .pet svg { display: block; overflow: visible; } .pet.asleep { opacity: 0.42; } .pet-turn { position: relative; } #pet-home .pet-turn { pointer-events: auto; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .pet { position: absolute; bottom: 0; width: calc(var(--pw) * var(--unit)); left: calc(var(--pw) * var(--unit) / -2); opacity: 0.84; transition: opacity 0.8s; pointer-events: none; } .pet svg { display: block; overflow: visible; } .pet.asleep { opacity: 0.42; } .pet-turn { position: relative; } #pet-home:not(.through) .pet-turn { pointer-events: auto; cursor: pointer; -webkit-tap-highlight-color: transparent; }
     .pet [data-p="deco"], .pet-grid [data-p="deco"] { display: none; } .pet [data-p="deco"].on { display: inline; } .pet-star { position: absolute; left: 4%; top: -34%; width: 9px; height: 9px; background: #e9fff0; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); }
     .pet.has .pet-turn::after { content: ''; position: absolute; left: 50%; top: -20px; width: 7px; height: 7px; margin-left: -3px; border-radius: 50%; background: #ffe3a0; box-shadow: 0 0 9px 3px rgba(255,214,130,0.5); animation: petBag 2.6s ease-in-out infinite; } @keyframes petBag { 50% { opacity: 0.35; transform: translateY(-3px); } }
     .pet-lamp { position: absolute; bottom: 0; width: calc(var(--unit) * 0.24); transform: translateX(-50%); overflow: visible; filter: drop-shadow(0 0 7px rgba(255,205,120,0.5)); opacity: 0.8; }
@@ -671,7 +671,7 @@
     .streak-now { display: block; margin-bottom: 4px; font-size: 17px; color: #d9c3a0; }
     .rw-nav { display: flex; flex: 0 0 auto; gap: 4px; margin: 0 12px 8px; padding: 4px; border-radius: 14px; background: rgba(255,255,255,0.05); } .rw-nav[hidden] { display: none; }
     .rw-nav button { position: relative; flex: 1; padding: 11px 0; border: 0; border-radius: 11px; background: none; color: #999; font: inherit; font-size: 14px; letter-spacing: 2px; cursor: pointer; } .rw-nav button.active { background: rgba(217,195,160,0.16); color: #e8d6b8; }
-    .rw-nav i { position: absolute; top: 9px; margin-left: 3px; width: 6px; height: 6px; border-radius: 50%; background: #ffcf7a; } .rw-nav i[hidden] { display: none; }
+    .rw-nav i { position: absolute; top: 9px; margin-left: 3px; width: 7px; height: 7px; border-radius: 50%; background: #e5604d; } .rw-fold > summary u { display: inline-block; width: 7px; height: 7px; margin: 0 0 7px 3px; border-radius: 50%; background: #e5604d; } .rw-nav i[hidden] { display: none; }
     .rw-fold { border-bottom: 1px solid rgba(255,255,255,0.07); } .rw-fold[open] { padding-bottom: 14px; } .rw-fold > summary { display: flex; align-items: center; gap: 10px; padding: 15px 2px; list-style: none; cursor: pointer; font-size: 14px; letter-spacing: 1px; color: #d9c3a0; } .rw-fold > summary::-webkit-details-marker { display: none; } .rw-fold > summary i { flex: 1; font-style: normal; font-size: 11.5px; letter-spacing: 0; color: #777; }
     .rw-fold > summary::after { content: ''; width: 7px; height: 7px; margin-right: 5px; border: solid #8d8577; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); } .rw-fold[open] > summary::after { transform: rotate(-135deg); }
     .found { animation: rwFound 1.6s ease-out; } @keyframes rwFound { 0%, 40% { background-color: rgba(217,195,160,0.2); } }
@@ -893,7 +893,7 @@
     .drawer-nav button.active { color: #d9c3a0; background: rgba(139,115,85,0.22); }
     .drawer-nav svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
     .drawer-nav b { position: absolute; top: 4px; left: calc(50% + 9px); min-width: 16px; height: 16px; padding: 0 4px; box-sizing: border-box; border-radius: 8px; background: #8B7355; color: #fff; font: 700 10px/16px 'Oswald', sans-serif; letter-spacing: 0; }
-    #reward-entry-note { top: 6px; min-width: 0; width: 7px; height: 7px; padding: 0; background: #ffcf7a; } .drawer-nav b[hidden] { display: none; }
+    #reward-entry-note { top: 6px; min-width: 0; width: 7px; height: 7px; padding: 0; background: #e5604d; } .drawer-nav b[hidden] { display: none; }
     .drawer.no-slide .drawer-view { transition: none; }
 
     /* 新手導覽 */
@@ -1149,7 +1149,7 @@
                         <li><strong>獎勵：</strong>左側欄的「獎勵」用專注時收集到的螢火蟲、流星與星座來換，分成三頁：「領取」放寶箱、連勝獎勵和目標，「商店」換場景、寵物和時鐘小物，「收藏」選要帶哪隻寵物，也放火焰和圖鑑。左右滑也能換頁。不知道換什麼，照「我的建議」換就好，它會跟著你的收藏變。點一樣想要的就設成目標，「領取」只顯示它還差什麼，集滿會提醒。每種收集品可以換什麼，展開「全部收集品」再點一下就看得到。</li>
                         <li><strong>排行榜：</strong>左側欄的「排行榜」要自己按加入才會出現在上面，暱稱、是否顯示正在做的事、退出都在自己那一列調整。</li>
                         <li><strong>隱藏圖鑑：</strong>有 8 種隱藏款只在專注計時中出現，在「獎勵」的「收藏」看線索。</li>
-                        <li><strong>寵物：</strong>先換到主題，選著它讀書遇見稀客，遇見 5 次換牠的翻頁聲，牠就會跟著你。在「商店」的寵物點一隻，看得到牠會什麼、怎麼得到，也能設成目標；得到後在「收藏」選牠，看每一級的獎勵。正計時和倒數時牠會在卡片上慢慢走，頭上有小光點就是撿到東西，點牠再點一下收下。帶著牠讀書會升級，2 級和 4 級各學會一個能力，3 級撿得更多，5 級是永久能力，每隻升級速度不同。想養得快，就先專心帶同一隻。升滿 5 級後，換帶別隻也還有一部分能力。藏起來也照樣有效。</li>
+                        <li><strong>寵物：</strong>先換到主題，選著它讀書遇見住在那裡的寵物，遇見 5 次換牠的翻頁聲，牠就會跟著你。在「商店」的寵物點一隻，看得到牠會什麼、怎麼得到，也能設成目標；得到後在「收藏」選牠，看每一級的獎勵。每讀 10 分鐘撿一次東西，休息時不算。正計時和倒數時牠會在卡片上慢慢走，頭上有小光點就是撿到東西，點牠再點一下收下。帶著牠讀書會升級，2 級和 4 級各學會一個能力，3 級撿得更多，5 級是永久能力，每隻升級速度不同。想養得快，就先專心帶同一隻。升滿 5 級後，換帶別隻也還有一部分能力。藏起來也照樣有效。</li>
                         <li><strong>節日：</strong>台灣的節日前兩天到當天，讀滿 1 小時會有螢火蟲排成節日圖案，連勝火焰也會應景。</li>
                         <li><strong>連勝：</strong>每天專注滿 1 小時就算 1 天，早上 6 點換日。點左側的天數可重看火焰動畫。獎勵看累積達標的天數，每 5 天一份，漏掉也不歸零。</li>
                         <li><strong>任務：</strong>今天每進入一個階段送一個寶箱：流螢、稀有螢火蟲是叢林寶箱，星空、流星雨是星空寶箱，星鯨是星鯨寶箱，在左側「獎勵」的「領取」打開。寶箱先泛白光，點 3 下，每一下都可能往上升一級：藍、粉紫、金，第 4 下打開。每箱都有白色的基本獎，光的顏色是裡面最好的獎：藍色稀有、粉紫史詩、金色傳奇。每週任務送每週寶箱，光直接從藍色開始，星期一早上 6 點重新開始。</li>
@@ -1208,7 +1208,7 @@
                 </details>
             </div>
         </div>
-        <div class="rw-nav" id="rw-nav" hidden><button data-id="get">領取<i></i></button><button data-id="shop">商店</button><button data-id="mine">收藏</button></div>
+        <div class="rw-nav" id="rw-nav" hidden><button data-id="get">領取<i hidden></i></button><button data-id="shop">商店<i hidden></i></button><button data-id="mine">收藏<i hidden></i></button></div>
         <div class="drawer-nav" id="drawer-nav">
             <button data-view="records"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg>任務</button>
             <button data-view="rewards"><svg viewBox="0 0 24 24"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7C9 7 7 6 7 4.5S9.5 2.5 12 7M12 7c3 0 5-1 5-2.5S14.5 2.5 12 7"/></svg>獎勵<b id="reward-entry-note" hidden></b></button>
@@ -2353,12 +2353,12 @@ let steps = 0;
             document.getElementById('view-records').classList.toggle('hidden', name !== 'records');
             for (const view of ['rewards', 'board', 'settings']) document.getElementById('view-' + view).classList.toggle('active', name === view);
             document.querySelectorAll('#drawer-nav button').forEach(b => b.classList.toggle('active', b.dataset.view === name));
-            document.getElementById('view-' + name).scrollTop = 0; document.getElementById('rw-nav').hidden = name !== 'rewards'; if (name === 'rewards') renderRewards(); if (name === 'board') openBoard();
+            document.getElementById('view-' + name).scrollTop = 0; document.getElementById('rw-nav').hidden = name !== 'rewards'; if (name === 'rewards') { renderRewards(); if (!isTourOpen()) document.getElementById('view-rewards').scrollTop = rwPlace.top[rewardTab] || 0; } if (name === 'board') openBoard();
         }
         // 每次打開都從任務開始，不停在上次離開的地方
         function resetDrawer() {
             const drawer = document.getElementById('drawer'); drawer.classList.add('no-slide');
-            rewardTab = 'get'; document.querySelector('.set-guide').open = false; showDrawerView('records');
+            loadPlace(); document.querySelector('.set-guide').open = false; showDrawerView('records');
             void drawer.offsetWidth; drawer.classList.remove('no-slide');
         }
 
@@ -3540,7 +3540,7 @@ function isEffectActive(effectName) {
         }
         document.getElementById('streak-overlay').addEventListener('click', (e) => {
             e.stopPropagation(); // 不要順便關掉側欄或開始倒數
-            if (e.target.closest('#streak-gift')) { closeStreak(); rewardTab = 'get'; openRewards(); return; }
+            if (e.target.closest('#streak-gift')) { closeStreak(); rewardTab = 'get'; rwPlace.top.get = 0; openRewards(); return; }
             const flames = ownedFlames();
             if (e.target.closest('#streak-flame') && flames.length > 1) { // 有解鎖其他顏色時，點火焰換色
                 rewardState().flame = flames[(flames.indexOf(rewardState().flame || 0) + 1) % flames.length]; saveRewards(); paintFlame(); if (getStreak()) playFire(shownFlame()); document.getElementById('streak-note').innerText = `已換成「${FLAMES[rewardState().flame].name}」`; return;
@@ -4180,7 +4180,7 @@ function isEffectActive(effectName) {
                         const to = [m.face * 0.8, 0]; if (snowGaze) { const q = this.canvas.getBoundingClientRect(), [hx, hy] = this.spots(m)[Math.min(2, m.list.length - 1)], dx = (snowGaze[0] - q.left) / this.u + this.area[0] - hx, dy = (snowGaze[1] - q.top) / this.u + this.area[1] - hy, far = Math.hypot(dx, dy) + 12; to[0] = dx / far; to[1] = dy / far; }
                         m.look = m.look || to; const k = Math.min(1, dt * 7); [0, 1].forEach(i => m.look[i] += (to[i] - m.look[i]) * k); if (Math.abs(to[0] - m.look[0]) + Math.abs(to[1] - m.look[1]) > 0.01) busy = true;
                     }
-                    if (m.list.length > 1 && m.dress < 1) { m.dress = Math.min(1, m.dress + dt * 2.2); busy = true; if (m.dress === 1 && m.list.length === 3) meetSnowman(); }
+                    if (m.list.length > 1 && m.dress < 1) { m.dress = Math.min(1, m.dress + dt * 2.2); busy = true; } if (!m.met && m.dress === 1 && m.list.length >= 3) { m.met = 1; meetSnowman(); }
                 });
                 return busy;
             }
@@ -4372,8 +4372,8 @@ function isEffectActive(effectName) {
             { title: '每天 1 小時，火焰不熄', open: 'records', at: ['.reward-head'], text: '當天滿 1 小時，連勝就多 1 天。點這個火焰可以重看動畫。累積每 5 天還有一份獎勵，漏掉幾天也不會歸零。想保住連勝，可以先換一顆守護星。' },
             { title: '讀書換獎勵', open: 'rewards', at: ['#rw-nav'], text: '<div class="tour-modes"><b>主題</b><span>背景、卡片和數字一起換</span><b>寵物</b><span>陪你讀書，幫你撿收集品</span><b>小物</b><span>換顏色、聲音和掛飾</span><b>寶箱</b><span>打開就有更多收集品</span><b>連勝</b><span>新火焰、專屬曲、守護星</span></div>寶箱和連勝獎勵在「領取」拿，想換東西到「商店」，換到的在「收藏」。' },
             { title: '不知道換什麼，就照建議', open: 'rewards', at: ['#rewards-body .goal-card'], text: '「我的建議」會看你現在有什麼，告訴你先換哪一樣、為什麼。照著換就好。<br>有自己想要的，就設成目標，這裡只顯示還差什麼，集滿會提醒你。<br>「深林」和「雪稜」要收集流星，流星雨開始後多讀一會兒，會多很多。' },
-            { title: '換場景，遇見新寵物', open: 'rewards', fold: 'theme', at: ['#rewards-body .theme-grid'], text: '背景、卡片和數字會一起換，用在時鐘、正計時和倒數；截止線維持黑色。每個主題會記住自己的音樂。<br>每個主題住著一隻稀客，像聖甲蟲會來尼羅。選好主題，當天滿 1 小時後牠偶爾會來看你：平均約 40 分鐘一次，最久 75 分鐘，一天最多 2 次。切到截止線也遇得到。' },
-            { title: '帶一隻寵物陪讀', open: 'rewards', fold: 'pet', at: ['#rewards-body .pet-grid'], text: '先換一個主題，選著它讀書，會遇見那裡的稀客。遇見 5 次就能換牠的翻頁聲，牠也會跟你走，幫你撿東西。點一隻看牠會什麼、怎麼得到。得到後到「收藏」選牠，看每一級的獎勵。<br>專心帶同一隻升得最快，養滿後能力會一直留著，再換下一隻。' },
+            { title: '換場景，遇見新寵物', open: 'rewards', fold: 'theme', at: ['#rewards-body .theme-grid'], text: '背景、卡片和數字會一起換，用在時鐘、正計時和倒數；截止線維持黑色。每個主題會記住自己的音樂。<br>每個主題住著一隻寵物，像聖甲蟲會來尼羅。選好主題，當天滿 1 小時後牠偶爾會來看你：平均約 40 分鐘一次，最久 75 分鐘，一天最多 2 次。切到截止線也遇得到。' },
+            { title: '帶一隻寵物陪讀', open: 'rewards', fold: 'pet', at: ['#rewards-body .pet-grid'], text: '先換一個主題，選著它讀書，會遇見住在那裡的寵物。遇見 5 次就能換牠的翻頁聲，牠也會跟你走，幫你撿東西。點一隻看牠會什麼、怎麼得到。得到後到「收藏」選牠，看每一級的獎勵。<br>專心帶同一隻升得最快，養滿後能力會一直留著，再換下一隻。' },
             { title: '和朋友一起讀', open: 'board', at: ['#drawer-nav [data-view=board]'], text: '排行榜看得到彼此今天專注多久、現在是專注還是休息。想加入再加入，正在做的事也可以隱藏。' },
             { title: '依習慣調整', open: 'settings', at: ['.set-chips', '.remind-row'], text: '手機會卡就打開「簡化星空」，聲音斷斷續續就打開「簡化音樂音效」。怕忘記的話，可以設定每天幾點提醒你。' },
             ...(window.documentPictureInPicture ? [{ title: '放一個小時鐘在桌面', open: 'settings', at: ['#widget-entry'], text: '打開後會浮在其他視窗上面，看得到時間、今日時數和連勝。拉扁變細條，拉窄變水瓶。這個網頁可以縮小，但不要關掉。' }] : []),
@@ -4386,7 +4386,7 @@ function isEffectActive(effectName) {
         function startTour() { closeStreak(); document.getElementById('tour').classList.add('show'); clearInterval(tourTimer); tourTimer = setInterval(placeTour, 120); showTourStep(0); }
         function endTour() {
             tourStep = -1; clearInterval(tourTimer); localStorage.setItem('zenTour', 'done'); document.getElementById('tour').classList.remove('show');
-            toggleModePanel(false); document.getElementById('drawer').classList.remove('open'); document.getElementById('theme-drawer').classList.remove('open');
+            toggleModePanel(false); document.getElementById('drawer').classList.remove('open'); document.getElementById('theme-drawer').classList.remove('open'); loadPlace();
         }
         function showTourStep(index) {
             if (index >= TOUR.length) { endTour(); return; }
@@ -4710,7 +4710,7 @@ function isEffectActive(effectName) {
             const r = state.relic; if (r.met >= RELIC_DAY) return; r.sec += seconds;
             if (document.hidden || isPeeking() || r.sec < 600 || r.sec < 4500 && Math.random() > seconds / 2400) return; // 畫面關著時先等著，看得到的時候才來
             const type = relicName(theme), first = !((state.relics || {})[type]); r.met++; r.sec = 0; state.items[type] = (state.items[type] || 0) + 1; state.relics = { ...state.relics, [type]: ((state.relics || {})[type] || 0) + 1 }; saveRewards();
-            showRelic(theme); setTimeout(() => showTextToast(first ? `${RELICS[theme].icon} 遇見了${type}，收進「圖鑑」` : `${type} ×${state.items[type]}`, 4000), 2500);
+            showRelic(theme); setTimeout(() => showTextToast(hasLook('flip-' + theme) ? `${RELICS[theme].icon} ${type}來看你了` : state.items[type] >= RELIC_NEED ? `${RELICS[theme].icon} 遇見${type} ${RELIC_NEED} 次了，到「獎勵」帶牠回家` : `${RELICS[theme].icon} 遇見${type} ${state.items[type]} / ${RELIC_NEED}${first ? '，集滿就能帶牠回家' : ''}`, 4000), 2500);
         }
         function showRelic(theme) {
             const layer = document.getElementById('relic-layer'), el = document.createElement('div'); el.className = 'relic ' + theme; el.innerHTML = RELICS[theme].svg; layer.appendChild(el); setTimeout(() => playVoice(theme), { stone: 1500, dune: 1700, wood: 2600, ice: 3200 }[theme]); // 等牠看得見了才出聲
@@ -4723,12 +4723,6 @@ function isEffectActive(effectName) {
             else { time = 15000; const a = left ? -w * 1.1 : W * 1.02, b = left ? W * 1.02 : -w * 1.1, y = Math.max(H * 0.06, card.top - h * 1.15), tilt = left ? 1 : -1; path = [at(a, y + H * 0.05, `rotate(${-6 * tilt}deg)`, 0), at(a + (b - a) * 0.5, y, `rotate(${2 * tilt}deg)`, 0.5), at(b, y - H * 0.04, `rotate(${-5 * tilt}deg)`, 1)]; }
             el.animate(path, { duration: time, easing: ease, fill: 'both' }).onfinish = () => el.remove();
         }
-        // 圖鑑：還沒遇見的只看得到輪廓
-        function relicCard() {
-            const met = rewardState().relics || {};
-            return `<div class="set-label">主題稀客<i>${Object.values(RELICS).filter(r => met[r.name]).length} / 4</i></div><p class="rw-intro">用著那個主題、當天讀滿 1 小時之後，偶爾會來看你。集滿 ${RELIC_NEED} 隻可以換那個主題的翻頁聲。</p><div class="hid-grid">${Object.entries(RELICS).map(([id, r]) => `<button class="hid-card ${met[r.name] ? 'met' : ''}" data-rw="relic" data-id="${id}">${r.svg}<span>${r.name}</span><small>來自${THEMES[id].name}</small>${met[r.name] ? `<b>×${met[r.name]}</b>` : ''}</button>`).join('')}</div>`;
-        }
-
         // ===== 兌換項目 =====
         // 換到的記在 rewardState().owned，進備份。cost：扣收集品；big：可以用大獎券，其他可以用小物券；free：不用換
         const SHOP = [
@@ -4780,6 +4774,10 @@ function isEffectActive(effectName) {
         const REWARD_NAMES = { '超亮': '超亮流星', '超長': '超長流星', '綠色': '綠色流星' };
         const REWARD_TABS = ['get', 'shop', 'mine']; // 領取、商店、收藏
         const foldOpen = { theme: 1, mine: 1 }; // 商店和收藏裡展開的段落
+        const rwPlace = { tab: 'get', fold: { ...foldOpen }, top: {}, seen: null };
+        try { Object.assign(rwPlace, JSON.parse(localStorage.getItem('rwPlace'))); } catch (e) {}
+        const savePlace = () => { rwPlace.tab = rewardTab; rwPlace.fold = { ...foldOpen }; localStorage.setItem('rwPlace', JSON.stringify(rwPlace)); };
+        function loadPlace() { rewardTab = REWARD_TABS.includes(rwPlace.tab) ? rwPlace.tab : 'get'; for (const k of Object.keys(foldOpen)) delete foldOpen[k]; Object.assign(foldOpen, rwPlace.fold); }
         const showFold = (tab) => { const key = { hidden: 'dex' }[tab] || tab; rewardTab = key === 'dex' ? 'mine' : 'shop'; foldOpen[key] = 1; };
         // cost：扣收集品；best：最長連勝天數；found：遇見幾種隱藏款
         // 今日加成：只加數量、不加出現機率；付出的和加成的不是同一種，一天只能選一種，不能疊
@@ -5281,8 +5279,8 @@ function isEffectActive(effectName) {
             const bag = petBag(); if (!bag.length) return ''; const gift = Object.fromEntries(bag); rewardState().petBag = {}; delete rewardState().petNote; giveItems(gift); saveRewards(); markBag(); renderRewards();
             if (canPlaySfx('pet-bag', 0.2)) bag.forEach((x, i) => ping(783.99 + i * 120, 0.02 + i * 0.08, 0.45, 0.02)); return bag.map(([type, n]) => `${iconOf(type)} ×${n}`).join('　');
         }
-        function petJoin(id) { setWear('pet', id); setTimeout(() => petTell(`${PETS[id].name}從今天起會陪你讀書`), 3800); }
-        function meetSnowman() { const state = rewardState(); if (state.petSnow) return; state.petSnow = 1; saveRewards(); petJoin('snowman'); renderRewards(); }
+        function petJoin(id, wait = 3800) { setWear('pet', id); setTimeout(() => showTextToast(`${PETS[id].name}會陪你讀書了！到「獎勵 → 收藏」看牠怎麼升級`, 6000), wait); }
+        function meetSnowman() { const state = rewardState(); if (state.petSnow) return; state.petSnow = 1; saveRewards(); petJoin('snowman', 300); syncPet(); renderRewards(); }
         // 雪人 5 級：一週一次，漏掉一天時凍住連勝。先用這個，沒有才用守護星
         function snowSaves(rewards, missed) { const week = weekOf(rewardDay()); if (missed !== 1 || !rewards.petSnow || petLevel('snowman', ((rewards.petSec || {}).snowman || 0) / 3600) < 5 || rewards.petIce === week) return false; rewards.petIce = week; return true; }
         function useSnowman(missed) { if (!localStorage.getItem('zenRewards') || !snowSaves(rewardState(), missed)) return false; saveRewards(); setTimeout(() => showTextToast('⛄ 雪人幫你凍住了連勝', 5000), 3000); return true; }
@@ -5302,6 +5300,7 @@ function isEffectActive(effectName) {
                 if (gear === 'g-lamp') { home.innerHTML = PET_LAMP; home.firstChild.style.left = `${-faceBox().width / 2 + 34}px`; }
                 petShown = { key, pet: makePet(home, id, { lane: spot.lane, x: spot.lane * (Math.random() < 0.5 ? -0.32 : 0.32), level: petLevel(id), gear }) }; markBag();
             }
+            home.classList.toggle('through', seasonOn === 'winter' && !petBag().length);
             const today = petDay(); if (id === 'scarab') petShown.pet.ball(petLevel(id) < 2 || today.scarab1 ? 0.8 : 0.8 + 0.8 * Math.min(1, (rewardState().focus[rewardDay()] || 0) / 7200)); petShown.pet.sleep(isPaused || isPeeking());
         }
         function closeBag() { if (petBox) petBox.remove(); petBox = null; }
@@ -5344,19 +5343,19 @@ function isEffectActive(effectName) {
             const theme = petTheme(id), name = THEMES[theme].name, own = hasLook(theme), n = Math.min(RELIC_NEED, held(PETS[id].name)), at = !own ? 0 : n < RELIC_NEED ? 1 : 2, mine = wear.goal === 'pet:' + id;
             const step = (i, title, note) => `<li class="${i < at ? 'done' : i === at ? 'on' : ''}"><b>${i < at ? '✓' : i + 1}</b><span>${title}${i === at ? `<small>${note}</small>` : ''}</span></li>`;
             const buy = !own && (passFor(SHOP[0]) || canPay(lookOf(theme).cost)), go = (look, text) => `<button class="panel-btn" data-rw="look" data-id="${look}">${rewardConfirm === look ? '確定？' : text}</button>`;
-            return `<div class="pet-info"><div class="look-row"><b>${PETS[id].name}</b><button class="rw-btn" data-rw="goal" data-id="pet:${id}" ${mine ? 'disabled' : ''}>${mine ? '目標中' : '設成目標'}</button></div><ul class="pet-steps">${step(0, `換到「${name}」主題`, buy ? '集滿了，現在就能換' : missText(lookOf(theme).cost))}${step(1, `遇見${PETS[id].name} ${n} / ${RELIC_NEED}`, `選著「${name}」讀書，當天滿 1 小時後牠偶爾會來，一天最多 ${RELIC_DAY} 次`)}${step(2, `換翻頁聲「${lookOf(PETS[id].sound).item.name}」`, '用遇見的稀客換，牠就會跟你走')}</ul>${buy ? go(theme, `換「${name}」主題`) : at === 2 ? go(PETS[id].sound, `帶${PETS[id].name}回家`) : ''}</div>`;
+            return `<div class="pet-info"><div class="look-row"><b>${PETS[id].name}</b><button class="rw-btn" data-rw="goal" data-id="pet:${id}" ${mine ? 'disabled' : ''}>${mine ? '目標中' : '設成目標'}</button></div><ul class="pet-steps">${step(0, `換到「${name}」主題`, buy ? '集滿了，現在就能換' : missText(lookOf(theme).cost))}${step(1, `遇見${PETS[id].name} ${n} / ${RELIC_NEED}`, `選著「${name}」讀書，當天滿 1 小時後牠偶爾會來，一天最多 ${RELIC_DAY} 次`)}${step(2, `換翻頁聲「${lookOf(PETS[id].sound).item.name}」`, '遇見 5 次就能換，牠也會跟你走')}</ul>${buy ? go(theme, `換「${name}」主題`) : at === 2 ? go(PETS[id].sound, `帶${PETS[id].name}回家`) : ''}</div>`;
         }
         // 每一級有什麼、要多久
         const petTime = (hours) => { const m = Math.max(1, Math.ceil(hours * 60 - 1e-6)), h = Math.floor(m / 60); return [h ? `${h} 小時` : '', m % 60 ? `${m % 60} 分` : ''].filter(Boolean).join(' '); };
         function petLevels(id) {
             const P = PETS[id], now = petLevel(id), hours = petHours(id), [type, a, b] = P.find, steps = [0, ...P.steps], rate = (n) => `每小時約 ${n} ${Array.isArray(type) ? '顆' : '隻'}`;
-            const text = (l) => l === 1 ? `每 10 分鐘撿${P.hint}<small>${type ? rate(a) + '，' : ''}每天進入流螢時多給一點幸運值</small>` : l === 3 ? `撿到的東西變多${type ? `<small>${rate(b)}</small>` : ''}` : l === 5 ? `${P.skill5}<small>永久能力。${P.away}</small>` : P['skill' + l];
+            const text = (l) => l === 1 ? `每讀 10 分鐘，撿一次${P.hint}<small>${type ? rate(a) + '，' : ''}每天進入流螢時多給一點幸運值</small>` : l === 3 ? `撿到的東西變多${type ? `<small>${rate(b)}</small>` : ''}` : l === 5 ? `${P.skill5}<small>永久能力。${P.away}</small>` : P['skill' + l];
             const left = now < 5 ? `<p class="pet-left">再一起讀 ${petTime(steps[now] - hours)}，升到 ${now + 1} 級</p>` : '';
             return `<i class="pet-bar" style="--p:${now >= 5 ? 100 : (hours - steps[now - 1]) / (steps[now] - steps[now - 1]) * 100}%"></i>${left}<ul class="pet-levels">${[1, 2, 3, 4, 5].map(l => `<li class="${now >= l ? 'on' : ''}"><b>${l} 級</b><span>${text(l)}</span><em>${now >= l ? '✓' : `再 ${petTime(l === now + 1 ? steps[now] - hours : steps[l - 1] - steps[l - 2])}`}</em></li>`).join('')}</ul>`;
         }
         function themeGuest(theme) { const id = Object.keys(PETS).find(x => PETS[x].sound && petTheme(x) === theme), has = hasPet(id); return `<button class="look-guest ${has ? 'met' : ''}" data-rw="jump-pet" data-id="${id}">${petSvg(id)}<span>${has ? `${PETS[id].name}是在這裡遇見的` : `${PETS[id].name}會來這裡`}<small>${has ? `${petLevel(id)} 級` : '選著這個主題讀書就有機會遇見，集滿就能帶牠回家'}</small></span></button>`; }
         const petFrom = (id) => id === 'snowman' ? '' : `<small>來自${THEMES[petTheme(id)].name}</small>`; // 名字到處都一樣，還沒得到的只用剪影分
-        const petGrid = (act, on) => `<div class="hid-grid pet-grid">${Object.keys(PETS).map(id => { const has = hasPet(id); return `<button class="hid-card ${has ? 'met' : ''} ${id === on ? 'on' : ''}" data-rw="${has ? act : act === 'pet' ? 'jump-pet' : act}" data-id="${id}">${petSvg(id)}<span>${has || id !== 'snowman' ? PETS[id].name : '？？？'}</span>${petFrom(id)}${has ? `<b>${petLevel(id)} 級</b>` : ''}</button>`; }).join('')}</div>`;
+        const petGrid = (act, on) => `<div class="hid-grid pet-grid">${Object.keys(PETS).map(id => { const has = hasPet(id); return `<button class="hid-card ${has ? 'met' : ''} ${id === on ? 'on' : ''}" data-rw="${has ? act : act === 'pet' ? 'jump-pet' : act}" data-id="${id}">${petSvg(id)}<span>${has || id !== 'snowman' ? PETS[id].name : '？？？'}</span>${petFrom(id)}${has ? `<b>${petLevel(id)} 級</b>` : id !== 'snowman' && (hasLook(petTheme(id)) || held(PETS[id].name)) ? `<b>${Math.min(RELIC_NEED, held(PETS[id].name))} / ${RELIC_NEED}</b>` : ''}</button>`; }).join('')}</div>`;
         let themeView = ''; // 商店裡正在看哪個主題
         let petView = ''; // 商店裡正在看哪一隻
         function petShop(row) { // 商店：用幾句話介紹整體，看怎麼得到、設成目標
@@ -5470,8 +5469,8 @@ function isEffectActive(effectName) {
         }
         function rewardAction(action, id) {
             const state = rewardState();
-            if (action === 'tab') { rewardTab = id; renderRewards(); document.getElementById('view-rewards').scrollTop = 0; }
-            else if (action === 'fold') { foldOpen[id] = !foldOpen[id]; renderRewards(); }
+            if (action === 'tab') { rewardTab = id; renderRewards(); document.getElementById('view-rewards').scrollTop = rwPlace.top[id] || 0; savePlace(); }
+            else if (action === 'fold') { foldOpen[id] = !foldOpen[id]; renderRewards(); savePlace(); }
             else if (action === 'jump-pet' || action === 'jump' && id === '寵物') { petView = action === 'jump-pet' ? id : Object.keys(PETS).find(x => !hasPet(x) && PETS[x].sound && canPay(lookOf(PETS[x].sound).cost)) || ''; showFold('pet'); renderRewards(); const el = document.querySelector('.pet-grid'); if (el) document.getElementById('view-rewards').scrollTop += el.getBoundingClientRect().top - innerHeight * 0.2; }
             else if (action === 'jump') { const g = SHOP.find(x => x.title === id) || REWARDS.find(x => x.name === id); showFold(g.tab || 'dex'); renderRewards(); const el = document.querySelector(`#rewards-body [data-group="${id}"]`); if (el) { document.getElementById('view-rewards').scrollTop += el.getBoundingClientRect().top - innerHeight * 0.25; el.classList.add('found'); } }
             else if (action === 'look') tapLook(id);
@@ -5487,7 +5486,6 @@ function isEffectActive(effectName) {
             else if (action === 'pet-bag') { const got = collectBag(); if (got) showTextToast(`收下 ${got}`, 2200); }
             else if (action === 'flame') { state.flame = +id; saveRewards(); renderRewards(); showStreak(); }
             else if (action === 'clue') { const h = HIDDEN.find(x => x.id === id); if (hiddenState().count[id]) h.show(); showTextToast(hiddenState().count[id] ? `${h.name}：${h.clue}` : `線索：${h.clue}`, 5000); }
-            else if (action === 'relic') showTextToast((state.relics || {})[RELICS[id].name] ? `${RELICS[id].name}：住在「${THEMES[id].name}」，現有 ${state.items[RELICS[id].name] || 0} 隻` : `用「${THEMES[id].name}」主題讀書，${RELICS[id].name}會來看你`, 4000);
             else if (action === 'fest') replayFestival(id);
             else if (action === 'season') replaySeason(id);
             else if (action === 'redeem') redeemReward(id);
@@ -5497,8 +5495,12 @@ function isEffectActive(effectName) {
 
         function renderRewards() {
             const state = rewardState(); if (getStreak() > (state.bestStreak || 0)) { state.bestStreak = getStreak(); saveRewards(); }
-            const claims = REWARDS.filter(r => r.best && !rewardBlock(r)).length + Object.keys(CHESTS).reduce((n, kind) => n + closedChests(kind, true).length + closedChests(kind, false).length, 0), gifts = claims + REWARDS.filter(r => !r.cost && !r.best && !rewardBlock(r)).length + SHOP[0].items.filter(i => !hasLook(i.id) && canPay(i.cost)).length + (goalList().some(g => g.id === wear.goal && !THEMES[g.id] && goalReady(g)) ? 1 : 0); // 提醒數字只算可以領的、換得起的主題和集滿的目標
-            document.getElementById('reward-entry-note').hidden = !gifts; document.querySelector('#rw-nav i').hidden = !claims;
+            const claims = REWARDS.filter(r => !r.cost && !rewardBlock(r)).length + Object.keys(CHESTS).reduce((n, kind) => n + closedChests(kind, true).length + closedChests(kind, false).length, 0);
+            const themeReady = SHOP[0].items.some(i => !hasLook(i.id) && (passFor(SHOP[0]) || canPay(i.cost))), petReady = Object.keys(PETS).some(id => PETS[id].sound && !hasPet(id) && held(PETS[id].name) >= RELIC_NEED), aim = wear.goal && goalPick(), levels = Object.fromEntries(Object.keys(PETS).filter(hasPet).map(id => [id, petLevel(id)]));
+            const looking = rewardTab === 'mine' && foldOpen.mine && document.getElementById('view-rewards').classList.contains('active') && document.getElementById('drawer').classList.contains('open') && !isTourOpen();
+            if (!rwPlace.seen || looking && JSON.stringify(levels) !== JSON.stringify(rwPlace.seen)) { rwPlace.seen = levels; localStorage.setItem('rwPlace', JSON.stringify(rwPlace)); }
+            const dots = { get: claims > 0, shop: themeReady || petReady || !!(aim && goalReady(aim)), mine: Object.keys(levels).some(id => levels[id] !== rwPlace.seen[id]) }, foldDots = { theme: themeReady, pet: petReady };
+            document.querySelectorAll('#rw-nav button').forEach(b => { b.querySelector('i').hidden = !dots[b.dataset.id]; }); document.getElementById('reward-entry-note').hidden = !Object.values(dots).some(Boolean);
             if (!document.getElementById('view-rewards').classList.contains('active')) return;
             const esc = (t) => t.replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`), num = (n) => n.toLocaleString();
             const label = (title, note) => `<div class="set-label">${title}${note ? `<i>${note}</i>` : ''}</div>`;
@@ -5532,11 +5534,11 @@ function isEffectActive(effectName) {
             const passes = [['big', '大獎券', '任選一個主題、季節或夜空'], ['small', '小物券', '任選一件小物']].filter(([k]) => (state.pass || {})[k]).map(([k, name, note]) => `<div class="rw-pass">🎟️ ${name} ×${state.pass[k]}，${note}</div>`).join('');
             if (!REWARD_TABS.includes(rewardTab)) rewardTab = 'get';
             const body = document.getElementById('rewards-body'), shop = (tab) => SHOP.filter(g => g.tab === tab), done = (list, has) => `${list.filter(has).length} / ${list.length}`;
-            const fold = (id, title, note, html) => `<details class="rw-fold" ${foldOpen[id] ? 'open' : ''}><summary data-rw="fold" data-id="${id}">${title}<i>${note}</i></summary>${foldOpen[id] ? html() : ''}</details>`;
+            const fold = (id, title, note, html) => `<details class="rw-fold" ${foldOpen[id] ? 'open' : ''}><summary data-rw="fold" data-id="${id}"><span>${title}${foldDots[id] ? '<u></u>' : ''}</span><i>${note}</i></summary>${foldOpen[id] ? html() : ''}</details>`;
             const pages = {
                 get: () => {
                     const ready = streaks.filter(r => !rewardBlock(r)), next = streaks.find(r => rewardBlock(r) === '還不夠'); // 只看得到下一份，後面的先不列
-                    return ready.map(r => streakCard(r, true)).join('') + goalCard() + passes + (next ? streakCard(next) : '') + purseCard();
+                    return ready.map(r => streakCard(r, true)).join('') + REWARDS.filter(r => r.found && !rewardBlock(r)).map(card).join('') + goalCard() + passes + (next ? streakCard(next) : '') + purseCard();
                 },
                 shop: () => adviceCard() + passes +
                     fold('theme', '場景', '主題、四季、夜空', () => themeCards(shop('theme')[0]) + shop('theme').slice(1).map(row).join('')) +
@@ -5546,7 +5548,7 @@ function isEffectActive(effectName) {
                     const flames = ownedFlames(), coming = FLAMES.findIndex((f, i) => !flames.includes(i)), had = streaks.filter(r => rewardBlock(r) === '已擁有');
                     return fold('mine', '寵物', done(Object.keys(PETS), hasPet), petPage) +
                         fold('flame', '連勝火焰', `${flames.length} / ${FLAMES.length}`, () => `<p class="rw-intro"><b class="streak-now">目前連勝 ${getStreak()} 天</b>點一款就換上。</p><div class="flame-row">${FLAMES.map((f, i) => { const has = flames.includes(i); return has || i === coming ? `<button class="${has ? '' : 'no'} ${has && i === (state.flame || 0) ? 'on' : ''}" ${has ? `data-rw="flame" data-id="${i}"` : 'disabled'}>${flameSvg(f, 'mini-flame-' + i)}${has ? f.name : '下一個'}</button>` : ''; }).join('')}</div>` + (had.length ? `<details class="had-list"><summary>已經領到 ${had.length} 份</summary>${had.map(card).join('')}</details>` : '')) +
-                        fold('dex', '圖鑑', '稀客、隱藏款、節日、四季', () => relicCard() + label('隱藏款', `${hiddenFound()} / ${HIDDEN.length}`) + '<p class="rw-intro">只在專注時悄悄出現，點輪廓看線索。</p>' + `<div class="hid-grid">${HIDDEN.map(hiddenCard).join('')}</div>` + REWARDS.filter(r => r.found).map(card).join('') + festivalCard() + seasonCard());
+                        fold('dex', '圖鑑', '隱藏款、節日、四季', () => label('隱藏款', `${hiddenFound()} / ${HIDDEN.length}`) + '<p class="rw-intro">只在專注時悄悄出現，點輪廓看線索。</p>' + `<div class="hid-grid">${HIDDEN.map(hiddenCard).join('')}</div>` + REWARDS.filter(r => r.found).map(card).join('') + festivalCard() + seasonCard());
                 }
             };
             document.querySelectorAll('#rw-nav button').forEach(b => b.classList.toggle('active', b.dataset.id === rewardTab));
@@ -5554,6 +5556,7 @@ function isEffectActive(effectName) {
         }
         const rwNav = document.getElementById('rw-nav'), rwView = document.getElementById('view-rewards'); let rwTouch = null;
         rwNav.addEventListener('click', (e) => { const btn = e.target.closest('button'); if (btn) { btn.blur(); rewardAction('tab', btn.dataset.id); } });
+        let rwScroll = 0; rwView.addEventListener('scroll', () => { if (isTourOpen() || !rwView.classList.contains('active')) return; rwPlace.top[rewardTab] = Math.round(rwView.scrollTop); clearTimeout(rwScroll); rwScroll = setTimeout(savePlace, 400); }, { passive: true });
         rwView.addEventListener('touchstart', (e) => { const t = e.touches[0]; rwTouch = e.touches.length === 1 ? [t.clientX, t.clientY] : null; }, { passive: true }); // 左右滑也能換頁
         rwView.addEventListener('touchend', (e) => {
             if (!rwTouch) return; const t = e.changedTouches[0], dx = t.clientX - rwTouch[0], dy = t.clientY - rwTouch[1], to = REWARD_TABS[REWARD_TABS.indexOf(rewardTab) + (dx < 0 ? 1 : -1)]; rwTouch = null;
@@ -5567,7 +5570,7 @@ function isEffectActive(effectName) {
         function setThemeTest(id) { themeTest = id; applyTheme(); document.querySelectorAll('#theme-test [data-try]').forEach(b => { b.classList.toggle('active', b.dataset.try === id); b.setAttribute('aria-pressed', b.dataset.try === id); }); }
         function runThemeTest() {
             const card = document.getElementById('theme-test'); clearInterval(themeTestTimer); if (themeTestLeft() <= 0) return;
-            card.innerHTML = `<div class="season-test-head"><span>主題體驗</span><span id="theme-test-left"></span></div><div class="season-test-row">${Object.keys(THEMES).map(id => `<button class="panel-btn" data-try="${id}">${THEMES[id].name}</button>`).join('')}</div><div class="season-test-row"><button class="panel-btn" data-call>叫稀客出來</button></div><p class="rw-intro">點一個主題就換上，再點一次關掉。時鐘、正計時、倒數看得到，截止線維持黑色。</p>`;
+            card.innerHTML = `<div class="season-test-head"><span>主題體驗</span><span id="theme-test-left"></span></div><div class="season-test-row">${Object.keys(THEMES).map(id => `<button class="panel-btn" data-try="${id}">${THEMES[id].name}</button>`).join('')}</div><div class="season-test-row"><button class="panel-btn" data-call>叫寵物出來</button></div><p class="rw-intro">點一個主題就換上，再點一次關掉。時鐘、正計時、倒數看得到，截止線維持黑色。</p>`;
             const tick = () => { const left = themeTestLeft(); if (left <= 0) { clearInterval(themeTestTimer); sessionStorage.removeItem('zenThemeTest'); card.innerHTML = ''; setThemeTest(''); showTextToast('⏳ 主題體驗結束', 3500); return; } document.getElementById('theme-test-left').textContent = `剩 ${Math.floor(left / 60000)}:${String(Math.floor(left / 1000) % 60).padStart(2, '0')}`; };
             tick(); setThemeTest(themeTest); themeTestTimer = setInterval(tick, 500);
         }
