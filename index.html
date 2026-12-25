@@ -1209,7 +1209,7 @@
                     </ul>
                     </div>
                 </details>
-                <div id="app-version">版本 v64・2026/12/25</div>
+                <div id="app-version">版本 v66・2026/12/25</div>
             </div>
         </div>
         <div class="rw-nav" id="rw-nav" hidden><button data-id="get">領取<i hidden></i></button><button data-id="shop">商店<i hidden></i></button><button data-id="mine">收藏<i hidden></i></button></div>
@@ -6156,8 +6156,8 @@ function isEffectActive(effectName) {
             sfxLastPlayed[key] = now; getSfxBus().gain.value = sfxGainValue(); wakeSpeaker(); return true;
         }
         // 比較長、比較複雜的音效：聲音和原本一樣，只是晚約 0.2 秒出來。make(rate) 給左右聲道
-        let steadyPlaying = 0, fireWorker = null, fireJob = 0;
-        async function playSteady(make, still = () => true) {
+        let steadyPlaying = 0, fireWorker = null, fireJob = 0, fireAsk = 0; const fireWait = {};
+        async function playSteady(make, still = () => true, when = 0) {
             const ctx = ensureMusic(), half = ctx.sampleRate === 24000, rate = half ? 48000 : ctx.sampleRate; steadyPlaying++;
             const done = () => { steadyPlaying--; if (!isNoiseOn) restMusic(); };
             try {
@@ -6165,7 +6165,7 @@ function isEffectActive(effectName) {
                 if (!still() || ctx.state !== 'running') { done(); return null; }
                 if (half) sides = sides.map(d => { const o = new Float32Array(d.length >> 1); for (let i = 0; i < o.length; i++) o[i] = (d[2 * i] + d[2 * i + 1]) / 2; return o; }); // 簡化音樂的輸出是一半取樣率，先兩格平均成一格
                 const buffer = ctx.createBuffer(sides.length, sides[0].length, ctx.sampleRate), src = ctx.createBufferSource(), gain = ctx.createGain(); sides.forEach((d, i) => buffer.copyToChannel(d, i));
-                src.buffer = buffer; gain.gain.value = sfxGainValue(); src.connect(gain).connect(ctx.destination); src.onended = done; src.start(ctx.currentTime + 0.03 + (sfxDelay.delayTime.value ? 0.15 : 0)); return { src, gain };
+                src.buffer = buffer; gain.gain.value = sfxGainValue(); src.connect(gain).connect(ctx.destination); src.onended = done; const at = Math.max(when, ctx.currentTime + 0.03 + (sfxDelay.delayTime.value ? 0.15 : 0)); src.start(at); return { src, gain, at };
             } catch (e) { console.error(e); done(); return null; }
         }
         function ping(freq, delay, decay, level, out = sfxBus) {
@@ -6225,9 +6225,9 @@ function isEffectActive(effectName) {
         ];
         function synthFire(p, rate) {
             const n = Math.floor(p.len * rate), L = new Float32Array(n), R = new Float32Array(n), R2 = Math.PI * 2; let low = 0, low2 = 0, air1 = 0, air2 = 0, boom = 0, wob = 0.7, aim = 0.7, next = 0, phase = 0;
-            const puff = (t) => t < 0 ? 0 : Math.min(1, t / 0.07) * Math.exp(-t * 5.5);
+            const puff = (t) => { if (t < 0) return 0; const u = Math.min(1, t / 0.32); return u * u * (3 - 2 * u) * Math.exp(-t * 3) * 0.75; }; // 慢慢竄起來，不要突然轟一聲
             for (let i = 0; i < n; i++) {
-                const t = i / rate, w = Math.random() * 2 - 1, u = t / p.len, env = Math.min(1, t / 0.25) * Math.pow(1 - u, 1.4);
+                const t = i / rate, w = Math.random() * 2 - 1, u = t / p.len, env = Math.min(1, t / 0.45) * Math.pow(1 - u, 1.2);
                 if (t >= next) { aim = 0.35 + Math.random() * 0.75; next = t + (0.5 + Math.random()) / p.flick; } wob += (aim - wob) * Math.min(1, p.flick * 5 / rate); // 火舌不規則的抖動
                 const cut = p.cut * (0.65 + wob * 0.6) * (p.sweep ? 1 + p.sweep * Math.sin(u * Math.PI) : 1), k = 1 - Math.exp(-R2 * cut / rate); low += (w - low) * k; low2 += (low - low2) * k;
                 const a = 1 - Math.exp(-R2 * (p.sweep ? 1500 + 1300 * p.sweep * Math.sin(u * Math.PI) : 3200) / rate); air1 += (w - air1) * a; air2 += (air1 - air2) * a * 0.35;
@@ -6237,29 +6237,129 @@ function isEffectActive(effectName) {
             }
             for (let c = 0; c < p.pops; c++) { // 爆裂：有大有小，偶爾連著兩下
                 const twin = c && Math.random() < 0.3, at = twin ? synthFire.last + 0.02 + Math.random() * 0.04 : 0.12 + Math.pow(Math.random(), 1.35) * (p.len - 0.45); synthFire.last = at;
-                const amp = (0.12 + Math.pow(Math.random(), 2.6) * 0.75) * (p.soft ? 0.45 : p.far ? 0.4 : 1) * (1 - at / p.len * 0.6), f = p.snap * (0.55 + Math.random() * 0.95), q = R2 * f / rate, damp = Math.exp(-1 / (rate * (p.soft ? 0.0012 : 0.0018 + Math.random() * 0.004))), side = (Math.random() - 0.5) * 1.1, from = Math.floor(at * rate); let y1 = 0, y2 = 0, burst = 1;
+                const amp = (0.1 + Math.pow(Math.random(), 2.6) * 0.3) * (p.soft ? 0.45 : p.far ? 0.4 : 1) * (1 - at / p.len * 0.6), f = p.snap * (0.55 + Math.random() * 0.95), q = R2 * f / rate, damp = Math.exp(-1 / (rate * (p.soft ? 0.0012 : 0.0018 + Math.random() * 0.004))), side = (Math.random() - 0.5) * 1.1, from = Math.floor(at * rate); let y1 = 0, y2 = 0, burst = 1;
                 for (let j = 0; j < rate * 0.05 && from + j < n; j++) { const y = (Math.random() * 2 - 1) * burst + 2 * damp * Math.cos(q) * y1 - damp * damp * y2; y2 = y1; y1 = y; burst *= 0.985; const v = y * q * amp * 0.5; L[from + j] += v * (1 - side); R[from + j] += v * (1 + side); }
             }
             if (p.whale) { let ph = 0; for (let i = Math.floor(rate * 0.8); i < rate * 3 && i < n; i++) { const t = i / rate - 0.8, u = t / 2.2; ph += R2 * (150 + 70 * Math.sin(Math.min(1, u * 1.3) * Math.PI)) / rate; const v = (Math.sin(ph) + 0.35 * Math.sin(ph * 2)) * Math.sin(Math.PI * Math.min(1, u)) ** 2 * 0.09; L[i] += v; R[i] += v; } }
-            let sum = 0; for (let i = 0; i < n; i++) sum += L[i] * L[i] + R[i] * R[i];
-            const gain = 0.05 * p.loud / Math.sqrt(sum / n / 2), fade = rate * 0.12, press = (v) => 0.24 * Math.tanh(v / 0.24); for (let i = 0; i < n; i++) { const g = Math.min(1, i / 60, (n - i) / fade); L[i] = press(L[i] * gain) * g; R[i] = press(R[i] * gain) * g; } // 太尖的爆裂聲壓圓一點
+            // 用接近耳朵聽到的大小（低音打折）一路跟著調：突然變大的地方自動壓下來，各種火焰也差不多大聲
+            let ear = 0, last = 0, avg = 0; const hear = new Float32Array(n), hp = Math.exp(-R2 * 350 / rate), slow = 1 - Math.exp(-1 / (rate * 0.06)); for (let i = 0; i < n; i++) { const m = (L[i] + R[i]) / 2; ear = hp * (ear + m - last); last = m; const s = ear * ear + m * m * 0.06; hear[i] = s; avg += s / n; }
+            const mean = Math.sqrt(avg), gain = 0.017 * Math.sqrt(p.loud) / mean, fade = rate * 0.3, press = (v) => 0.075 * Math.tanh(v / 0.075), ahead = Math.floor(rate * 0.05); let now = 0;
+            for (let i = 0; i < n; i++) { now += ((hear[i + ahead] || 0) - now) * slow; const over = Math.sqrt(now) / mean / 1.15, ride = over > 1 ? Math.pow(over, -0.75) : 1; L[i] *= ride; R[i] *= ride; }
+            for (let i = 0; i < n; i++) { const g = Math.min(1, i / 60, (n - i) / fade); L[i] = press(L[i] * gain) * g; R[i] = press(R[i] * gain) * g; } // 太尖的爆裂聲壓圓一點
             return [L, R];
         }
+        // 尾焰：火燒到後半段接上的聲音，每種顏色一種。全部用共鳴體一層一層疊，再放進各自大小的空間裡
+        function synthTail(kind, rate) {
+            const TAU = Math.PI * 2, rnd = (a, b) => a + Math.random() * (b - a), pick = (list) => list[Math.floor(Math.random() * list.length)];
+            const LONG = [2.6, 3.2, 4, 4.4, 3.4, 3.4, 4, 3.8, 4, 4.4, 5][kind], n = Math.floor(LONG * rate), dry = [new Float32Array(n), new Float32Array(n)], wet = [new Float32Array(n), new Float32Array(n)];
+            const put = (i, v, pan, send) => { const l = v * Math.sqrt((1 - pan) / 2), r = v * Math.sqrt((1 + pan) / 2); dry[0][i] += l * (1 - send); dry[1][i] += r * (1 - send); wet[0][i] += l * send; wet[1][i] += r * send; };
+            // 被敲響或慢慢亮起來的共鳴體。parts：[音高倍數, 份量, 餘音秒數]；beat 讓兩個很近的音互相搖晃，像真的器物
+            const body = (at, freq, parts, amp, { pan = 0, send = 0.35, rise = 0.008, beat = 0.6, bend = 0 } = {}) => parts.forEach(([ratio, part, fall], k) => {
+                const from = Math.floor(at * rate), f = freq * ratio * rnd(0.998, 1.002), len = Math.min(n - from, Math.floor((rise + fall * 6) * rate)), side = Math.max(-1, Math.min(1, pan + (k % 2 ? 0.12 : -0.12) * Math.min(3, k))); if (f > rate * 0.42) return;
+                let a = rnd(0, TAU), b = rnd(0, TAU); const start = [Math.sin(a), Math.sin(b)];
+                for (let i = 0; i < len; i++) { const t = i / rate, up = t < rise ? 0.5 - 0.5 * Math.cos(Math.PI * t / rise) : 1, g = 1 + bend * Math.exp(-t * 18); a += TAU * f * g / rate; b += TAU * (f + beat * (1 + k * 0.35)) * g / rate; put(from + i, (Math.sin(a) * 0.68 + Math.sin(b) * 0.32) * up * Math.exp(-Math.max(0, t - rise) / fall) * part * amp, side, send); }
+            });
+            // 一口氣：隨時間改變音高的窄窄的風
+            const breath = (at, long, tone, amp, { q = 6, pan = () => 0, send = 0.4, shape = (u) => Math.sin(Math.PI * u) ** 2 } = {}) => { let lo = 0, band = 0; const from = Math.floor(at * rate), len = Math.min(n - from, Math.floor(long * rate)); for (let i = 0; i < len; i++) { const u = i / len, c = 2 * Math.sin(Math.PI * Math.min(tone(u), rate / 7) / rate), hi = Math.random() * 2 - 1 - lo - band / q; band += c * hi; lo += c * band; put(from + i, band * shape(u) * amp, pan(u), send); } };
+            // 會滑動的長音，像鯨魚或人聲
+            const sing = (at, long, tone, amp, { over = [1, 0.4, 0.2], pan = () => 0, send = 0.5, shape = (u) => Math.sin(Math.PI * u) ** 1.5, shake = 0 } = {}) => { let ph = rnd(0, TAU); const from = Math.floor(at * rate), len = Math.min(n - from, Math.floor(long * rate)); for (let i = 0; i < len; i++) { const u = i / len; ph += TAU * tone(u) * (1 + shake * Math.sin(TAU * 5.2 * i / rate) * u) / rate; let v = 0; for (let k = 0; k < over.length; k++) v += Math.sin(ph * (k + 1) + k) * over[k]; put(from + i, v * shape(u) * amp, pan(u), send); } };
+            const swell = (rise) => (u) => (u < rise ? 0.5 - 0.5 * Math.cos(Math.PI * u / rise) : 0.5 + 0.5 * Math.cos(Math.PI * (u - rise) / (1 - rise)));
+            let room = 1, dark = 0.4;
+            [
+                () => { // 初焰：木柴燒透了，輕輕塌下來，剩下溫溫的餘燼
+                    const wood = [[1, 1, 0.085], [2.32, 0.55, 0.05], [3.9, 0.3, 0.028], [6.1, 0.12, 0.014]], f = rnd(205, 235); room = 0.5; dark = 0.6;
+                    body(0, f, wood, 0.8, { pan: -0.2, send: 0.3, rise: 0.003 }); body(rnd(0.15, 0.2), f * 1.22, wood, 0.42, { pan: 0.15, send: 0.35, rise: 0.003 }); body(rnd(0.5, 0.62), f * 0.82, wood, 0.6, { pan: 0.05, send: 0.4, rise: 0.004 });
+                    sing(0.35, 2, () => 146.8, 0.1, { over: [1, 0.5, 0.25, 0.1], shape: swell(0.3), send: 0.4 }); sing(0.45, 1.9, () => 220.2, 0.07, { over: [1, 0.35, 0.12], shape: swell(0.35), send: 0.4 });
+                },
+                () => { // 藍焰：火在玻璃管裡會唱歌，一個很穩的長音，再疊上第二根管子
+                    const f = pick([370, 392, 415.3]), waver = (r) => (u) => f * r * (1 + 0.0025 * Math.sin(u * 47) + 0.012 * Math.exp(-u * 14)); room = 1; dark = 0.35;
+                    sing(0, 2.7, waver(1), 0.26, { over: [1, 0.22, 0.12, 0.03], shape: swell(0.22), pan: () => -0.25, send: 0.45 }); sing(0.012, 2.7, (u) => waver(1.0032)(u), 0.12, { over: [1, 0.2], shape: swell(0.3), pan: () => 0.3, send: 0.5 });
+                    sing(0.55, 2.1, waver(1.5), 0.13, { over: [1, 0.15, 0.06], shape: swell(0.35), pan: () => 0.3, send: 0.55 }); breath(0, 2.4, () => f * 2, 0.05, { q: 14, shape: swell(0.18) });
+                },
+                () => { // 翠焰：銅遇到火會變綠，所以是一根銅管，輕輕敲一下就好，聽它慢慢安靜
+                    const pipe = [[1, 1, 0.95], [2.756, 0.34, 0.42], [5.404, 0.1, 0.16], [8.933, 0.025, 0.06]]; room = 0.9; dark = 0.42;
+                    body(0, pick([329.6, 349.2, 370]), pipe, 0.4, { pan: -0.08, rise: 0.007, beat: 0.25, send: 0.34 });
+                },
+                () => { // 紫焰：天剛暗下來，大提琴拉一個很低的長音，再往下滑到更低的一個
+                    const f = pick([110, 116.5]), drop = pick([0.8909, 0.7492]), tone = (u) => f * (u < 0.46 ? 1 : 1 + (drop - 1) * (0.5 - 0.5 * Math.cos(Math.PI * Math.min(1, (u - 0.46) / 0.07)))), bow = (u) => swell(0.3)(u) * (1 - 0.3 * Math.exp(-(((u - 0.49) / 0.045) ** 2))), wood = [0.75, 1, 0.62, 0.55, 0.34, 0.2, 0.16, 0.12, 0.07, 0.045, 0.03]; room = 1.2; dark = 0.55;
+                    sing(0, 3.5, tone, 0.2, { over: wood, shake: 0.0045, shape: bow, pan: () => -0.12, send: 0.35 }); sing(0.04, 3.45, (u) => tone(u) * 1.0022, 0.1, { over: wood.slice(0, 7), shake: 0.0035, shape: bow, pan: () => 0.2, send: 0.45 });
+                    breath(0, 3.3, () => 900, 0.012, { q: 1.5, shape: bow, send: 0.3 });
+                },
+                () => { // 櫻焰：花瓣一片片落下，箏的幾個音，越落越慢，最後一個留得最久
+                    const [notes, gaps] = pick([[[698.5, 659.3, 440], [0, 0.3, 0.78]], [[880, 698.5, 659.3], [0, 0.34, 0.84]], [[932.3, 880, 587.3], [0, 0.28, 0.8]]]); room = 1; dark = 0.45;
+                    notes.forEach((f, i) => { const hold = [0.34, 0.42, 0.85][i], string = Array.from({ length: 9 }, (_, k) => [(k + 1) * (1 + 0.00025 * (k + 1) ** 2), Math.pow(k + 1, -1.25) * (0.35 + Math.abs(Math.sin((k + 1) * 0.7)) * 0.9), hold / Math.pow(k + 1, 0.75)]); body(gaps[i] + rnd(-0.02, 0.02), f, string, [0.3, 0.26, 0.3][i], { pan: [-0.35, 0.3, 0][i], rise: 0.0035, beat: 0.35, bend: i === 2 ? 0.022 : 0.006, send: 0.36 }); });
+                    breath(0.1, 2.2, (u) => 1900 - 900 * u, 0.02, { q: 2, pan: (u) => 0.5 - u, send: 0.6 });
+                },
+                () => { // 霜焰：火退掉的地方慢慢結霜，一格一格亮起來，最後冰面輕輕沉一下
+                    const f = pick([740, 784, 830.6]), glass = [[1, 1, 0.8], [2.76, 0.16, 0.34], [5.4, 0.04, 0.12]]; room = 1.5; dark = 0.2;
+                    [1, 1.335, 1.782, 2.245, 2.67].forEach((r, i) => body(0.05 + i * 0.2 + rnd(-0.04, 0.04), f * r, glass, 0.17 / (1 + i * 0.42), { rise: 0.16, beat: 1.8, pan: (i % 2 ? 1 : -1) * (0.15 + i * 0.13), send: 0.55 }));
+                    body(rnd(1.45, 1.6), 172, [[1, 1, 0.16], [1.83, 0.6, 0.1], [3.4, 0.3, 0.05]], 0.26, { rise: 0.006, send: 0.55 }); breath(0, 2.2, (u) => 2600 + 1500 * u, 0.014, { q: 3, send: 0.7 });
+                },
+                () => { // 金焰：金子熔化的顏色，窗邊的金色風鈴被熱氣推動，厚而暖，一次比一次遠
+                    const bell = [[0.5, 0.42, 1.5], [1, 1, 1.15], [1.19, 0.36, 0.85], [1.5, 0.3, 0.7], [2, 0.5, 0.6], [2.67, 0.16, 0.34], [3.98, 0.1, 0.17]], f = pick([440, 466.2]); room = 1.3; dark = 0.38;
+                    body(0, f, bell, 0.27, { pan: -0.3, rise: 0.006, beat: 0.8, send: 0.38 }); body(rnd(0.42, 0.5), f * 1.335, bell, 0.17, { pan: 0.35, rise: 0.007, beat: 1, send: 0.45 }); body(rnd(1.15, 1.32), f * 1.498, bell, 0.12, { pan: 0.05, rise: 0.01, beat: 1.1, send: 0.6 });
+                },
+                () => { // 赤蓮：火竄起兩次，變成心跳，兩下、再兩下，火像花一樣慢慢打開
+                    const drum = [[1, 1, 0.24], [1.6, 0.7, 0.17], [2.15, 0.6, 0.13], [2.92, 0.4, 0.09], [3.6, 0.2, 0.05]]; room = 1; dark = 0.68;
+                    [[0, 0.62, 1], [0.27, 0.42, 1.08], [1.08, 0.42, 1], [1.36, 0.27, 1.08]].forEach(([at, amp, r]) => body(at, 88 * r, drum, amp, { rise: 0.011, beat: 0.4, bend: 0.12, send: 0.3 }));
+                    [[293.7, 0.11, -0.3], [440, 0.09, 0.3], [659.3, 0.045, 0]].forEach(([f, amp, side], i) => sing(0.5 + i * 0.28, 2.5, (u) => f * (1 - 0.01 * Math.exp(-u * 9)), amp, { over: [1, 0.3, 0.14, 0.05], shape: swell(0.42), pan: () => side, send: 0.55 }));
+                },
+                () => { // 極光焰：光幕在頭上慢慢飄，幾個聲音輪流亮起來，從左邊飄到右邊
+                    const f = pick([196, 207.7]); room = 2; dark = 0.35;
+                    [1, 1.5, 2, 2.25, 3, 3.75].forEach((r, i) => { const at = i * 0.16, way = i % 2 ? 1 : -1, slow = rnd(0.8, 1.6), off = rnd(0, TAU); sing(at, 3.1, (u) => f * r * (1 + way * 0.004 * Math.sin(u * 5 + i)), 0.17 / (1 + i * 0.42), { over: [1, 0.35, 0.2, 0.1], shape: (u) => swell(0.38)(u) * (0.6 + 0.4 * Math.sin(u * TAU * slow + off)), pan: (u) => way * Math.cos(u * Math.PI) * 0.75, send: 0.55 }); });
+                    breath(0.1, 3, (u) => 700 + 1300 * Math.sin(u * Math.PI), 0.035, { q: 9, pan: (u) => u * 1.4 - 0.7, send: 0.6 });
+                },
+                () => { // 星夜焰：遠處的火熄了，才看見星星。三、四顆，很遠，間隔不一樣
+                    const sky = [1174.7, 1318.5, 1480, 1760, 2217.5, 1108.7], star = [[1, 1, 0.75], [2.003, 0.2, 0.4], [3.01, 0.07, 0.16]]; let last = -1, at = 0.1; room = 2.4; dark = 0.3;
+                    for (let i = 0; i < 4; i++) { let k; do k = Math.floor(Math.random() * sky.length); while (k === last); last = k; body(at, sky[k], star, [0.16, 0.11, 0.14, 0.08][i], { rise: 0.012, beat: 1.2, pan: rnd(-0.8, 0.8), send: 0.72 }); at += rnd(0.32, 0.72); }
+                    sing(0, 3.4, () => 146.8, 0.09, { over: [1, 0.6, 0.25, 0.12], shape: swell(0.35), send: 0.6, pan: () => -0.3 }); sing(0.3, 3.1, () => 220.6, 0.07, { over: [1, 0.4, 0.15], shape: swell(0.4), send: 0.6, pan: () => 0.3 });
+                },
+                () => { // 星鯨之焰：鯨魚唱一句，等一下，遠方有另一隻回答，中間有星光
+                    const call = (f) => (u) => f * (1 + 0.42 * Math.sin(Math.min(1, u * 1.25) * Math.PI) - 0.16 * u), voice = [1, 0.55, 0.32, 0.16, 0.08]; room = 2.8; dark = 0.55;
+                    sing(0, 1.75, call(rnd(178, 192)), 0.24, { over: voice, shake: 0.006, shape: swell(0.35), pan: (u) => -0.45 + u * 0.3, send: 0.5 }); sing(rnd(1.75, 1.95), 1.6, call(rnd(250, 268)), 0.13, { over: [1, 0.35, 0.12], shake: 0.008, shape: swell(0.45), pan: (u) => 0.65 - u * 0.2, send: 0.85 });
+                    [[1.25, 1318.5, 0.5], [1.55, 1760, -0.4], [3.1, 1480, 0.1]].forEach(([at, f, pan]) => body(at + rnd(-0.08, 0.08), f, [[1, 1, 0.7], [2.003, 0.18, 0.35]], 0.055, { rise: 0.015, beat: 1.2, pan, send: 0.75 }));
+                }
+            ][kind]();
+            // 空間：八條長短不一的回聲互相餵，越到後面越暗
+            const lines = [1117, 1289, 1471, 1699, 1933, 2213, 2503, 2819].map(d => Math.floor(d * rate / 44100)), keep = lines.map(d => Math.pow(10, -3 * d / rate / room)), store = lines.map(d => new Float32Array(d)), at = lines.map(() => 0), damp = lines.map(() => 0), L = dry[0], R = dry[1], early = Math.floor(0.018 * rate);
+            for (let i = 0; i < n; i++) {
+                const inL = i >= early ? wet[0][i - early] : 0, inR = i >= early ? wet[1][i - early] : 0; let sum = 0; const out = [];
+                for (let k = 0; k < 8; k++) { const y = store[k][at[k]]; damp[k] += (y - damp[k]) * (1 - dark); out[k] = damp[k] * keep[k]; sum += out[k]; }
+                for (let k = 0; k < 8; k++) { store[k][at[k]] = (k % 2 ? inR : inL) + out[k] - sum * 0.25; at[k] = (at[k] + 1) % lines[k]; }
+                L[i] += wet[0][i] * 0.45 + (out[0] + out[2] - out[4] + out[6]) * 0.62; R[i] += wet[1][i] * 0.45 + (out[1] + out[3] - out[5] + out[7]) * 0.62;
+            }
+            return [L, R];
+        }
+        // 燃燒聲（v65，一點都沒動）＋尾焰。尾焰在火開始變小時進來
+        function joinTail(fire, tail, start, level, rate) {
+            const n = Math.max(fire[0].length, Math.floor(start * rate) + tail[0].length), from = Math.floor(start * rate), out = [new Float32Array(n), new Float32Array(n)]; let y = 0, last = 0, loud = 0, now = 0; const slow = 1 - Math.exp(-1 / (rate * 0.08)), hp = Math.exp(-2 * Math.PI * 350 / rate);
+            for (let i = 0; i < tail[0].length; i++) { const m = (tail[0][i] + tail[1][i]) / 2; y = hp * (y + m - last); last = m; now += (y * y + m * m * 0.06 - now) * slow; if (now > loud) loud = now; } // 接近耳朵聽到的大小
+            const gain = level / Math.sqrt(loud), fade = rate * 0.6, press = (v) => 0.075 * Math.tanh(v / 0.075);
+            for (let c = 0; c < 2; c++) for (let i = 0; i < n; i++) { const j = i - from, t = j >= 0 && j < tail[c].length ? press(tail[c][j] * gain) * Math.min(1, (tail[c].length - j) / fade) : 0; out[c][i] = (fire[c][i] || 0) + t; }
+            return out;
+        }
+        const TAIL_AT = [1.15, 0.95, 1.05, 1.1, 0.95, 1.2, 1.35, 1.35, 1.4, 1.5, 2.55];
+        const TAIL_LEVEL = 0.0135;
         let fireVoice = null;
-        function hushFire() { fireJob++; if (!fireVoice) return; const { src, gain } = fireVoice, now = gain.context.currentTime; fireVoice = null; gain.gain.setTargetAtTime(0, now, 0.08); src.stop(now + 0.5); }
+        function hushFire() { fireJob++; if (!fireVoice) return; for (const { src, gain } of fireVoice) { const now = gain.context.currentTime; gain.gain.setTargetAtTime(0, now, 0.08); src.stop(now + 0.5); } fireVoice = null; }
         // 火焰的聲音在背景算，連勝動畫才不會跟著頓一下
-        function makeFire(index, rate) {
-            const here = () => synthFire(FIRE_SOUNDS[index], rate);
+        function makeFire(index, rate, tail) {
+            const here = () => tail ? joinTail([[0], [0]], synthTail(index, rate), 0, TAIL_LEVEL, rate) : synthFire(FIRE_SOUNDS[index], rate);
             return new Promise(ok => {
                 try {
-                    if (!fireWorker) fireWorker = new Worker(URL.createObjectURL(new Blob([synthFire.toString() + ';onmessage=(e)=>postMessage(synthFire(e.data[0],e.data[1]))'], { type: 'text/javascript' })));
-                    fireWorker.onmessage = (e) => ok(e.data); fireWorker.onerror = () => { fireWorker = null; ok(here()); }; fireWorker.postMessage([FIRE_SOUNDS[index], rate]);
+                    if (!fireWorker) {
+                        fireWorker = new Worker(URL.createObjectURL(new Blob([[synthFire, synthTail, joinTail].join('\n') + `;onmessage=({data:[id,index,fire,rate,tail]})=>postMessage([id,tail?joinTail([[0],[0]],synthTail(index,rate),0,${TAIL_LEVEL},rate):synthFire(fire,rate)])`], { type: 'text/javascript' })));
+                        fireWorker.onmessage = ({ data: [id, sides] }) => { const got = fireWait[id]; delete fireWait[id]; if (got) got.ok(sides); };
+                        fireWorker.onerror = () => { fireWorker = null; for (const id in fireWait) { const got = fireWait[id]; delete fireWait[id]; got.ok(got.here()); } };
+                    }
+                    const id = ++fireAsk; fireWait[id] = { ok, here }; fireWorker.postMessage([id, index, FIRE_SOUNDS[index], rate, tail]);
                 } catch (e) { fireWorker = null; ok(here()); }
             });
         }
         async function playFire(index) { // 每次重新算一段，所以同一種火每次聽起來也不完全一樣
             if (!isSfxOn || !ensureAudio()) return; hushFire(); if (!canPlaySfx('streak', 0.3)) return;
-            const job = fireJob, voice = await playSteady(rate => makeFire(index, rate), () => job === fireJob); if (voice && job === fireJob) fireVoice = voice; else if (voice) voice.src.stop();
+            const job = fireJob, mine = () => job === fireJob, voice = await playSteady(rate => makeFire(index, rate), mine); if (!voice) return; if (!mine()) { voice.src.stop(); return; } fireVoice = [voice];
+            const tail = await playSteady(rate => makeFire(index, rate, true), mine, voice.at + TAIL_AT[index]); if (tail && mine()) fireVoice.push(tail); else if (tail) tail.src.stop(); // 火先出聲，尾焰趁燃燒的時候算好，到時間再接上
         }
 
         // ===== 滴水聲：水滴帶起的小氣泡，音高會往上滑。五種輪流，高低、大小每次都不同 =====
