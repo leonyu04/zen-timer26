@@ -144,6 +144,7 @@
     .shooting-star.fire-orange::before { width: 3.5px; height: 3.5px; background: #fff1dc; box-shadow: 0 0 10px 1.5px #ffa500; }
 
     .shooting-star.fire-bright { background: linear-gradient(to left, rgba(255,255,255,1) 0%, rgba(255,255,255,0) 100%); height: 2px; }
+    .shooting-star.fire-bright::after { content: ''; position: absolute; right: -17px; top: 50%; width: 34px; height: 34px; margin-top: -17px; border-radius: 50%; background: radial-gradient(circle, #fff 0, rgba(255,255,255,0.55) 14%, rgba(255,255,255,0.16) 38%, transparent 70%); opacity: 0; animation: brightFlash 0.65s 0.4s ease-out; } @keyframes brightFlash { 0% { opacity: 0; transform: scale(0.3); } 28% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(0.65); } }
     .shooting-star.fire-bright::before { width: 4px; height: 4px; background: #fff; box-shadow: 0 0 12px 2px #fff; }
 
     .satellite {
@@ -1152,8 +1153,8 @@
                         <li><strong>聲音：</strong>在右下角面板選音樂，正計時與倒數各記各的，每個主題也分開記；音量與特效在右側控制台。成長曲依今天的總時長解鎖，讀書情境隨時可選。</li>
                         <li><strong>獎勵：</strong>左側欄的「獎勵」用專注時收集到的螢火蟲、流星與星座來換，分成三頁：「領取」放寶箱、連勝獎勵和目標，「商店」換場景、寵物和時鐘小物，「收藏」選要帶哪隻寵物，也放火焰和圖鑑。左右滑也能換頁。不知道換什麼，照「我的建議」換就好，它會跟著你的收藏變。點一樣想要的就設成目標，「領取」只顯示它還差什麼，集滿會提醒。每種收集品可以換什麼，展開「全部收集品」再點一下就看得到。</li>
                         <li><strong>排行榜：</strong>左側欄的「排行榜」要自己按加入才會出現在上面。名字下面的「常在晚上出沒」是最近兩週專注最久的時段。名次看本週累積，下面的小字是今天的時數。朋友的 App 還沒更新時沒有本週資料，會先用今天的時數排，也會標出來。星期一早上 6 點重新開始並結算上週，前三名會得到一個小木箱：上週要有兩個人以上讀書，自己要有 3 天各讀滿 30 分鐘，那一週內打開 App 就會送到「獎勵」的「領取」。光直接從藍色開始，點 3 下拼升級，第 4 下打開，名次越前面開出越多樣，不過每一樣比叢林寶箱少。第 1 名另外送一份目標還缺的東西。暱稱、是否顯示正在做的事、退出都在自己那一列調整。</li>
-                        <li><strong>隱藏圖鑑：</strong>有 8 種隱藏款只在專注計時中出現，在「獎勵」的「收藏」看線索。</li>
-                        <li><strong>寵物：</strong>先換到主題，選著它讀書遇見住在那裡的寵物，遇見 5 次換牠的翻頁聲，牠就會跟著你。在「商店」的寵物點一隻，看得到牠會什麼、撿的東西能幫你換什麼、怎麼得到，也能設成目標；得到後在「收藏」選牠，看每一級的獎勵。每讀 10 分鐘撿一次東西，休息時不算。正計時和倒數時牠會在卡片上慢慢走，截止線專注時維持全黑，按成休息牠才會慢慢出現在瓶子下面，看不到的時候也照樣撿東西、升級。頭上有小光點就是撿到東西，點牠再點一下收下。帶著牠讀書會升級，2 級和 4 級各學會一個能力，3 級撿得更多，5 級是永久能力，每隻升級速度不同。想養得快，就先專心帶同一隻。升滿 5 級後，換帶別隻也還有一部分能力。藏起來也照樣有效。</li>
+                        <li><strong>隱藏圖鑑：</strong>有 8 種隱藏款只在專注計時中出現，在「獎勵」的「收藏」看線索。第一次遇見會送寶箱，越稀有送得越好；之後每再遇見 1～3 次又送一個，點圖鑑看還差幾次。寶箱在「領取」打開。</li>
+                        <li><strong>寵物：</strong>先換到主題，選著它讀書遇見住在那裡的寵物，遇見 5 次換牠的翻頁聲，牠就會跟著你。在「商店」的寵物點一隻，看得到牠會什麼、撿的東西能幫你換什麼、怎麼得到，也能設成目標；得到後在「收藏」選牠，看每一級的獎勵。每讀 10 分鐘撿一次東西；休息和離線時也會撿，速度只有一半，撿到一定數量就停，等你下次讀書再重新開始，每天也有上限。升級只看讀書的時間。正計時和倒數時牠會在卡片上慢慢走，截止線專注時維持全黑，按成休息牠才會慢慢出現在瓶子下面，看不到的時候也照樣撿東西、升級。頭上有小光點就是撿到東西，點牠再點一下收下。帶著牠讀書會升級，2 級和 4 級各學會一個能力，3 級撿得更多，5 級是永久能力，每隻升級速度不同。想養得快，就先專心帶同一隻。升滿 5 級後，換帶別隻也還有一部分能力。藏起來也照樣有效。</li>
                         <li><strong>節日：</strong>台灣的節日前兩天到當天，讀滿 1 小時會有螢火蟲排成節日圖案，連勝火焰也會應景。</li>
                         <li><strong>連勝：</strong>每天專注滿 1 小時就算 1 天，早上 6 點換日。點左側的天數可重看火焰動畫。獎勵看的是累積達標：總共達標幾天，漏掉不歸零，所以會比連勝多，每 5 天一份。</li>
                         <li><strong>任務：</strong>今天每進入一個階段送一個寶箱：流螢、稀有螢火蟲是叢林寶箱，星空、流星雨是星空寶箱，星鯨是星鯨寶箱，在左側「獎勵」的「領取」打開。寶箱先泛白光，點 3 下，每一下都可能往上升一級：藍、粉紫、金，第 4 下打開。每箱都有白色的基本獎，光的顏色是裡面最好的獎：藍色稀有、粉紫史詩、金色傳奇。每週任務送每週寶箱，光直接從藍色開始，星期一早上 6 點重新開始。</li>
@@ -1210,7 +1211,7 @@
                     </ul>
                     </div>
                 </details>
-                <div id="app-version">版本 v70・2026/12/25</div>
+                <div id="app-version">版本 v77・2026/12/25</div>
             </div>
         </div>
         <div class="rw-nav" id="rw-nav" hidden><button data-id="get">領取<i hidden></i></button><button data-id="shop">商店<i hidden></i></button><button data-id="mine">收藏<i hidden></i></button></div>
@@ -1688,14 +1689,18 @@ if (savedTimerMode) {
                 out.zenHighestStage = String(Math.max(num(mine, 'zenHighestStage'), num(cloud, 'zenHighestStage'))); out.zenYesterdayLuck = String(Math.max(num(mine, 'zenYesterdayLuck'), num(cloud, 'zenYesterdayLuck')));
                 out.zenLuckValue = String(Math.max(0, num(cloud, 'zenLuckValue') + num(mine, 'zenLuckValue') - (sameDay ? num(base, 'zenLuckValue') : 0)));
                 const gotBoth = (box) => Object.keys((mineR[box]) || {}).some(id => (raw[box] || {})[id] && !(baseR[box] || {})[id]); if (gotBoth('owned') || gotBoth('used')) return null; // 兩台各自換了同一樣東西：不知道該退哪一份，問他
-                const r = mergeValue(baseR, mineR, raw, true), later = (key, pick) => { const a = mineR[key], b = raw[key]; r[key] = !a || !b ? a || b : a.day === b.day ? pick(a, b) : a.day > b.day ? a : b; if (r[key] === undefined) delete r[key]; };
+                const twice = {}, r = structuredClone(mergeValue(baseR, mineR, raw, true)), later = (key, pick) => { const a = mineR[key], b = raw[key]; r[key] = !a || !b ? a || b : a.day === b.day ? pick(a, b) : a.day > b.day ? a : b; if (r[key] === undefined) delete r[key]; };
                 later('today', (a, b) => ({ day: a.day, items: mergeValue((baseR.today || {}).day === a.day ? baseR.today.items : {}, a.items, b.items, true) })); later('relic', (a, b) => a.met >= b.met ? a : b); later('weave', (a, b) => a.n >= b.n ? a : b); later('boost', (a) => a);
                 for (const key of ['bestStreak', 'streakShown']) if (mineR[key] || raw[key]) r[key] = Math.max(mineR[key] || 0, raw[key] || 0); r.flame = mergeValue(baseR.flame, mineR.flame, raw.flame); if (r.flame === undefined) delete r.flame;
                 r.met = mergeMet(mineR.met, raw.met); if (!r.met) delete r.met; [baseR, mineR, raw].forEach(oldBox); dropTwice(r, baseR, mineR, raw);
                 if (mineR.medal || raw.medal) { r.medal = {}; const a = mineR.medal || {}, b = raw.medal || {}, o = baseR.medal || {}; for (const d of new Set([...Object.keys(a), ...Object.keys(b)])) { if (d in o && !(d in a && d in b)) continue; r.medal[d] = b[d] && b[d].g ? b[d] : a[d] && a[d].g ? a[d] : b[d] || a[d]; if (a[d] && b[d] && a[d].g && b[d].g && !(o[d] && o[d].g)) for (const [type, n] of a[d].g) r.items[type] = (r.items[type] || 0) - n; } }
-                later('petDay', (a, b) => ({ ...b, ...a, n: Math.max(a.n, b.n) })); for (const key of ['petIce', 'petSnow']) if (mineR[key] || raw[key]) r[key] = Math.max(mineR[key] || 0, raw[key] || 0);
-                const sack = (x) => x.petBag || {}, kinds = Object.keys({ ...sack(baseR), ...sack(mineR), ...sack(raw) }); if (kinds.length) r.petBag = {};
-                for (const type of kinds) { const n = (sack(mineR)[type] || 0) + (sack(raw)[type] || 0) - (sack(baseR)[type] || 0); if (n > 0) r.petBag[type] = n; else if (n) r.items[type] = (r.items[type] || 0) + n; }
+                later('petDay', (a, b) => { // 休息時撿的：兩台各撿了一份，只留比較多的那份
+                    const day = { ...b, ...a, n: Math.max(a.n, b.n) }; if (!a.rest || !b.rest) return day; const more = a.rest.n > b.rest.n ? a.rest : b.rest, less = more === a.rest ? b.rest : a.rest, old = (baseR.petDay || {}).day === a.day && baseR.petDay.rest || { n: 0, got: {} }; day.rest = more;
+                    if (more.n > old.n && less.n > old.n) for (const type in less.got) { const n = less.got[type] - (old.got[type] || 0); if (n) twice[type] = n; } return day;
+                }); const rests = [mineR.petRest, raw.petRest].filter(Boolean).sort((a, b) => b.at - a.at); if (rests.length) r.petRest = rests[0];
+                for (const key of ['petIce', 'petSnow']) if (mineR[key] || raw[key]) r[key] = Math.max(mineR[key] || 0, raw[key] || 0);
+                const sack = (x) => x.petBag || {}, kinds = Object.keys({ ...sack(baseR), ...sack(mineR), ...sack(raw), ...twice }); if (kinds.length) r.petBag = {};
+                for (const type of kinds) { const n = (sack(mineR)[type] || 0) + (sack(raw)[type] || 0) - (sack(baseR)[type] || 0) - (twice[type] || 0); if (n > 0) r.petBag[type] = n; else if (n) r.items[type] = (r.items[type] || 0) + n; }
                 for (const box of ['season', 'owned']) if (mineR[box] || raw[box]) r[box] = Object.fromEntries([...new Set([...Object.keys(mineR[box] || {}), ...Object.keys(raw[box] || {})])].map(id => [id, Math.max((mineR[box] || {})[id] || 0, (raw[box] || {})[id] || 0)]));
                 r.guard = Math.min((r.used && (r.used.t40 || []).length) ? 2 : 1, (cloudWins ? cloudR.guard || 0 : raw.guard || 0) + Math.max(0, (mineR.guard || 0) - (baseR.guard || 0)));
                 const low = (v) => typeof v === 'number' ? v < 0 : !!v && typeof v === 'object' && Object.values(v).some(low); if (low(r.items) || low(r.pass) || low(r.vouchers) || low(parseKey(out, 'zenMeteorCollection', {}))) return null; // 兩台加起來花得比有的還多
@@ -2202,7 +2207,7 @@ if (savedTimerMode) {
                 if (type === '火流星') {
                     typeClass = 'fire-orange'; duration = Math.random() * 2000 + 3500; length = Math.random() * 60 + 80; 
                 } else if (type === '綠色') {
-                    typeClass = 'fire-green'; duration = Math.random() * 1500 + 2500; length = Math.random() * 40 + 40; 
+                    typeClass = 'fire-green'; duration = Math.random() * 2000 + 3500; length = Math.random() * 40 + 40; 
                 } else if (type === '超長') {
                     typeClass = 'normal'; duration = Math.random() * 1000 + 1200; length = Math.random() * 80 + 120; 
                 } else if (type === '超亮') {
@@ -3331,17 +3336,30 @@ function isEffectActive(effectName) {
         const beastSvg = (id, box, body, lines, stars, [top, bottom, line]) => `<svg viewBox="${box}"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${top}" stop-opacity="0.6"/><stop offset="1" stop-color="${bottom}" stop-opacity="0.25"/></linearGradient></defs><path d="${body}" fill="url(#${id})" stroke="${line}" stroke-width="0.9" stroke-opacity="0.55"/><path d="${lines}" fill="none" stroke="${line}" stroke-width="1.4" stroke-linecap="round" opacity="0.5"/>${stars.map(([x, y], i) => `<circle class="whale-star" cx="${x}" cy="${y}" r="${i % 3 ? 1.8 : 2.8}" fill="#fff" style="animation-delay:${-i * 0.37}s"/>`).join('')}</svg>`;
         const jellySvg = (id) => beastSvg(id, '0 0 200 270', JELLY_BODY, JELLY_ARMS, JELLY_STARS, ['#b79bff', '#5fd6e8', '#d9ceff']);
         const phoenixSvg = (id) => beastSvg(id, '0 0 300 260', PHOENIX_BODY, PHOENIX_TAIL, PHOENIX_STARS, ['#ffd970', '#ff5a3c', '#ffe2a6']);
+        // box：第一次遇見送的寶箱、之後每再遇見幾次、送哪一種
         const HIDDEN = [
-            { id: 'crimson', name: '緋紅螢火蟲', after: 3600, every: 3 * 3600, clue: '讀滿 1 小時以後的草叢裡，有不一樣的顏色', icon: () => flyIcon('#ffd0d5', '#ff3b55'), show: () => spawnHiddenFly('crimson') },
-            { id: 'moon', name: '月白螢火蟲', after: THRESHOLD_STARS, every: 10 * 3600, clue: '星空亮起之後，偶爾有一小塊月光掉下來', icon: () => flyIcon('#fff', '#cddcff', true), show: () => spawnHiddenFly('moon') },
-            { id: 'violet', name: '紫焰流星', after: THRESHOLD_SHOOTING, every: 4 * 3600, clue: '流星雨裡，有一顆燒得特別不一樣', icon: () => meteorIcon('ic-violet', ['#e0b3ff', '#8a4dff'], 4), show: () => spawnHiddenMeteor('violet') },
-            { id: 'rainbow', name: '彩虹流星', after: THRESHOLD_SHOOTING, every: 12 * 3600, clue: '流星雨下得夠久，天空會破例一次', icon: () => meteorIcon('ic-rainbow', ['#ff8a8a', '#ffd27a', '#a8ff9e', '#7fd6ff', '#b482ff'], 6), show: () => spawnHiddenMeteor('rainbow') },
-            { id: 'jelly', name: '星水母', chance: 0.2, pity: 7, clue: '讀到星鯨的那一晚，有時不只牠一個', icon: () => jellySvg('ic-jelly'), show: () => spawnHiddenBeast('jelly') },
-            { id: 'phoenix', name: '星鳳凰', chance: 0.1, pity: 14, clue: '火焰連續燒滿 7 天，再讀到星鯨的那一晚', streak: 7, icon: () => phoenixSvg('ic-phoenix'), show: () => spawnHiddenBeast('phoenix') },
-            { id: 'pair', name: '雙生螢火蟲', on: 'round', chance: 0.25, pity: 6, clue: '倒數 60 分鐘以上，中途一次都不暫停', icon: pairIcon, show: () => spawnHiddenPair() },
-            { id: 'fox', name: '星狐', on: 'comeback', chance: 0.35, pity: 3, clue: '牠只等離開過、又回來讀滿 1 小時的人', icon: () => foxSvg('ic-fox'), show: () => spawnHiddenBeast('fox') }
+            { id: 'crimson', name: '緋紅螢火蟲', after: 3600, every: 3 * 3600, box: ['jungle', 3, 'jungle'], clue: '讀滿 1 小時以後的草叢裡，有不一樣的顏色', icon: () => flyIcon('#ffd0d5', '#ff3b55'), show: () => spawnHiddenFly('crimson') },
+            { id: 'moon', name: '月白螢火蟲', after: THRESHOLD_STARS, every: 10 * 3600, box: ['star', 2, 'jungle'], clue: '星空亮起之後，偶爾有一小塊月光掉下來', icon: () => flyIcon('#fff', '#cddcff', true), show: () => spawnHiddenFly('moon') },
+            { id: 'violet', name: '紫焰流星', after: THRESHOLD_SHOOTING, every: 4 * 3600, box: ['star', 2, 'jungle'], clue: '流星雨裡，有一顆燒得特別不一樣', icon: () => meteorIcon('ic-violet', ['#e0b3ff', '#8a4dff'], 4), show: () => spawnHiddenMeteor('violet') },
+            { id: 'rainbow', name: '彩虹流星', after: THRESHOLD_SHOOTING, every: 12 * 3600, box: ['whale', 1, 'star'], clue: '流星雨下得夠久，天空會破例一次', icon: () => meteorIcon('ic-rainbow', ['#ff8a8a', '#ffd27a', '#a8ff9e', '#7fd6ff', '#b482ff'], 6), show: () => spawnHiddenMeteor('rainbow') },
+            { id: 'jelly', name: '星水母', chance: 0.2, pity: 7, box: ['star', 2, 'jungle'], clue: '讀到星鯨的那一晚，有時不只牠一個', icon: () => jellySvg('ic-jelly'), show: () => spawnHiddenBeast('jelly') },
+            { id: 'phoenix', name: '星鳳凰', chance: 0.1, pity: 14, box: ['whale', 1, 'star'], clue: '火焰連續燒滿 7 天，再讀到星鯨的那一晚', streak: 7, icon: () => phoenixSvg('ic-phoenix'), show: () => spawnHiddenBeast('phoenix') },
+            { id: 'pair', name: '雙生螢火蟲', on: 'round', chance: 0.25, pity: 6, box: ['star', 2, 'jungle'], clue: '倒數 60 分鐘以上，中途一次都不暫停', icon: pairIcon, show: () => spawnHiddenPair() },
+            { id: 'fox', name: '星狐', on: 'comeback', chance: 0.35, pity: 3, box: ['star', 2, 'jungle'], clue: '牠只等離開過、又回來讀滿 1 小時的人', icon: () => foxSvg('ic-fox'), show: () => spawnHiddenBeast('fox') }
         ];
         function hiddenState() { const state = rewardState(); return state.hidden || (state.hidden = { count: {}, miss: {} }); }
+        // 隱藏款送的寶箱和階段寶箱放在一起，用「hid-哪一種-第幾個：等級」記，第幾個從遇見的次數算出來，所以不會多送，兩台裝置也不會重複。
+        // 以前就遇見過的補送第一個，中間的不補。回傳這次送了哪幾種
+        const HID_BOX = { jungle: 'fly', star: 'star', whale: 'whale' };
+        function hiddenBoxes(h) {
+            const all = chestState(), count = hiddenState().count[h.id] || 0, [first, every, later] = h.box, due = count ? 1 + Math.floor((count - 1) / every) : 0, head = `hid-${h.id}-`;
+            const mine = Object.keys(all).filter(key => key.startsWith(head)), nth = (key) => parseInt(key.slice(head.length)), had = Math.max(0, ...mine.map(nth)), sent = [];
+            for (let n = had ? had + 1 : due; n && n <= due; n++) { const kind = had ? later : first; all[`${head}${n}:${HID_BOX[kind]}`] = 0; sent.push(kind); }
+            for (const key of mine) if (all[key] && nth(key) < Math.max(had, due)) delete all[key]; // 開過的只留最後一個，用來記送到第幾個
+            return sent;
+        }
+        const boxNote = (sent) => sent.map(kind => `🎁 得到一個${CHESTS[kind].name}`).join('，');
+        function nextBox(h) { const count = hiddenState().count[h.id] || 0, [first, every, later] = h.box; return count ? `再遇見 ${every - (count - 1) % every} 次送${CHESTS[later].name}` : `第一次遇見送${CHESTS[first].name}`; }
         function hiddenFound() { return HIDDEN.filter(h => hiddenState().count[h.id]).length; }
         function hiddenCard(h) {
             const count = hiddenState().count[h.id] || 0;
@@ -3364,16 +3382,16 @@ function isEffectActive(effectName) {
         let roundBroken = true; // 這一輪倒數有沒有暫停過；重新整理也算中斷
         const missedHidden = []; // 螢幕關著時遇到的，等回來再演一次給他看
         function meetHidden(h, delay = 0) {
-            const count = hiddenState().count; count[h.id] = (count[h.id] || 0) + 1; saveRewards();
-            if (document.hidden) missedHidden.push(h); else setTimeout(() => presentHidden(h), delay);
+            const count = hiddenState().count; count[h.id] = (count[h.id] || 0) + 1; const note = boxNote(hiddenBoxes(h)); saveRewards(); if (note) { renderTasks(); renderRewards(); }
+            if (document.hidden) missedHidden.push([h, note]); else setTimeout(() => presentHidden(h, note), delay);
         }
-        function presentHidden(h) {
-            if (document.hidden) { missedHidden.push(h); return; }
-            h.show(); showTextToast(`❔ 隱藏款出現：${h.name}！`, 5000);
+        function presentHidden(h, note) {
+            if (document.hidden) { missedHidden.push([h, note]); return; }
+            h.show(); showTextToast(`❔ 隱藏款出現：${h.name}！${note ? '\n' + note : ''}`, 5000);
             playVoice(h.id);
-            if (callBuddy(h.id)) setTimeout(() => { if (document.hidden) return; h.show(); hiddenState().count[h.id]++; saveRewards(); }, between(900, 1800));
+            if (callBuddy(h.id)) setTimeout(() => { if (document.hidden) return; h.show(); hiddenState().count[h.id]++; const more = boxNote(hiddenBoxes(h)); saveRewards(); if (more) { renderTasks(); renderRewards(); tellGifts([more], 5200); } }, between(900, 1800));
         }
-        document.addEventListener('visibilitychange', () => { if (!document.hidden) missedHidden.splice(0).forEach((h, i) => setTimeout(() => presentHidden(h), 2500 + i * 6000)); });
+        document.addEventListener('visibilitychange', () => { if (!document.hidden) missedHidden.splice(0).forEach(([h, note], i) => setTimeout(() => presentHidden(h, note), 2500 + i * 6000)); });
 
         // 掉屑：延伸晨金螢火蟲沿路掉金粉的做法，可以指定顏色、飄落方向與停留時間
         function dropDust(x, y, color, { size = 2.5, dx = 0, dy = 0, life = 1400 } = {}) {
@@ -4389,13 +4407,13 @@ function isEffectActive(effectName) {
             { title: '讀書換獎勵', open: 'rewards', at: ['#rw-nav'], text: '<div class="tour-modes"><b>主題</b><span>背景、卡片和數字一起換</span><b>寵物</b><span>陪你讀書，幫你撿收集品</span><b>小物</b><span>換顏色、聲音和掛飾</span><b>寶箱</b><span>打開就有更多收集品</span><b>連勝</b><span>新火焰、專屬曲、守護星</span></div>寶箱和連勝獎勵在「領取」拿，想換東西到「商店」，換到的在「收藏」。' },
             { title: '不知道換什麼，就照建議', open: 'rewards', at: ['#rewards-body .goal-card'], text: '「我的建議」會看你現在有什麼，告訴你先換哪一樣、為什麼。照著換就好。<br>有自己想要的，就設成目標，這裡只顯示還差什麼，集滿會提醒你。<br>「深林」和「雪稜」要收集流星，流星雨開始後多讀一會兒，會多很多。' },
             { title: '換場景，遇見新寵物', open: 'rewards', fold: 'theme', at: ['#rewards-body .theme-grid'], text: '背景、卡片和數字會一起換，用在時鐘、正計時和倒數；截止線維持黑色。每個主題會記住自己的音樂。<br>每個主題住著一隻寵物，像聖甲蟲會來尼羅。選好主題，當天滿 1 小時後牠偶爾會來看你：平均約 40 分鐘一次，最久 75 分鐘，一天最多 2 次。切到截止線也遇得到。' },
-            { title: '帶一隻寵物陪讀', open: 'rewards', fold: 'pet', at: ['#rewards-body .pet-grid'], text: '先換一個主題，選著它讀書，會遇見住在那裡的寵物。遇見 5 次就能換牠的翻頁聲，牠也會跟你走，幫你撿東西。點一隻看牠會什麼、怎麼得到。得到後到「收藏」選牠，看每一級的獎勵。截止線專注時是全黑的，按成休息牠才會出現。<br>專心帶同一隻升得最快，養滿後能力會一直留著，再換下一隻。' },
+            { title: '帶一隻寵物陪讀', open: 'rewards', fold: 'pet', at: ['#rewards-body .pet-grid'], text: '先換一個主題，選著它讀書，會遇見住在那裡的寵物。遇見 5 次就能換牠的翻頁聲，牠也會跟你走，幫你撿東西，休息和離線時也會撿一些。點一隻看牠會什麼、怎麼得到。得到後到「收藏」選牠，看每一級的獎勵。截止線專注時是全黑的，按成休息牠才會出現。<br>專心帶同一隻升得最快，養滿後能力會一直留著，再換下一隻。' },
             { title: '和朋友一起讀', open: 'board', at: ['#drawer-nav [data-view=board]'], text: '排行榜看得到彼此本週和今天專注多久、最常在什麼時段出沒、現在是專注還是休息。名次看本週累積，前三名星期一會得到一個小木箱。想加入再加入，正在做的事也可以隱藏。' },
             { title: '依習慣調整', open: 'settings', at: ['.set-chips', '.remind-row'], text: '手機會卡就打開「簡化星空」，聲音斷斷續續就打開「簡化音樂音效」。怕忘記的話，可以設定每天幾點提醒你。' },
             ...(window.documentPictureInPicture ? [{ title: '放一個小時鐘在桌面', open: 'settings', at: ['#widget-entry'], text: '打開後會浮在其他視窗上面，看得到時間、今日時數和連勝。拉扁變細條，拉窄變水瓶。這個網頁可以縮小，但不要關掉。' }] : []),
             { title: '備份到自己的帳號', open: 'settings', at: ['#cloud-row', '#sync-note'], text: '時數、收藏、獎勵和設定，全部存進你自己的 Google 雲端硬碟。另一台按一次還原，之後兩台會自動同步：打開時先拿最新的，暫停或結束時傳上去。隔一陣子再打開，要點一下「同步」。' },
             { title: '右上角：控制台', open: 'right', at: ['#theme-drawer .ctl-card'], text: '調整音量、試聽特效音。當天讀滿 240 分鐘，還能自己搭配夜空、背光和遇見過的季節。' },
-            { title: '其他的，留給你發現', text: '有些東西只在專注時出現，圖鑑只留影子。<br>節日快到的時候，記得來坐滿一小時。換季的那一天，也回來看看。<br>一口氣走到底的人，和離開後又回來的人，遇見的也不一樣。<p style="margin-top:10px; font-size:12px; color:#857d70;">想再看一次：左上角 → 設定 → 重看導覽</p>' }
+            { title: '其他的，留給你發現', text: '有些東西只在專注時出現，圖鑑只留影子。第一次遇見會送寶箱，越稀有越好。<br>節日快到的時候，記得來坐滿一小時。換季的那一天，也回來看看。<br>一口氣走到底的人，和離開後又回來的人，遇見的也不一樣。<p style="margin-top:10px; font-size:12px; color:#857d70;">想再看一次：左上角 → 設定 → 重看導覽</p>' }
         ];
         let tourStep = -1, tourTimer;
         function isTourOpen() { return tourStep >= 0; }
@@ -4681,10 +4699,26 @@ function isEffectActive(effectName) {
             });
         }
         const bar = (tone, at, f, power, pan, tail = 0.3) => [[1, 1, 1], [3.93, 0.32, 0.2], [9.2, 0.12, 0.05]].forEach(([k, t, v]) => tone(at, f * k, f * k, tail * t, v * power, pan, 0.003)); // 木質琴鍵
+        // 星座的五種走法：每一種是三下的 [秒, 低音, 高音]。低音先不動、高音往外走，最後收回來
+        const STAR_SONGS = [
+            [[0.01, 659.26, 987.77], [0.36, 659.26, 1108.73], [0.8, 739.99, 987.77]],
+            [[0.01, 587.33, 880], [0.38, 587.33, 987.77], [0.82, 659.26, 987.77]],
+            [[0.01, 739.99, 987.77], [0.34, 739.99, 1108.73], [0.8, 659.26, 987.77]],
+            [[0.01, 659.26, 880], [0.4, 659.26, 987.77], [0.82, 783.99, 987.77]],
+            [[0.01, 783.99, 987.77], [0.35, 783.99, 1174.66], [0.82, 587.33, 880]]
+        ];
+        let lastStars = -1;
+        function starChord(tone, pick) {
+            const key = [1, 0.8909, 0.9439][Math.floor(Math.random() * 3)], pace = between(0.92, 1.18); // 每次高低、快慢、輕重都差一點，兩個音也不會剛好同時
+            STAR_SONGS[pick].forEach(([when, ...pair], i) => {
+                const start = 0.02 + when * pace + (i ? between(-0.05, 0.05) : 0), force = i === 2 ? 0.95 : between(0.55, 1), roll = between(-0.025, 0.07), ring = i === 2 ? 0.26 : between(0.14, 0.2);
+                pair.forEach((f, k) => { const at = Math.max(0.01, start + (k ? Math.max(0, roll) : Math.max(0, -roll))), v = force * (k ? between(0.45, 0.65) : 0.85), pan = (k ? 0.4 : -0.4) * between(0.6, 1.1); [[1, 1, 1], [1.003, 0.5, 0.92], [1.72, 0.3, 0.5], [2.61, 0.26, 0.34], [0.5, 0.2, 0.5]].forEach(([over, p, fall], j) => tone(at, f * key * over, f * key * over, ring * fall, v * p, pan + (j % 2 ? 0.2 : -0.2), 0.002)); });
+            }); // 和紫焰竄出來那一聲同一種清脆
+        }
         const VOICES = {
             crimson: [1.3, 0.1, (tone) => { bar(tone, 0.01, 329.63, 0.8, -0.3, 0.26); bar(tone, 0.17, 246.94, 1, 0.3, 0.36); tone(0.17, 126, 123.5, 0.22, 0.5, 0, 0.01); }], // 餘燼：溫溫的兩聲往下落
-            moon: [2, 0.075, (tone, sing) => { sing(0, 1.9, () => 523.25, 1, { rise: 0.22, over: [1, 0.05, 0.1], pan: -0.5 }); sing(0, 1.9, () => 526.2, 0.9, { rise: 0.26, over: [1, 0.04], pan: 0.5 }); sing(0.25, 1.5, () => 784.6, 0.28, { rise: 0.4, over: [1] }); }], // 月光：玻璃缽慢慢亮起來，再淡掉
-            weave: [2.3, 0.07, (tone) => [[659.26, 987.77, 1479.98], [523.25, 783.99, 1244.51], [415.3, 622.25, 987.77], [659.26, 987.77, 1244.51, 1479.98]].forEach((chord, i) => chord.forEach((f, k) => { const at = [0.01, 0.3, 0.59, 0.95][i] + k * 0.007, v = (k ? 0.62 : 0.8) * (i === 3 ? 1 : 0.85), pan = (k - 1) * 0.5; [[1, 1], [1.006, 0.6], [2, 0.18], [3.01, 0.07]].forEach(([over, p], j) => tone(at, f * over, f * over, (i === 3 ? 0.3 : 0.2) / Math.ceil(over), v * p, pan + (j % 2 ? 0.2 : -0.2), 0.004)); }))], // 星座：四個合音，往暗的地方走，最後一個又亮起來
+            moon: [2, 0.075, (tone, sing) => { sing(0, 1.9, () => 523.25, 1, { rise: 0.22, over: [1, 0.05, 0.1], pan: -0.5 }); sing(0, 1.9, () => 526.2, 0.9, { rise: 0.26, over: [1, 0.04], pan: 0.5 }); sing(0.25, 1.5, () => 784.6, 0.28, { rise: 0.4, over: [1] }); }], // 月光：像手指沿著玻璃杯口慢慢磨出來的長音，亮起來再淡掉
+            weave: [2.4, 0.07, (tone) => { let pick; do pick = Math.floor(Math.random() * STAR_SONGS.length); while (pick === lastStars); starChord(tone, lastStars = pick); }], // 星座：三下都是兩個音，五種輪流，不會連著兩次一樣
             beacon: [1.5, 0.033, (tone, sing) => { sing(0, 0.13, () => 988, 0.8, { rise: 0.4, over: [1, 0.05], pan: -0.7 }); sing(0.22, 0.13, () => 984, 0.8, { rise: 0.4, over: [1, 0.05], pan: -0.3 }); sing(0.44, 0.85, u => 980 - 58 * u, 0.9, { rise: 0.1, over: [1, 0.05], pan: 0.4 }); sing(0.6, 0.85, u => 978 - 58 * u, 0.22, { rise: 0.3, over: [1], pan: 0.9 }); }], // 人造衛星：很遠的訊號，兩短一長
             jelly: [2, 0.1, (tone, sing) => [[0, 230, 400, -0.5], [0.42, 285, 510, 0.4], [0.86, 345, 640, 0]].forEach(([at, a, b, pan], i) => { sing(at, 0.72, u => a + (b - a) * u ** 1.6 + 7 * Math.sin(u * 19), 1 - i * 0.2, { rise: 0.3, over: [1, 0.12], pan }); })], // 水母：在水裡一收一放，往上游三下
             phoenix: [1.9, 0.095, (tone, sing) => { sing(0, 0.42, u => 440 + 150 * Math.sin(u * Math.PI / 2), 0.7, { rise: 0.35, over: [1, 0.3, 0.12, 0.05], air: 0.12, pan: -0.4 }); sing(0.34, 1.35, u => 587 + 293 * Math.min(1, u * 3.2) - 60 * Math.max(0, u - 0.6), 1, { rise: 0.22, over: [1, 0.32, 0.13, 0.05], vib: 0.02, air: 0.12, pan: 0.3 }); [0.1, 0.62].forEach(at => tone(at, 105, 62, 0.13, 0.6, 0, 0.03)); }], // 鳳凰：笛子般的長鳴，底下拍兩次翅膀
@@ -4695,7 +4729,8 @@ function isEffectActive(effectName) {
             wood: [2, 0.095, (tone, sing) => { sing(0, 0.9, u => 146.8 + 3 * u, 0.8, { rise: 0.35, over: [1, 0.55, 0.3, 0.14, 0.06], pan: -0.4 }); sing(0.55, 1.35, () => 220, 0.9, { rise: 0.3, over: [1, 0.5, 0.26, 0.11, 0.04], pan: 0.35, vib: 0.004 }); }], // 白鹿：遠遠的一聲號角，往上接一個音
             ice: [1.5, 0.1, (tone, sing) => [[0, 0.2, 0.55], [0.34, 0.24, 0.7], [0.62, 0.62, 1]].forEach(([at, len, power]) => sing(at, len, u => 318 - 26 * u, power, { rise: 0.28, over: [1, 0.1, 0.05], air: 0.05, pan: 0.2 }))] // 雪鴞：呼、呼、呼——
         };
-        function voiceNow(id) { const [long, level, fill] = VOICES[id]; playLayer(voiceBuffer(audioCtx, long, fill), level); }
+        function voiceNow(id) { const [long, level, fill] = VOICES[id]; if (!isLiteMusic) { playLayer(voiceBuffer(audioCtx, long, fill), level); return; }
+            const started = performance.now(); playSteady(rate => { const made = voiceBuffer({ sampleRate: rate, createBuffer: (sides, n) => audioCtx.createBuffer(sides, n, rate) }, long, fill); return [0, 1].map(k => made.getChannelData(k).map(v => v * level)); }).then(played => { if (!played) playPlain(() => playLayer(voiceBuffer(audioCtx, long, fill), level), started); }); }
         function playVoice(id, gap = 5) { if (canPlaySfx('voice-' + id, gap)) { if (BURNS[id]) playBurn(id, id === 'violet' ? 3.7 : 4.6); else voiceNow(id); } }
         // 換分鐘時的翻頁聲
         const FLIPS = {
@@ -5167,6 +5202,7 @@ function isEffectActive(effectName) {
             const state = rewardState(), sec = state.focus[rewardDay()] || 0, got = dayGifts(), week = weekGifts(), notes = [];
             for (const s of STAGE_GIFTS) if (sec >= s.at && !got[s.id]) { got[s.id] = 1; chestState()[`${rewardDay()}:${s.id}`] = 0; notes.push(`🎁 得到一個${CHESTS[s.chest].name}，到「獎勵」打開`); }
             for (const w of WEEK_GIFTS) if (!week[w.id] && weekCount(w) >= w.days) { week[w.id] = 1; chestState()[`${weekOf(rewardDay()) * 7 - 3}:week-${w.id}`] = 0; notes.push(`🎁 本週任務完成，得到每週${CHESTS[w.chest].name}`); }
+            for (const h of HIDDEN) for (const kind of hiddenBoxes(h)) notes.push(`🎁 遇見過${h.name}，送你一個${CHESTS[kind].name}，到「獎勵」打開`);
             metDays(); if (notes.length) { saveRewards(); renderTasks(); } return notes;
         }
         function tellGifts(notes, wait) { if (notes.length > 2) notes = [`🎁 收到 ${notes.length} 份禮物，到「獎勵」看看`]; notes.forEach((note, i) => setTimeout(() => showTextToast(note, 3800), wait + i * 4000)); }
@@ -5323,6 +5359,9 @@ function isEffectActive(effectName) {
         // ===== 寵物陪讀：帶一隻在身邊，牠跟著累積時數升級，每 10 分鐘撿一次東西，點牠再點一下收下 =====
         // rewardState()：petSec 各隻累積幾秒、petBag 還沒收的東西、petNote 跟著東西說的一句話、petDay 今天做過什麼、petSnow 堆出過雪人、petIce 哪一週凍住過連勝。帶哪一隻、配件、顯不顯示記在 wear
         const PET_FINDS = 24; // 一天最多撿 24 次，和收集上限一樣是 4 小時的份量
+        // 休息和離線時也撿：比讀書時慢一半，每次休息最多算 2 小時、一天合計最多 4 小時的份量，再讀書就重新算。不會升級
+        // petRest：{ at 最後一次讀書的時刻, used 這次休息已經算過幾秒, left 還不到一次的零頭 }；petDay.rest：{ n 今天撿了幾次, got 撿到什麼 }，兩台裝置同步時用來避免算兩份
+        const REST_EVERY = PET_EVERY * 2, REST_LONG = 7200, REST_FINDS = 12;
         const hasPet = (id) => id === 'snowman' ? !!rewardState().petSnow : hasLook(PETS[id].sound); // 換到牠的翻頁聲，牠才會跟著你
         const petHours = (id) => ((rewardState().petSec || {})[id] || 0) / 3600;
         function myPet() { return PETS[wear.pet] && hasPet(wear.pet) ? wear.pet : Object.keys(PETS).find(hasPet) || ''; }
@@ -5344,8 +5383,21 @@ function isEffectActive(effectName) {
         }
         function petWeave(n) { if (myPet() !== 'deer' || petLevel('deer') < 4) return; for (let i = 0; i < n; i++) if (Math.random() < DEER_STAR) petPut('星座', 1); markBag(); } // 白鹿 4 級：織好星座時偶爾多送一個
         const petTell = (text) => showTextToast(text, 4200);
+        function restPet(studied = 0) { // studied：剛剛這幾秒是在讀書，不算休息。回傳撿了幾次
+            const state = rewardState(), id = myPet(), now = Date.now(), rest = state.petRest, today = petDay(); if (!id) return 0;
+            if (!rest || !(rest.at <= now)) { state.petRest = { at: now, used: 0, left: 0 }; saveRewards(); return 0; }
+            const idle = Math.min(REST_LONG, (now - rest.at) / 1000 - studied); if (idle <= rest.used) return 0;
+            const sum = rest.left + idle - rest.used, got = today.rest || { n: 0, got: {} }, n = Math.min(Math.floor(sum / REST_EVERY + 1e-6), REST_FINDS - got.n); rest.used = idle; rest.left = sum % REST_EVERY;
+            for (let i = 0; i < n; i++) for (const [type, many] of petFind(id, petLevel(id))) { petPut(type, many); got.got[type] = (got.got[type] || 0) + many; }
+            if (n > 0) { got.n += n; today.rest = got; saveRewards(); markBag(); } return Math.max(0, n);
+        }
+        function petRests() { // 每分鐘、回到畫面、打開時看一次；正在計時就只記時刻
+            const { petRest } = rewardState(); if (isPaused) return restPet(); if (petRest) Object.assign(petRest, { at: Date.now(), used: 0 }); return 0;
+        }
+        function restNotes(n) { return n ? [`趁你休息時，${PETS[myPet()].name}撿到了一些東西，${petShown ? '點牠收下' : '到「獎勵 → 收藏」收下'}`] : []; }
+        setInterval(() => { if (!document.hidden) petRests(); }, 60000); document.addEventListener('visibilitychange', () => { if (!document.hidden) tellGifts(restNotes(petRests()), 1500); });
         function growPet(seconds) {
-            const id = myPet(); if (!id) return; const state = rewardState(), today = petDay(), was = petHours(id), read = state.focus[rewardDay()] || 0; state.petSec = { ...state.petSec, [id]: ((state.petSec || {})[id] || 0) + seconds };
+            restPet(seconds); const id = myPet(); if (!id) return; Object.assign(rewardState().petRest, { at: Date.now(), used: 0 }); const state = rewardState(), today = petDay(), was = petHours(id), read = state.focus[rewardDay()] || 0; state.petSec = { ...state.petSec, [id]: ((state.petSec || {})[id] || 0) + seconds };
             const now = petHours(id), level = petLevel(id, now), found = Math.min(Math.floor(now * 3600 / PET_EVERY + 1e-6) - Math.floor(was * 3600 / PET_EVERY + 1e-6), PET_FINDS - today.n);
             for (let i = 0; i < found; i++) { const big = id === 'scarab' && level >= 4 && Math.random() < SCARAB_TRIPLE ? 3 : 1; for (const [type, n] of petFind(id, level)) petPut(type, n * big); today.n++; }
             if (read >= THRESHOLD_FIREFLIES && !today.luck) { const ball = id === 'snowman' && level >= 2, plus = ball ? 5 + Math.floor(Math.random() * 11) : id === 'snowman' ? 5 : level; today.luck = plus; luckValue += plus; if (ball) { petTell(`雪人丟來一顆雪球，幸運值 +${plus}`); if (petShown) petShown.pet.soon(4); else petOwe = id; if (level >= 4 && Math.random() < SNOW_GIFT) petPut(...oneOf([['晨金螢火蟲', 2], ['星藍螢火蟲', 5], ['人造衛星', 1], ['超長', 1]])); } localStorage.setItem('zenLuckValue', luckValue); updateMeteorForecast(); }
@@ -5465,7 +5517,7 @@ function isEffectActive(effectName) {
         }
         function petPage() { // 收藏：選帶哪一隻，看牠現在幾級、每一級有什麼
             const mine = myPet(), bag = petBag();
-            return `<p class="rw-intro">${mine && wear.petHide ? '<b class="pet-hid">寵物現在藏起來了，畫面上看不到。點一隻就會出現。</b><br>' : ''}${mine ? '點一隻就換牠陪你讀書。頭上有小光點就是撿到東西了，點牠一下收下。' : '還沒有寵物。點剪影看怎麼遇見牠。如果別台裝置已經有了，到「設定」同步過來。'}</p>` + petGrid('pet', mine) + (mine ? `<div class="pet-info"><div class="look-row"><b>${PETS[mine].name}　${petLevel(mine)} 級</b><button class="rw-btn" data-rw="pet-hide">${wear.petHide ? '顯示在畫面' : '先藏起來'}</button></div><p class="pet-look">${PETS[mine].look}</p>${petUse(mine)}</div>${bag.length ? `<button class="panel-btn" data-rw="pet-bag">收下 ${bag.map(([type, n]) => `${iconOf(type)} ×${n}`).join('　')}</button>` : ''}${petLevels(mine)}` : '');
+            return `<p class="rw-intro">${mine && wear.petHide ? '<b class="pet-hid">寵物現在藏起來了，畫面上看不到。點一隻就會出現。</b><br>' : ''}${mine ? '點一隻就換牠陪你讀書。頭上有小光點就是撿到東西了，點牠一下收下。休息和離線時牠也會撿，比讀書時少，撿到一定數量就會停下來等你回來。' : '還沒有寵物。點剪影看怎麼遇見牠。如果別台裝置已經有了，到「設定」同步過來。'}</p>` + petGrid('pet', mine) + (mine ? `<div class="pet-info"><div class="look-row"><b>${PETS[mine].name}　${petLevel(mine)} 級</b><button class="rw-btn" data-rw="pet-hide">${wear.petHide ? '顯示在畫面' : '先藏起來'}</button></div><p class="pet-look">${PETS[mine].look}</p>${petUse(mine)}</div>${bag.length ? `<button class="panel-btn" data-rw="pet-bag">收下 ${bag.map(([type, n]) => `${iconOf(type)} ×${n}`).join('　')}</button>` : ''}${petLevels(mine)}` : '');
         }
         function tapPet(id) { if (!hasPet(id)) return; if (wear.petHide) setWear('petHide', ''); setWear('pet', id); syncPet(); renderRewards(); }
 
@@ -5586,7 +5638,7 @@ function isEffectActive(effectName) {
             else if (action === 'pet-hide') { setWear('petHide', wear.petHide ? '' : 1); syncPet(); renderRewards(); }
             else if (action === 'pet-bag') { playBest(petBag()); const got = collectBag(); if (got) showTextToast(`收下 ${got}`, 2200); }
             else if (action === 'flame') { state.flame = +id; saveRewards(); renderRewards(); showStreak(); }
-            else if (action === 'clue') { const h = HIDDEN.find(x => x.id === id); if (hiddenState().count[id]) h.show(); showTextToast(hiddenState().count[id] ? `${h.name}：${h.clue}` : `線索：${h.clue}`, 5000); }
+            else if (action === 'clue') { const h = HIDDEN.find(x => x.id === id); if (hiddenState().count[id]) h.show(); showTextToast((hiddenState().count[id] ? `${h.name}：${h.clue}` : `線索：${h.clue}`) + `\n${nextBox(h)}`, 5000); }
             else if (action === 'fest') replayFestival(id);
             else if (action === 'season') replaySeason(id);
             else if (action === 'redeem') redeemReward(id);
@@ -5649,7 +5701,7 @@ function isEffectActive(effectName) {
                     const flames = ownedFlames(), coming = FLAMES.findIndex((f, i) => !flames.includes(i)), had = streaks.filter(r => rewardBlock(r) === '已擁有');
                     return fold('mine', '寵物', done(Object.keys(PETS), hasPet), petPage) +
                         fold('flame', '連勝火焰', `${flames.length} / ${FLAMES.length}`, () => `<p class="rw-intro"><b class="streak-now">目前連勝 ${getStreak()} 天</b>點一款就換上。</p><div class="flame-row">${FLAMES.map((f, i) => { const has = flames.includes(i); return has || i === coming ? `<button class="${has ? '' : 'no'} ${has && i === (state.flame || 0) ? 'on' : ''}" ${has ? `data-rw="flame" data-id="${i}"` : 'disabled'}>${flameSvg(f, 'mini-flame-' + i)}${has ? f.name : '下一個'}</button>` : ''; }).join('')}</div>` + (had.length ? `<details class="had-list"><summary>已經領到 ${had.length} 份</summary>${had.map(card).join('')}</details>` : '')) +
-                        fold('dex', '圖鑑', '隱藏款、節日、四季', () => label('隱藏款', `${hiddenFound()} / ${HIDDEN.length}`) + '<p class="rw-intro">只在專注時悄悄出現，點輪廓看線索。</p>' + `<div class="hid-grid">${HIDDEN.map(hiddenCard).join('')}</div>` + REWARDS.filter(r => r.found).map(card).join('') + festivalCard() + seasonCard());
+                        fold('dex', '圖鑑', '隱藏款、節日、四季', () => label('隱藏款', `${hiddenFound()} / ${HIDDEN.length}`) + '<p class="rw-intro">只在專注時悄悄出現，點輪廓看線索。第一次遇見會送寶箱，之後多遇見幾次還會再送。</p>' + `<div class="hid-grid">${HIDDEN.map(hiddenCard).join('')}</div>` + REWARDS.filter(r => r.found).map(card).join('') + festivalCard() + seasonCard());
                 }
             };
             document.querySelectorAll('#rw-nav button').forEach(b => b.classList.toggle('active', b.dataset.id === rewardTab));
@@ -5663,7 +5715,7 @@ function isEffectActive(effectName) {
             if (!rwTouch) return; const t = e.changedTouches[0], dx = t.clientX - rwTouch[0], dy = t.clientY - rwTouch[1], to = REWARD_TABS[REWARD_TABS.indexOf(rewardTab) + (dx < 0 ? 1 : -1)]; rwTouch = null;
             if (to && Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 2) { if (e.cancelable) e.preventDefault(); rewardAction('tab', to); }
         });
-        tellGifts(checkGifts(), 2500); renderTasks(); lookReady = true; applyWear(); if (luckValue > LUCK_OWN + (petDay().luck || 0)) { luckValue = LUCK_OWN + (petDay().luck || 0); localStorage.setItem('zenLuckValue', luckValue); renderDrawer(); } // 改版前累積超過的收回上限
+        tellGifts([...checkGifts(), ...restNotes(petRests())], 2500); renderTasks(); lookReady = true; applyWear(); if (luckValue > LUCK_OWN + (petDay().luck || 0)) { luckValue = LUCK_OWN + (petDay().luck || 0); localStorage.setItem('zenLuckValue', luckValue); renderDrawer(); } // 改版前累積超過的收回上限
         // 兌換碼 TESTTHEME：任務頁多一張 10 分鐘的體驗卡，四個主題各一個開關，連翻頁聲一起試，也能叫稀客出來看看。不算擁有、不算遇見，時數照常
         let themeTestTimer = null;
         function themeTestLeft() { return (parseInt(sessionStorage.getItem('zenThemeTest')) || 0) - Date.now(); }
@@ -5992,13 +6044,21 @@ function isEffectActive(effectName) {
             const ctx = ensureMusic(); noiseSource = ctx.createBufferSource(); noiseSource.buffer = buffer; noiseSource.loop = true;
             noiseGain = ctx.createGain(); noiseGain.gain.value = 0;
             noiseGain.gain.setTargetAtTime(noiseGainValue(), ctx.currentTime, fadeTime);
-            noiseSource.connect(noiseGain).connect(ctx.destination); noiseSource.start();
+            noiseSource.connect(noiseGain).connect(musicDoor(ctx)); noiseSource.start();
         }
 
         function stopNoise() { noiseToken++; isNoiseOn = false;
             if (navigator.audioSession) { try { navigator.audioSession.type = 'ambient'; } catch (e) {} } // 不佔用音訊，讓其他 App 繼續播
             fadeOutNoise(0.25); restMusic(); syncNoiseUI(); }
 
+        // 有音效時，背景音樂先小聲一點，響完再慢慢回來，兩邊都開著也不會把音效蓋掉。計時的滴答、翻頁這種常常響的不算
+        let doorNode = null, doorOpen = 0;
+        function musicDoor(ctx) { if (!doorNode || doorNode.context !== ctx) { doorNode = ctx.createGain(); doorNode.connect(ctx.destination); doorOpen = 0; } return doorNode; }
+        function dipMusic(seconds) {
+            if (!isNoiseOn || !doorNode || doorNode.context !== musicCtx) return; const now = musicCtx.currentTime, gain = doorNode.gain; doorOpen = Math.max(doorOpen, now + seconds);
+            gain.cancelScheduledValues(now); gain.setTargetAtTime(0.5, now, 0.07); gain.setTargetAtTime(1, doorOpen, 0.5);
+        }
+        const DIPS = { stone: 1.4, gold: 0.5, drip: 0.9, whale: 1.3, streak: 3, stage: 0.8, reward: 1, meteor: 0.6 };
         // 階段或倒數時長改變時，慢慢淡入下一首
         function followSoundStage() {
             if (noiseType === 'off') return;
@@ -6155,7 +6215,7 @@ function isEffectActive(effectName) {
             if (!isSfxOn || document.hidden || !audioCtx) return false;
             if (audioCtx.state !== 'running') { audioCtx.resume().catch(() => {}); return false; } // 被系統暫停過（例如來電）：先叫醒，下一聲就有
             const now = Date.now(); if (now - (sfxLastPlayed[key] || 0) < gap * 1000) return false;
-            sfxLastPlayed[key] = now; getSfxBus().gain.value = sfxGainValue(); wakeSpeaker(); return true;
+            sfxLastPlayed[key] = now; getSfxBus().gain.value = sfxGainValue(); wakeSpeaker(); if (DIPS[key]) dipMusic(DIPS[key]); else if (key.startsWith('voice-')) dipMusic(1.8); return true;
         }
         // 比較長、比較複雜的音效：聲音和原本一樣，只是晚約 0.2 秒出來。make(rate) 給左右聲道
         let steadyPlaying = 0, fireWorker = null, fireJob = 0, fireAsk = 0; const fireWait = {};
@@ -6171,7 +6231,7 @@ function isEffectActive(effectName) {
             } catch (e) { console.error(e); done(); return null; }
         }
         function ping(freq, delay, decay, level, out = sfxBus) {
-            const t = audioCtx.currentTime + 0.03 + delay, osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+            const ctx = out.context, t = ctx.currentTime + 0.03 + delay, osc = ctx.createOscillator(), gain = ctx.createGain();
             osc.frequency.value = freq; gain.gain.setValueAtTime(0.0001, t); gain.gain.exponentialRampToValueAtTime(level, t + 0.015); gain.gain.exponentialRampToValueAtTime(0.0001, t + decay);
             osc.connect(gain).connect(out); osc.start(t); osc.stop(t + decay + 0.05);
         }
@@ -6185,8 +6245,8 @@ function isEffectActive(effectName) {
         // 燒著飛的流星：咻、火身、爆裂聲從頭連到尾，越後面越疏越小聲，中間不會再起一次。low、high 是爆裂聲的明暗
         const BURNS = {
             fire: { from: 1100, to: 380, bed: 520, low: 500, high: 1800, level: 0.2 },
-            green: { from: 1000, to: 340, bed: 440, low: 420, high: 1300, level: 0.16 },
-            violet: { from: 760, to: 240, bed: 300, low: 240, high: 800, level: 0.24 },
+            green: { from: 1100, to: 380, bed: 520, low: 500, high: 1800, level: 0.2 },
+            violet: { from: 900, to: 320, bed: 420 },
             rainbow: { from: 1500, to: 520, bed: 700, low: 700, high: 2300, level: 0.13 }
         };
         // 一聲爆裂
@@ -6195,37 +6255,88 @@ function isEffectActive(effectName) {
             src.buffer = sfxNoise; band.type = 'bandpass'; band.frequency.value = freq; band.Q.value = q; side.pan.value = pan; gain.gain.setValueAtTime(level, t); gain.gain.exponentialRampToValueAtTime(0.0001, t + fall);
             src.connect(band).connect(gain).connect(side).connect(out); src.start(t, Math.random() * 0.9); src.stop(t + fall + 0.01);
         }
+        // 硬的東西相碰：parts 是 [音高倍數, 份量, 餘音秒數]，起音很快
+        function clink(at, freq, parts, level, out, pan = 0) {
+            const ctx = out.context, t = ctx.currentTime + 0.03 + at, side = ctx.createStereoPanner(); side.pan.value = pan; side.connect(out);
+            parts.forEach(([k, part, fall]) => { if (freq * k > 11000) return; const osc = ctx.createOscillator(), gain = ctx.createGain(); osc.frequency.value = freq * k; gain.gain.setValueAtTime(0, t); gain.gain.linearRampToValueAtTime(level * part, t + 0.002); gain.gain.exponentialRampToValueAtTime(0.00005, t + 0.002 + fall); osc.connect(gain).connect(side); osc.start(t); osc.stop(t + fall + 0.02); });
+        }
+        // 摩擦：和石門同一種做法，用一顆顆碎粒去敲材質的共鳴音。drags 是 [開始, 多長, 力道]，每一下都是卡一下、滑一段，越磨越順
+        const GRIT = [[1500, 0.0012, 0.4], [2600, 0.0016, 0.7], [3700, 0.0018, 1], [5100, 0.0014, 0.9], [7400, 0.001, 0.5]];
+        function rubBuffer(ctx, long, drags, modes, { gap = 0.02, steps = 4 } = {}) {
+            const rate = ctx.sampleRate, n = Math.round(rate * long), out = ctx.createBuffer(1, n, rate), d = out.getChannelData(0);
+            drags.forEach(([at, len, power, high = 1, low = high]) => { // high、low：這一下從哪個音高滑到哪個音高
+                const first = Math.round(at * rate), size = Math.min(n - first, Math.round((len + 0.3) * rate)), hit = new Float32Array(Math.max(0, size));
+                for (let t = 0; t < len; t += gap * between(0.4, 1.6)) {
+                    const u = t / len, force = power * (0.12 + 0.3 * Math.random() ** 2) * Math.sin(Math.PI * Math.min(1, u * 0.9 + 0.08)) ** 0.6 * (u * steps % 1 < 0.28 ? 0.25 : 1), from = Math.round(t * rate), many = Math.round(between(0.002, 0.007) * rate);
+                    for (let i = 0; i < many && from + i < size; i++) hit[from + i] += (Math.random() * 2 - 1) * force * (1 - i / many) ** 2;
+                }
+                modes.forEach(([freq, tail, loud]) => {
+                    const tune = between(0.97, 1.03), decay = Math.exp(-1 / (tail * rate)), b = decay * decay; let y1 = 0, y2 = 0, a = 0, g = 0;
+                    for (let i = 0; i < size; i++) { if (i % 256 === 0) { const w = 2 * Math.PI * Math.min(rate * 0.45, freq * tune * (high + (low - high) * Math.min(1, i / (len * rate)))) / rate; a = 2 * decay * Math.cos(w); g = Math.sin(w) * loud; } const y = a * y1 - b * y2 + g * hit[i]; y2 = y1; y1 = y; d[first + i] += y; }
+                });
+            });
+            let top = 0; for (let i = 0; i < n; i++) top = Math.max(top, Math.abs(d[i])); const fade = rate * 0.08; for (let i = 0; i < n; i++) d[i] *= Math.min(1, (n - i) / fade) / (top || 1); return out;
+        }
+        // 沉重的石頭撞在一起：悶而厚，撞完石頭還會再碰一小下。hits 是 [什麼時候, 力道, 音高]
+        const ROCK = [[74, 0.085, 1], [152, 0.07, 1], [287, 0.05, 0.75], [495, 0.032, 0.5], [910, 0.017, 0.28], [1650, 0.008, 0.14]];
+        function rockBuffer(ctx, long, hits) {
+            const rate = ctx.sampleRate, n = Math.round(rate * long), out = ctx.createBuffer(1, n, rate), d = out.getChannelData(0);
+            hits.forEach(([at, power, pitch]) => {
+                const first = Math.round(at * rate), size = Math.min(n - first, Math.round(rate * 0.7)), hit = new Float32Array(Math.max(0, size)), knock = (t, force, many) => { for (let i = 0, from = Math.round(t * rate); i < many && from + i < size; i++) hit[from + i] += force * (1 - i / many) * (0.5 + (Math.random() * 2 - 1) * 0.7); };
+                knock(0, power, rate * 0.0025); knock(between(0.03, 0.05), power * 0.28, rate * 0.002);
+                ROCK.forEach(([freq, tail, loud]) => { const w = 2 * Math.PI * freq * pitch * between(0.97, 1.03) / rate, decay = Math.exp(-1 / (tail * rate)), a = 2 * decay * Math.cos(w), b = decay * decay, g = Math.sin(w) * loud; let y1 = 0, y2 = 0; for (let i = 0; i < size; i++) { const y = a * y1 - b * y2 + g * hit[i]; y2 = y1; y1 = y; d[first + i] += y; } });
+            });
+            let top = 0; for (let i = 0; i < n; i++) top = Math.max(top, Math.abs(d[i])); for (let i = 0; i < n; i++) d[i] /= top || 1; return out;
+        }
+        function rub(long, drags, modes, level, out, how) { const ctx = out.context, src = ctx.createBufferSource(), gain = ctx.createGain(); src.buffer = rubBuffer(ctx, long, drags, modes, how); gain.gain.value = level; src.connect(gain).connect(out); src.start(ctx.currentTime + 0.03); }
+        // 底下慢慢亮起、再慢慢退掉的一個音
+        function hum(freq, at, rise, time, level, out) {
+            const ctx = out.context, t = ctx.currentTime + 0.03 + at, gain = ctx.createGain(); gain.gain.setValueAtTime(0, t); gain.gain.linearRampToValueAtTime(level, t + rise); gain.gain.setTargetAtTime(0, t + rise, (time - rise) / 3.2); gain.connect(out);
+            [[1, 1], [2.003, 0.4], [3, 0.14]].forEach(([k, v]) => { const osc = ctx.createOscillator(), part = ctx.createGain(); osc.frequency.value = freq * k; part.gain.value = v; osc.connect(part).connect(gain); osc.start(t); osc.stop(t + time * 1.25); });
+        }
         function burnMeteor(kind, time, out) {
             const b = BURNS[kind], ctx = out.context, t = ctx.currentTime + 0.03, src = ctx.createBufferSource(), low = ctx.createBiquadFilter(), gain = ctx.createGain();
             whoosh(b.from, b.to, 0.5, 0.17, out);
             src.buffer = sfxNoise; src.loop = true; low.type = 'lowpass'; low.frequency.setValueAtTime(b.bed, t); low.frequency.exponentialRampToValueAtTime(b.bed * 0.5, t + time);
             gain.gain.setValueAtTime(0.0001, t); gain.gain.linearRampToValueAtTime(0.06, t + 0.2); gain.gain.exponentialRampToValueAtTime(0.012, t + time * 0.7); gain.gain.linearRampToValueAtTime(0, t + time);
             src.connect(low).connect(gain).connect(out); src.start(t, Math.random() * 0.5); src.stop(t + time);
-            const count = Math.round(12 + time * 4.5);
+            const count = b.level ? Math.round(12 + time * 4.5) : 0;
+            if (kind === 'rainbow') [110, 164.81, 220, 261.63].forEach((f, i) => hum(f * between(0.998, 1.002), 0.12 + i * 0.05, 0.7, time * 0.85, [0.011, 0.009, 0.008, 0.006][i], out)); // 底下一層低沉的和音
             for (let i = 0; i < count; i++) { const u = Math.pow((i + Math.random()) / count, 2.1); pop(0.1 + u * (time - 0.2), between(b.low, b.high), b.level * between(0.4, 1) * (1 - u * 0.75), out, { pan: kind === 'rainbow' ? u * 1.6 - 0.8 : between(-0.3, 0.3) }); }
-            if (kind === 'green') { // 三、四塊厚銅在火裡沉沉地響一下，隔得很開
-                const hits = time > 3 ? 4 : 3, gap = (time - 1.1) / (hits - 0.5); for (let i = 0; i < hits; i++) { const at = 0.6 + i * gap + between(-0.08, 0.08), f = [138, 116, 146, 110][i] * between(0.98, 1.02); [[1, 0.6, 0.028], [2.76, 0.32, 0.01], [5.4, 0.14, 0.004]].forEach(([k, fall, v]) => ping(f * k, at, fall, v * (1 - i * 0.14), out)); pop(at, 260, 0.1 * (1 - i * 0.14), out, { fall: 0.05 }); }
+            if (kind === 'green') { // 和火流星一樣燒，裡面有三聲沉重的石頭撞擊，間隔不固定
+                const gap = time * 0.15, room = time * 0.68 - 0.5 - 2 * gap, at = Array.from({ length: 3 }, () => Math.random() * room).sort((a, b) => a - b).map((x, i) => 0.5 + x + i * gap), ctx = out.context, src = ctx.createBufferSource(), gain = ctx.createGain();
+                src.buffer = rockBuffer(ctx, time, at.map((when, i) => [when, [1, 0.8, 0.62][i] * between(0.9, 1), between(0.88, 1.12)])); gain.gain.value = 0.08; src.connect(gain).connect(out); src.start(ctx.currentTime + 0.03);
             }
-            if (kind === 'violet') [-0.8, 0, 0.8].forEach((pan, i) => { // 裂成三顆：左中右各爆一下，各自帶著火星散開
-                const at = 2.2 + i * 0.13; pop(at, 520 - i * 70, 0.3, out, { fall: 0.09, pan }); for (let k = 0; k < 6; k++) pop(at + 0.06 + 0.9 * ((k + Math.random()) / 6) ** 1.5, between(320, 1000), 0.13 * (1 - k / 8), out, { pan });
-            });
+            if (kind === 'violet') { // 玻璃碎屑在火裡輕輕磨一下，一共竄出三聲清脆的
+                rub(time, [[0.3, 0.9, 0.8]], GRIT, 0.024, out, { gap: 0.013, steps: 2 });
+                const clear = (at, f, level, pan) => clink(at, f, [[1, 1, 0.55], [1.003, 0.5, 0.5], [1.72, 0.4, 0.3], [2.61, 0.3, 0.2], [0.5, 0.16, 0.2]], level, out, pan);
+                clear(between(0.6, 1), between(2250, 2700), 0.015, between(-0.5, 0.5)); clear(between(1.35, 1.85), between(2800, 3300), 0.012, between(-0.5, 0.5));
+                clear(2.2, 2500 * between(0.97, 1.03), 0.014, 0); // 裂成三顆的那一刻，第三聲也是最後一聲
+            }
             if (kind === 'rainbow') [620, 900, 1300, 1700, 1150, 760].forEach((freq, i) => { // 六個顏色像一座橋，從左到右各散開一小把火星
                 const at = 0.45 + i * (time - 1.4) / 6; for (let k = 0; k < 5; k++) pop(at + k * between(0.025, 0.05), freq * between(0.95, 1.05), 0.3 * (1 - k * 0.17) * (1 - i * 0.07), out, { fall: 0.045, q: 5, pan: -0.9 + i * 0.36 });
             });
         }
-        // 超亮：小小的咻，亮起來時悶悶地爆一下，散開幾點越來越淡的火星
-        function flashMeteor() { whoosh(3000, 1100, 0.32, 0.07); pop(0.27, 900, 0.3, sfxBus, { fall: 0.06 }); for (let k = 0; k < 6; k++) pop(0.33 + 0.55 * ((k + Math.random()) / 6) ** 1.4, between(1800, 3200), 0.1 * (1 - k / 7), sfxBus, { fall: 0.03, q: 3, pan: between(-0.7, 0.7) }); }
+        // 短的音效平常直接播；開了「簡化音樂音效」就也先算好整段，手機忙的時候才不會斷
+        function playShort(long, draw) { if (isLiteMusic) playDrawn(long, draw); else draw(sfxBus); }
         // 先算好整段再播，手機才不會斷
         function playBurn(kind, time) {
-            const long = Math.max(1.2, time); playSteady(async (rate) => { const Offline = window.OfflineAudioContext || window.webkitOfflineAudioContext, ctx = new Offline(2, Math.round(rate * (long + 0.7)), rate); burnMeteor(kind, long, ctx.destination); const out = await ctx.startRendering(); return [out.getChannelData(0), out.getChannelData(1)]; });
+            const long = Math.max(1.2, time); playDrawn(long + 0.7, out => burnMeteor(kind, long, out));
+        }
+        // 先算好的那一條播不出來時，改用平常的那一條直接播，才不會沒有聲音；隔太久就算了，免得和畫面對不上
+        function playPlain(play, started) { if (isSfxOn && !document.hidden && audioCtx && audioCtx.state === 'running' && performance.now() - started < 1500) { try { play(); } catch (e) { console.error(e); } } }
+        function playDrawn(long, draw) {
+            dipMusic(long * 0.8);
+            const started = performance.now(); return playSteady(async (rate) => { const Offline = window.OfflineAudioContext || window.webkitOfflineAudioContext, ctx = new Offline(2, Math.round(rate * long), rate); draw(ctx.destination); const out = await ctx.startRendering(); return [out.getChannelData(0), out.getChannelData(1)]; })
+                .then(played => { if (!played) playPlain(() => draw(sfxBus), started); });
         }
         function playMeteorSfx(type, time = 2.6) {
             // 特殊流星一小時可能超過 60 顆，所以整體最多約 2 分鐘響一次；火流星與綠色流星各自計算
             if (type === '綠色' ? !canPlaySfx('green', 20) : type === '火流星' ? !canPlaySfx('fire', 60) : !canPlaySfx('meteor', 120)) return;
             if (type === '火流星') playBurn('fire', time * 0.9);
             else if (type === '綠色') playBurn('green', time * 0.9);
-            else if (type === '超長') whoosh(2600, 700, 0.5, 0.13);
-            else flashMeteor();
+            else if (type === '超長') playShort(0.6, out => whoosh(2600, 700, 0.5, 0.13, out));
+            else playShort(0.4, out => whoosh(3000, 1300, 0.22, 0.1, out)); // 超亮：畫面會閃一下，聲音就是一聲短短的咻
         }
         function playStageSfx() { if (canPlaySfx('stage', 5)) ping(523, 0, 0.7, 0.022); }
         function playRewardSfx() { if (canPlaySfx('reward', 5)) ping(659, 0, 0.9, 0.028); }
