@@ -653,6 +653,7 @@
     .pet [data-p="deco"], .pet-grid [data-p="deco"] { display: none; } .pet [data-p="deco"].on { display: inline; } .pet-star { position: absolute; left: 4%; top: -34%; width: 9px; height: 9px; background: #e9fff0; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); }
     .pet.has .pet-turn::after { content: ''; position: absolute; left: 50%; top: -20px; width: 7px; height: 7px; margin-left: -3px; border-radius: 50%; background: #ffe3a0; box-shadow: 0 0 9px 3px rgba(255,214,130,0.5); animation: petBag 2.6s ease-in-out infinite; } @keyframes petBag { 50% { opacity: 0.35; transform: translateY(-3px); } }
     .pet-turn::before { content: none; position: absolute; inset: -10px -14px -24px; } #pet-home.line { transition-duration: 1.6s; } #pet-home.line:not(.show) .pet-turn { pointer-events: none; } #pet-home.line .pet-turn::before { content: ''; } #pet-home.line .pet.has .pet-turn::after { top: -10px; } /* 截止線的寵物比較小，旁邊一點也算點到牠 */
+    .pet-hid { font-weight: 400; color: #d9c3a0; } #app-version { margin: 18px 0 4px; text-align: center; font-size: 11px; color: #6f6a62; }
     .streak-how.two { display: grid; gap: 3px; } .streak-how.two b { margin-right: 8px; font-weight: 400; color: #d9c3a0; }
     .pet-lamp { position: absolute; bottom: 0; width: calc(var(--unit) * 0.24); transform: translateX(-50%); overflow: visible; filter: drop-shadow(0 0 7px rgba(255,205,120,0.5)); opacity: 0.8; }
     .pet-info .pet-steps li b { width: 20px; text-align: center; } .pet-info .pet-steps li.done { color: #8d8577; }
@@ -686,7 +687,7 @@
     .bd-rank { flex: 0 0 14px; text-align: center; font: 700 15px 'Oswald', sans-serif; color: #8B7355; }
     .bd-face { position: relative; flex: 0 0 38px; width: 38px; height: 38px; border-radius: 50%; background: #2b2724; color: #d9c3a0; font-size: 16px; line-height: 38px; text-align: center; } .bd-face img { display: block; width: 100%; height: 100%; border-radius: 50%; } .bd-face i { position: absolute; right: -1px; bottom: -1px; width: 9px; height: 9px; border-radius: 50%; border: 2px solid #161412; background: #555; } .bd-row.focus .bd-face i { background: #b9975f; } .bd-row.rest .bd-face i { background: #6f8a78; }
     .bd-main { flex: 1; min-width: 0; } .bd-top { display: flex; align-items: baseline; gap: 8px; } .bd-name { flex: 1; min-width: 0; display: flex; align-items: baseline; font-size: 15.5px; font-weight: 700; color: #ddd6ca; } .bd-name span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } #bd-edit { flex: none; padding: 2px 6px; background: none; border: none; color: #8B7355; font-size: 14px; cursor: pointer; }
-    .bd-week { margin-top: 2px; font-size: 11px; color: #8f897f; } .bd-week small { font-size: 11px; } .bd-time { flex: none; font: 700 18px 'Oswald', sans-serif; color: #fff; white-space: nowrap; } .bd-time small { margin-left: 1px; font: 400 11px 'Noto Serif JP', serif; color: #8f897f; } .bd-state { flex: 0 0 34px; text-align: right; font-size: 11px; color: #777; white-space: nowrap; } .bd-row.focus .bd-state { color: #cfae78; } .bd-row.rest .bd-state { color: #8aa593; }
+    .bd-day { margin-top: 3px; font-size: 12px; color: #a39c90; } .bd-day small { font-size: 12px; } .bd-time u { margin-right: 5px; font: 400 11px 'Noto Serif JP', serif; color: #cfae78; text-decoration: none; } .bd-time { flex: none; font: 700 18px 'Oswald', sans-serif; color: #fff; white-space: nowrap; } .bd-time small { margin-left: 1px; font: 400 11px 'Noto Serif JP', serif; color: #8f897f; } .bd-state { margin-right: 8px; color: #777; } .bd-row.focus .bd-state { color: #cfae78; } .bd-row.rest .bd-state { color: #8aa593; }
     .bd-sub { margin-top: 3px; font-size: 11.5px; line-height: 1.5; color: #7d776e; } .bd-sub em { font-style: normal; color: #a89878; }
     .bd-card { padding: 14px; margin-bottom: 10px; border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; background: rgba(255,255,255,0.03); font-size: 14px; color: #c9c4bb; } .bd-card p:first-child { margin: 0 0 8px; } .bd-card.bd-edit { margin-top: -2px; }
     .bd-line { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; font-size: 13px; color: #b5b5b5; } .bd-line small { display: block; font-size: 11px; color: #777; } .bd-line .ctl-switch { flex: none; margin: 0; } #bd-nick { flex: 1; min-width: 0; max-width: 170px; box-sizing: border-box; height: 36px; padding: 0 10px; border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; background: rgba(255,255,255,0.04); color: #fff; font: 14px 'Noto Serif JP', serif; outline: none; } #bd-nick:focus { border-color: #8B7355; }
@@ -1149,7 +1150,7 @@
                         <li><strong>超時：</strong>倒數結束後會有小小的指針聲，按重置可把超出的時間加入總時數。</li>
                         <li><strong>聲音：</strong>在右下角面板選音樂，正計時與倒數各記各的，每個主題也分開記；音量與特效在右側控制台。成長曲依今天的總時長解鎖，讀書情境隨時可選。</li>
                         <li><strong>獎勵：</strong>左側欄的「獎勵」用專注時收集到的螢火蟲、流星與星座來換，分成三頁：「領取」放寶箱、連勝獎勵和目標，「商店」換場景、寵物和時鐘小物，「收藏」選要帶哪隻寵物，也放火焰和圖鑑。左右滑也能換頁。不知道換什麼，照「我的建議」換就好，它會跟著你的收藏變。點一樣想要的就設成目標，「領取」只顯示它還差什麼，集滿會提醒。每種收集品可以換什麼，展開「全部收集品」再點一下就看得到。</li>
-                        <li><strong>排行榜：</strong>左側欄的「排行榜」要自己按加入才會出現在上面。名字下面的「常在晚上出沒」是最近兩週專注最久的時段。每列也看得到本週累積。星期一早上 6 點結算上週，前三名會得到一個小木箱：上週要有兩個人以上讀書，自己要有 3 天各讀滿 30 分鐘，那一週內打開 App 就會送到「獎勵」的「領取」。光直接從藍色開始，點 3 下拼升級，第 4 下打開，名次越前面開出越多樣，不過每一樣比叢林寶箱少。第 1 名另外送一份目標還缺的東西。暱稱、是否顯示正在做的事、退出都在自己那一列調整。</li>
+                        <li><strong>排行榜：</strong>左側欄的「排行榜」要自己按加入才會出現在上面。名字下面的「常在晚上出沒」是最近兩週專注最久的時段。名次看本週累積，下面的小字是今天的時數。朋友的 App 還沒更新時沒有本週資料，會先用今天的時數排，也會標出來。星期一早上 6 點重新開始並結算上週，前三名會得到一個小木箱：上週要有兩個人以上讀書，自己要有 3 天各讀滿 30 分鐘，那一週內打開 App 就會送到「獎勵」的「領取」。光直接從藍色開始，點 3 下拼升級，第 4 下打開，名次越前面開出越多樣，不過每一樣比叢林寶箱少。第 1 名另外送一份目標還缺的東西。暱稱、是否顯示正在做的事、退出都在自己那一列調整。</li>
                         <li><strong>隱藏圖鑑：</strong>有 8 種隱藏款只在專注計時中出現，在「獎勵」的「收藏」看線索。</li>
                         <li><strong>寵物：</strong>先換到主題，選著它讀書遇見住在那裡的寵物，遇見 5 次換牠的翻頁聲，牠就會跟著你。在「商店」的寵物點一隻，看得到牠會什麼、撿的東西能幫你換什麼、怎麼得到，也能設成目標；得到後在「收藏」選牠，看每一級的獎勵。每讀 10 分鐘撿一次東西，休息時不算。正計時和倒數時牠會在卡片上慢慢走，截止線專注時維持全黑，按成休息牠才會慢慢出現在瓶子下面，看不到的時候也照樣撿東西、升級。頭上有小光點就是撿到東西，點牠再點一下收下。帶著牠讀書會升級，2 級和 4 級各學會一個能力，3 級撿得更多，5 級是永久能力，每隻升級速度不同。想養得快，就先專心帶同一隻。升滿 5 級後，換帶別隻也還有一部分能力。藏起來也照樣有效。</li>
                         <li><strong>節日：</strong>台灣的節日前兩天到當天，讀滿 1 小時會有螢火蟲排成節日圖案，連勝火焰也會應景。</li>
@@ -1208,6 +1209,7 @@
                     </ul>
                     </div>
                 </details>
+                <div id="app-version">版本 v64・2026/12/25</div>
             </div>
         </div>
         <div class="rw-nav" id="rw-nav" hidden><button data-id="get">領取<i hidden></i></button><button data-id="shop">商店<i hidden></i></button><button data-id="mine">收藏<i hidden></i></button></div>
@@ -1546,7 +1548,20 @@ if (savedTimerMode) {
         function addLuck(n) { const got = Math.min(n, luckRoom()); luckValue += got; localStorage.setItem('zenLuckValue', luckValue); renderDrawer(); return got; }
         const rareChance = () => 7.5 + Math.min(yesterdayLuck, LUCK_CAP) * 0.07; // 稀有流星機率
         
-        let totalDailySecondsGlobal = 0;
+        let totalDailySecondsGlobal = 0; // 畫面解鎖看這個，體驗碼的 5 小時也算在裡面；要留下紀錄的一律看 realDaily()
+        // 體驗碼加的 5 小時（TK888、TEST300）
+        const TRIAL = 18000;
+        function trialPart(s) { return (s.trial || /體驗卡任務|兌換碼增加 300 分鐘/.test(s.name || '')) && s.totalSeconds >= TRIAL ? TRIAL : 0; }
+        function trialNow() { return subjects.some(trialPart); }
+        // 一天真正專注了幾秒：扣掉體驗的部分；focus 是那天實際計時的秒數，體驗科目換日歸零後又拿來讀書時靠它補回來
+        function realOf(list, focus = 0) { const sum = list.reduce((n, s) => n + (s.totalSeconds || 0), 0); return Math.max(sum - list.reduce((n, s) => n + trialPart(s), 0), Math.min(sum, focus)); }
+        function realDaily() { return realOf(subjects, localStorage.getItem('zenLastDate') === studyDate() ? rewardState().focus[rewardDay()] : 0); }
+        // 拿掉體驗科目；如果有真的在那個科目底下讀書，那段時間留給別的科目
+        function dropTrial(list, pick = trialPart) {
+            const gone = list.filter(pick), kept = list.filter(s => !gone.includes(s)); if (!gone.length) return list; if (!kept.length) kept.push({ id: Date.now(), name: '預設任務', totalSeconds: 0, sessions: 0 });
+            const real = gone.reduce((n, s) => n + (s.totalSeconds || 0) - trialPart(s), 0); if (real > 0) { kept[0] = { ...kept[0], totalSeconds: (kept[0].totalSeconds || 0) + real, sessions: (kept[0].sessions || 0) + 1 }; } return kept;
+        }
+        function endTrial(name) { subjects = dropTrial(subjects, s => s.name.includes(name)); if (!subjects.some(s => s.id == activeSubjectId)) activeSubjectId = subjects[0].id; }
 
         let bubbleCooldowns = [0, 0, 0];
         const BUBBLE_COOLDOWN_MS = 10 * 60 * 1000;
@@ -1632,7 +1647,7 @@ if (savedTimerMode) {
         // 把前幾天的那一份換到今天，規則和每日結算（checkDailyReset）一樣
         function rollStorage(box) {
             const s = { ...box }, today = studyDate(); if (!s.zenLastDate || s.zenLastDate === today) return s; const days = Math.round((new Date(today) - new Date(s.zenLastDate)) / 86400000); if (days < 0) return null;
-            const list = parseKey(s, 'zenSubjects', []), total = list.reduce((sum, x) => sum + (x.totalSeconds || 0), 0), rewards = parseKey(s, 'zenRewards', {}), reached = total >= STREAK_GOAL, missed = (reached ? 0 : 1) + days - 1; let streak = (parseInt(s.zenMeteorStreak) || 0) + (reached ? 1 : 0), rate = parseFloat(s.zenMeteorRate) || 750;
+            const all = parseKey(s, 'zenSubjects', []), list = dropTrial(all), rewards = parseKey(s, 'zenRewards', {}), oldDay = new Date(s.zenLastDate), total = realOf(all, (rewards.focus || {})[Math.round(Date.UTC(oldDay.getFullYear(), oldDay.getMonth(), oldDay.getDate()) / 86400000)]), reached = total >= STREAK_GOAL, missed = (reached ? 0 : 1) + days - 1; let streak = (parseInt(s.zenMeteorStreak) || 0) + (reached ? 1 : 0), rate = parseFloat(s.zenMeteorRate) || 750;
             const iced = missed > 0 && streak > 0 && snowSaves(rewards, missed), saved = iced || missed > 0 && streak > 0 && (rewards.guard || 0) >= missed; if (saved) { if (!iced) rewards.guard -= missed; s.zenRewards = JSON.stringify(rewards); }
             if (missed === 0 || saved) rate = Math.min(1200, rate + (reached ? 64.28 * total / 60 / 150 : 0)); else { streak = 0; rate = 750; }
             let carry = Math.min(total, (rewards.focus || {})[rewardDay()] || 0);
@@ -1686,7 +1701,7 @@ if (savedTimerMode) {
                 if (r.hidden && r.hidden.miss) for (const id in r.hidden.miss) r.hidden.miss[id] = Math.max(0, r.hidden.miss[id]);
                 out.zenRewards = JSON.stringify(r);
             }
-            const list = parseKey(cloud, 'zenSubjects', []).map(x => ({ ...x })), baseList = parseKey(base, 'zenSubjects', []), mineList = parseKey(mine, 'zenSubjects', []); // 科目：同一天的時間兩邊相加，新增、改名、刪掉的也照各自改過的
+            const list = dropTrial(parseKey(cloud, 'zenSubjects', [])).map(x => ({ ...x })), baseList = parseKey(base, 'zenSubjects', []).filter(x => !trialPart(x)), mineList = parseKey(mine, 'zenSubjects', []); // 科目：同一天的時間兩邊相加，新增、改名、刪掉的也照各自改過的
             for (const x of mineList) {
                 const old = baseList.find(s => s.id === x.id), there = list.find(s => s.id === x.id), extra = (k) => Math.max(0, (x[k] || 0) - (sameDay && old ? old[k] || 0 : 0));
                 if (there) { if (!old && there.name !== x.name) return null; if (!old || old.name !== x.name) there.name = x.name; there.totalSeconds = (there.totalSeconds || 0) + extra('totalSeconds'); there.sessions = (there.sessions || 0) + extra('sessions'); }
@@ -1903,14 +1918,14 @@ if (savedTimerMode) {
                 localStorage.setItem('zenTK888Expire', expireTime);
                 
                 // 加入一個帶有 300 分鐘 (18000秒) 的暫時任務
-                subjects.push({ id: Date.now(), name: '體驗卡任務 (5分鐘後消失)', totalSeconds: 18000, sessions: 1 });
+                subjects.push({ id: Date.now(), name: '體驗卡任務 (5分鐘後消失)', trial: 1, totalSeconds: TRIAL, sessions: 1 });
                 saveSubjects();
                 renderDrawer();
-                message = "🎁 TK888 兌換成功！已獲得 5 分鐘體驗任務！";
+                message = "🎁 TK888 兌換成功！5 分鐘內可以看完整背景，不算進紀錄";
                 
                 // 設定 5 分鐘後自動刪除該任務
                 setTimeout(() => {
-                    subjects = subjects.filter(s => !s.name.includes('體驗卡任務'));
+                    endTrial('體驗卡任務');
                     localStorage.removeItem('zenTK888Expire');
                     if (!subjects.find(s => s.id == activeSubjectId)) activeSubjectId = subjects[0].id; // 如果刪到當前科目則切換回預設
                     saveSubjects();
@@ -1929,13 +1944,13 @@ if (savedTimerMode) {
                 startSeasonTest(); message = "🌸 四季體驗開始，5 分鐘內隨你切換";
             }
             else if (code === 'TEST300') {
-                subjects.push({ id: Date.now(), name: '兌換碼增加 300 分鐘', totalSeconds: 18000, sessions: 1 });
+                subjects.push({ id: Date.now(), name: '兌換碼增加 300 分鐘', trial: 1, totalSeconds: TRIAL, sessions: 1 });
                 saveSubjects(); 
                 renderDrawer(); 
-                message = "🚀 已加入 300 分鐘記錄並解鎖右側欄";
+                message = "🚀 已解鎖完整背景和右側欄，這 300 分鐘不算進紀錄";
             } 
             else if (code === 'TESTCLEAR') {
-                subjects = subjects.filter(s => !s.name.includes('300 分鐘'));
+                endTrial('300 分鐘');
                 if (subjects.length === 0) {
                     subjects = [ { id: Date.now(), name: '預設任務', totalSeconds: 0, sessions: 0 } ];
                 }
@@ -2252,7 +2267,7 @@ if (savedTimerMode) {
             const drift = Math.random() * 24 - 12;
             whale.animate([{ transform: `translate(${from}px, 0)${flip}` }, { transform: `translate(${(from + to) / 2}px, ${drift}px)${flip}`, offset: 0.5 }, { transform: `translate(${to}px, 0)${flip}` }], { duration: 75000, easing: 'linear' }).onfinish = () => whale.remove();
 
-            meteorCollection['星鯨'] = (meteorCollection['星鯨'] || 0) + 1;
+            if (!trialNow() || realDaily() >= THRESHOLD_WHALE) meteorCollection['星鯨'] = (meteorCollection['星鯨'] || 0) + 1;
             localStorage.setItem('zenMeteorCollection', JSON.stringify(meteorCollection));
             setTimeout(playWhaleSfx, 14000);
         }
@@ -2521,7 +2536,7 @@ function isEffectActive(effectName) {
             document.querySelectorAll('.reward-stop').forEach(el => { el.style.left = `${el.dataset.at / THRESHOLD_WHALE * 100}%`; el.classList.toggle('reached', total >= +el.dataset.at); });
 
             const streak = getStreak(), streakBadge = document.getElementById('meteor-streak-badge');
-            streakBadge.classList.toggle('done', total >= STREAK_GOAL); streakBadge.innerText = `🔥 ${streak} 天連勝 ›`;
+            streakBadge.classList.toggle('done', realDaily() >= STREAK_GOAL); streakBadge.innerText = `🔥 ${streak} 天連勝 ›`;
             document.getElementById('meteor-rate').innerText = Math.round(getMeteorRate());
             renderTasks();
             const percent = (v) => (v % 1 === 0 ? v : v.toFixed(1));
@@ -2538,7 +2553,7 @@ function isEffectActive(effectName) {
             const lastDate = localStorage.getItem('zenLastDate');
             
             if (lastDate !== adjustedDate) {
-                let oldTotal = subjects.reduce((sum, s) => sum + s.totalSeconds, 0);
+                const oldDay = lastDate ? new Date(lastDate) : null, oldTotal = realOf(subjects, oldDay ? rewardState().focus[Math.round(Date.UTC(oldDay.getFullYear(), oldDay.getMonth(), oldDay.getDate()) / 86400000)] : 0); subjects = dropTrial(subjects); if (!subjects.some(s => s.id == activeSubjectId)) activeSubjectId = subjects[0].id;
                 let oldLuck = luckValue;
 
                 if (lastDate) {
@@ -2864,8 +2879,8 @@ function isEffectActive(effectName) {
 
             saveTimerSeconds(); localStorage.setItem('zenIsTimerMode', isTimerMode);
             const unlocked = credit && addFocusSeconds(credit, false, lastTickTime - extra * 1000); if (credit > delta) syncModeUI(); // 過了緩衝，重置按鈕收起來
-            rollHidden(totalDailySecondsGlobal - credit, totalDailySecondsGlobal);
-            if (document.hidden || delta > 3) earnUnseen(totalDailySecondsGlobal - credit, totalDailySecondsGlobal); // 螢幕關著、看不到動畫的時間
+            const real = realDaily(); rollHidden(real - credit, real);
+            if (document.hidden || delta > 3) earnUnseen(real - credit, real); // 螢幕關著、看不到動畫的時間
             const minuteChanged = Math.floor(prevSeconds / 60) !== Math.floor(timerSeconds / 60);
             if (!unlocked && minuteChanged) renderDrawer();
 
@@ -2904,7 +2919,7 @@ function isEffectActive(effectName) {
             const prevTotal = currentTotal - seconds;
             totalDailySecondsGlobal = currentTotal;
             const use = JSON.parse(localStorage.getItem('zenModeUse') || '{}'); use[engineMode()] = (use[engineMode()] || 0) + seconds; localStorage.setItem('zenModeUse', JSON.stringify(use)); // 最愛用的模式
-            logSlots(seconds, end); logFocus(seconds); growPet(seconds); checkGoal(); growRelic(seconds, currentTotal); if (!quiet && !isUntil && !isCountdownDone()) lookTick(currentTotal); growWeave(prevTotal, currentTotal); checkFestival(prevTotal, currentTotal);
+            logSlots(seconds, end); logFocus(seconds); growPet(seconds); checkGoal(); const real = realDaily(); growRelic(seconds, real); if (!quiet && !isUntil && !isCountdownDone()) lookTick(currentTotal); growWeave(real - seconds, real); checkFestival(real - seconds, real);
             if (!document.hidden && !(isTimerMode && isPaused)) renderWeave();
             const unlocked = prevTotal < UNLOCK_CUSTOM_THRESHOLD && currentTotal >= UNLOCK_CUSTOM_THRESHOLD;
             if (unlocked) renderDrawer();
@@ -3225,7 +3240,7 @@ function isEffectActive(effectName) {
                     timerSeconds += before; until.over += extra; until.seen = now; const credit = creditDue(delta);
                     if (credit && until.sub !== activeSubjectId) { const sub = subjects.find(s => s.id == activeSubjectId); if (sub) sub.sessions = (sub.sessions || 0) + 1; until.sub = activeSubjectId; }
                     saveUntil();
-                    const unlocked = credit && addFocusSeconds(credit, false, lastTickTime), to = totalDailySecondsGlobal, from = to - credit, cycle = getCurrentCycle(), minuteChanged = oldMinute !== Math.floor((timerSeconds + until.over) / 60); // 專注和超時都即時計入今天
+                    const unlocked = credit && addFocusSeconds(credit, false, lastTickTime), to = realDaily(), from = to - credit, cycle = getCurrentCycle(), minuteChanged = oldMinute !== Math.floor((timerSeconds + until.over) / 60); // 專注和超時都即時計入今天
                     rollHidden(from, to); if (document.hidden || delta > 3) earnUnseen(from, to); if (!unlocked && minuteChanged) renderDrawer();
                     if (lastCycle !== null && cycle === lastCycle + 1) playStageSfx(); lastCycle = cycle; updateEmojiBtn(cycle); if (isTimerMode) updateBacklightAndNorthStar(cycle, true, false); if (!until.done) followSoundStage();
                     if (extra) playTick(until.over);
@@ -3482,7 +3497,7 @@ function isEffectActive(effectName) {
 
         // ===== 連勝 =====
         // zenMeteorStreak 存到昨天為止的天數，今天讀滿 1 小時就先加上
-        function getStreak() { return (parseInt(localStorage.getItem('zenMeteorStreak')) || 0) + (totalDailySecondsGlobal >= STREAK_GOAL ? 1 : 0); }
+        function getStreak() { return (parseInt(localStorage.getItem('zenMeteorStreak')) || 0) + (realDaily() >= STREAK_GOAL ? 1 : 0); }
         // 累積每 5 天一種火焰，越後面細節越多：sides 兩側多兩道小火，stars 火裡有星星，whale 有鯨魚繞著游
         const FLAMES = [
             { name: '初焰', c: ['#ffb02e', '#ff5a1f', '#fff0a8', '#ffb830'], glow: '255,120,30' },
@@ -3519,7 +3534,7 @@ function isEffectActive(effectName) {
         function closeStreak() { clearTimeout(streakTimer); hushFire(); document.getElementById('streak-overlay').classList.remove('show'); if (document.activeElement) document.activeElement.blur(); }
         function showStreak() {
             const overlay = document.getElementById('streak-overlay'), number = document.getElementById('streak-number');
-            const streak = getStreak(), done = totalDailySecondsGlobal >= STREAK_GOAL, state = rewardState(), today = rewardDay();
+            const streak = getStreak(), done = realDaily() >= STREAK_GOAL, state = rewardState(), today = rewardDay();
             const next = REWARDS.find(r => r.best && streakGoal(r) > metDays()), gifts = REWARDS.filter(r => r.best && !rewardBlock(r)).length;
             toggleModePanel(false); paintFlame(); paintFestival(); overlay.classList.toggle('cold', streak === 0);
             // 最近 7 天，今天在最右邊
@@ -3527,7 +3542,7 @@ function isEffectActive(effectName) {
                 const on = ago === 0 ? done : ago < streak + (done ? 0 : 1) || (state.focus[today - ago] || 0) >= STREAK_GOAL;
                 return `<span class="${on ? 'on' : ''} ${ago ? '' : 'today'}"><i></i>${'日一二三四五六'[new Date((today - ago) * 86400000).getUTCDay()]}</span>`;
             }).join('');
-            const left = Math.ceil((STREAK_GOAL - totalDailySecondsGlobal) / 60);
+            const left = Math.ceil((STREAK_GOAL - realDaily()) / 60);
             document.getElementById('streak-note').innerText = !done ? `今天再專注 ${left} 分鐘，就是第 ${streak + 1} 天` : next ? `下一份：${next.name}` : '繼續保持';
             const gift = document.getElementById('streak-gift'); gift.classList.toggle('show', gifts > 0); gift.innerText = `🎁 有 ${gifts} 份連勝獎勵可以領`;
             // 重播：火焰彈出來，數字再從前一天跳到今天
@@ -3539,7 +3554,7 @@ function isEffectActive(effectName) {
         // 今天讀滿 1 小時之後，第一次結束計時（重置）時跳出；暫停不算
         function celebrateStreak() {
             const state = rewardState();
-            if (totalDailySecondsGlobal < STREAK_GOAL || state.streakShown === rewardDay()) return;
+            if (realDaily() < STREAK_GOAL || state.streakShown === rewardDay()) return;
             state.streakShown = rewardDay(); saveRewards(); setTimeout(showStreak, 450);
         }
         document.getElementById('streak-overlay').addEventListener('click', (e) => {
@@ -4272,7 +4287,7 @@ function isEffectActive(effectName) {
             if (season.id === 'winter') { const now = Date.now(), gone = Math.min(5, (now - (snowClock || now)) / 1000); snowClock = now; if (seasonWorlds.map(w => w.thicken(gone)).some(Boolean)) wakeSeason(); }
             const more = !fresh && step > seasonWorlds[0].step5; seasonWorlds.forEach(w => { w.step5 = step; w.set(level, fresh && !seasonRise); if (more) w.top_up(); }); if (fresh || more) wakeSeason();
             if (!today || seasonPreview || isTourOpen() || isStreakOpen()) return;
-            const state = rewardState(); state.season = state.season || {}; if (state.season[season.id] === rewardDay()) return;
+            if (realDaily() < SEASON_FROM) return; const state = rewardState(); state.season = state.season || {}; if (state.season[season.id] === rewardDay()) return;
             state.season[season.id] = rewardDay(); saveRewards(); setTimeout(() => showTextToast(`${season.icon} ${season.note}`, 6000), festivalsNow().some(h => h.left === 0) ? 11000 : 2500); // 同一天有節日時，等節日的祝福先說完
         }
         // 右側「夜空與背光」：遇見過的季節會收進來，跟其他環境開關一樣當天滿 240 分鐘可以用，四季只能選一個
@@ -4378,7 +4393,7 @@ function isEffectActive(effectName) {
             { title: '不知道換什麼，就照建議', open: 'rewards', at: ['#rewards-body .goal-card'], text: '「我的建議」會看你現在有什麼，告訴你先換哪一樣、為什麼。照著換就好。<br>有自己想要的，就設成目標，這裡只顯示還差什麼，集滿會提醒你。<br>「深林」和「雪稜」要收集流星，流星雨開始後多讀一會兒，會多很多。' },
             { title: '換場景，遇見新寵物', open: 'rewards', fold: 'theme', at: ['#rewards-body .theme-grid'], text: '背景、卡片和數字會一起換，用在時鐘、正計時和倒數；截止線維持黑色。每個主題會記住自己的音樂。<br>每個主題住著一隻寵物，像聖甲蟲會來尼羅。選好主題，當天滿 1 小時後牠偶爾會來看你：平均約 40 分鐘一次，最久 75 分鐘，一天最多 2 次。切到截止線也遇得到。' },
             { title: '帶一隻寵物陪讀', open: 'rewards', fold: 'pet', at: ['#rewards-body .pet-grid'], text: '先換一個主題，選著它讀書，會遇見住在那裡的寵物。遇見 5 次就能換牠的翻頁聲，牠也會跟你走，幫你撿東西。點一隻看牠會什麼、怎麼得到。得到後到「收藏」選牠，看每一級的獎勵。截止線專注時是全黑的，按成休息牠才會出現。<br>專心帶同一隻升得最快，養滿後能力會一直留著，再換下一隻。' },
-            { title: '和朋友一起讀', open: 'board', at: ['#drawer-nav [data-view=board]'], text: '排行榜看得到彼此今天專注多久、最常在什麼時段出沒、現在是專注還是休息。每週累積的前三名，星期一會得到一個小木箱。想加入再加入，正在做的事也可以隱藏。' },
+            { title: '和朋友一起讀', open: 'board', at: ['#drawer-nav [data-view=board]'], text: '排行榜看得到彼此本週和今天專注多久、最常在什麼時段出沒、現在是專注還是休息。名次看本週累積，前三名星期一會得到一個小木箱。想加入再加入，正在做的事也可以隱藏。' },
             { title: '依習慣調整', open: 'settings', at: ['.set-chips', '.remind-row'], text: '手機會卡就打開「簡化星空」，聲音斷斷續續就打開「簡化音樂音效」。怕忘記的話，可以設定每天幾點提醒你。' },
             ...(window.documentPictureInPicture ? [{ title: '放一個小時鐘在桌面', open: 'settings', at: ['#widget-entry'], text: '打開後會浮在其他視窗上面，看得到時間、今日時數和連勝。拉扁變細條，拉窄變水瓶。這個網頁可以縮小，但不要關掉。' }] : []),
             { title: '備份到自己的帳號', open: 'settings', at: ['#cloud-row', '#sync-note'], text: '時數、收藏、獎勵和設定，全部存進你自己的 Google 雲端硬碟。另一台按一次還原，之後兩台會自動同步：打開時先拿最新的，暫停或結束時傳上去。隔一陣子再打開，要點一下「同步」。' },
@@ -4834,7 +4849,7 @@ function isEffectActive(effectName) {
             const isNew = !saved.focus;
             rewardState.data = { items: {}, today: { day: 0, items: {} }, focus: {}, used: {}, vouchers: {}, names: {}, guard: 0, whaleName: '', ...saved };
             if (!saved.starOf) { const { used } = rewardState.data; rewardState.data.starOf = { ...((used.t30 || []).length && { t30: 'dipper' }), ...((used.t80 || []).length && { t80: 'orion' }) }; } // 對調以前領到的
-            if (isNew) rewardState.data.focus[rewardDay()] = subjects.reduce((sum, s) => sum + s.totalSeconds, 0); // 今天已經讀的時間也算進三天挑戰
+            if (isNew) rewardState.data.focus[rewardDay()] = realOf(subjects); // 今天已經讀的時間也算進三天挑戰
             return rewardState.data;
         }
         function hasStars(key) { return Object.values(rewardState().starOf).includes(key); }
@@ -4907,10 +4922,12 @@ function isEffectActive(effectName) {
             if (last) (layer === 'fireflies-layer' ? flyBuddy : meteorBuddy)(last, type);
         }
 
+        // 體驗中看到、但真正的時數還遇不到的，不留在收藏裡
+        function justLook(before) { const real = realDaily(), can = expectedItems(real, real + 1); for (const type in meteorCollection) if (!can[type] && meteorCollection[type] !== before[type]) { if (before[type] === undefined) delete meteorCollection[type]; else meteorCollection[type] = before[type]; } localStorage.setItem('zenMeteorCollection', JSON.stringify(meteorCollection)); }
         // 畫面上真的遇到的：原本的生成函式不動，只在外面看它多收了什麼
         function countSpawn(spawn, then, layer) {
             return function () {
-                const before = { ...meteorCollection }; spawn();
+                const before = { ...meteorCollection }; spawn(); if (trialNow()) justLook(before);
                 let changed = false; if (!isPaused && !document.hidden)
                 for (const type in meteorCollection) { const n = meteorCollection[type] - (before[type] || 0); if (n > 0 && type !== '星鯨') { earnItem(type, n); changed = true; if (layer) pairUp(layer, type); } }
                 if (then) then(); if (changed) saveRewards();
@@ -5092,16 +5109,17 @@ function isEffectActive(effectName) {
         // ===== 累積達標天數：當天滿 1 小時就加 1 天，中間漏掉不歸零。連勝獎勵看這個領 =====
         // met：from 那天（含）以後一天一天記，base 是更早以前的天數；用日期記，兩台裝置合起來也不會同一天算兩次
         function metDays() {
-            const state = rewardState(), today = rewardDay(), fresh = localStorage.getItem('zenLastDate') === studyDate(), done = fresh && subjects.reduce((sum, s) => sum + s.totalSeconds, 0) >= STREAK_GOAL, hit = (d) => state.focus[d] >= STREAK_GOAL; // fresh：過了早上 6 點還沒結算時，科目裡是昨天的時數，不能算成今天
+            const state = rewardState(), today = rewardDay(), fresh = localStorage.getItem('zenLastDate') === studyDate(), done = fresh && realDaily() >= STREAK_GOAL, hit = (d) => state.focus[d] >= STREAK_GOAL; // fresh：過了早上 6 點還沒結算時，科目裡是昨天的時數，不能算成今天
             const total = () => state.met.base + Object.keys(state.met.days).length; if (!fresh && state.met) return Math.max(total(), getStreak());
+            const tried = (best, run) => !done && best === run + 1 && best + run < 13; // 體驗碼曾讓「最長連勝」多 1 天：這麼短的話，真的斷過會在最近兩週的紀錄裡看得到
             if (!state.met) { // 第一次換成新規則：用連勝和最近兩週的紀錄補算
                 const run = parseInt(localStorage.getItem('zenMeteorStreak')) || 0, best = Math.max(0, (state.bestStreak || 0) - (done && state.bestStreak === run + 1 ? 1 : 0)), logged = Object.keys(state.focus).filter(d => d < today && hit(d)).length;
-                state.met = { from: today, base: Math.max(logged, best > run ? best + run : run), days: {} };
+                state.met = { from: today, base: Math.max(logged, best > run && !tried(best, run) ? best + run : run), days: {} };
             }
             const met = state.met, { days, from } = met, streak = getStreak(); for (const d in state.focus) if (d >= from && hit(d)) days[d] = 1; if (done) days[today] = 1;
             for (const d in days) if (d > today - 14 && !hit(d) && !(d == today && done)) delete days[d]; // 以前過夜時多算的那天拿掉
             // 剛補算完的一兩天內可以重新對一次：從來沒有斷過更長的連勝，累積就是連勝和最近兩週達標天數比較多的那個（以前把凍住的那天多算進來）
-            if (today - from <= 1 && (state.bestStreak || 0) <= streak && !(today > from && Object.keys(state.focus).some(d => d <= today - 14))) met.base = Math.min(met.base, Math.max(streak, Object.keys(state.focus).filter(d => d < today && hit(d)).length + (days[today] || 0)) - Object.keys(days).length);
+            if (today - from <= 1 && ((state.bestStreak || 0) <= streak || tried(state.bestStreak, streak)) && !(today > from && Object.keys(state.focus).some(d => d <= today - 14))) met.base = Math.min(met.base, Math.max(streak, Object.keys(state.focus).filter(d => d < today && hit(d)).length + (days[today] || 0)) - Object.keys(days).length);
             if (total() < streak) met.base += streak - total(); // 累積一定不會比連勝少
             return total();
         }
@@ -5445,9 +5463,9 @@ function isEffectActive(effectName) {
         }
         function petPage() { // 收藏：選帶哪一隻，看牠現在幾級、每一級有什麼
             const mine = myPet(), bag = petBag();
-            return `<p class="rw-intro">${mine ? '點一隻就換牠陪你讀書。頭上有小光點就是撿到東西了，點牠一下收下。' : '還沒有寵物。點剪影看怎麼遇見牠。'}</p>` + petGrid('pet', mine) + (mine ? `<div class="pet-info"><div class="look-row"><b>${PETS[mine].name}　${petLevel(mine)} 級</b><button class="rw-btn" data-rw="pet-hide">${wear.petHide ? '顯示在畫面' : '先藏起來'}</button></div><p class="pet-look">${PETS[mine].look}</p>${petUse(mine)}</div>${bag.length ? `<button class="panel-btn" data-rw="pet-bag">收下 ${bag.map(([type, n]) => `${iconOf(type)} ×${n}`).join('　')}</button>` : ''}${petLevels(mine)}` : '');
+            return `<p class="rw-intro">${mine && wear.petHide ? '<b class="pet-hid">寵物現在藏起來了，畫面上看不到。點一隻就會出現。</b><br>' : ''}${mine ? '點一隻就換牠陪你讀書。頭上有小光點就是撿到東西了，點牠一下收下。' : '還沒有寵物。點剪影看怎麼遇見牠。如果別台裝置已經有了，到「設定」同步過來。'}</p>` + petGrid('pet', mine) + (mine ? `<div class="pet-info"><div class="look-row"><b>${PETS[mine].name}　${petLevel(mine)} 級</b><button class="rw-btn" data-rw="pet-hide">${wear.petHide ? '顯示在畫面' : '先藏起來'}</button></div><p class="pet-look">${PETS[mine].look}</p>${petUse(mine)}</div>${bag.length ? `<button class="panel-btn" data-rw="pet-bag">收下 ${bag.map(([type, n]) => `${iconOf(type)} ×${n}`).join('　')}</button>` : ''}${petLevels(mine)}` : '');
         }
-        function tapPet(id) { if (!hasPet(id)) return; setWear('pet', id); syncPet(); renderRewards(); }
+        function tapPet(id) { if (!hasPet(id)) return; if (wear.petHide) setWear('petHide', ''); setWear('pet', id); syncPet(); renderRewards(); }
 
         // ===== 目標：只追一樣想要的，畫面只說還差什麼。沒選就建議最快換得到的那一樣 =====
         const goalable = (r) => !!r.cost && r.tab !== 'boost';
@@ -6502,13 +6520,13 @@ function isEffectActive(effectName) {
           let timeLeft = parseInt(tkExpire) - Date.now();
           if (timeLeft <= 0) {
               // 已經過期了，直接刪除
-              subjects = subjects.filter(s => !s.name.includes('體驗卡任務'));
+              endTrial('體驗卡任務');
               localStorage.removeItem('zenTK888Expire');
               saveSubjects();
           } else {
               // 還沒過期，重新接上剩下的定時器
               setTimeout(() => {
-                  subjects = subjects.filter(s => !s.name.includes('體驗卡任務'));
+                  endTrial('體驗卡任務');
                   localStorage.removeItem('zenTK888Expire');
                   if (!subjects.find(s => s.id == activeSubjectId)) activeSubjectId = subjects[0].id;
                   saveSubjects();
@@ -6723,13 +6741,14 @@ let boardAuth = JSON.parse(localStorage.getItem('zenBoardAuth') || 'null'), boar
 const boardReady = () => !!(BOARD.key && BOARD.db), boardLinked = () => boardReady() && !!boardAuth;
 const boardSafe = (text) => String(text ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const boardPhoto = (url) => /^https:\/\/lh\d\.googleusercontent\.com\/[\w\-./=]+$/.test(url || '') ? url : '';
+// v 最後的 ~ 表示時數只算實際專注（v64 起）。以前上傳的可能含體驗碼的 5 小時，不拿來合併，直接用這台的蓋過去
 // 最常出沒的時段：上傳 a（0～5）。v59 的 a 是階段，所以 v 前面加 h: 才算時段，沒有就當作還不知道
-const BOARD_HOURS = 'h:', boardSlot = (row) => String(row.v || '').startsWith(BOARD_HOURS) && Number.isInteger(row.a) && SLOTS[row.a] ? row.a : null;
+const BOARD_HOURS = 'h:', BOARD_REAL = '~', boardTrue = (row) => !!row && String(row.v || '').endsWith(BOARD_REAL), boardSlot = (row) => String(row.v || '').startsWith(BOARD_HOURS) && Number.isInteger(row.a) && SLOTS[row.a] ? row.a : null;
 function slotText(row) { const k = boardSlot(row); return k === null ? '👀 還在觀察中' : `${SLOTS[k][0]} 常在${SLOTS[k][1]}出沒`; }
 function saveBoard() { localStorage.setItem('zenBoard', JSON.stringify(board)); }
 function boardMine() {
-    const use = JSON.parse(localStorage.getItem('zenModeUse') || '{}'), top = Object.keys(MODE_NAMES).sort((a, b) => (use[b] || 0) - (use[a] || 0))[0], sub = subjects.find(s => s.id == activeSubjectId), mine = { n: (board.nick || board.name || '我').slice(0, 20), d: rewardDay(), t: Math.min(86400, Math.floor(totalDailySecondsGlobal)), s: isPaused ? 'rest' : 'focus' };
-    const slot = usualSlot(); if (slot !== null) mine.a = slot; mine.x = { w: weekFocus(weekOf(mine.d), mine.d) + mine.t, l: weekFocus(weekOf(mine.d) - 1) }; if (use[top]) mine.m = top; if (boardPhoto(board.photo)) mine.p = board.photo; if (board.task && sub) mine.w = sub.name.slice(0, 30); return mine;
+    const use = JSON.parse(localStorage.getItem('zenModeUse') || '{}'), top = Object.keys(MODE_NAMES).sort((a, b) => (use[b] || 0) - (use[a] || 0))[0], sub = subjects.find(s => s.id == activeSubjectId), mine = { n: (board.nick || board.name || '我').slice(0, 20), d: rewardDay(), t: Math.min(86400, Math.floor(rewardState().focus[rewardDay()] || 0)), s: isPaused ? 'rest' : 'focus' };
+    const slot = usualSlot(); if (slot !== null) mine.a = slot; mine.x = { w: weekFocus(weekOf(mine.d), mine.d) + mine.t, l: weekFocus(weekOf(mine.d) - 1) }; if (use[top]) mine.m = top; if (boardPhoto(board.photo)) mine.p = board.photo; if (board.task && sub && !trialPart(sub)) mine.w = sub.name.slice(0, 30); return mine;
 }
 async function boardJson(url, options) { const res = await fetch(url, options), data = await res.json().catch(() => null); if (!res.ok) throw Object.assign(new Error('board ' + res.status), { status: res.status, why: String(data && data.error && (data.error.message || data.error) || res.status).slice(0, 60) }); return data; }
 async function boardLogin() { // 一小時換一次通行證；登入過期就請他重新按一次
@@ -6756,11 +6775,11 @@ async function syncBoard() {
     if (!board.on || !boardLinked() || boardBusy) return; boardBusy = true; boardLast = Date.now();
     try {
         const id = await boardLogin(), uid = boardAuth.uid, mine = boardMine(), old = await boardJson(boardUrl('/' + uid, id)), fresh = old && Date.now() - old.u < BOARD_STALE;
-        if (old && old.d === mine.d && old.t > mine.t) { mine.x.w += old.t - mine.t; mine.t = old.t; } // 手機和電腦各記各的，取比較多的那台
-        const week = weekOf(mine.d); mine.x = { w: Math.max(mine.x.w, boardWeek(old, week) || 0), l: Math.max(mine.x.l, boardWeek(old, week - 1) || 0) };
-        const other = old && old.s === 'focus' && fresh && mine.s === 'rest' && String(old.v || '').replace(BOARD_HOURS, '') !== boardAuth.dev; // 另一台正在專注，這台只是開著：只更新暱稱和隱藏設定，其他留給那一台
+        const real = boardTrue(old); if (real && old.d === mine.d && old.t > mine.t) { mine.x.w += old.t - mine.t; mine.t = old.t; } // 手機和電腦各記各的，取比較多的那台
+        const week = weekOf(mine.d); if (real) mine.x = { w: Math.max(mine.x.w, boardWeek(old, week) || 0), l: Math.max(mine.x.l, boardWeek(old, week - 1) || 0) };
+        const other = old && old.s === 'focus' && fresh && mine.s === 'rest' && String(old.v || '').replace(BOARD_HOURS, '').replace(BOARD_REAL, '') !== boardAuth.dev; // 另一台正在專注，這台只是開著：只更新暱稱和隱藏設定，其他留給那一台
         if (!('a' in mine) && old && boardSlot(old) !== null) mine.a = old.a; // 這台還沒有紀錄，沿用另一台算好的
-        const put = (row) => boardJson(boardUrl('/' + uid, id), { method: 'PUT', body: JSON.stringify({ ...row, v: BOARD_HOURS + boardAuth.dev, u: { '.sv': 'timestamp' } }) }), { x, ...some } = mine, { a, ...plain } = some;
+        const put = (row) => boardJson(boardUrl('/' + uid, id), { method: 'PUT', body: JSON.stringify({ ...row, v: BOARD_HOURS + boardAuth.dev + BOARD_REAL, u: { '.sv': 'timestamp' } }) }), { x, ...some } = mine, { a, ...plain } = some;
         if (other) await boardJson(boardUrl('/' + uid, id), { method: 'PATCH', body: JSON.stringify({ n: mine.n, ...(board.task ? {} : { w: null }) }) });
         else { // 規則還沒更新時資料庫會拒絕新欄位：一層一層拿掉再送，一小時後再試完整的
             const forms = [mine, some, plain]; if (Date.now() >= boardPlain) boardForm = 0;
@@ -6791,22 +6810,25 @@ async function leaveBoard() {
     board = { on: false, name: '', photo: '', nick: '', task: false }; boardAuth = boardToken = boardSent = null; boardRows = {}; boardEditing = false; localStorage.removeItem('zenBoardAuth'); localStorage.removeItem('zenBoard'); renderBoard(); showTextToast('已退出，排行榜上的資料刪除了', 3000);
 }
 function boardTime(sec) { const m = Math.floor(sec / 60), h = Math.floor(m / 60); return h ? `${h}<small>小時</small>${m % 60 ? ` ${m % 60}<small>分</small>` : ''}` : `${m}<small>分鐘</small>`; }
+function boardToday(row) { return row.d === rewardDay() ? Math.max(0, Math.min(86400, +row.t || 0)) : 0; }
+// 排名看本週累積。week 是 null 表示對方的 App 還是舊版、沒有本週資料，先用今天的時數代替；上週之後就沒打開過的算 0
+function boardScore(row) { const today = boardToday(row), week = row.x && typeof row.x === 'object' && Number.isFinite(row.x.w) ? Math.max(today, boardWeek(row, weekOf(rewardDay())) || 0) : null; return { today, week, score: week === null ? today : week }; }
 function boardRow(row, rank, me) {
-    const today = row.d === rewardDay(), sec = today ? Math.max(0, Math.min(86400, +row.t || 0)) : 0, state = !me && (row.s === 'off' || !(Date.now() - row.u < BOARD_STALE)) ? 'off' : row.s === 'focus' ? 'focus' : 'rest', photo = boardPhoto(row.p), name = boardSafe(String(row.n || '？').slice(0, 20)), week = boardWeek(row, weekOf(rewardDay()));
+    const { today, week, score } = boardScore(row), state = !me && (row.s === 'off' || !(Date.now() - row.u < BOARD_STALE)) ? 'off' : row.s === 'focus' ? 'focus' : 'rest', photo = boardPhoto(row.p), name = boardSafe(String(row.n || '？').slice(0, 20));
     return `<div class="bd-row${me ? ' me' : ''} ${state}"><b class="bd-rank">${rank}</b><span class="bd-face">${photo ? `<img src="${photo}" alt="" referrerpolicy="no-referrer">` : [...String(row.n || '？')].slice(0, 1).map(boardSafe).join('')}<i></i></span>
-        <div class="bd-main"><div class="bd-top"><div class="bd-name"><span>${name}</span>${me ? `<button id="bd-edit" aria-label="調整我的排行榜">✎</button>` : ''}</div><div class="bd-time">${boardTime(sec)}</div><div class="bd-state">${{ focus: '專注中', rest: '休息中', off: '離線' }[state]}</div></div><div class="bd-sub">${slotText(row)}${MODE_NAMES[row.m] ? `・最愛${MODE_NAMES[row.m]}` : ''}${row.w ? `・<em>${boardSafe(String(row.w).slice(0, 30))}</em>` : ''}</div>${week >= 60 ? `<div class="bd-week">本週 ${boardTime(week)}</div>` : ''}</div></div>`;
+        <div class="bd-main"><div class="bd-top"><div class="bd-name"><span>${name}</span>${me ? `<button id="bd-edit" aria-label="調整我的排行榜">✎</button>` : ''}</div><div class="bd-time"><u>${week === null ? '今天' : '本週'}</u>${boardTime(score)}</div></div><div class="bd-day"><span class="bd-state">${{ focus: '專注中', rest: '休息中', off: '離線' }[state]}</span>${week === null ? '還沒有本週資料' : `今天 ${boardTime(today)}`}</div><div class="bd-sub">${slotText(row)}${MODE_NAMES[row.m] ? `・最愛${MODE_NAMES[row.m]}` : ''}${row.w ? `・<em>${boardSafe(String(row.w).slice(0, 30))}</em>` : ''}</div></div></div>`;
 }
 function putBoard(html) { const body = document.getElementById('board-body'); if (body._html !== html) { body._html = html; body.innerHTML = html; } }
 function renderBoard() {
     const body = document.getElementById('board-body'); if (!document.getElementById('view-board').classList.contains('active') || body.contains(document.activeElement) && document.activeElement.id === 'bd-nick') return;
     const taskSwitch = `<div class="bd-line"><span>顯示正在做的事<small>${board.task ? '別人看得到你目前的科目名稱' : '只看得到你在專注，看不到科目'}</small></span><button class="ctl-switch${board.task ? ' active' : ''}" id="bd-task">${board.task ? '顯示' : '隱藏'}</button></div>`;
     if (!board.on || boardReady() && !boardAuth) {
-        putBoard(`<div class="bd-card"><p>和朋友看看彼此今天專注了多久。</p><p class="env-note">加入後，其他也加入的人會看到你的 Google 頭像、暱稱、今天、本週和上週的專注時間、最常出沒的時段、常用模式，以及你是專注中、休息中還是離線。不會有你的信箱，也隨時可以退出並刪除。</p>${taskSwitch}<button class="panel-btn bd-join" id="bd-join">${board.on ? '重新登入 Google' : '用 Google 加入'}</button></div>${boardNote ? `<p class="env-note">${boardNote}</p>` : ''}`); return;
+        putBoard(`<div class="bd-card"><p>和朋友看看彼此這週專注了多久。</p><p class="env-note">加入後，其他也加入的人會看到你的 Google 頭像、暱稱、今天、本週和上週的專注時間、最常出沒的時段、常用模式，以及你是專注中、休息中還是離線。不會有你的信箱，也隨時可以退出並刪除。</p>${taskSwitch}<button class="panel-btn bd-join" id="bd-join">${board.on ? '重新登入 Google' : '用 Google 加入'}</button></div>${boardNote ? `<p class="env-note">${boardNote}</p>` : ''}`); return;
     }
-    const uid = boardAuth && boardAuth.uid, own = boardMine(), cloud = boardRows[uid]; own.v = BOARD_HOURS; own.x.w = Math.max(own.x.w, boardWeek(cloud, weekOf(own.d)) || 0); if (cloud && !('a' in own) && boardSlot(cloud) !== null) own.a = cloud.a; if (cloud && cloud.d === own.d) own.t = Math.max(own.t, +cloud.t || 0);
-    const rows = [...Object.entries(boardRows).filter(([id, row]) => id !== uid && row && typeof row === 'object').map(([, row]) => ({ row })), { row: own, me: true }], sec = ({ row }) => row.d === rewardDay() ? +row.t || 0 : 0; rows.sort((a, b) => sec(b) - sec(a) || (b.me ? 1 : 0) - (a.me ? 1 : 0));
+    const uid = boardAuth && boardAuth.uid, own = boardMine(), cloud = boardRows[uid]; own.v = BOARD_HOURS; if (boardTrue(cloud)) own.x.w = Math.max(own.x.w, boardWeek(cloud, weekOf(own.d)) || 0); if (cloud && !('a' in own) && boardSlot(cloud) !== null) own.a = cloud.a; if (boardTrue(cloud) && cloud.d === own.d) own.t = Math.max(own.t, +cloud.t || 0);
+    const rows = [...Object.entries(boardRows).filter(([id, row]) => id !== uid && row && typeof row === 'object').map(([, row]) => ({ row })), { row: own, me: true }], score = ({ row }) => boardScore(row).score; rows.sort((a, b) => score(b) - score(a) || (b.me ? 1 : 0) - (a.me ? 1 : 0));
     const settings = boardEditing ? `<div class="bd-card bd-edit"><div class="bd-line"><label for="bd-nick">暱稱</label><input id="bd-nick" maxlength="20" value="${boardSafe(board.nick)}" placeholder="${boardSafe(board.name)}"></div>${taskSwitch}<button id="bd-leave">退出排行榜並刪除我的資料</button></div>` : '';
-    putBoard(rows.map(({ row, me }, i) => boardRow(row, i + 1, me) + (me ? settings : '')).join('') + `<p class="env-note bd-foot">${boardNote || (boardLinked() ? `大約每 10 分鐘更新一次${boardLast ? `・上次 ${clockText(boardLast)}` : ''}<br>每天早上 6 點重新開始${boardForm ? '' : weekOf(rewardDay()) > MEDAL_FROM ? '<br>本週累積前三名，星期一有小木箱' : '<br>本週累積前三名有小木箱，12/28 星期一第一次發'}` : '共用資料庫還沒接上，目前只有你自己看得到')}</p>`);
+    putBoard(rows.map(({ row, me }, i) => boardRow(row, i + 1, me) + (me ? settings : '')).join('') + `<p class="env-note bd-foot">${boardNote || (boardLinked() ? `大約每 10 分鐘更新一次${boardLast ? `・上次 ${clockText(boardLast)}` : ''}<br>名次看本週累積，星期一早上 6 點重新開始${boardForm ? '' : weekOf(rewardDay()) > MEDAL_FROM ? '<br>前三名在星期一會得到小木箱' : '<br>前三名有小木箱，12/28 星期一第一次發'}` : '共用資料庫還沒接上，目前只有你自己看得到')}</p>`);
 }
 document.getElementById('board-body').addEventListener('click', (e) => {
     const id = (e.target.closest('button') || {}).id;
