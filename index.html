@@ -783,10 +783,11 @@
     #meteor-streak-badge { -webkit-appearance: none; appearance: none; border: 1px solid rgba(255,152,0,0.25); background: none; color: #b98a55; font-family: inherit; font-size: 12px; padding: 5px 10px; border-radius: 14px; letter-spacing: 0; cursor: pointer; }
     #meteor-streak-badge.done { background: rgba(255,140,0,0.15); color: #ff9800; }
     #meteor-streak-badge:hover { background: rgba(255,140,0,0.28); }
-    .reward-track { position: relative; height: 4px; margin: 34px 10px 12px 0; background: rgba(255,255,255,0.1); border-radius: 4px; }
+    .reward-track { position: relative; height: 4px; margin: 34px 12px 44px 0; background: rgba(255,255,255,0.1); border-radius: 4px; }
     #reward-fill { height: 100%; width: 0; border-radius: 4px; background: linear-gradient(to right, #8B7355, #d9c3a0); transition: width 0.6s ease; }
     .reward-stop { position: absolute; top: 50%; transform: translate(-50%, -50%); width: 9px; height: 9px; border-radius: 50%; background: #333; border: 1px solid #555; box-sizing: border-box; }
     .reward-stop span { position: absolute; bottom: 9px; left: 50%; transform: translateX(-50%); font-size: 16px; filter: grayscale(1); opacity: 0.35; }
+    .reward-stop small { position: absolute; top: 14px; left: 50%; transform: translateX(-50%); font-size: 11px; line-height: 1.3; text-align: center; white-space: nowrap; color: #777; } .reward-stop.reached small { color: #b9a583; } .reward-stop.next { border-color: #d9c3a0; } .reward-stop.next small { color: #f0d9b0; }
     .reward-stop.reached { background: #d9c3a0; border-color: #d9c3a0; }
     .reward-stop.reached span { filter: none; opacity: 1; }
     #meteor-forecast-text { font-size: 13px; line-height: 1.6; color: #b5b5b5; }
@@ -1055,11 +1056,11 @@
                     <div class="reward-head"><span>🌠 今日星象</span><button id="meteor-streak-badge" onclick="event.stopPropagation(); showStreak()" title="看連勝動畫"></button></div>
                     <div class="reward-track">
                         <div id="reward-fill"></div>
-                        <div class="reward-stop" data-at="1800" title="30 分鐘：流螢"><span>✨</span></div>
-                        <div class="reward-stop" data-at="3600" title="60 分鐘：稀有螢火蟲"><span>🔵</span></div>
-                        <div class="reward-stop" data-at="5400" title="90 分鐘：星空"><span>🌌</span></div>
-                        <div class="reward-stop" data-at="9000" title="150 分鐘：流星雨"><span>🌠</span></div>
-                        <div class="reward-stop" data-at="14400" title="240 分鐘：星鯨"><span>🐋</span></div>
+                        <div class="reward-stop" data-at="1800" title="30 分鐘：流螢"><span>✨</span><small>流螢</small></div>
+                        <div class="reward-stop" data-at="3600" title="60 分鐘：稀有螢火蟲"><span>🔵</span><small>稀有<br>螢火蟲</small></div>
+                        <div class="reward-stop" data-at="5400" title="90 分鐘：星空"><span>🌌</span><small>星空</small></div>
+                        <div class="reward-stop" data-at="9000" title="150 分鐘：流星雨"><span>🌠</span><small>流星雨</small></div>
+                        <div class="reward-stop" data-at="14400" title="240 分鐘：星鯨"><span>🐋</span><small>星鯨</small></div>
                     </div>
                     <div id="meteor-forecast-text"></div>
                     <div class="task-list"><div id="task-next"></div><div id="task-week"></div></div>
@@ -1209,7 +1210,7 @@
                     </ul>
                     </div>
                 </details>
-                <div id="app-version">版本 v66・2026/12/25</div>
+                <div id="app-version">版本 v70・2026/12/25</div>
             </div>
         </div>
         <div class="rw-nav" id="rw-nav" hidden><button data-id="get">領取<i hidden></i></button><button data-id="shop">商店<i hidden></i></button><button data-id="mine">收藏<i hidden></i></button></div>
@@ -2197,7 +2198,6 @@ if (savedTimerMode) {
                 
                 meteorCollection[type] = (meteorCollection[type] || 0) + 1;
                 localStorage.setItem('zenMeteorCollection', JSON.stringify(meteorCollection));
-                playMeteorSfx(type);
 
                 if (type === '火流星') {
                     typeClass = 'fire-orange'; duration = Math.random() * 2000 + 3500; length = Math.random() * 60 + 80; 
@@ -2208,6 +2208,7 @@ if (savedTimerMode) {
                 } else if (type === '超亮') {
                     typeClass = 'fire-bright'; duration = Math.random() * 1500 + 2000; length = Math.random() * 15 + 20; 
                 }
+                playMeteorSfx(type, duration / 1000);
             } else {
                 typeClass = 'normal'; duration = Math.random() * 1000 + 1000; length = Math.random() * 30 + 20;
             }
@@ -2522,18 +2523,14 @@ function isEffectActive(effectName) {
     updateEnvIndicator();
 }
 
+        // 五個階段都看今天的總時數，這裡回傳還沒到的第一個
+        function nextStage(total) { return [[THRESHOLD_FIREFLIES, '遇見流螢點點'], [3600, '遇見稀有螢火蟲'], [THRESHOLD_STARS, '看見滿天星空'], [THRESHOLD_SHOOTING, '遇見流星雨'], [THRESHOLD_WHALE, '遇見星鯨']].find(([at]) => total < at); }
         function updateMeteorForecast() {
             const total = totalDailySecondsGlobal;
-            const rewards = [[THRESHOLD_FIREFLIES, '流螢點點'], [THRESHOLD_STARS, '滿天星空'], [THRESHOLD_SHOOTING, '流星雨'], [THRESHOLD_WHALE, '星鯨']];
-            const next = rewards.find(([at]) => total < at);
-            const remainingMin = Math.ceil((THRESHOLD_SHOOTING - total) / 60);
-            const meteorLine = remainingMin > 0
-                ? `再專注 <span class="playfair-num">${remainingMin}</span> <span class="sub-time-unit">min</span> 即可遇見流星雨！`
-                : '<span style="color:#ffea00; font-weight:bold; letter-spacing: 1px;">✨ 流星雨已降臨星空！</span>';
-            const nextLine = next && next[0] !== THRESHOLD_SHOOTING ? `<br>再 <span class="playfair-num">${Math.ceil((next[0] - total) / 60)}</span> <span class="sub-time-unit">min</span> ${next[1]}` : '';
-            document.getElementById('meteor-forecast-text').innerHTML = meteorLine + nextLine;
+            const next = nextStage(total);
+            document.getElementById('meteor-forecast-text').innerHTML = next ? `再專注 <span class="playfair-num">${Math.ceil((next[0] - total) / 60)}</span> <span class="sub-time-unit">min</span> ${next[1]}` : '<span style="color:#d9c3a0;">🐋 星鯨現身了，今天的階段都走完了</span>';
             document.getElementById('reward-fill').style.width = `${Math.min(100, total / THRESHOLD_WHALE * 100)}%`;
-            document.querySelectorAll('.reward-stop').forEach(el => { el.style.left = `${el.dataset.at / THRESHOLD_WHALE * 100}%`; el.classList.toggle('reached', total >= +el.dataset.at); });
+            document.querySelectorAll('.reward-stop').forEach(el => { el.style.left = `${el.dataset.at / THRESHOLD_WHALE * 100}%`; el.classList.toggle('reached', total >= +el.dataset.at); el.classList.toggle('next', !!next && +el.dataset.at === next[0]); });
 
             const streak = getStreak(), streakBadge = document.getElementById('meteor-streak-badge');
             streakBadge.classList.toggle('done', realDaily() >= STREAK_GOAL); streakBadge.innerText = `🔥 ${streak} 天連勝 ›`;
@@ -3142,7 +3139,7 @@ function isEffectActive(effectName) {
         function renderUntil() {
             const v = untilView(), face = document.getElementById('until-face'), note = document.getElementById('bottle-note'), resting = until && isPaused && !until.done;
             if (viewMode === 'until') { flowWater(); if (!swayFrame) drawSway(); }
-            if (until && !until.done && viewMode === 'until' && [1, 2].includes(Math.floor(v.sec) % 60)) wakeSpeaker(true); // 石門快要響了
+            if (until && !until.done && viewMode === 'until' && [1, 2].includes(Math.floor(v.sec) % 60)) { if (isSfxOn && audioCtx && audioCtx.state !== 'running' && !document.hidden) audioCtx.resume().catch(() => {}); wakeSpeaker(true); } // 石門快要響了
             face.classList.toggle('resting', !!resting); carveTime(until && until.done ? null : v.sec);
             const rest = resting ? Math.max(0, Math.floor((Date.now() - (until.rest || Date.now())) / 1000)) : 0;
             const text = !until ? `目標 ${clockText(goalNow())}` : resting ? `休息 ${rest >= 3600 ? Math.floor(rest / 3600) + ':' : ''}${pad2(Math.floor(rest % 3600 / 60))}:${pad2(rest % 60)}` : v.over ? `超時 ${spanText(v.sec)}` : until.done ? '時間到' : `目標 ${clockText(until.end)}`;
@@ -4687,8 +4684,8 @@ function isEffectActive(effectName) {
         const VOICES = {
             crimson: [1.3, 0.1, (tone) => { bar(tone, 0.01, 329.63, 0.8, -0.3, 0.26); bar(tone, 0.17, 246.94, 1, 0.3, 0.36); tone(0.17, 126, 123.5, 0.22, 0.5, 0, 0.01); }], // 餘燼：溫溫的兩聲往下落
             moon: [2, 0.075, (tone, sing) => { sing(0, 1.9, () => 523.25, 1, { rise: 0.22, over: [1, 0.05, 0.1], pan: -0.5 }); sing(0, 1.9, () => 526.2, 0.9, { rise: 0.26, over: [1, 0.04], pan: 0.5 }); sing(0.25, 1.5, () => 784.6, 0.28, { rise: 0.4, over: [1] }); }], // 月光：玻璃缽慢慢亮起來，再淡掉
-            violet: [1.6, 0.1, (tone, sing) => { sing(0, 0.75, u => 160 + 260 * u * u, 0.9, { rise: 0.75, over: [1, 0.5, 0.28, 0.12] }); [[0.6, 622.25, -0.8], [0.7, 466.16, 0], [0.8, 369.99, 0.8]].forEach(([at, f, pan]) => { tone(at, f * 1.01, f, 0.2, 0.62, pan, 0.004); tone(at, f * 2, f * 2, 0.09, 0.18, pan, 0.004); }); }], // 紫焰：低音往上推，裂成左中右三個音
-            rainbow: [1.7, 0.085, (tone) => [392, 440, 523.25, 587.33, 659.25, 783.99].forEach((f, i) => { const at = 0.01 + i * 0.085, pan = -0.9 + i * 0.36; tone(at, f, f, 0.26, 0.75, pan, 0.006); tone(at, f * 2, f * 2, 0.12, 0.2, pan, 0.006); tone(at, f / 2, f / 2, 0.2, 0.28, pan, 0.01); })], // 彩虹：六個顏色由左到右各一個音
+            weave: [2.3, 0.07, (tone) => [[659.26, 987.77, 1479.98], [523.25, 783.99, 1244.51], [415.3, 622.25, 987.77], [659.26, 987.77, 1244.51, 1479.98]].forEach((chord, i) => chord.forEach((f, k) => { const at = [0.01, 0.3, 0.59, 0.95][i] + k * 0.007, v = (k ? 0.62 : 0.8) * (i === 3 ? 1 : 0.85), pan = (k - 1) * 0.5; [[1, 1], [1.006, 0.6], [2, 0.18], [3.01, 0.07]].forEach(([over, p], j) => tone(at, f * over, f * over, (i === 3 ? 0.3 : 0.2) / Math.ceil(over), v * p, pan + (j % 2 ? 0.2 : -0.2), 0.004)); }))], // 星座：四個合音，往暗的地方走，最後一個又亮起來
+            beacon: [1.5, 0.033, (tone, sing) => { sing(0, 0.13, () => 988, 0.8, { rise: 0.4, over: [1, 0.05], pan: -0.7 }); sing(0.22, 0.13, () => 984, 0.8, { rise: 0.4, over: [1, 0.05], pan: -0.3 }); sing(0.44, 0.85, u => 980 - 58 * u, 0.9, { rise: 0.1, over: [1, 0.05], pan: 0.4 }); sing(0.6, 0.85, u => 978 - 58 * u, 0.22, { rise: 0.3, over: [1], pan: 0.9 }); }], // 人造衛星：很遠的訊號，兩短一長
             jelly: [2, 0.1, (tone, sing) => [[0, 230, 400, -0.5], [0.42, 285, 510, 0.4], [0.86, 345, 640, 0]].forEach(([at, a, b, pan], i) => { sing(at, 0.72, u => a + (b - a) * u ** 1.6 + 7 * Math.sin(u * 19), 1 - i * 0.2, { rise: 0.3, over: [1, 0.12], pan }); })], // 水母：在水裡一收一放，往上游三下
             phoenix: [1.9, 0.095, (tone, sing) => { sing(0, 0.42, u => 440 + 150 * Math.sin(u * Math.PI / 2), 0.7, { rise: 0.35, over: [1, 0.3, 0.12, 0.05], air: 0.12, pan: -0.4 }); sing(0.34, 1.35, u => 587 + 293 * Math.min(1, u * 3.2) - 60 * Math.max(0, u - 0.6), 1, { rise: 0.22, over: [1, 0.32, 0.13, 0.05], vib: 0.02, air: 0.12, pan: 0.3 }); [0.1, 0.62].forEach(at => tone(at, 105, 62, 0.13, 0.6, 0, 0.03)); }], // 鳳凰：笛子般的長鳴，底下拍兩次翅膀
             pair: [1.5, 0.085, (tone) => { const ring = (at, f, power, pan) => { tone(at, f, f, 0.24, power, pan, 0.005); tone(at, f * 2.76, f * 2.76, 0.07, power * 0.16, pan, 0.003); }; ring(0.01, 440, 0.9, -1); ring(0.19, 554.37, 0.9, 1); ring(0.46, 440, 0.6, -1); ring(0.46, 659.25, 0.6, 1); }], // 雙生：左邊一聲、右邊一聲，最後合在一起
@@ -4698,7 +4695,8 @@ function isEffectActive(effectName) {
             wood: [2, 0.095, (tone, sing) => { sing(0, 0.9, u => 146.8 + 3 * u, 0.8, { rise: 0.35, over: [1, 0.55, 0.3, 0.14, 0.06], pan: -0.4 }); sing(0.55, 1.35, () => 220, 0.9, { rise: 0.3, over: [1, 0.5, 0.26, 0.11, 0.04], pan: 0.35, vib: 0.004 }); }], // 白鹿：遠遠的一聲號角，往上接一個音
             ice: [1.5, 0.1, (tone, sing) => [[0, 0.2, 0.55], [0.34, 0.24, 0.7], [0.62, 0.62, 1]].forEach(([at, len, power]) => sing(at, len, u => 318 - 26 * u, power, { rise: 0.28, over: [1, 0.1, 0.05], air: 0.05, pan: 0.2 }))] // 雪鴞：呼、呼、呼——
         };
-        function playVoice(id, gap = 5) { if (canPlaySfx('voice-' + id, gap)) { const [long, level, fill] = VOICES[id]; playLayer(voiceBuffer(audioCtx, long, fill), level); } }
+        function voiceNow(id) { const [long, level, fill] = VOICES[id]; playLayer(voiceBuffer(audioCtx, long, fill), level); }
+        function playVoice(id, gap = 5) { if (canPlaySfx('voice-' + id, gap)) { if (BURNS[id]) playBurn(id, id === 'violet' ? 3.7 : 4.6); else voiceNow(id); } }
         // 換分鐘時的翻頁聲
         const FLIPS = {
             paper: () => { whoosh(1500, 500, 0.12, 0.09); ping(170, 0.09, 0.05, 0.05); },
@@ -5391,12 +5389,16 @@ function isEffectActive(effectName) {
             const today = petDay(); if (id === 'scarab') petShown.pet.ball(petLevel(id) < 2 || today.scarab1 ? 0.8 : 0.8 + 0.8 * Math.min(1, (rewardState().focus[rewardDay()] || 0) / 7200)); petShown.pet.sleep(!onLine && (isPaused || isPeeking())); // 截止線相反：專注時全黑，休息時才醒著出現
         }
         function closeBag() { if (petBox) petBox.remove(); petBox = null; }
+        const ITEM_RANK = ['星鯨', '綠色', '星座', '火流星', '人造衛星', '晨金螢火蟲', '超長', '超亮', '星藍螢火蟲', '螢火蟲'], ITEM_VOICED = ['綠色', '星座', '火流星', '人造衛星', '晨金螢火蟲', '超長', '超亮']; // 由稀有到常見；第二排是有自己音效的
+        // 播一樣東西的音效，但不算進「幾分鐘最多一次」，天上真的流星飛過時照樣會響
+        async function playItemSfx(type) { const last = { meteor: 0, fire: 0, green: 0, gold: 0, drip: 0, stone: 0, ...sfxLastPlayed }; await previewSfx(type); Object.assign(sfxLastPlayed, last); }
+        function playBest(bag) { const best = ITEM_RANK.find(type => bag.some(([t]) => t === type)); if (!ITEM_VOICED.includes(best)) return false; playItemSfx(best); return true; }
         function openBag() {
             if (!petShown || petBox) return; ensureAudio(); const id = myPet(), bag = petBag(); if (!petShown.pet.el.classList.contains('asleep')) petShown.pet.happy();
             if (!bag.length) { showTextToast(`${PETS[id].name} ${petLevel(id)} 級，還沒撿到東西`, 2200); return; }
             petBox = document.createElement('div'); petBox.id = 'pet-bag'; petBox.innerHTML = `<div><b>${PETS[id].name}撿到</b><p>${bag.map(([type, n]) => `<span>${iconOf(type)} ×${n}<small>${REWARD_NAMES[type] || type}</small></span>`).join('')}</p>${rewardState().petNote ? `<i>${rewardState().petNote}</i>` : ''}<em>點一下收下</em></div>`; document.body.appendChild(petBox);
             const card = petBox.firstChild, at = petShown.pet.el.querySelector('svg').getBoundingClientRect(), w = card.offsetWidth, h = card.offsetHeight, up = at.top - h - 12; card.style.left = Math.max(8, Math.min(innerWidth - w - 8, at.left + at.width / 2 - w / 2)) + 'px'; card.style.top = (up > 80 ? up : at.bottom + 12) + 'px';
-            card.animate([{ opacity: 0, transform: 'scale(.7) translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.2,.9,.3,1.2)' }); if (canPlaySfx('pet-open', 0.2)) { ping(587.33, 0, 0.5, 0.024); ping(880, 0.07, 0.6, 0.018); }
+            card.animate([{ opacity: 0, transform: 'scale(.7) translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.2,.9,.3,1.2)' }); if (!playBest(bag) && canPlaySfx('pet-open', 0.2)) { ping(587.33, 0, 0.5, 0.024); ping(880, 0.07, 0.6, 0.018); }
             for (const type of ['pointerdown', 'pointerup', 'mousedown', 'mouseup', 'touchstart', 'touchend', 'contextmenu']) petBox.addEventListener(type, (e) => e.stopPropagation(), { passive: true });
             petBox.addEventListener('click', (e) => { e.stopPropagation(); if (!petBox) return; const got = collectBag(); closeBag(); if (got) showTextToast(`收下 ${got}`, 2200); });
         }
@@ -5582,7 +5584,7 @@ function isEffectActive(effectName) {
             else if (action === 'purse') { purseOpen = !purseOpen; purseItem = ''; renderRewards(); }
             else if (action === 'item') { purseItem = purseItem === id ? '' : id; renderRewards(); }
             else if (action === 'pet-hide') { setWear('petHide', wear.petHide ? '' : 1); syncPet(); renderRewards(); }
-            else if (action === 'pet-bag') { const got = collectBag(); if (got) showTextToast(`收下 ${got}`, 2200); }
+            else if (action === 'pet-bag') { playBest(petBag()); const got = collectBag(); if (got) showTextToast(`收下 ${got}`, 2200); }
             else if (action === 'flame') { state.flame = +id; saveRewards(); renderRewards(); showStreak(); }
             else if (action === 'clue') { const h = HIDDEN.find(x => x.id === id); if (hiddenState().count[id]) h.show(); showTextToast(hiddenState().count[id] ? `${h.name}：${h.clue}` : `線索：${h.clue}`, 5000); }
             else if (action === 'fest') replayFestival(id);
@@ -6130,7 +6132,7 @@ function isEffectActive(effectName) {
             if (!isSfxOn || !ensureAudio()) return; const awake = () => audioCtx.state === 'running' ? 0 : Promise.race([audioCtx.resume().catch(() => {}), new Promise(done => setTimeout(done, 700))]);
             await awake(); if (audioCtx.state !== 'running' && !isNoiseOn) { audioCtx.close().catch(() => {}); audioCtx = sfxBus = null; speakerOn = 0; ensureAudio(); await awake(); } // 被系統停住叫不醒，就換一個新的
             ['meteor', 'fire', 'green', 'gold', 'drip', 'stone'].forEach(k => { sfxLastPlayed[k] = 0; });
-            if (type === '晨金螢火蟲') playGoldDustSfx(); else if (type === '滴水') showTestDrip(); else if (type === '石門') playStone(stonePlan(true)); else playMeteorSfx(type);
+            if (type === '晨金螢火蟲') playGoldDustSfx(); else if (type === '滴水') showTestDrip(); else if (type === '石門') playStone(stonePlan(true)); else if (type === '星座') playVoice('weave', 0); else if (type === '人造衛星') playVoice('beacon', 0); else playMeteorSfx(type);
         }
 
         // 音效都直接輸出、不加回音，一次就是短短一聲
@@ -6180,23 +6182,50 @@ function isEffectActive(effectName) {
             gain.gain.setValueAtTime(0.0001, t); gain.gain.exponentialRampToValueAtTime(level, t + time * 0.3); gain.gain.exponentialRampToValueAtTime(0.0001, t + time);
             src.connect(band).connect(gain).connect(out); src.start(t, Math.random() * 0.5); src.stop(t + time + 0.05);
         }
-        function playMeteorSfx(type) {
+        // 燒著飛的流星：咻、火身、爆裂聲從頭連到尾，越後面越疏越小聲，中間不會再起一次。low、high 是爆裂聲的明暗
+        const BURNS = {
+            fire: { from: 1100, to: 380, bed: 520, low: 500, high: 1800, level: 0.2 },
+            green: { from: 1000, to: 340, bed: 440, low: 420, high: 1300, level: 0.16 },
+            violet: { from: 760, to: 240, bed: 300, low: 240, high: 800, level: 0.24 },
+            rainbow: { from: 1500, to: 520, bed: 700, low: 700, high: 2300, level: 0.13 }
+        };
+        // 一聲爆裂
+        function pop(at, freq, level, out, { fall = 0.025, pan = 0, q = 0.8 } = {}) {
+            const ctx = out.context, t = ctx.currentTime + 0.03 + at, src = ctx.createBufferSource(), band = ctx.createBiquadFilter(), gain = ctx.createGain(), side = ctx.createStereoPanner();
+            src.buffer = sfxNoise; band.type = 'bandpass'; band.frequency.value = freq; band.Q.value = q; side.pan.value = pan; gain.gain.setValueAtTime(level, t); gain.gain.exponentialRampToValueAtTime(0.0001, t + fall);
+            src.connect(band).connect(gain).connect(side).connect(out); src.start(t, Math.random() * 0.9); src.stop(t + fall + 0.01);
+        }
+        function burnMeteor(kind, time, out) {
+            const b = BURNS[kind], ctx = out.context, t = ctx.currentTime + 0.03, src = ctx.createBufferSource(), low = ctx.createBiquadFilter(), gain = ctx.createGain();
+            whoosh(b.from, b.to, 0.5, 0.17, out);
+            src.buffer = sfxNoise; src.loop = true; low.type = 'lowpass'; low.frequency.setValueAtTime(b.bed, t); low.frequency.exponentialRampToValueAtTime(b.bed * 0.5, t + time);
+            gain.gain.setValueAtTime(0.0001, t); gain.gain.linearRampToValueAtTime(0.06, t + 0.2); gain.gain.exponentialRampToValueAtTime(0.012, t + time * 0.7); gain.gain.linearRampToValueAtTime(0, t + time);
+            src.connect(low).connect(gain).connect(out); src.start(t, Math.random() * 0.5); src.stop(t + time);
+            const count = Math.round(12 + time * 4.5);
+            for (let i = 0; i < count; i++) { const u = Math.pow((i + Math.random()) / count, 2.1); pop(0.1 + u * (time - 0.2), between(b.low, b.high), b.level * between(0.4, 1) * (1 - u * 0.75), out, { pan: kind === 'rainbow' ? u * 1.6 - 0.8 : between(-0.3, 0.3) }); }
+            if (kind === 'green') { // 三、四塊厚銅在火裡沉沉地響一下，隔得很開
+                const hits = time > 3 ? 4 : 3, gap = (time - 1.1) / (hits - 0.5); for (let i = 0; i < hits; i++) { const at = 0.6 + i * gap + between(-0.08, 0.08), f = [138, 116, 146, 110][i] * between(0.98, 1.02); [[1, 0.6, 0.028], [2.76, 0.32, 0.01], [5.4, 0.14, 0.004]].forEach(([k, fall, v]) => ping(f * k, at, fall, v * (1 - i * 0.14), out)); pop(at, 260, 0.1 * (1 - i * 0.14), out, { fall: 0.05 }); }
+            }
+            if (kind === 'violet') [-0.8, 0, 0.8].forEach((pan, i) => { // 裂成三顆：左中右各爆一下，各自帶著火星散開
+                const at = 2.2 + i * 0.13; pop(at, 520 - i * 70, 0.3, out, { fall: 0.09, pan }); for (let k = 0; k < 6; k++) pop(at + 0.06 + 0.9 * ((k + Math.random()) / 6) ** 1.5, between(320, 1000), 0.13 * (1 - k / 8), out, { pan });
+            });
+            if (kind === 'rainbow') [620, 900, 1300, 1700, 1150, 760].forEach((freq, i) => { // 六個顏色像一座橋，從左到右各散開一小把火星
+                const at = 0.45 + i * (time - 1.4) / 6; for (let k = 0; k < 5; k++) pop(at + k * between(0.025, 0.05), freq * between(0.95, 1.05), 0.3 * (1 - k * 0.17) * (1 - i * 0.07), out, { fall: 0.045, q: 5, pan: -0.9 + i * 0.36 });
+            });
+        }
+        // 超亮：小小的咻，亮起來時悶悶地爆一下，散開幾點越來越淡的火星
+        function flashMeteor() { whoosh(3000, 1100, 0.32, 0.07); pop(0.27, 900, 0.3, sfxBus, { fall: 0.06 }); for (let k = 0; k < 6; k++) pop(0.33 + 0.55 * ((k + Math.random()) / 6) ** 1.4, between(1800, 3200), 0.1 * (1 - k / 7), sfxBus, { fall: 0.03, q: 3, pan: between(-0.7, 0.7) }); }
+        // 先算好整段再播，手機才不會斷
+        function playBurn(kind, time) {
+            const long = Math.max(1.2, time); playSteady(async (rate) => { const Offline = window.OfflineAudioContext || window.webkitOfflineAudioContext, ctx = new Offline(2, Math.round(rate * (long + 0.7)), rate); burnMeteor(kind, long, ctx.destination); const out = await ctx.startRendering(); return [out.getChannelData(0), out.getChannelData(1)]; });
+        }
+        function playMeteorSfx(type, time = 2.6) {
             // 特殊流星一小時可能超過 60 顆，所以整體最多約 2 分鐘響一次；火流星與綠色流星各自計算
             if (type === '綠色' ? !canPlaySfx('green', 20) : type === '火流星' ? !canPlaySfx('fire', 60) : !canPlaySfx('meteor', 120)) return;
-            if (type === '火流星') playSteady(async (rate) => { const Offline = window.OfflineAudioContext || window.webkitOfflineAudioContext, ctx = new Offline(1, Math.round(rate * 1.1), rate); whoosh(1100, 380, 0.5, 0.17, ctx.destination); crackle(0.12, 0.75, 0.2, ctx.destination); return [(await ctx.startRendering()).getChannelData(0)]; }); // 咻 + 一點燃燒聲
+            if (type === '火流星') playBurn('fire', time * 0.9);
+            else if (type === '綠色') playBurn('green', time * 0.9);
             else if (type === '超長') whoosh(2600, 700, 0.5, 0.13);
-            else whoosh(3000, 1100, 0.32, 0.12);
-        }
-        // 燃燒聲：零星、越來越疏的細小爆裂
-        function crackle(delay, time, level, out) {
-            const ctx = out.context;
-            for (let i = 0; i < 14; i++) {
-                const at = Math.pow(Math.random(), 1.6) * time, t = ctx.currentTime + 0.03 + delay + at;
-                const src = ctx.createBufferSource(), low = ctx.createBiquadFilter(), gain = ctx.createGain();
-                src.buffer = sfxNoise; low.type = 'bandpass'; low.frequency.value = 500 + Math.random() * 1300; low.Q.value = 0.8;
-                gain.gain.setValueAtTime(level * (0.4 + Math.random() * 0.6) * (1 - at / time * 0.7), t); gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.025);
-                src.connect(low).connect(gain).connect(out); src.start(t, Math.random() * 0.9); src.stop(t + 0.03);
-            }
+            else flashMeteor();
         }
         function playStageSfx() { if (canPlaySfx('stage', 5)) ping(523, 0, 0.7, 0.022); }
         function playRewardSfx() { if (canPlaySfx('reward', 5)) ping(659, 0, 0.9, 0.028); }
@@ -6389,8 +6418,10 @@ function isEffectActive(effectName) {
             });
             let top = 0; for (let i = 0; i < n; i++) top = Math.max(top, Math.abs(d[i])); const fade = rate * 0.12; for (let i = 0; i < n; i++) d[i] *= Math.min(1, (n - i) / fade) / top; return out;
         }
-        function playStone(plan) {
-            if (!canPlaySfx('stone', 5)) return; const src = audioCtx.createBufferSource(), gain = audioCtx.createGain(); src.buffer = stoneBuffer(audioCtx, plan); gain.gain.value = plan.knocks.length > 1 ? 0.24 : 0.13; src.connect(gain).connect(sfxBus); src.start();
+        async function playStone(plan) {
+            if (!isSfxOn || document.hidden || !ensureAudio()) return; const began = performance.now();
+            if (audioCtx.state !== 'running') { await Promise.race([audioCtx.resume().catch(() => {}), new Promise(done => setTimeout(done, 700))]); if (audioCtx.state !== 'running') return; }
+            const late = (performance.now() - began) / 1000; if (!canPlaySfx('stone', 0.2)) return; const src = audioCtx.createBufferSource(), gain = audioCtx.createGain(); src.buffer = stoneBuffer(audioCtx, plan); gain.gain.value = plan.knocks.length > 1 ? 0.24 : 0.13; src.connect(gain).connect(sfxBus); src.start(0, late);
         }
         function dripVoice(kind, out, ctx, at) {
             const tune = 0.85 + Math.random() * 0.32, loud = 0.35 + Math.random() * 0.65;
@@ -6545,12 +6576,9 @@ function isEffectActive(effectName) {
                     let nextCycleDiff = SECONDS_PER_CYCLE - (timerSeconds % SECONDS_PER_CYCLE);
                     let nextStoryIndex = currentCycle === 0 ? 0 : currentCycle - 1; let nextStoryName = nextStoryIndex < storyLines.length ? storyLines[nextStoryIndex].name : '巔峰狀態';
                     let milestones = [ { name: nextStoryName, diff: nextCycleDiff } ];
-                    if (timerSeconds < THRESHOLD_FIREFLIES) milestones.push({ name: '流螢模式', diff: THRESHOLD_FIREFLIES - timerSeconds });
-                    else if (timerSeconds < THRESHOLD_STARS) milestones.push({ name: '星空模式', diff: THRESHOLD_STARS - timerSeconds });
-                    else if (timerSeconds < THRESHOLD_SHOOTING) milestones.push({ name: '流星模式', diff: THRESHOLD_SHOOTING - timerSeconds });
-                    milestones.push({ name: '星鯨現身', diff: (UNLOCK_CUSTOM_THRESHOLD + 1) - totalDailySecondsGlobal });
+                    const next = nextStage(totalDailySecondsGlobal); if (next) milestones.push({ name: next[1], diff: next[0] - totalDailySecondsGlobal, stage: true });
                     milestones.sort((a, b) => a.diff - b.diff); const closest = milestones[0]; const diffInMinutes = Math.max(1, Math.ceil(closest.diff / 60));
-                    showTextToast(`暫停中，約 ${diffInMinutes} 分鐘後進入 ${closest.name} `, 4500);
+                    showTextToast(`暫停中，再 ${diffInMinutes} 分鐘${closest.stage ? '' : '進入 '}${closest.name}`, 4500);
                 }
                 updateBacklightAndNorthStar(currentCycle, isTimerMode, true); updateUniverseBackground(); saveSubjects(); if (isPeeking()) { loadEngine(viewMode, false); renderTime(); syncModeUI(); } else if (isTimerMode) spawnBubbles(); renderDrawer(); 
             } else {
