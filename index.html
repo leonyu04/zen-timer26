@@ -796,6 +796,7 @@
     .task-list i { flex: none; width: 20px; font-style: normal; font-size: 16px; text-align: center; } .task-list span { flex: 1; min-width: 0; } .task-list small { display: block; margin-top: 2px; font-size: 10.5px; color: #777; } .task-list b { flex: none; font-weight: 400; font-size: 12px; color: #d9c3a0; }
     .task-dots { display: flex !important; gap: 5px; margin-top: 5px !important; } .task-dots u { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,0.12); } .task-dots u.on { background: #d9c3a0; }
     #task-box { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; margin: 4px 0 12px; } #task-box[hidden] { display: none; } #task-box button { flex: 1; max-width: 118px; min-width: 0; padding: 8px 4px 7px; border: 1px solid rgba(217,195,160,0.28); border-radius: 12px; background: rgba(217,195,160,0.06); color: #d9c3a0; font: inherit; font-size: 11.5px; cursor: pointer; } #task-box button .chest { width: 58px; margin: 0 auto 5px; animation: chestNudge 4.5s ease-in-out infinite; transform-origin: 50% 90%; } #task-next .chest, #task-week .chest { width: 30px; margin-left: -5px; } .task-list b small { text-align: right; } #task-box button { flex: 1 1 74px !important; } #task-box [data-weekly] { border-color: rgba(110,178,255,0.55); background: radial-gradient(circle at 50% 38%, rgba(110,178,255,0.22), transparent 70%); }
+    .ach-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 4px; align-items: start; margin: 12px 0 6px; } .ach-grid button { min-width: 0; padding: 0; border: 0; background: none; color: #6f6a62; font: inherit; font-size: 11px; } .ach-grid svg { display: block; width: min(62px, 92%); margin: 0 auto 3px; } .ach-grid .won { color: #e4d6bd; cursor: pointer; } .ach-grid small { display: block; font-size: 10.5px; color: #a8977c; }
     @keyframes chestNudge { 0%, 82%, 100% { transform: none; } 86% { transform: rotate(-5deg); } 90% { transform: rotate(5deg); } 94% { transform: rotate(-3deg); } }
     .chest { display: block; width: 100%; height: auto; overflow: visible; } .chest .c-back, .chest .c-in { opacity: 0; } .chest .c-back, .chest .c-lid { transform-box: fill-box; transform-origin: 50% 100%; } .chest .c-in, .chest .c-lock { transform-box: fill-box; transform-origin: 50% 50%; }
     #chest-show { position: fixed; inset: 0; z-index: 1250; display: flex; flex-direction: column; align-items: center; justify-content: center; background: radial-gradient(circle at 50% 46%, rgba(20,18,16,0.985), rgba(4,4,6,0.99) 70%); font-family: 'Noto Serif JP', serif; cursor: pointer; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
@@ -1154,6 +1155,7 @@
                         <li><strong>獎勵：</strong>左側欄的「獎勵」用專注時收集到的螢火蟲、流星與星座來換，分成三頁：「領取」放寶箱、連勝獎勵和目標，「商店」換場景、寵物和時鐘小物，「收藏」選要帶哪隻寵物，也放火焰和圖鑑。左右滑也能換頁。不知道換什麼，照「我的建議」換就好，它會跟著你的收藏變。點一樣想要的就設成目標，「領取」只顯示它還差什麼，集滿會提醒。每種收集品可以換什麼，展開「全部收集品」再點一下就看得到。</li>
                         <li><strong>排行榜：</strong>左側欄的「排行榜」要自己按加入才會出現在上面。名字下面的「常在晚上出沒」是最近兩週專注最久的時段。名次看本週累積，下面的小字是今天的時數。朋友的 App 還沒更新時沒有本週資料，會先用今天的時數排，也會標出來。星期一早上 6 點重新開始並結算上週，前三名會得到一個小木箱：上週要有兩個人以上讀書，自己要有 3 天各讀滿 30 分鐘，那一週內打開 App 就會送到「獎勵」的「領取」。光直接從藍色開始，點 3 下拼升級，第 4 下打開，名次越前面開出越多樣，不過每一樣比叢林寶箱少。第 1 名另外送一份目標還缺的東西。暱稱、是否顯示正在做的事、退出都在自己那一列調整。</li>
                         <li><strong>隱藏圖鑑：</strong>有 8 種隱藏款只在專注計時中出現，在「獎勵」的「收藏」看線索。第一次遇見會送寶箱，越稀有送得越好；之後每再遇見 1～3 次又送一個，點圖鑑看還差幾次。寶箱在「領取」打開。</li>
+                        <li><strong>成就：</strong>在「獎勵」的「收藏」最下面。獎牌只寫名稱，達成了才看得到條件，並送一個寶箱；同一個成就之後每 10 次再送一個。流星的成就要畫面開著才算，專注時不會跳通知，停下來才說。</li>
                         <li><strong>寵物：</strong>先換到主題，選著它讀書遇見住在那裡的寵物，遇見 5 次換牠的翻頁聲，牠就會跟著你。在「商店」的寵物點一隻，看得到牠會什麼、撿的東西能幫你換什麼、怎麼得到，也能設成目標；得到後在「收藏」選牠，看每一級的獎勵。每讀 10 分鐘撿一次東西；休息和離線時也會撿，速度只有一半，撿到一定數量就停，等你下次讀書再重新開始，每天也有上限。升級只看讀書的時間。正計時和倒數時牠會在卡片上慢慢走，截止線專注時維持全黑，按成休息牠才會慢慢出現在瓶子下面，看不到的時候也照樣撿東西、升級。頭上有小光點就是撿到東西，點牠再點一下收下。帶著牠讀書會升級，2 級和 4 級各學會一個能力，3 級撿得更多，5 級是永久能力，每隻升級速度不同。想養得快，就先專心帶同一隻。升滿 5 級後，換帶別隻也還有一部分能力。藏起來也照樣有效。</li>
                         <li><strong>節日：</strong>台灣的節日前兩天到當天，讀滿 1 小時會有螢火蟲排成節日圖案，連勝火焰也會應景。</li>
                         <li><strong>連勝：</strong>每天專注滿 1 小時就算 1 天，早上 6 點換日。點左側的天數可重看火焰動畫。獎勵看的是累積達標：總共達標幾天，漏掉不歸零，所以會比連勝多，每 5 天一份。</li>
@@ -1211,7 +1213,7 @@
                     </ul>
                     </div>
                 </details>
-                <div id="app-version">版本 v80・2026/12/25</div>
+                <div id="app-version">版本 2.0.0・2026/12/26</div>
             </div>
         </div>
         <div class="rw-nav" id="rw-nav" hidden><button data-id="get">領取<i hidden></i></button><button data-id="shop">商店<i hidden></i></button><button data-id="mine">收藏<i hidden></i></button></div>
@@ -1428,7 +1430,7 @@
             }
             for (const key in next) if (key.startsWith('zen') && !keepLocal.includes(key)) localStorage.setItem(key, next[key]);
             localStorage.setItem('zenSync', data.timestamp || 0);
-            return true;
+            return !data.auto; // 自動同步換的不算還原，不跳「還原成功」
         })();
 
         var autoAsk = ''; // 自動備份在等什麼：login 要重新登入、conflict 雲端有別台的備份
@@ -1660,7 +1662,7 @@ if (savedTimerMode) {
         function hasNewWork(base, mine) {
             const a = parseKey(base, 'zenRewards', {}), b = parseKey(mine, 'zenRewards', {}); if (Object.keys(b.focus || {}).some(d => (b.focus[d] || 0) > ((a.focus || {})[d] || 0))) return true;
             if (base.zenLastDate === mine.zenLastDate && (+mine.zenLuckValue || 0) !== (+base.zenLuckValue || 0)) return true;
-            return ['items', 'used', 'owned', 'vouchers', 'pass', 'relics', 'fest', 'season', 'hidden', 'petBag'].some(k => !sameValue(a[k] || {}, b[k] || {}));
+            return ['items', 'used', 'owned', 'vouchers', 'pass', 'relics', 'fest', 'season', 'hidden', 'petBag', 'ach'].some(k => !sameValue(a[k] || {}, b[k] || {}));
         }
         // 達標天數：同一天只算一次；兩台各自補算過就用算得比較多的那份
         function mergeMet(a, b) {
@@ -1799,9 +1801,9 @@ if (savedTimerMode) {
         }
 
         // ===== 自動同步 =====
-        // 登入之後就開始。打開、回到畫面時先看雲端有沒有更新的；暫停、結束、離開時把新紀錄傳上去；一直開著就每 5 分鐘看一次，有變動才傳。
+        // 登入之後就開始。打開、回到畫面時先看雲端有沒有更新的；暫停、結束、離開時把新紀錄傳上去；計時中每 5 分鐘、停著時每 30 秒看一次，有變動才傳。連不上就過幾秒再試。
         // 絕不默默蓋掉任何一邊：只有一邊有新紀錄就用那一邊，兩邊都有就合起來，合不起來才停下來問。計時進行中不換資料
-        const AUTO_EVERY = 5 * 60 * 1000, ASK_AGAIN = 30 * 60 * 1000, CLOUD_WAIT = 8000;
+        const AUTO_EVERY = 5 * 60 * 1000, LOOK_EVERY = 30 * 1000, RETRY = [2, 4, 8, 15, 30], ASK_AGAIN = 30 * 60 * 1000, CLOUD_WAIT = 8000;
         let syncBusy = false, syncAgain = '', syncSeen = 0, syncPending = false, autoAskHidden = 0, wasFocusing = false, focusedHere = false;
         function autoBackupOn() { return (fireOn() || lastSync() > 0) && localStorage.getItem('zenAutoBackup') !== 'off'; }
         function backupMark(data, all) { // 只看真正的紀錄和設定；計時到一半的進度、和裝置有關的設定不算，兩台才不會一直互傳。圖鑑累計光開著也會多幾隻，跟著下次一起傳就好（all 時才算進去）
@@ -1819,17 +1821,24 @@ if (savedTimerMode) {
         function canSwap() { return isCalm() && !until && !(focusedHere && (timerSeconds > 0 || overtimeSeconds > 0)) && !/^(INPUT|TEXTAREA)$/.test((document.activeElement || {}).tagName); }
         function rememberSync(stamp, storage) { localStorage.removeItem('zenSyncSent'); localStorage.setItem('zenSyncBase', JSON.stringify(storage)); localStorage.setItem('zenAutoMark', backupMark({ storage })); markSync(stamp); }
         const within = (job) => Promise.race([job, new Promise((ok, no) => setTimeout(() => no(new Error('timeout')), CLOUD_WAIT))]);
+        // 手剛碰過畫面就先別換，才不會按完重置畫面突然閃一下
+        let touchedAt = 0; for (const type of ['pointerdown', 'keydown']) window.addEventListener(type, () => { touchedAt = Date.now(); }, { capture: true, passive: true });
+        const isIdle = () => Date.now() - touchedAt > 10000;
+        // 手機在背景時連線會停在一半：回來時或等太久就放棄那一次，重新連
+        let syncStop = null, syncBegan = 0, syncTries = 0, syncRetry = 0;
+        function beginSync() { const stop = syncStop = new AbortController(); syncBusy = true; syncBegan = Date.now(); clearTimeout(syncRetry); setTimeout(() => stop.abort(), 20000); }
+        function retrySync(err) { if (err.moved || err.status && err.status < 500 || document.hidden || syncTries >= RETRY.length) return; clearTimeout(syncRetry); syncRetry = setTimeout(() => syncNow('back'), RETRY[syncTries++] * 1000); }
         async function syncNow(why) {
             if (!autoBackupOn() || autoAsk === 'conflict') return; if (syncBusy) { syncAgain = why; return; }
             const tapped = why === 'tap', leaving = why === 'leave'; if (!leaving) rollDayIfNeeded(); let data = packBackup();
             const changed = backupMark(data) !== localStorage.getItem('zenAutoMark'); if ((leaving || why === 'pause') && !changed && !syncPending) return;
             const fire = fireOn(); if (fire && (leaving || why === 'pause') && !syncPending && lastSync() && boardToken && Date.now() < boardToken.until + 240000 && !localStorage.getItem('zenSyncSent')) { // 正要離開：不先看雲端，直接送。別台要是先存過，規則會擋下來，下次打開再合
-                syncBusy = true; try { await sendBackup(boardToken.id, data); } catch (err) { console.error(err); if (err.moved && !leaving) syncAgain = 'auto'; } syncBusy = false; showSyncNote(); if (syncAgain) { const next = syncAgain; syncAgain = ''; syncNow(next); } return;
+                beginSync(); try { await sendBackup(boardToken.id, data); } catch (err) { console.error(err); if (err.moved && !leaving) syncAgain = 'auto'; retrySync(err); } syncBusy = false; showSyncNote(); if (syncAgain) { const next = syncAgain; syncAgain = ''; syncNow(next); } return;
             }
             if (fire ? !boardAuth : !localStorage.getItem('zenCloudOld') || !cloudPass || cloudPass.until < Date.now()) { autoAsk = 'login'; showSyncNote(); showCloudAsk(); return; }
-            syncBusy = true;
+            beginSync();
             try {
-                const pass = fire ? await within(boardLogin()) : cloudPass.token, cloud = await within(fire ? fireGet(pass, lastSync()) : downloadFileFromDrive(pass)); syncSeen = Date.now(); autoAsk = ''; hideCloudAsk(); syncPending = false; data = packBackup();
+                const pass = fire ? await within(boardLogin()) : cloudPass.token, cloud = await within(fire ? fireGet(pass, lastSync()) : downloadFileFromDrive(pass)); syncSeen = Date.now(); syncTries = 0; autoAsk = ''; hideCloudAsk(); syncPending = false; data = packBackup();
                 if (fire) fireRecover(cloud); else if (cloud && cloud.timestamp !== lastSync()) { let sent = null; try { sent = JSON.parse(localStorage.getItem('zenSyncSent')); } catch (e) {} if (sent && sent.timestamp === cloud.timestamp) rememberSync(sent.timestamp, sent.storage); } // 上次傳到一半被關掉，但其實傳成功了
                 if (!cloud || cloud.timestamp === lastSync()) {
                     if (backupMark(data) !== localStorage.getItem('zenAutoMark')) await sendBackup(pass, data); else if (cloud && cloud.storage && !localStorage.getItem('zenSyncBase')) localStorage.setItem('zenSyncBase', JSON.stringify(cloud.storage));
@@ -1839,23 +1848,23 @@ if (savedTimerMode) {
                     const plan = mergeStorage(base, data.storage, cloud.storage);
                     if (!plan) { if (!isPaused) syncPending = true; else autoAsk = 'conflict'; }
                     else if (backupMark(plan, true) === backupMark(data, true)) { rememberSync(cloud.timestamp, cloud.storage); if (backupMark(data) !== backupMark(cloud)) await sendBackup(pass, data); }
-                    else if (canSwap()) {
-                        rememberSync(cloud.timestamp, cloud.storage); localStorage.setItem('zenRestore', JSON.stringify({ version: 2, timestamp: cloud.timestamp, storage: plan.storage }));
-                        sessionStorage.setItem('zenSyncTold', plan.work ? '☁️ 兩台的紀錄合在一起了' : '☁️ 已換成最新的進度'); location.reload(); return;
+                    else if (canSwap() && (why !== 'auto' && why !== 'pause' || isIdle())) {
+                        rememberSync(cloud.timestamp, cloud.storage); localStorage.setItem('zenRestore', JSON.stringify({ version: 2, auto: true, timestamp: cloud.timestamp, storage: plan.storage }));
+                        if (why !== 'auto' && why !== 'pause') sessionStorage.setItem('zenSyncTold', '☁️ 已同步最新紀錄'); location.reload(); return; // 自己在背後換的就安靜地換
                     } else { syncPending = true; if (fire && plan.work) await fireSend(pass, { version: 2, storage: plan.storage, summary: data.summary }, cloud.timestamp, data.storage); } // 正在忙：等計時結束、面板關上再換；這台的新紀錄先存上去
                 }
-            } catch (err) { console.error(err); if (fire) { if (!boardAuth) autoAsk = 'login'; else if (err.moved) syncAgain = syncAgain || 'auto'; else if (tapped) showTextToast(err.status === 401 ? '資料庫不讓備份寫入，請確認規則已經貼上並發布' : '連不上雲端，先用這台的資料', 4000); } else if (err.status === 401 || err.status === 403) { setPass(null); autoAsk = 'login'; } else if (tapped) showTextToast('連不上雲端，先用這台的資料', 3000); } // 沒網路就用這台的，下次再試
+            } catch (err) { console.error(err); if (fire) { if (boardAuth) retrySync(err); if (!boardAuth) autoAsk = 'login'; else if (err.moved) syncAgain = syncAgain || 'auto'; else if (tapped) showTextToast(err.status === 401 ? '資料庫不讓備份寫入，請確認規則已經貼上並發布' : '連不上雲端，先用這台的資料', 4000); } else if (err.status === 401 || err.status === 403) { setPass(null); autoAsk = 'login'; } else if (tapped) showTextToast('連不上雲端，先用這台的資料', 3000); } // 沒網路就用這台的，下次再試
             syncBusy = false; showSyncNote(); showCloudAsk(); if (syncAgain) { const next = syncAgain; syncAgain = ''; syncNow(next); }
         }
         setInterval(() => {
             if (!isPaused) wasFocusing = focusedHere = true; else if (wasFocusing) { wasFocusing = false; syncNow('pause'); }
-            if (syncPending && canSwap() && Date.now() - syncSeen > 15000 || Date.now() - Math.max(syncSeen, syncOpened) > AUTO_EVERY && (!document.hidden || !isPaused)) { syncOpened = Date.now(); syncNow('auto'); }
+            if (syncPending && canSwap() && isIdle() && Date.now() - syncSeen > 15000 || Date.now() - Math.max(syncSeen, syncOpened) > (fireOn() && isPaused ? LOOK_EVERY : AUTO_EVERY) && (!document.hidden || !isPaused)) { syncOpened = Date.now(); syncNow('auto'); }
             showCloudAsk();
         }, 5000);
         let syncOpened = Date.now();
-        setTimeout(() => { const told = sessionStorage.getItem('zenSyncTold'); if (told) { sessionStorage.removeItem('zenSyncTold'); showTextToast(told, 3500); } syncNow('open'); }, 0);
-        document.addEventListener('visibilitychange', () => { if (document.hidden) syncNow('leave'); else if (Date.now() - syncSeen > (fireOn() ? 3000 : 60000)) syncNow('back'); });
-        window.addEventListener('online', () => syncNow('back'));
+        setTimeout(() => { const told = sessionStorage.getItem('zenSyncTold'); if (told) { sessionStorage.removeItem('zenSyncTold'); showTextToast(told, 2000); } syncNow('open'); }, 0);
+        document.addEventListener('visibilitychange', () => { if (document.hidden) { syncNow('leave'); return; } syncTries = 0; if (syncBusy && Date.now() - syncBegan > 3000) { syncAgain = 'back'; syncStop.abort(); } else if (Date.now() - syncSeen > (fireOn() ? 3000 : 60000)) syncNow('back'); });
+        window.addEventListener('online', () => { syncTries = 0; syncNow('back'); });
 
         // 上傳檔案至 Google 雲端硬碟
         async function uploadFileToDrive(accessToken, file) {
@@ -3025,7 +3034,7 @@ function isEffectActive(effectName) {
         // 倒數歸零：輕輕一聲提示，然後繼續記超時，背景聲音不中斷
         function finishCountdown() {
             overtimeSeconds = 0; localStorage.setItem('zenOvertime', 0);
-            if (!roundBroken && countdownTotal >= 3600) rollEvent('round');
+            if (!roundBroken && countdownTotal >= 3600) rollEvent('round'); if (!roundBroken && countdownTotal >= 6000) winAch('steady');
             if (viewMode !== 'countdown') setMode('countdown'); // 正在看別頁的話，切回來顯示結果
             playChime();
             if (navigator.vibrate) navigator.vibrate(200);
@@ -3506,7 +3515,7 @@ function isEffectActive(effectName) {
         }
         function presentHidden(h, note, heard) { // heard：在背景已經響過了
             if (document.hidden) { playVoice(h.id); missedHidden.push([h, note]); return; }
-            h.show(); showTextToast(`❔ 隱藏款出現：${h.name}！${note ? '\n' + note : ''}`, 5000);
+            h.show(); if (h.id === 'violet') seeSky('violet', 4000); showTextToast(`❔ 隱藏款出現：${h.name}！${note ? '\n' + note : ''}`, 5000);
             if (!heard) playVoice(h.id);
             if (callBuddy(h.id)) setTimeout(() => { if (document.hidden) return; h.show(); hiddenState().count[h.id]++; const more = boxNote(hiddenBoxes(h)); saveRewards(); if (more) { renderTasks(); renderRewards(); tellGifts([more], 5200); } }, between(900, 1800));
         }
@@ -5081,12 +5090,58 @@ function isEffectActive(effectName) {
             return function () {
                 const before = { ...meteorCollection }; spawn(); if (trialNow()) justLook(before);
                 let changed = false; if (!isPaused && !document.hidden)
-                for (const type in meteorCollection) { const n = meteorCollection[type] - (before[type] || 0); if (n > 0 && type !== '星鯨') { earnItem(type, n); changed = true; if (layer) pairUp(layer, type); } }
+                for (const type in meteorCollection) { const n = meteorCollection[type] - (before[type] || 0); if (n > 0 && type !== '星鯨') { earnItem(type, n); if (layer === 'shooting-stars-layer') { const move = document.getElementById(layer).lastElementChild?.getAnimations()[0]; seeSky(type, move ? move.effect.getTiming().duration : 2000); } changed = true; if (layer) pairUp(layer, type); } }
                 if (then) then(); if (changed) saveRewards();
             };
         }
                 spawnMeteorInstance = countSpawn(spawnMeteorInstance, null, 'shooting-stars-layer'); spawnFireflyInstance = countSpawn(spawnFireflyInstance, () => { if (themeNow && Math.random() < 0.35) document.getElementById('fireflies-near').append(document.getElementById('fireflies-layer').lastElementChild); }, 'fireflies-layer'); // 有主題時，一部分螢火蟲飛在近景前面
         spawnSatellite = countSpawn(spawnSatellite);
+
+        // ===== 成就獎牌：只寫名稱，達成過才看得到條件。第一次送一個寶箱，之後每 10 次再送一個叢林寶箱；once：只有一次 =====
+        // 次數記在 rewardState().ach；寶箱用「ach-哪一個-第幾個：等級」記，第幾個從次數算出來，兩台裝置不會重複
+        const lines=(g,c,w=7)=>g.map(l=>`<polyline points="${l.join(' ')}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="miter" stroke-linecap="butt"/>`).join('');
+        const F=(x,s=1)=>[[x,14,x+18*s,44,x+12*s,78,x-12*s,78,x-18*s,44,x,14],[x,48,x+6*s,66,x-6*s,66,x,48]],DI=(x,y,s)=>[[x,y-s,x+s,y,x,y+s,x-s,y,x,y-s]];
+        const ACHS = [
+            { id: 'four', name: '四色齊聚', box: 'star', how: '30 秒內出現四種稀有流星', art: [...DI(50,20,14),...DI(80,50,14),...DI(50,80,14),...DI(20,50,14)] },
+            { id: 'fires', name: '雙火同天', box: 'jungle', how: '兩顆火流星同時在天上', art: [...F(30),...F(70)] },
+            { id: 'blend', name: '青焰相逢', box: 'jungle', how: '綠色流星和火流星同時在天上', art: [...F(32),...DI(70,50,20)] },
+            { id: 'violet', name: '紫焰伴星', box: 'star', how: '紫焰流星和一顆稀有流星同時在天上', art: [...F(36),...DI(76,28,14)] },
+            { id: 'greens', name: '雙綠臨門', box: 'star', how: '兩顆綠色流星同時在天上', art: [...DI(32,50,22),...DI(70,50,22)] },
+            { id: 'whale', name: '鯨背流光', box: 'star', how: '星鯨游過時，飛過一顆綠色流星', art: [[6,58,24,40,60,38,84,56,70,74,30,74,6,58],[84,56,97,38],[84,56,97,66],[20,16,60,26]] },
+            { id: 'steady', name: '一氣呵成', box: 'star', how: '倒數 100 分鐘以上，中途一次都沒暫停', art: [[22,10,78,10],[22,90,78,90],[28,10,28,26,50,50,28,74,28,90],[72,10,72,26,50,50,72,74,72,90]] },
+            { id: 'wind', name: '逆風', box: 'star', how: '星鯨寶箱點了 3 下都沒有升級', art: [[8,28,70,28,80,14],[8,50,92,50],[8,72,64,72,76,88]] },
+            { id: 'all', name: '集大成', box: 'whale', once: true, how: '其他八面獎牌全部拿到', art: [0,1,2,3,4,5,6,7].flatMap(i => DI(50 + 34 * Math.sin(i * Math.PI / 4), 50 - 34 * Math.cos(i * Math.PI / 4), 9)).concat(DI(50,50,15)) }
+        ];
+        const ACH_EVERY = 10, achCount = (id) => (rewardState().ach || {})[id] || 0, achWon = () => ACHS.filter(a => achCount(a.id)).length;
+        const quietNotes = []; // 專注時不打擾：先記著，停下來才說
+        function achBox(a) { // 補上該有的寶箱，傳回剛補的
+            const all = chestState(), n = achCount(a.id), due = !n ? 0 : a.once ? 1 : 1 + Math.floor((n - 1) / ACH_EVERY), out = [];
+            for (let i = 1; i <= due; i++) { const key = `ach-${a.id}-${i}:${HID_BOX[i === 1 ? a.box : 'jungle']}`; if (!(key in all)) { all[key] = 0; out.push(i === 1 ? a.box : 'jungle'); } }
+            return out;
+        }
+        function winAch(id) {
+            const a = ACHS.find(x => x.id === id), state = rewardState(), had = achCount(id); if (a.once && had) return;
+            state.ach = { ...state.ach, [id]: had + 1 }; const box = achBox(a)[0]; if (box) quietNotes.push(`🏅 ${had ? `又遇見「${a.name}」` : `拿到獎牌「${a.name}」`}，送你一個${CHESTS[box].name}`);
+            saveRewards(); renderTasks(); renderRewards(); if (id !== 'all' && ACHS.every(x => x.once || achCount(x.id))) winAch('all');
+        }
+        let upNow = [], skySeen = {}; const skyLast = {}; // 現在天上有哪些稀有流星；結伴的分身不算
+        function seeSky(type, long) {
+            if (isPaused || document.hidden || trialNow()) return; const now = performance.now(), up = (t) => upNow.some(x => x.type === t), once = (id, wait = 10000) => { if (now - (skyLast[id] || -1e9) < wait) return; skyLast[id] = now; winAch(id); };
+            upNow = upNow.filter(x => x.end > now); const rare = ['綠色', '火流星', '超長', '超亮'];
+            if (type === '火流星' && up('火流星')) once('fires'); if (type === '綠色' && up('綠色')) once('greens'); if (type === '綠色' && up('火流星') || type === '火流星' && up('綠色')) once('blend');
+            if (type === 'violet' ? upNow.length : up('violet')) once('violet'); if (type === '綠色' && isEffectActive('whale') && document.querySelector('#whale-layer .whale')) once('whale', 80000);
+            upNow.push({ type, end: now + long }); if (rare.includes(type)) { skySeen[type] = now; if (rare.every(t => now - (skySeen[t] ?? -1e9) < 30000)) { skySeen = {}; once('four'); } }
+        }
+        const medal=(g,on)=>{const [a,b,c,l]=on?['#f2d08c','#9c6a2c','#5c3a14','#4b2c0c']:['#3a3027','#231b15','#17110c','#100c08'];return`<svg viewBox="0 0 120 120"><path d="M60 2 79 12 100 20 108 41 118 60 108 79 100 100 79 108 60 118 41 108 20 100 12 79 2 60 12 41 20 20 41 12Z" fill="${c}"/><path d="M60 5 78 14 98 22 105 42 114 59 105 77 98 97 78 104 60 113 42 104 22 97 15 77 6 59 15 42 22 22 42 14Z" fill="${b}"/><circle cx="60" cy="59" r="43" fill="${a}"/><circle cx="60" cy="61" r="40" fill="${b}"/><g transform="translate(35.5 36.5) scale(.51)">${lines(g,on?'#f6dca4':'#3d3229',9)}</g><g transform="translate(34 34.5) scale(.51)">${lines(g,l,9)}</g></svg>`};
+        function achPage() {
+            const list = [...ACHS].sort((a, b) => !!achCount(b.id) - !!achCount(a.id)); // 達成的排上面
+            return `<div class="ach-grid">${list.map(a => { const n = achCount(a.id); return `<button class="${n ? 'won' : ''}" ${n ? `data-rw="ach" data-id="${a.id}"` : 'disabled'}>${medal(a.art, n > 0)}${a.name}${n > 1 ? `<small>×${n}</small>` : ''}</button>`; }).join('')}</div>`;
+        }
+        function tellAch(id) { const a = ACHS.find(x => x.id === id), n = achCount(id); showTextToast(`${a.name}：${a.how}${a.once ? '' : `\n再 ${ACH_EVERY - (n - 1) % ACH_EVERY} 次送一個叢林寶箱`}`, 5000); }
+        let quietAt = 0; setInterval(() => {
+            const free = isPaused && !document.hidden && !isClaimOpen() && !isStreakOpen() && !isChestOpen() && !isTourOpen(); if (!free || !quietNotes.length) { quietAt = 0; return; }
+            if (!quietAt) { quietAt = Date.now(); return; } if (Date.now() - quietAt < 4500) return; quietAt = 0; const notes = quietNotes.splice(0, 2); showTextToast(notes.join('\n'), 5500); // 讓「已暫停」先說完
+        }, 500);
 
         // 專注都在一天的哪個時段：slots[哪一天][時段] = 秒數，留 14 天。跨時段、跨早上 6 點就在整點拆開
         const SLOTS = [['🌅', '清晨', 5], ['☀️', '上午', 8], ['🌤️', '下午', 12], ['🌇', '傍晚', 17], ['🌙', '晚上', 19], ['🌌', '深夜', 23]];
@@ -5328,7 +5383,7 @@ function isEffectActive(effectName) {
         function openChest(kind, weekly) {
             const all = chestState(), key = closedChests(kind, weekly)[0]; if (!key || isChestOpen()) return; const state = rewardState(), { gifts, path } = rollChest(kind, state.chestDry, luckValue, weekly ? 1 : 0), ticket = gifts.some(g => g[0] === '小物券');
             for (const [type, n] of gifts) if (type === '小物券') givePass('small'); else giveItems({ [type]: n });
-            if (kind === 'whale') state.chestDry = ticket ? 0 : (state.chestDry || 0) + 1; all[key] = gifts.map(g => g.slice(0, 2)); const extra = foxGift(); let gone; const redraw = () => { renderTasks(); renderRewards(); checkGoal(); };
+            if (kind === 'whale') state.chestDry = ticket ? 0 : (state.chestDry || 0) + 1; all[key] = gifts.map(g => g.slice(0, 2)); if (kind === 'whale' && !weekly && !path[2]) winAch('wind'); const extra = foxGift(); let gone; const redraw = () => { renderTasks(); renderRewards(); checkGoal(); };
             for (const k in all) if (all[k] && rewardDay() - parseInt(k) > 14) delete all[k]; saveRewards(); // 先收好再演，中途關掉也不會不見
             showChest(kind, chestCards(gifts), path, `可能開出：${CHEST_GIFTS[kind].hint}`, (seen) => { if (gone) gone(); redraw(); if (extra) foxBrings(extra, redraw); else if (!seen) showTextToast(`🎁 寶箱已收下：${gifts.map(([type, n]) => `${REWARD_NAMES[type] || type} ×${n}`).join('、')}`, 3800); }, weekly ? 1 : 0); gone = foxWatches();
         }
@@ -5758,6 +5813,7 @@ function isEffectActive(effectName) {
             else if (action === 'pet-bag') { playBest(petBag()); const got = collectBag(); if (got) showTextToast(`收下 ${got}`, 2200); }
             else if (action === 'flame') { state.flame = +id; saveRewards(); renderRewards(); showStreak(); }
             else if (action === 'clue') { const h = HIDDEN.find(x => x.id === id); if (hiddenState().count[id]) h.show(); showTextToast((hiddenState().count[id] ? `${h.name}：${h.clue}` : `線索：${h.clue}`) + `\n${nextBox(h)}`, 5000); }
+            else if (action === 'ach') tellAch(id);
             else if (action === 'fest') replayFestival(id);
             else if (action === 'season') replaySeason(id);
             else if (action === 'redeem') redeemReward(id);
@@ -5779,7 +5835,7 @@ function isEffectActive(effectName) {
             const needs = (list) => `<div class="rw-needs">${list.map(n => `<div class="rw-need ${n.now >= n.goal ? 'met' : ''}"><span>${n.label}</span><b>${num(n.now)} / ${num(n.goal)}</b><i style="--p:${Math.min(100, n.now / n.goal * 100)}%"></i></div>`).join('')}</div>`;
             const card = (r) => {
                 const block = rewardBlock(r), owned = block === '已擁有', named = r.id === 'name' && owned;
-                return `<div class="rw-item ${block ? '' : 'ready'}" data-group="${esc(r.name)}"><span class="rw-icon">${r.icon}</span><div><div class="rw-name">${esc(named ? `星鯨叫「${state.whaleName}」` : r.name)}${named ? '<button data-rw="rename" title="改名" aria-label="改名">✎</button>' : ''}</div><div class="rw-desc">${r.desc}</div>${r.best && block === '還不夠' ? stepDots(r) : ''}</div><button class="rw-btn" data-rw="${block === '還不夠' && goalable(r) ? 'goal' : 'redeem'}" data-id="${r.id}" ${block && !(block === '還不夠' && goalable(r)) ? 'disabled' : ''}>${block === '還不夠' && goalable(r) ? wear.goal === r.id ? '目標中' : '設成目標' : block || (rewardConfirm === r.id ? '確定？' : r.cost ? '兌換' : '領取')}</button>${owned || r.best ? '' : needs(rewardNeeds(r))}</div>`;
+                return `<div class="rw-item ${block ? '' : 'ready'}" data-group="${esc(r.name)}"><span class="rw-icon">${r.icon}</span><div><div class="rw-name">${esc(named ? `星鯨叫「${state.whaleName}」` : r.name)}${named ? '<button data-rw="rename" title="改名" aria-label="改名">✎</button>' : ''}</div><div class="rw-desc">${r.desc}${owned && r.found ? '。這張一生一次；券還會從星鯨寶箱和累積達標拿到' : ''}</div>${r.best && block === '還不夠' ? stepDots(r) : ''}</div><button class="rw-btn" data-rw="${block === '還不夠' && goalable(r) ? 'goal' : 'redeem'}" data-id="${r.id}" ${block && !(block === '還不夠' && goalable(r)) ? 'disabled' : ''}>${block === '還不夠' && goalable(r) ? wear.goal === r.id ? '目標中' : '設成目標' : owned && r.found ? '領過了' : block || (rewardConfirm === r.id ? '確定？' : r.cost ? '兌換' : '領取')}</button>${owned || r.best ? '' : needs(rewardNeeds(r))}</div>`;
             };
             const stepDots = (r) => { const long = r.every || 5, on = Math.max(0, long - (streakGoal(r) - metDays())); return `<div class="task-dots">${Array.from({ length: long }, (_, i) => `<u class="${i < on ? 'on' : ''}"></u>`).join('')}</div>`; }; // 離下一份還有幾格
             const using = (g, id) => g.slot === 'season' ? localStorage.getItem('zenSeasonPick') === id : g.slot === 'key' || wear[g.slot] === id;
@@ -5820,7 +5876,8 @@ function isEffectActive(effectName) {
                     const flames = ownedFlames(), coming = FLAMES.findIndex((f, i) => !flames.includes(i)), had = streaks.filter(r => rewardBlock(r) === '已擁有');
                     return fold('mine', '寵物', done(Object.keys(PETS), hasPet), petPage) +
                         fold('flame', '連勝火焰', `${flames.length} / ${FLAMES.length}`, () => `<p class="rw-intro"><b class="streak-now">目前連勝 ${getStreak()} 天</b>點一款就換上。</p><div class="flame-row">${FLAMES.map((f, i) => { const has = flames.includes(i); return has || i === coming ? `<button class="${has ? '' : 'no'} ${has && i === (state.flame || 0) ? 'on' : ''}" ${has ? `data-rw="flame" data-id="${i}"` : 'disabled'}>${flameSvg(f, 'mini-flame-' + i)}${has ? f.name : '下一個'}</button>` : ''; }).join('')}</div>` + (had.length ? `<details class="had-list"><summary>已經領到 ${had.length} 份</summary>${had.map(card).join('')}</details>` : '')) +
-                        fold('dex', '圖鑑', '隱藏款、節日、四季', () => label('隱藏款', `${hiddenFound()} / ${HIDDEN.length}`) + '<p class="rw-intro">只在專注時悄悄出現，點輪廓看線索。第一次遇見會送寶箱，之後多遇見幾次還會再送。</p>' + `<div class="hid-grid">${HIDDEN.map(hiddenCard).join('')}</div>` + REWARDS.filter(r => r.found).map(card).join('') + festivalCard() + seasonCard());
+                        fold('dex', '圖鑑', '隱藏款、節日、四季', () => label('隱藏款', `${hiddenFound()} / ${HIDDEN.length}`) + '<p class="rw-intro">只在專注時悄悄出現，點輪廓看線索。第一次遇見會送寶箱，之後多遇見幾次還會再送。</p>' + `<div class="hid-grid">${HIDDEN.map(hiddenCard).join('')}</div>` + REWARDS.filter(r => r.found).map(card).join('') + festivalCard() + seasonCard()) +
+                        fold('ach', '成就', `${achWon()} / ${ACHS.length}`, achPage);
                 }
             };
             document.querySelectorAll('#rw-nav button').forEach(b => b.classList.toggle('active', b.dataset.id === rewardTab));
@@ -7115,7 +7172,7 @@ function boardMine() {
     const use = JSON.parse(localStorage.getItem('zenModeUse') || '{}'), top = Object.keys(MODE_NAMES).sort((a, b) => (use[b] || 0) - (use[a] || 0))[0], sub = subjects.find(s => s.id == activeSubjectId), mine = { n: (board.nick || board.name || '我').slice(0, 20), d: rewardDay(), t: Math.min(86400, Math.floor(rewardState().focus[rewardDay()] || 0)), s: isPaused ? 'rest' : 'focus' };
     const slot = usualSlot(); if (slot !== null) mine.a = slot; mine.x = { w: weekFocus(weekOf(mine.d), mine.d) + mine.t, l: weekFocus(weekOf(mine.d) - 1) }; if (use[top]) mine.m = top; if (boardPhoto(board.photo)) mine.p = board.photo; if (board.task && sub && !trialPart(sub)) mine.w = sub.name.slice(0, 30); return mine;
 }
-async function boardJson(url, options) { const res = await fetch(url, options), data = await res.json().catch(() => null); if (!res.ok) throw Object.assign(new Error('board ' + res.status), { status: res.status, why: String(data && data.error && (data.error.message || data.error) || res.status).slice(0, 60) }); return data; }
+async function boardJson(url, options) { const signal = syncBusy && /\/backup\/|securetoken/.test(url) ? syncStop.signal : undefined, res = await fetch(url, { ...options, signal }), data = await res.json().catch(() => null); if (!res.ok) throw Object.assign(new Error('board ' + res.status), { status: res.status, why: String(data && data.error && (data.error.message || data.error) || res.status).slice(0, 60) }); return data; }
 async function boardLogin() { // 一小時換一次通行證；登入過期就請他重新按一次
     if (boardToken && boardToken.until > Date.now() + 360000) return boardToken.id; // 提早 6 分鐘換，離開時才來得及直接送
     try {
