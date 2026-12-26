@@ -813,6 +813,13 @@
     .cs-mini.s2 { padding: 10px 3px; border-width: 1.5px; } .cs-mini.s3 { padding: 15px 3px; border-width: 2px; background: linear-gradient(#4b3812, #1d160b); box-shadow: 0 0 18px rgba(255,203,77,0.45); } .cs-mini.s3 span { font-size: 27px; } .cs-card.s0 .cs-disc { transform: scale(0.76); box-shadow: none; } .cs-card.s1 .cs-disc { transform: scale(0.88); } .cs-card.s3 .cs-disc { transform: scale(1.12); background: radial-gradient(circle at 50% 35%, #6d5118, #1d160b 78%); box-shadow: 0 0 0 6px rgba(255,203,77,0.18), 0 0 44px var(--rim); }
     @media (max-height: 480px) { .cs-stage { margin-top: 30vh; width: 44vh; } .cs-text { height: 84px; margin-top: 2px; gap: 4px; } .cs-disc { width: 48px; height: 48px; font-size: 24px; } .cs-card b { margin-top: 2px; font-size: 13px; } .cs-card strong { font-size: 16px; line-height: 1.1; } .cs-all { left: auto; right: 24px; bottom: 50%; } }
     .cs-whale .cs-card { bottom: 104%; }
+    /* 紅色（稀世）：整個畫面和箱子的光慢慢呼吸，只動透明度和大小，手機不會卡 */
+    .s4 { --rim: #ff5a48; } .cs-text u .g4 { background: #ff4a3a; border-color: #ff4a3a; } .cs-mini.s4 { padding: 17px 3px; border-width: 2px; background: linear-gradient(#5c1712, #1f0a08); box-shadow: 0 0 22px rgba(255,74,58,0.55); } .cs-mini.s4 span { font-size: 28px; }
+    .cs-card.s4 strong, .cs-card.s4 em { color: #ffe0d6; }
+    .cs-card.s4 .cs-disc { transform: scale(1.18); background: radial-gradient(circle at 50% 35%, #8a2418, #220a08 78%); box-shadow: 0 0 0 6px rgba(255,74,58,0.2), 0 0 52px var(--rim); }
+    .cs-heat, .cs-flash { position: absolute; inset: 0; z-index: -1; opacity: 0; pointer-events: none; background: radial-gradient(circle at 50% 46%, rgba(214,34,24,0.62), rgba(110,12,10,0.3) 45%, transparent 78%); } .cs-flash { z-index: 2; background: radial-gradient(circle at 50% 46%, #fff3e6, #ff5a40 38%, rgba(200,24,16,0.55) 75%); }
+    #chest-show.red .cs-heat { animation: csHeat 3.4s ease-in-out infinite; } #chest-show.red .cs-halo i.on { animation: csBreath 3.4s ease-in-out infinite; }
+    @keyframes csHeat { 0%, 100% { opacity: 0.32; } 50% { opacity: 1; } } @keyframes csBreath { 0%, 100% { opacity: 0.6; transform: scale(0.88); } 50% { opacity: 1; transform: scale(1.12); } }
     .cs-text u { display: flex; gap: 9px; margin-top: 3px; text-decoration: none; } .cs-text u i { width: 9px; height: 9px; border-radius: 50%; border: 1px solid #7d705a; transition: background 0.2s; } .cs-text u .g0 { background: #e6e1d6; border-color: #e6e1d6; } .cs-text u .g1 { background: #6eb2ff; border-color: #6eb2ff; } .cs-text u .g2 { background: #ee8cf5; border-color: #ee8cf5; } .cs-text u .g3 { background: #ffcb4d; border-color: #ffcb4d; }
     .reward-stats { display: flex; margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.06); text-align: center; }
     .reward-stats div { flex: 1; font-size: 11px; color: #777; }
@@ -1151,7 +1158,7 @@
                         <li><strong>手機會卡：</strong>在上方「畫面」打開簡化星空，星星不再旋轉，但仍會閃爍。聲音斷斷續續的話，再打開簡化音樂音效。</li>
                         <li><strong>全螢幕：</strong>按右下角按鈕旁的方框，或鍵盤 F。</li>
                         <li><strong>超時：</strong>倒數結束後會有小小的指針聲，按重置可把超出的時間加入總時數。</li>
-                        <li><strong>聲音：</strong>在右下角面板選音樂，正計時與倒數各記各的，每個主題也分開記；音量與特效在右側控制台。計時的時候切到別的分頁或縮小視窗，石門、滴水、流星、隱藏款這些會自己出現的聲音也會照常響。成長曲依今天的總時長解鎖，讀書情境隨時可選。</li>
+                        <li><strong>聲音：</strong>在右下角面板選音樂，正計時與倒數各記各的，每個主題也分開記；音量與特效在右側控制台。計時的時候切到別的分頁或縮小視窗，石門、滴水、流星、隱藏款這些會自己出現的聲音也會照常響。成長曲依今天的總時長解鎖，讀書情境隨時可選。不想要的話，在控制台把「離開畫面也有聲音」關掉（每台裝置各自記），離開就安靜，計時照走。</li>
                         <li><strong>獎勵：</strong>左側欄的「獎勵」用專注時收集到的螢火蟲、流星與星座來換，分成三頁：「領取」放寶箱、連勝獎勵和目標，「商店」換場景、寵物和時鐘小物，「收藏」選要帶哪隻寵物，也放火焰和圖鑑。左右滑也能換頁。不知道換什麼，照「我的建議」換就好，它會跟著你的收藏變。點一樣想要的就設成目標，「領取」只顯示它還差什麼，集滿會提醒。每種收集品可以換什麼，展開「全部收集品」再點一下就看得到。</li>
                         <li><strong>排行榜：</strong>左側欄的「排行榜」要自己按加入才會出現在上面。名字下面的「常在晚上出沒」是最近兩週專注最久的時段。名次看本週累積，下面的小字是今天的時數。朋友的 App 還沒更新時沒有本週資料，會先用今天的時數排，也會標出來。星期一早上 6 點重新開始並結算上週，前三名會得到一個小木箱：上週要有兩個人以上讀書，自己要有 3 天各讀滿 30 分鐘，那一週內打開 App 就會送到「獎勵」的「領取」。光直接從藍色開始，點 3 下拼升級，第 4 下打開，名次越前面開出越多樣，不過每一樣比叢林寶箱少。第 1 名另外送一份目標還缺的東西。暱稱、是否顯示正在做的事、退出都在自己那一列調整。</li>
                         <li><strong>隱藏圖鑑：</strong>有 8 種隱藏款只在專注計時中出現，在「獎勵」的「收藏」看線索。第一次遇見會送寶箱，越稀有送得越好；之後每再遇見 1～3 次又送一個，點圖鑑看還差幾次。寶箱在「領取」打開。</li>
@@ -1159,7 +1166,7 @@
                         <li><strong>寵物：</strong>先換到主題，選著它讀書遇見住在那裡的寵物，遇見 5 次換牠的翻頁聲，牠就會跟著你。在「商店」的寵物點一隻，看得到牠會什麼、撿的東西能幫你換什麼、怎麼得到，也能設成目標；得到後在「收藏」選牠，看每一級的獎勵。每讀 10 分鐘撿一次東西；休息和離線時也會撿，速度只有一半，撿到一定數量就停，等你下次讀書再重新開始，每天也有上限。升級只看讀書的時間。正計時和倒數時牠會在卡片上慢慢走，截止線專注時維持全黑，按成休息牠才會慢慢出現在瓶子下面，看不到的時候也照樣撿東西、升級。頭上有小光點就是撿到東西，點牠再點一下收下。帶著牠讀書會升級，2 級和 4 級各學會一個能力，3 級撿得更多，5 級是永久能力，每隻升級速度不同。想養得快，就先專心帶同一隻。升滿 5 級後，換帶別隻也還有一部分能力。藏起來也照樣有效。</li>
                         <li><strong>節日：</strong>台灣的節日前兩天到當天，讀滿 1 小時會有螢火蟲排成節日圖案，連勝火焰也會應景。</li>
                         <li><strong>連勝：</strong>每天專注滿 1 小時就算 1 天，早上 6 點換日。點左側的天數可重看火焰動畫。獎勵看的是累積達標：總共達標幾天，漏掉不歸零，所以會比連勝多，每 5 天一份。</li>
-                        <li><strong>任務：</strong>今天每進入一個階段送一個寶箱：流螢、稀有螢火蟲是叢林寶箱，星空、流星雨是星空寶箱，星鯨是星鯨寶箱，在左側「獎勵」的「領取」打開。寶箱先泛白光，點 3 下，每一下都可能往上升一級：藍、粉紫、金，第 4 下打開。每箱都有白色的基本獎，光的顏色是裡面最好的獎：藍色稀有、粉紫史詩、金色傳奇。每週任務送每週寶箱，光直接從藍色開始，星期一早上 6 點重新開始。</li>
+                        <li><strong>任務：</strong>今天每進入一個階段送一個寶箱：流螢、稀有螢火蟲是叢林寶箱，星空、流星雨是星空寶箱，星鯨是星鯨寶箱，在左側「獎勵」的「領取」打開。寶箱先泛白光，點 3 下，每一下都可能往上升一級：藍、粉紫、金，第 4 下打開。每箱都有白色的基本獎，光的顏色是裡面最好的獎：藍色稀有、粉紫史詩、金色傳奇。星空和星鯨寶箱升到金色後，偶爾會再迸發成紅色，裡面有小物券或大獎券；要先領過一次性的那張，星空寶箱的券和大獎券才會出現。每週任務送每週寶箱，光直接從藍色開始，星期一早上 6 點重新開始。</li>
                         <li><strong>任務管理：</strong>左側可新增專注科目，長按即可拖曳排序。</li>
                         <li><strong>自動備份：</strong>在上方「自動備份」用 Google 登入一次就好，之後會自己備份。打開或回到畫面時先拿最新的，暫停和離開時馬上存，一直開著也會每幾分鐘存一次。只有你自己讀得到。</li>
                         <li><strong>多台裝置：</strong>每台用同一個 Google 帳號登入一次，之後就會接著用。兩台都有新紀錄時會合在一起，合不起來才問你。沒網路時照常使用。</li>
@@ -1213,7 +1220,7 @@
                     </ul>
                     </div>
                 </details>
-                <div id="app-version">版本 2.0.0・2026/12/26</div>
+                <div id="app-version">版本 2.1.0・2026/12/26</div>
             </div>
         </div>
         <div class="rw-nav" id="rw-nav" hidden><button data-id="get">領取<i hidden></i></button><button data-id="shop">商店<i hidden></i></button><button data-id="mine">收藏<i hidden></i></button></div>
@@ -1236,6 +1243,7 @@
                     <div class="ctl-head">聲音</div>
                     <div class="ctl-line first"><span>背景音樂</span><button class="ctl-switch" id="music-switch">關</button></div>
                     <label class="ctl-volume" id="music-volume-row"><span>音樂音量</span><input type="range" class="volume-music" min="0" max="100"></label>
+                    <div class="ctl-line"><span>離開畫面也有聲音</span><button class="ctl-switch" id="away-switch">開</button></div>
                     <div class="ctl-line"><span>特效音</span><button class="ctl-switch" data-sfx-toggle="">開</button></div>
                     <div id="sfx-controls">
                         <label class="ctl-volume"><span>特效音量</span><input type="range" id="sfx-volume" min="0" max="100"></label>
@@ -1414,7 +1422,7 @@
         const restoredFromCloud = (() => {
             let data; try { data = JSON.parse(localStorage.getItem('zenRestore')); } catch (e) {}
             localStorage.removeItem('zenRestore'); if (!data) return false;
-            const keepLocal = ['zenLiteSky', 'zenLiteMusic', 'zenReminder', 'zenNotif', 'zenTour', 'zenBoardAuth', 'zenAutoBackup', 'zenAutoMark', 'zenSyncBase', 'zenSyncSent', 'zenCloudPass', 'zenCloud', 'zenCloudMemo', 'zenCloudDev', 'zenCloudOld', 'zenCloudLast', 'zenBoardIn', ...(localStorage.getItem('zenBoardAuth') ? ['zenBoard'] : [])].filter(key => localStorage.getItem(key) !== null); // 和裝置有關的設定，這台設過就保留
+            const keepLocal = ['zenLiteSky', 'zenLiteMusic', 'zenAwaySound', 'zenReminder', 'zenNotif', 'zenTour', 'zenBoardAuth', 'zenAutoBackup', 'zenAutoMark', 'zenSyncBase', 'zenSyncSent', 'zenCloudPass', 'zenCloud', 'zenCloudMemo', 'zenCloudDev', 'zenCloudOld', 'zenCloudLast', 'zenBoardIn', ...(localStorage.getItem('zenBoardAuth') ? ['zenBoard'] : [])].filter(key => localStorage.getItem(key) !== null); // 和裝置有關的設定，這台設過就保留
             let next = data.storage;
             if (next) Object.keys(localStorage).filter(key => key.startsWith('zen') && !keepLocal.includes(key)).forEach(key => localStorage.removeItem(key));
             else { // 舊版備份只有部分欄位：有的換上，沒有的保留這台原本的
@@ -1635,7 +1643,7 @@ if (savedTimerMode) {
         // ===== 兩台裝置都有新紀錄時怎麼合在一起 =====
         // 以上次一致的那一份（base）為準，看這台（mine）和雲端（cloud）各自多了什麼，兩邊都加上去。合不起來就回傳 null，改成問使用者
         const TIMER_KEYS = ['zenIsTimerMode', 'zenTimerSeconds', 'zenCountdownElapsed', 'zenCountdownTotal', 'zenIsCountdown', 'zenOvertime', 'zenIsUntil', 'zenUntil', 'zenUntilFocus', 'zenCountdownClaim']; // 計時到一半的進度各裝置分開
-        const DEVICE_KEYS = ['zenLiteSky', 'zenLiteMusic', 'zenReminder', 'zenNotif', 'zenTour', 'zenDrawerViewed', 'zenBoard']; // 和裝置有關的設定，不拿來判斷有沒有更新
+        const DEVICE_KEYS = ['zenLiteSky', 'zenLiteMusic', 'zenAwaySound', 'zenReminder', 'zenNotif', 'zenTour', 'zenDrawerViewed', 'zenBoard']; // 和裝置有關的設定，不拿來判斷有沒有更新
         const parseKey = (box, key, empty) => { try { return JSON.parse(box[key]) ?? empty; } catch (e) { return empty; } };
         const sameValue = (a, b) => a === b || JSON.stringify(sortKeys(a)) === JSON.stringify(sortKeys(b));
         function sortKeys(v) { return v && typeof v === 'object' && !Array.isArray(v) ? Object.fromEntries(Object.keys(v).sort().map(k => [k, sortKeys(v[k])])) : v; }
@@ -1673,7 +1681,7 @@ if (savedTimerMode) {
             const back = (gift) => { for (const type in gift) r.items[type] = (r.items[type] || 0) - gift[type]; };
             const both = (key, id) => { const a = mine[key], b = cloud[key], o = base[key]; if (!a || !b || a[id] !== b[id]) { const last = !a || b && b[id] > a[id] ? b : a; if (last) r[key] = last; return []; } r[key] = { [id]: a[id], got: { ...b.got, ...a.got } }; return Object.keys(a.got).filter(k => b.got[k] && !(o && o[id] === a[id] && o.got[k])); };
             both('gifts', 'day'); both('week', 'id'); const a = mine.chest || {}, b = cloud.chest || {}, o = base.chest || {}; r.chest = {}; delete r.box; r.chestDry = Math.max(mine.chestDry || 0, cloud.chestDry || 0);
-            for (const key of new Set([...Object.keys(a), ...Object.keys(b)])) { if (key in o && !(key in a && key in b)) continue; r.chest[key] = b[key] || a[key] || 0; if (a[key] && b[key] && !o[key]) for (const [type, n] of a[key]) if (type === '小物券') r.pass.small = Math.max(0, ((r.pass || {}).small || 0) - n); else back({ [type]: n }); } // 兩台都開了同一個寶箱：留雲端開的那份
+            for (const key of new Set([...Object.keys(a), ...Object.keys(b)])) { if (key in o && !(key in a && key in b)) continue; r.chest[key] = b[key] || a[key] || 0; if (a[key] && b[key] && !o[key]) for (const [type, n] of a[key]) if (PASS_KIND[type]) { const k = PASS_KIND[type]; r.pass = { ...r.pass, [k]: Math.max(0, ((r.pass || {})[k] || 0) - n) }; } else back({ [type]: n }); } // 兩台都開了同一個寶箱：留雲端開的那份
         }
         function mergeStorage(base, mine, cloudRaw) {
             const today = studyDate(), cloud = cloudRaw && rollStorage(cloudRaw); if (!base || !cloud || mine.zenLastDate !== today || !cloud.zenLastDate) return null;
@@ -3260,7 +3268,7 @@ function isEffectActive(effectName) {
             queued = [];
         }
         function backstage() {
-            const away = !!until && !until.done && isSfxOn && !isClaimOpen() && (document.hidden || viewMode !== 'until'), want = document.hidden && isSfxOn && (!isPaused || !!until && !until.done);
+            const away = !!until && !until.done && isSfxOn && !isHushed() && !isClaimOpen() && (document.hidden || viewMode !== 'until'), want = document.hidden && isAwaySound && isSfxOn && (!isPaused || !!until && !until.done);
             if (want && !beat) { try { beat = new Worker(URL.createObjectURL(new Blob(['setInterval(() => postMessage(0), 1000)']))); beat.onmessage = () => runTimer(); } catch (e) { beat = null; } } else if (!want && beat) { beat.terminate(); beat = null; } // 時間到的鐘聲、超時的滴答也才會準時
             if (!away) { if (queued.length) dropQueue(); return; }
             if (!ensureAudio() || audioCtx.state !== 'running') return; // 還在叫醒，下一次再排
@@ -5246,14 +5254,14 @@ function isEffectActive(effectName) {
             wood: { name: '小木箱', rank: 0, light: '#f3ead6', size: 0.72 }, jungle: { name: '叢林寶箱', rank: 1, light: '#ffe08a', size: 0.88 }, star: { name: '星空寶箱', rank: 2, light: '#a9c0ff', size: 0.96 }, whale: { name: '星鯨寶箱', rank: 3, light: '#ffe9b0', size: 1.08 }
         };
         // 泛光顏色＝這一箱裡最好的獎，從白色開始往上升：白、藍、粉紫、金（每週寶箱從藍色開始）；箱子本身的造型是另外一回事
-        const GLOWS = [{ color: '#e6e1d6' }, { color: '#6eb2ff' }, { color: '#ee8cf5' }, { color: '#ffcb4d' }], SIZES = ['基本', '稀有', '史詩', '傳奇'];
+        const GLOWS = [{ color: '#e6e1d6' }, { color: '#6eb2ff' }, { color: '#ee8cf5' }, { color: '#ffcb4d' }, { color: '#ff3b2c' }], SIZES = ['基本', '稀有', '史詩', '傳奇', '稀世']; // 第五階紅色不靠升級，只有裡面有券才會出現
         // ===== 開箱：落下，先泛白光 → 點 3 下，每一下都可能升一階 → 第 4 下打開噴光 → 獎勵一個個跳出來 → 收下 =====
-        // gifts：[{ icon, name, n, size }]，size 是 0 基本、1 稀有、2 史詩、3 傳奇，由小到大排好。path：點完第 1、2、3 下各是哪一階。
+        // gifts：[{ icon, name, n, size }]，size 是 0 基本、1 稀有、2 史詩、3 傳奇、4 稀世（券），由小到大排好。path：點完第 1、2、3 下各是哪一階。
         // 結果在呼叫之前就決定而且存好了，中途離開不會不見，也不能重來
         function isChestOpen() { return !!document.querySelector('#chest-show, #chest-bring'); }
         function showChest(kind, gifts, path, hint, done, start = 0) { // start：一開始是哪一階的光
-            if (isChestOpen()) return; const { name, rank, size } = CHESTS[kind], tier = path[2], el = document.createElement('div'); el.id = 'chest-show'; el.className = 'cs-' + kind; el.style.setProperty('--glow', GLOWS[start].color);
-            el.innerHTML = `<div class="cs-stage"><div class="cs-rays">${Array.from({ length: 10 }, (_, i) => `<i style="transform:rotate(${i * 36 + (i % 2) * 9}deg) scaleX(${i % 2 ? 0.6 : 1})"></i>`).join('')}</div><div class="cs-halo">${GLOWS.map((g, i) => `<i class="${i === start ? 'on' : ''}" style="--c:${g.color}"></i>`).join('')}</div><div class="cs-ring"></div><div class="cs-box" style="--size:${size}">${chestSvg(kind)}</div><div class="cs-sparks"></div><div class="cs-card"></div></div><div class="cs-text"><b>${name}</b><small>${hint}</small><u><i></i><i></i><i></i></u><em>點一下，看會不會升級</em></div><div class="cs-all"></div>`;
+            if (isChestOpen()) return; const { name, rank, size } = CHESTS[kind], red = gifts.some(g => g.size === 4), el = document.createElement('div'); el.id = 'chest-show'; el.className = 'cs-' + kind; el.style.setProperty('--glow', GLOWS[start].color);
+            let tier = path[2]; el.innerHTML = `<div class="cs-heat"></div><div class="cs-stage"><div class="cs-rays">${Array.from({ length: 10 }, (_, i) => `<i style="transform:rotate(${i * 36 + (i % 2) * 9}deg) scaleX(${i % 2 ? 0.6 : 1})"></i>`).join('')}</div><div class="cs-halo">${GLOWS.map((g, i) => `<i class="${i === start ? 'on' : ''}" style="--c:${g.color}"></i>`).join('')}</div><div class="cs-ring"></div><div class="cs-box" style="--size:${size}">${chestSvg(kind)}</div><div class="cs-sparks"></div><div class="cs-card"></div></div><div class="cs-text"><b>${name}</b><small>${hint}</small><u><i></i><i></i><i></i></u><em>點一下，看會不會升級</em></div><div class="cs-all"></div><div class="cs-flash"></div>`;
             document.body.appendChild(el);
             const $ = (s) => el.querySelector(s), box = $('.cs-box'), card = $('.cs-card'), svg = $('svg'), ease = 'cubic-bezier(.2,.9,.3,1)'; let step = 'drop', shown = 0, timer = 0, hits = 0, more = 0; // more：動畫還沒演完就先點的
             const move = (node, frames, duration, opt = {}) => node.animate(frames, { duration, fill: 'both', easing: ease, ...opt }), after = (ms, fn) => { clearTimeout(timer); timer = setTimeout(() => el.isConnected && fn(), ms); };
@@ -5265,12 +5273,23 @@ function isEffectActive(effectName) {
             const glowUp = (level) => { el.style.setProperty('--glow', GLOWS[level].color); el.querySelectorAll('.cs-halo i').forEach((g, i) => g.classList.toggle('on', i === level)); chestSfx(kind, 'up', level); sparks(8 + level * 5, 120 + level * 30); move($('.cs-ring'), [{ opacity: 0.9, transform: 'scale(.35)' }, { opacity: 0, transform: 'scale(1.5)' }], 620); };
             const glowAt = (level, big) => ({ opacity: 0.42 + level * 0.09 + (big ? 0.2 : 0), transform: `scale(${0.58 + level * 0.1 + (big ? 0.18 : 0)})` });
             const hit = () => {
-                if (hits === 3) return open(); const was = hits ? path[hits - 1] : start, now = path[hits]; hits++; step = 'busy'; el.classList.add('charge'); chestSfx(kind, 'shake', hits); // 會不會升級，搖的時候看不出來
+                if (hits === 3) return red && tier < 4 ? ignite() : open(); const was = hits ? path[hits - 1] : start, now = path[hits]; hits++; step = 'busy'; el.classList.add('charge'); chestSfx(kind, 'shake', hits); // 會不會升級，搖的時候看不出來
                 move(box, Array.from({ length: 8 }, (_, i) => { const a = i === 7 ? 0 : (i % 2 ? 1 : -1) * (2.5 + hits * 1.3 + was) * (0.6 + i / 12); return { transform: `rotate(${a}deg) translateY(${i && i < 7 ? -4 : 0}px) scale(${i && i < 7 ? '1.05,.95' : '1,1'})` }; }), 380, { easing: 'linear' }); move($('.cs-halo'), [glowAt(was), glowAt(was, true)], 380);
                 after(380, () => {
                     el.classList.remove('charge'); el.querySelectorAll('.cs-text u i')[hits - 1].className = 'g' + now; if (hits === 3) $('.cs-text em').textContent = '點一下打開';
                     if (now > was) { glowUp(now); move(box, [{ transform: 'none' }, { transform: 'translateY(-30px) scale(1.12,1.12)', offset: 0.35 }, { transform: 'translateY(0) scale(1.1,.88)', offset: 0.7 }, { transform: 'none' }], 480); move($('.cs-halo'), [{ opacity: 1, transform: 'scale(1.25)' }, glowAt(now)], 480); after(480, rest); }
                     else { chestSfx(kind, 'dull'); move(box, [{ transform: 'none' }, { transform: 'scale(1.05,.95)' }, { transform: 'none' }], 200); move($('.cs-halo'), [glowAt(was, true), glowAt(was)], 300); after(200, rest); }
+                });
+            };
+            // 有券的那一箱：金色再點一下不會馬上開，先忍住（光往裡縮、越抖越厲害、停一下），再迸發成紅色，之後慢慢呼吸，等下一次點才打開
+            const ignite = () => {
+                step = 'busy'; el.classList.add('charge'); $('.cs-text em').textContent = '……'; chestSfx(kind, 'endure'); const n = 34;
+                move(box, Array.from({ length: n + 1 }, (_, i) => { const t = i / n, a = i === n ? 0 : (i % 2 ? 1 : -1) * (0.6 + t * t * 6.5); return { transform: `rotate(${a}deg) scale(${1 + t * 0.05},${1 - t * 0.13})` }; }), 1650, { easing: 'linear' });
+                move($('.cs-halo'), [glowAt(3), { opacity: 0.95, transform: 'scale(.5)', offset: 0.6 }, { opacity: 1, transform: 'scale(.24)' }], 1650, { easing: 'ease-in' });
+                after(1880, () => {
+                    tier = 4; el.classList.remove('charge'); el.classList.add('red'); glowUp(4); sparks(24, 230); el.querySelectorAll('.cs-text u i').forEach(x => { x.className = 'g4'; }); $('.cs-text em').textContent = '點一下打開';
+                    move($('.cs-flash'), [{ opacity: 0 }, { opacity: 0.85, offset: 0.12 }, { opacity: 0 }], 900, { easing: 'ease-out' }); move($('.cs-halo'), [{ opacity: 1, transform: 'scale(.24)' }, { opacity: 1, transform: 'scale(1.75)', offset: 0.35 }, glowAt(4)], 1000);
+                    move(box, [{ transform: 'scale(1.05,.87)' }, { transform: 'translateY(-46px) scale(1.16,1.2)', offset: 0.3 }, { transform: 'translateY(0) scale(1.14,.84)', offset: 0.62 }, { transform: 'translateY(-8px) scale(.98,1.03)', offset: 0.8 }, { transform: 'none' }], 820); after(1000, rest);
                 });
             };
             const open = () => {
@@ -5286,10 +5305,10 @@ function isEffectActive(effectName) {
             };
             const next = () => {
                 if (shown >= gifts.length) return finish(); const gift = gifts[shown++], last = shown === gifts.length; step = 'card'; const mark = ' s' + gift.size; card.className = 'cs-card' + mark;
-                card.innerHTML = `<div class="cs-disc"><span>${gift.icon}</span></div><b>${gift.name}</b><strong>×${gift.n}</strong><em>${gift.tag || SIZES[gift.size]}</em>`; chestSfx(kind, 'pop', [0, 1, 2, 4][gift.size]); if (gift.size) sparks([0, 4, 9, 26][gift.size], [0, 90, 120, 190][gift.size]); if (gift.size === 3) move($('.cs-halo'), [{ opacity: 1, transform: 'scale(1.7)' }, { opacity: 0.36 + tier * 0.08, transform: 'scale(1.25)' }], 700);
+                card.innerHTML = `<div class="cs-disc"><span>${gift.icon}</span></div><b>${gift.name}</b><strong>×${gift.n}</strong><em>${gift.tag || SIZES[gift.size]}</em>`; chestSfx(kind, 'pop', [0, 1, 2, 4, 4][gift.size]); if (gift.size) sparks([0, 4, 9, 26, 36][gift.size], [0, 90, 120, 190, 230][gift.size]); if (gift.size >= 3) move($('.cs-halo'), [{ opacity: 1, transform: 'scale(1.7)' }, { opacity: 0.36 + tier * 0.08, transform: 'scale(1.25)' }], 700);
                 move(card, [{ opacity: 0, transform: 'translateY(150px) scale(.15) rotate(-14deg)' }, { opacity: 1, transform: 'translateY(-14px) scale(1.12) rotate(3deg)', offset: 0.6 }, { opacity: 1, transform: 'none' }], 520); move(box, [{ transform: 'none' }, { transform: 'scale(1.06,.93)', offset: 0.3 }, { transform: 'none' }], 320);
                 const mini = document.createElement('div'); mini.className = 'cs-mini' + mark; mini.innerHTML = `<span>${gift.icon}</span>×${gift.n}<small>${gift.name}</small><em>${gift.tag ? '目標' : SIZES[gift.size]}</em>`; mini.style.opacity = 0; $('.cs-all').appendChild(mini); el.dataset.left = gifts.length - shown || '';
-                const hold = () => { step = 'hold'; after([260, 420, 700, 1400][gift.size] + (last ? 300 : 0), away); }, away = () => { step = 'away'; move(card, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(190px) scale(.3)' }], 230, { easing: 'ease-in' }); move(mini, [{ opacity: 0, transform: 'scale(.6)' }, { opacity: 1, transform: 'none' }], 260, { delay: 130 }); after(270, next); };
+                const hold = () => { step = 'hold'; after([260, 420, 700, 1400, 1900][gift.size] + (last ? 300 : 0), away); }, away = () => { step = 'away'; move(card, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(190px) scale(.3)' }], 230, { easing: 'ease-in' }); move(mini, [{ opacity: 0, transform: 'scale(.6)' }, { opacity: 1, transform: 'none' }], 260, { delay: 130 }); after(270, next); };
                 el.skip = away; after(420, hold);
             };
             const finish = () => { step = 'end'; el.classList.add('end'); $('.cs-text').innerHTML = '<em>點一下收下</em>'; };
@@ -5303,7 +5322,12 @@ function isEffectActive(effectName) {
             if (!canPlaySfx('chest-' + what, 0.1)) return; const rank = CHESTS[kind].rank;
             const knock = (at, f, level) => { const t = audioCtx.currentTime + 0.03 + at, o = audioCtx.createOscillator(), g = audioCtx.createGain(); o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f * 0.55, t + 0.09); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(level, t + 0.006); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.14); o.connect(g).connect(sfxBus); o.start(t); o.stop(t + 0.16); };
             if (what === 'land') { knock(0, 170, 0.12); knock(0.012, 330, 0.03); }
-            else if (what === 'up') { knock(0, 190 + n * 40, 0.07); const high = [1, 1, 1.189, 1.335][n]; [440, 659.25, ...(n > 2 ? [880] : [])].forEach((f, i) => { ping(f * high, i * 0.07, 0.5 + n * 0.12, 0.024); ping(f * high * 2, i * 0.07, 0.25, 0.006); }); } // 越高階音越高
+            else if (what === 'endure') { // 忍住：越敲越快，一聲低低的長音慢慢往上推，最後停一下
+                for (let i = 0, at = 0; at < 1.55; i++, at += Math.max(0.055, 0.25 - i * 0.021)) knock(at, 150 + at * 70, 0.03 + at * 0.03);
+                const t = audioCtx.currentTime + 0.03; [1, 1.5].forEach((k, i) => { const o = audioCtx.createOscillator(), g = audioCtx.createGain(); o.type = 'triangle'; o.frequency.setValueAtTime(147 * k, t); o.frequency.exponentialRampToValueAtTime(247 * k, t + 1.6); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.034 / (i + 1), t + 1.45); g.gain.linearRampToValueAtTime(0, t + 1.64); o.connect(g).connect(sfxBus); o.start(t); o.stop(t + 1.66); });
+            } else if (what === 'up' && n === 4) { // 迸發成紅色：悶悶一聲，再散開一個溫暖的大和弦
+                knock(0, 130, 0.15); knock(0.015, 260, 0.05); whoosh(300, 2200, 0.9, 0.05); [146.83, 293.66, 440, 587.33, 739.99, 880, 1174.66].forEach((f, i) => { ping(f, 0.02 + i * 0.045, 2.1 - i * 0.12, i ? 0.024 : 0.034); ping(f * 1.004, 0.03 + i * 0.045, 1.5, 0.009); });
+            } else if (what === 'up') { knock(0, 190 + n * 40, 0.07); const high = [1, 1, 1.189, 1.335][n]; [440, 659.25, ...(n > 2 ? [880] : [])].forEach((f, i) => { ping(f * high, i * 0.07, 0.5 + n * 0.12, 0.024); ping(f * high * 2, i * 0.07, 0.25, 0.006); }); } // 越高階音越高
             else if (what === 'shake') { for (let i = 0; i < 3 + (n > 2); i++) knock(i * (n > 2 ? 0.09 : 0.115), 200 + n * 14 + i * 12, 0.05 + n * 0.012); }
             else if (what === 'dull') knock(0, 150, 0.05);
             else if (what === 'open') {
@@ -5349,15 +5373,20 @@ function isEffectActive(effectName) {
             whale: { hint: '晨金、星藍、星座、稀有流星、小物券', count: 5, base: 2, up: [0.65, 0.55, 0.5], pool: [[['螢火蟲', 20, 28], ['星藍螢火蟲', 7, 11], ['晨金螢火蟲', 2, 3]], [['晨金螢火蟲', 4, 6], ['星藍螢火蟲', 17, 23], ['超長', 1, 1], ['超亮', 1, 1]], [['晨金螢火蟲', 10, 13], ['星藍螢火蟲', 40, 52], ['火流星', 2, 3]], [['小物券', 1, 1, 0.4], ['星座', 3, 3], ['綠色', 3, 3], ['人造衛星', 6, 6]]] }
         }, CHEST_SURE = 20; // 連開 19 個星鯨寶箱沒有小物券，第 20 個一定有
         // 寶箱運氣：今日幸運值每 10 點，每一下升級的機率 +1%，最多算 40 點
+        // 券（紅光）：星空、星鯨寶箱才有。領過一次性的那張之後才會抽，每一箱是這個機率，和幸運值無關；星鯨寶箱原本就有的小物券和保底照舊，也一起變成紅光
+        const RED_ODDS = { star: [['大獎券', 0.005], ['小物券', 0.015]], whale: [['大獎券', 0.01]] }, PASS_KIND = { '小物券': 'small', '大獎券': 'big' }, PASS_FROM = { '小物券': ['found3', 't70', 't90', 't110'], '大獎券': ['found8', 't100'] };
+        function rollRed(kind) { const { used } = rewardState(); let at = Math.random(); const hit = (RED_ODDS[kind] || []).find(([, odds]) => (at -= odds) < 0); return hit && PASS_FROM[hit[0]].some(id => (used[id] || []).length) ? hit[0] : ''; }
+        const takeGifts = (gifts) => { for (const [type, n] of gifts) if (PASS_KIND[type]) for (let i = 0; i < n; i++) givePass(PASS_KIND[type]); else giveItems({ [type]: n }); };
         const chestLuck = (luck) => Math.min(luck, LUCK_CAP) * 0.001;
         function rollChest(kind, dry = 0, luck = 0, start = 0, most = 9) { // most：最多開幾樣
-            const { count, base, up, pool } = CHEST_GIFTS[kind], must = kind === 'whale' && dry >= CHEST_SURE - 1, any = (list, weight) => { let at = Math.random() * list.reduce((sum, x) => sum + weight(x), 0); return list.find(x => (at -= weight(x)) < 0) || list[0]; }; let tier, path;
-            do { tier = start; path = [0, 1, 2].map(() => { if (tier < 3 && Math.random() < up[tier] + chestLuck(luck)) tier++; return tier; }); } while (must && tier < 3); // 保底那一箱也要在 3 下內升到金色
+            const { count, base, up, pool } = CHEST_GIFTS[kind], must = kind === 'whale' && dry >= CHEST_SURE - 1, red = rollRed(kind), any = (list, weight) => { let at = Math.random() * list.reduce((sum, x) => sum + weight(x), 0); return list.find(x => (at -= weight(x)) < 0) || list[0]; }; let tier, path;
+            do { tier = start; path = [0, 1, 2].map(() => { if (tier < 3 && Math.random() < up[tier] + chestLuck(luck)) tier++; return tier; }); } while ((must || red) && tier < 3); // 有券的那一箱一定先在 3 下內升到金色，再迸發成紅色
             const got = [], odds = SIZE_ODDS[tier];
             for (let i = 0; i < Math.min(count, most); i++) {
                 const size = !i ? tier : i <= base ? 0 : any([0, 1, 2, 3], x => odds[x]), fresh = pool[size].filter(x => !got.some(g => g[0] === x[0] && g[2] === size)); // 同一箱盡量不要出現一模一樣的
-                const [type, min, max] = must && !i ? pool[3][0] : any(fresh.length ? fresh : pool[size], x => x[3] || 1); got.push([type, min + Math.floor(Math.random() * (max - min + 1)), size]);
+                const [type, min, max] = must && !i ? pool[3][0] : any(fresh.length ? fresh : pool[size], x => x[3] || 1); got.push([type, min + Math.floor(Math.random() * (max - min + 1)), PASS_KIND[type] ? 4 : size]);
             }
+            if (red) got.push([red, 1, 4]); // 多送的，不佔原本的份數
             return { path, gifts: got.sort((a, b) => a[2] - b[2]) }; // 基本的先跳，傳奇留到最後
         }
         const weekOf = (day) => Math.floor((day + 3) / 7); // 星期一早上 6 點開始新的一週
@@ -5382,8 +5411,7 @@ function isEffectActive(effectName) {
         function tellGifts(notes, wait) { if (notes.length > 2) notes = [`🎁 收到 ${notes.length} 份禮物，到「獎勵」看看`]; notes.forEach((note, i) => setTimeout(() => showTextToast(note, 3800), wait + i * 4000)); }
         function openChest(kind, weekly) {
             const all = chestState(), key = closedChests(kind, weekly)[0]; if (!key || isChestOpen()) return; const state = rewardState(), { gifts, path } = rollChest(kind, state.chestDry, luckValue, weekly ? 1 : 0), ticket = gifts.some(g => g[0] === '小物券');
-            for (const [type, n] of gifts) if (type === '小物券') givePass('small'); else giveItems({ [type]: n });
-            if (kind === 'whale') state.chestDry = ticket ? 0 : (state.chestDry || 0) + 1; all[key] = gifts.map(g => g.slice(0, 2)); if (kind === 'whale' && !weekly && !path[2]) winAch('wind'); const extra = foxGift(); let gone; const redraw = () => { renderTasks(); renderRewards(); checkGoal(); };
+            takeGifts(gifts); if (kind === 'whale') state.chestDry = ticket ? 0 : (state.chestDry || 0) + 1; all[key] = gifts.map(g => g.slice(0, 2)); if (kind === 'whale' && !weekly && !path[2]) winAch('wind'); const extra = foxGift(); let gone; const redraw = () => { renderTasks(); renderRewards(); checkGoal(); };
             for (const k in all) if (all[k] && rewardDay() - parseInt(k) > 14) delete all[k]; saveRewards(); // 先收好再演，中途關掉也不會不見
             showChest(kind, chestCards(gifts), path, `可能開出：${CHEST_GIFTS[kind].hint}`, (seen) => { if (gone) gone(); redraw(); if (extra) foxBrings(extra, redraw); else if (!seen) showTextToast(`🎁 寶箱已收下：${gifts.map(([type, n]) => `${REWARD_NAMES[type] || type} ×${n}`).join('、')}`, 3800); }, weekly ? 1 : 0); gone = foxWatches();
         }
@@ -5637,9 +5665,9 @@ function isEffectActive(effectName) {
         // ---- 沙狐陪開寶箱：坐在旁邊看，光升級時甩尾巴，打開時跳一下；2 級起偶爾再叼來一箱 ----
         function foxGift() {
             const level = petLevel('fox'); if (!hasPet('fox') || Math.random() >= (myPet() === 'fox' ? FOX_ODDS[level] : level >= 5 ? FOX_AWAY : 0)) return null; const kind = Math.random() < 0.5 ? 'jungle' : 'star'; let got = rollChest(kind, 0, luckValue);
-            if (level >= 5) { while (got.path[2] < 3) got = rollChest(kind, 0, luckValue); got.path = [1, 2, 3]; } for (const [type, n] of got.gifts) giveItems({ [type]: n }); return { kind, ...got }; // 先收好再演
+            if (level >= 5) { while (got.path[2] < 3) got = rollChest(kind, 0, luckValue); got.path = [1, 2, 3]; } takeGifts(got.gifts); return { kind, ...got }; // 先收好再演
         }
-        const chestCards = (gifts) => gifts.map(([type, n, size, tag]) => ({ tag, icon: type === '小物券' ? '🎟️' : iconOf(type), name: REWARD_NAMES[type] || type, n, size }));
+        const chestCards = (gifts) => gifts.map(([type, n, size, tag]) => ({ tag, icon: { '小物券': '🎟️', '大獎券': '👑' }[type] || iconOf(type), name: REWARD_NAMES[type] || type, n, size }));
         function foxWatches() {
             const el = document.getElementById('chest-show'); if (!el || myPet() !== 'fox') return; const spot = document.createElement('div'); spot.className = 'fox-spot'; el.querySelector('.cs-stage').appendChild(spot);
             const fox = makePet(spot, 'fox', { level: petLevel('fox'), gear: wear.gear && hasLook(wear.gear) ? wear.gear : '' }); let glow = el.style.getPropertyValue('--glow'), open = false;
@@ -5835,7 +5863,7 @@ function isEffectActive(effectName) {
             const needs = (list) => `<div class="rw-needs">${list.map(n => `<div class="rw-need ${n.now >= n.goal ? 'met' : ''}"><span>${n.label}</span><b>${num(n.now)} / ${num(n.goal)}</b><i style="--p:${Math.min(100, n.now / n.goal * 100)}%"></i></div>`).join('')}</div>`;
             const card = (r) => {
                 const block = rewardBlock(r), owned = block === '已擁有', named = r.id === 'name' && owned;
-                return `<div class="rw-item ${block ? '' : 'ready'}" data-group="${esc(r.name)}"><span class="rw-icon">${r.icon}</span><div><div class="rw-name">${esc(named ? `星鯨叫「${state.whaleName}」` : r.name)}${named ? '<button data-rw="rename" title="改名" aria-label="改名">✎</button>' : ''}</div><div class="rw-desc">${r.desc}${owned && r.found ? '。這張一生一次；券還會從星鯨寶箱和累積達標拿到' : ''}</div>${r.best && block === '還不夠' ? stepDots(r) : ''}</div><button class="rw-btn" data-rw="${block === '還不夠' && goalable(r) ? 'goal' : 'redeem'}" data-id="${r.id}" ${block && !(block === '還不夠' && goalable(r)) ? 'disabled' : ''}>${block === '還不夠' && goalable(r) ? wear.goal === r.id ? '目標中' : '設成目標' : owned && r.found ? '領過了' : block || (rewardConfirm === r.id ? '確定？' : r.cost ? '兌換' : '領取')}</button>${owned || r.best ? '' : needs(rewardNeeds(r))}</div>`;
+                return `<div class="rw-item ${block ? '' : 'ready'}" data-group="${esc(r.name)}"><span class="rw-icon">${r.icon}</span><div><div class="rw-name">${esc(named ? `星鯨叫「${state.whaleName}」` : r.name)}${named ? '<button data-rw="rename" title="改名" aria-label="改名">✎</button>' : ''}</div><div class="rw-desc">${r.desc}${owned && r.found ? '。這張一生一次；之後開星空、星鯨寶箱，偶爾會遇到紅光，裡面就是券' : ''}</div>${r.best && block === '還不夠' ? stepDots(r) : ''}</div><button class="rw-btn" data-rw="${block === '還不夠' && goalable(r) ? 'goal' : 'redeem'}" data-id="${r.id}" ${block && !(block === '還不夠' && goalable(r)) ? 'disabled' : ''}>${block === '還不夠' && goalable(r) ? wear.goal === r.id ? '目標中' : '設成目標' : owned && r.found ? '領過了' : block || (rewardConfirm === r.id ? '確定？' : r.cost ? '兌換' : '領取')}</button>${owned || r.best ? '' : needs(rewardNeeds(r))}</div>`;
             };
             const stepDots = (r) => { const long = r.every || 5, on = Math.max(0, long - (streakGoal(r) - metDays())); return `<div class="task-dots">${Array.from({ length: long }, (_, i) => `<u class="${i < on ? 'on' : ''}"></u>`).join('')}</div>`; }; // 離下一份還有幾格
             const using = (g, id) => g.slot === 'season' ? localStorage.getItem('zenSeasonPick') === id : g.slot === 'key' || wear[g.slot] === id;
@@ -5990,7 +6018,7 @@ function isEffectActive(effectName) {
             const Ctx = window.AudioContext || window.webkitAudioContext;
             if (!Ctx) return null;
             if (!audioCtx) audioCtx = new Ctx();
-            if (audioCtx.state !== 'running') audioCtx.resume().catch(() => {});
+            if (audioCtx.state !== 'running' && !isHushed()) audioCtx.resume().catch(() => {});
             return audioCtx;
         }
 
@@ -6000,7 +6028,7 @@ function isEffectActive(effectName) {
         function ensureMusic() {
             const Ctx = window.AudioContext || window.webkitAudioContext; clearTimeout(musicRest); if (musicCtx && musicCtx.state === 'closed') musicCtx = null;
             if (!musicCtx) { try { musicCtx = new Ctx(isLiteMusic ? { latencyHint: 1, sampleRate: 24000 } : { latencyHint: 0.2 }); } catch (e) { musicCtx = new Ctx(); } } // 太舊的瀏覽器不能指定，就用預設的
-            if (musicCtx.state !== 'running') musicCtx.resume().catch(() => {}); return musicCtx;
+            if (musicCtx.state !== 'running' && !isHushed()) musicCtx.resume().catch(() => {}); return musicCtx;
         }
         function restMusic() { clearTimeout(musicRest); if (!navigator.audioSession) musicRest = setTimeout(() => { if (!isNoiseOn && !steadyPlaying && musicCtx && musicCtx.state === 'running') musicCtx.suspend().catch(() => {}); }, 3000); } // 停了就讓它休息，省電
         function toggleLiteMusic() {
@@ -6009,6 +6037,18 @@ function isEffectActive(effectName) {
             showTextToast(isLiteMusic ? '已簡化音樂音效，比較不會斷' : '已換回完整音樂音效', 2500);
         }
         document.getElementById('chk-lite-music').checked = isLiteMusic;
+
+        // 離開畫面也有聲音：各裝置自己記。網頁分不出「切到別的 App」和「把 App 滑掉」，兩種都只知道看不到了；滑掉之後瀏覽器有時還留著這一頁，聲音就會繼續
+        // 關掉的話，一離開畫面就把整個音訊停住，計時照走，回來再接著播
+        let isAwaySound = localStorage.getItem('zenAwaySound') !== 'false';
+        const isHushed = () => document.hidden && !isAwaySound;
+        function hushSound() {
+            if (!isHushed()) return; dropQueue(); for (const ctx of [audioCtx, musicCtx]) if (ctx && ctx.state === 'running') ctx.suspend().catch(() => {});
+            updateMediaNotification();
+        }
+        function syncAwayUI() { const b = document.getElementById('away-switch'); b.classList.toggle('active', isAwaySound); b.innerText = isAwaySound ? '開' : '關'; }
+        document.getElementById('away-switch').addEventListener('click', (e) => { e.currentTarget.blur(); isAwaySound = !isAwaySound; localStorage.setItem('zenAwaySound', isAwaySound); syncAwayUI(); showTextToast(isAwaySound ? '切到別的 App 時，聲音照常' : '離開畫面就安靜，計時照走', 3000); });
+        syncAwayUI();
 
         function noiseGainValue() { return Math.pow(noiseVolume / 100, 2) * 2; }
 
@@ -6393,7 +6433,7 @@ function isEffectActive(effectName) {
             fromAway = true; try { if (best === '晨金螢火蟲') playGoldDustSfx(); else playMeteorSfx(best, { '綠色': 4.5, '火流星': 4.5 }[best]); } finally { fromAway = false; }
         }
         function canPlaySfx(key, gap) {
-            if (!isSfxOn || !audioCtx || document.hidden && (isPaused && !until || !fromAway && ['meteor', 'fire', 'green', 'gold'].includes(key))) return false;
+            if (!isSfxOn || !audioCtx || isHushed() || document.hidden && (isPaused && !until || !fromAway && ['meteor', 'fire', 'green', 'gold'].includes(key))) return false;
             if (audioCtx.state !== 'running') { audioCtx.resume().catch(() => {}); return false; } // 被系統暫停過（例如來電）：先叫醒，下一聲就有
             const now = Date.now(); if (now - (sfxLastPlayed[key] || 0) < gap * 1000) return false;
             sfxLastPlayed[key] = now; getSfxBus().gain.value = sfxGainValue(); wakeSpeaker(); if (DIPS[key]) dipMusic(DIPS[key]); else if (key.startsWith('voice-')) dipMusic(1.8); return true;
@@ -6757,7 +6797,7 @@ function isEffectActive(effectName) {
         // 特效音不走這條路，所以照樣聽得到。導航語音、來電這種短暫的打斷，8 秒內結束會自動接回來
         let yieldTimer = null;
         function yieldMusic(audio) {
-            if (audio !== notifAudio || isPaused || noiseType === 'off' || yieldTimer) return;
+            if (audio !== notifAudio || isHushed() || isPaused || noiseType === 'off' || yieldTimer) return;
             stopNoise();
             yieldTimer = setTimeout(() => { yieldTimer = null; if (audio === notifAudio && audio.paused && !isPaused && noiseType !== 'off') { toggleMusic(); showTextToast('其他 App 在播音樂，內建音樂先關掉，特效音照常', 4500); } }, 8000);
         }
@@ -6794,7 +6834,7 @@ function isEffectActive(effectName) {
 
         function updateMediaNotification() {
             if (!supportsNotif) return;
-            const session = navigator.mediaSession, running = !isPaused;
+            const session = navigator.mediaSession, running = !isPaused && !isHushed();
             if (!isNotifActive() || (!running && timerSeconds === 0)) { // 關閉或重置：收掉通知
                 clearTimeout(yieldTimer); yieldTimer = null;
                 if (notifAudio) { notifAudio.pause(); notifAudio.removeAttribute('src'); notifAudio.load(); notifAudio = null; notifArtKey = ''; session.metadata = null; session.playbackState = 'none'; }
@@ -6816,7 +6856,7 @@ function isEffectActive(effectName) {
             const shown = done ? extra : bottle ? Math.ceil(bottle.sec / 60) * 60 : isCountdown ? Math.ceil((countdownTotal - timerSeconds) / 60) * 60 : timerSeconds;
             const minutes = Math.floor(shown / 60), label = minutes >= 60 ? `${Math.floor(minutes / 60)} 小時 ${minutes % 60} 分` : `${minutes} 分鐘`;
             const sub = subjects.find(s => s.id == activeSubjectId);
-            const title = (done ? (minutes ? `時間到，超時 ${label}` : '時間到！') : bottle ? `到 ${clockText(until.end)} 還有 ${label}` : isCountdown ? `倒數剩 ${label}` : `已專注 ${label}`) + (running ? '' : bottle ? '（休息中）' : '（暫停）');
+            const title = (done ? (minutes ? `時間到，超時 ${label}` : '時間到！') : bottle ? `到 ${clockText(until.end)} 還有 ${label}` : isCountdown ? `倒數剩 ${label}` : `已專注 ${label}`) + (!isPaused ? '' : bottle ? '（休息中）' : '（暫停）');
             const key = [title, stage.name, sub && sub.name].join('|');
             if (key !== notifArtKey) {
                 notifArtKey = key;
@@ -6930,7 +6970,7 @@ function isEffectActive(effectName) {
         setInterval(rollDayIfNeeded, 30000); document.addEventListener('visibilitychange', rollDayIfNeeded);
         // 💡 對抗瀏覽器背景休眠：回到畫面時立刻依實際時間補上秒數，並恢復聲音
         document.addEventListener('visibilitychange', () => {
-            if (document.hidden) return;
+            if (document.hidden) { hushSound(); return; }
             if (audioCtx && audioCtx.state !== 'running') audioCtx.resume().catch(() => {});
             if (isNoiseOn && musicCtx && musicCtx.state !== 'running') musicCtx.resume().catch(() => {});
             runTimer(); updateMediaNotification(); updateWakeLock();
