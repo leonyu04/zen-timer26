@@ -618,6 +618,8 @@
     .themed .card.top { border-radius: var(--round, min(3vw,3vh)) var(--round, min(3vw,3vh)) 0 0; } .themed .card.bottom { border-radius: 0 0 var(--round, min(3vw,3vh)) var(--round, min(3vw,3vh)); }
     .themed .card.top span { line-height: 0; transform: translateY(50%); } .themed .card.bottom span { line-height: 0; transform: translateY(-50%); }
     .face { display: block; } .card .face.nf { height: min(35.5vw,36.5vh); } .card .face.carve { height: min(44vw,41vh); } .tiny-sec-text .face.nf { height: min(7.4vw,6.6vh); } .tiny-sec-text .face.carve { height: min(8.4vw,7.4vh); }
+    /* 瓶子裡的秒數：大小跟著瓶子走，四邊都要留空，縮小後筆畫補粗一點才清楚 */
+    .flask-shape .tiny-sec-text .face.nf { height: 42%; } .flask-shape .tiny-sec-text .face.carve { height: 47%; } .flask-shape .tiny-sec-text .face path { stroke-width: 3; stroke-linejoin: round; } html[data-theme=stone] .flask-shape .face path { stroke: #c79a63; stroke-width: 5; } html[data-theme=dune] .flask-shape .face path { stroke: #f3c69c; } html[data-theme=wood] .flask-shape .face path { stroke: #cddcc6; }
     .themed .flip-unit:not(.tiny)::after { background: var(--seam); } .themed .ampm:not(.overtime), .themed #mini-clock, .themed .tiny-sec-text { color: var(--ink); } .themed #mini-clock.show { opacity: 0.6; }
     .dyed:not(.themed) .card, .dyed:not(.themed) .tiny-sec-text { color: var(--digit); }
     .dyed-water .water-layer-1 { background-color: var(--water-a); } .dyed-water .water-layer-2 { background-color: var(--water-b); }
@@ -1220,7 +1222,7 @@
                     </ul>
                     </div>
                 </details>
-                <div id="app-version">版本 2.1.0・2026/12/26</div>
+                <div id="app-version">版本 2.1.1・2026/12/28</div>
             </div>
         </div>
         <div class="rw-nav" id="rw-nav" hidden><button data-id="get">領取<i hidden></i></button><button data-id="shop">商店<i hidden></i></button><button data-id="mine">收藏<i hidden></i></button></div>
